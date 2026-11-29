@@ -10550,7 +10550,10 @@
         state.tugasAktif = setBaru.tugas.length ? setBaru.tugas[0].jenis : null;
         simpanProgres();
         kirimBriefHarian();
-        perbaruiJobdesk();
+        // 7.4b: renderJobdesk (bukan perbaruiJobdesk saja) —
+        // susun ulang kartu + isi label slot/tier saat set baru
+        // diterapkan; renderJobdesk diakhiri perbaruiJobdesk().
+        renderJobdesk();
         renderTugasAktif();
         return true;
       }
@@ -11932,7 +11935,9 @@
         renderPercakapan("bima");
         renderLencanaChat();
         renderBarAtas();
-        perbaruiJobdesk();
+        // 7.4b: renderJobdesk supaya muat ulang dengan set
+        // tersimpan tetap menampilkan urutan slot + label tier.
+        renderJobdesk();
         renderTugasAktif();
 
         const btnUnduhTugas = document.getElementById("btn-unduh-template-tugas");
