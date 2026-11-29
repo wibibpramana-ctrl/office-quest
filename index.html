@@ -8166,6 +8166,21 @@
         }
         if (respons.status === 401) {
           simpanServerTertunda = false;
+          // 6.5: sesi sudah mati — kembalikan pemain ke layar
+          // Masuk supaya ia masuk ulang dan progresnya tersimpan
+          // lagi. Tidak memanggil /akun/keluar: tokennya sudah
+          // tidak berlaku, panggilan itu pun akan gagal (dan
+          // lambat di server gratis). Simpanan lokal tidak
+          // dihapus — progres pemain tetap ada di HP ini.
+          if (state.akun) {
+            hapusSesi();
+            state.akun = null;
+            state.tamu = null;
+            tutupPopup(false);
+            tampilkanLayar("masuk");
+            aturTabMasuk("masuk");
+            tampilkanGalatMasuk("Sesi habis. Masuk lagi ya.");
+          }
           return false;
         }
         simpanServerTertunda = true;
@@ -8668,6 +8683,20 @@
         return state.seed;
       }
       let tiketDiminta = {};
+      // 6.5: alasan kegagalan minta tiket terakhir, supaya tiap
+      // jalur (unduh, periksa, pastikan) menampilkan pesan yang
+      // sesuai sebabnya: "jaringan" / "terlalu_sering" / "server".
+      let alasanTiketGagal = null;
+      function pesanTiketGagal() {
+        if (alasanTiketGagal === "jaringan") {
+          return "Tidak bisa minta tiket. Periksa internet, lalu coba lagi.";
+        }
+        if (alasanTiketGagal === "terlalu_sering") {
+          return "Terlalu sering mencoba. Tunggu sebentar, lalu coba lagi.";
+        }
+        return "Tidak bisa minta tiket. Coba lagi sebentar lagi.";
+      }
+
       async function mintaTiketTugas(tugasId) {
         if (!tugasId || !DATA_TUGAS[tugasId]) return null;
         const ada = tiketTugas(tugasId);
@@ -8688,7 +8717,16 @@
             if (!state.tiket || typeof state.tiket !== "object") state.tiket = {};
             state.tiket[tugasId] = entri;
             simpanProgres();
+            alasanTiketGagal = null;
             return entri;
+          }
+          // 6.5: catat sebab kegagalan supaya pesannya sesuai.
+          if (respons.jaringan) {
+            alasanTiketGagal = "jaringan";
+          } else if (respons.status === 429) {
+            alasanTiketGagal = "terlalu_sering";
+          } else {
+            alasanTiketGagal = "server";
           }
           return null;
         })();
@@ -8702,7 +8740,7 @@
       async function pastikanTiketTugas(tugasId) {
         const entri = await mintaTiketTugas(tugasId);
         if (!entri) {
-          tampilkanToast("Tidak bisa terhubung ke server. Coba lagi saat mengunduh template.");
+          tampilkanToast(pesanTiketGagal());
         }
         return entri;
       }
@@ -8713,7 +8751,7 @@
         // 6.2: data tugas berasal dari tiket server.
         const tiket = await mintaTiketTugas(tugasId);
         if (!tiket) {
-          tampilkanToast("Tidak bisa minta tiket. Periksa internet, lalu coba lagi.");
+          tampilkanToast(pesanTiketGagal());
           return;
         }
         // 6.3: template dibuat server dari tiket, lalu diunduh.
@@ -8722,7 +8760,19 @@
         try {
           mulaiPesanLambat();
           const respons = await fetch(ALAMAT_SERVER + "/tugas/template?tiket=" + encodeURIComponent(tiket.tiket));
-          if (!respons.ok) throw new Error("unduh template gagal");
+          if (!respons.ok) {
+            // 6.5: bedakan galat unduhan — terlalu sering dan
+            // tiket kedaluwarsa punya pesan sendiri.
+            if (respons.status === 429) {
+              tampilkanToast("Terlalu sering mencoba. Tunggu sebentar, lalu coba lagi.");
+              return;
+            }
+            if (respons.status === 410) {
+              tampilkanToast("Tiket tugas sudah kedaluwarsa. Muat ulang halaman, lalu coba lagi.");
+              return;
+            }
+            throw new Error("unduh template gagal");
+          }
           const blob = await respons.blob();
           const url = URL.createObjectURL(blob);
           const tautan = document.createElement("a");
@@ -8735,7 +8785,13 @@
             URL.revokeObjectURL(url);
           }, 1000);
         } catch (e) {
-          tampilkanPesanUnduhGagal();
+          // 6.5: galat jaringan (fetch melempar) dibedakan dari
+          // galat server (yang sudah dilempar di atas).
+          if (e && e.message === "unduh template gagal") {
+            tampilkanPesanUnduhGagal();
+          } else {
+            tampilkanToast("Tidak bisa terhubung ke server. Periksa internet, lalu coba lagi.");
+          }
         } finally {
           hentikanPesanLambat();
         }
@@ -10074,7 +10130,7 @@
       async function periksaLaporanKeServer(tugasId, file) {
         const tiket = await mintaTiketTugas(tugasId);
         if (!tiket) {
-          tampilkanToast("Tidak bisa minta tiket. Periksa internet, lalu coba lagi.");
+          tampilkanToast(pesanTiketGagal());
           return;
         }
         const data = new FormData();
@@ -10091,6 +10147,10 @@
             } catch (e) {}
             if (respons.status === 410 || kode === "tiket_kedaluwarsa") {
               tampilkanToast("Tiket tugas sudah kedaluwarsa. Muat ulang halaman, lalu coba lagi.");
+            } else if (respons.status === 429) {
+              tampilkanToast("Terlalu sering mencoba. Tunggu sebentar, lalu coba lagi.");
+            } else if (respons.status === 503 && kode === "waktu_habis") {
+              tampilkanToast("Pemeriksaan kehabisan waktu. Coba lagi sebentar lagi.");
             } else if (respons.status === 413 || respons.status === 415 || respons.status === 422) {
               tampilkanToast("File ditolak server. Periksa format dan ukuran file, lalu coba lagi.");
             } else {
