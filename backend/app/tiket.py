@@ -29,12 +29,11 @@ from datetime import datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from app.generator import buat_data_tugas
+from app.registri import jenis_dikenal
 
 NAMA_VAR_GARAM = "OFFICE_QUEST_GARAM"
 WIB = ZoneInfo("Asia/Jakarta")
 JAM_KEDALUWARSA = time(2, 0)  # 02.00 WIB hari berikutnya
-
-JENIS_TUGAS = ("rekap_penjualan", "absensi", "penilaian_magang")
 
 
 class GalatGaram(Exception):
@@ -115,7 +114,7 @@ def turunkan_seed(benih_publik, garam):
 def terbitkan_tiket(jenis, garam, tier=1, benih_publik=None, modifier=None, sekarang=None):
     """Terbitkan tiket tugas. ``benih_publik`` bila kosong dibuat dari
     jenis + waktu terbit (unik per tiket)."""
-    if jenis not in JENIS_TUGAS:
+    if not jenis_dikenal(jenis):
         raise GalatTiket("tiket_tidak_sah", f"Jenis tugas tidak dikenal: {jenis}.")
     if not isinstance(tier, int) or isinstance(tier, bool) or tier < 1:
         raise GalatTiket("tiket_tidak_sah", "Tier harus bilangan bulat >= 1.")
@@ -151,7 +150,7 @@ def periksa_tiket(teks_tiket, garam, sekarang=None):
                 raise ValueError(f"muatan tanpa {kunci}")
     except (ValueError, KeyError, TypeError, binascii.Error, UnicodeDecodeError):
         raise GalatTiket("tiket_rusak", "Tiket tidak bisa dibaca.") from None
-    if muatan["jenis"] not in JENIS_TUGAS:
+    if not jenis_dikenal(muatan["jenis"]):
         raise GalatTiket("tiket_tidak_sah", "Jenis tugas pada tiket tidak dikenal.")
     if not hmac.compare_digest(_tanda(muatan, garam), tanda):
         raise GalatTiket("tiket_tidak_sah", "Tanda tangan tiket tidak cocok.")

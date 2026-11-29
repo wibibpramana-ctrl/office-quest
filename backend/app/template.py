@@ -11,15 +11,9 @@ import io
 from openpyxl import Workbook
 
 from app.generator import buat_data_tugas
+from app.registri import ambil_jenis
 
 NAMA_SHEET = "Data"
-
-# Nama file template, sama dengan GENERATOR_TEMPLATE di index.html.
-NAMA_FILE_TEMPLATE = {
-    "rekap_penjualan": "Template Rekap Penjualan Mingguan.xlsx",
-    "absensi": "Template Absensi Karyawan.xlsx",
-    "penilaian_magang": "Template Penilaian Magang.xlsx",
-}
 
 
 def buat_template(tugas_id, seed):
@@ -42,8 +36,5 @@ def template_ke_bytes(tugas_id, seed):
 
 
 def nama_file_template(tugas_id):
-    """Nama file template untuk jenis tugas."""
-    try:
-        return NAMA_FILE_TEMPLATE[tugas_id]
-    except KeyError:
-        raise ValueError(f"Jenis tugas tidak dikenal: {tugas_id}") from None
+    """Nama file template untuk jenis tugas (dari registri)."""
+    return ambil_jenis(tugas_id)["nama_file_template"]

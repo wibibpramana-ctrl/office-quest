@@ -18,6 +18,8 @@ garam rahasia.
 import json
 import math
 
+from app.registri import ambil_jenis
+
 # ---------------------------------------------------------------------------
 # RNG: FNV-1a + mulberry32
 # ---------------------------------------------------------------------------
@@ -188,22 +190,18 @@ def buat_data_tugas3(seed):
     return aoa
 
 
-GENERATOR = {
-    "rekap_penjualan": buat_data_tugas1,
-    "absensi": buat_data_tugas2,
-    "penilaian_magang": buat_data_tugas3,
-}
-
-
 def buat_data_tugas(tugas_id, seed):
     """Data tugas sebagai array of arrays untuk sheet "Data".
 
-    ``tugas_id``: rekap_penjualan, absensi, atau penilaian_magang.
+    ``tugas_id`` diambil dari registri; fungsi generatornya dipanggil
+    dari modul ini berdasarkan nama di entri registri.
     """
+    entri = ambil_jenis(tugas_id)
     try:
-        return GENERATOR[tugas_id](seed)
+        fungsi = globals()[entri["generator"]]
     except KeyError:
-        raise ValueError(f"Jenis tugas tidak dikenal: {tugas_id}") from None
+        raise ValueError(f"Generator tidak dikenal: {entri['generator']}") from None
+    return fungsi(seed)
 
 
 def aoa_ke_json(aoa):

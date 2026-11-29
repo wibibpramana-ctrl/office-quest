@@ -30,6 +30,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 from app.generator import buat_data_tugas
+from app.registri import ambil_jenis, jenis_dikenal
 
 TOLERANSI_NILAI = 0.01
 URUTAN_KODE = ["altered", "nocache", "err", "rowval", "sum", "hard"]
@@ -515,7 +516,7 @@ def periksa_lembar(lembar, seed, aturan, batas_waktu=None):
     daftar_cek = aturan.get("checks") if isinstance(aturan.get("checks"), list) else []
     tugas_id = (aturan or {}).get("tugas")
 
-    if tugas_id not in ("rekap_penjualan", "absensi", "penilaian_magang"):
+    if not jenis_dikenal(tugas_id):
         return _gagal_semua(daftar_cek, nama_sheet, "Aturan cek untuk tugas ini tidak dikenal.")
     if lembar is None:
         return _gagal_semua(daftar_cek, nama_sheet, f"Sheet \u201c{nama_sheet}\u201d tidak ditemukan di file.")
@@ -672,7 +673,8 @@ def periksa_bytes(data, seed, aturan, batas_waktu=None):
 
 
 def muat_aturan(tugas_id):
-    """Muat aturan cek JSON untuk satu jenis tugas."""
-    path = _DIR_RULES / f"{tugas_id}.json"
+    """Muat aturan cek JSON untuk satu jenis tugas (nama file dari registri)."""
+    entri = ambil_jenis(tugas_id)
+    path = _DIR_RULES / entri["aturan"]
     with open(path, encoding="utf-8") as f:
         return json.load(f)
