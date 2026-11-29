@@ -399,6 +399,76 @@ def buat_data_tugas3(seed, tier=1):
     raise ValueError(f"Tier tidak dikenal: {tier}")
 
 
+DAFTAR_BARANG_STOK = [
+    ("Kertas A4", "ATK"),
+    ("Kabel HDMI", "Elektronik"),
+    ("Sapu", "Kebersihan"),
+    ("Pulpen Biru", "ATK"),
+    ("Mouse", "Elektronik"),
+    ("Pel", "Kebersihan"),
+    ("Pensil 2B", "ATK"),
+    ("Keyboard", "Elektronik"),
+    ("Sabun Cuci", "Kebersihan"),
+    ("Stapler", "ATK"),
+    ("Baterai AA", "Elektronik"),
+    ("Deterjen", "Kebersihan"),
+    ("Map Plastik", "ATK"),
+    ("Lampu LED", "Elektronik"),
+    ("Ember", "Kebersihan"),
+    ("Gunting", "ATK"),
+    ("Stopkontak", "Elektronik"),
+    ("Kemoceng", "Kebersihan"),
+    ("Penggaris", "ATK"),
+    ("Tinta Printer", "Elektronik"),
+]
+
+RINGKASAN_STATUS_STOK = ["Habis (Stok 0)", "Menipis (Stok 1-9)", "Aman (Stok 10+)"]
+RINGKASAN_KATEGORI_STOK = ["ATK", "Elektronik", "Kebersihan"]
+
+
+def _stok_unik(rng, n):
+    """n nilai Stok berbeda 0-40 (tanpa ulang, supaya urutan Stok tegas)."""
+    stok = []
+    while len(stok) < n:
+        v = math.floor(rng() * 41)  # 0-40 inklusif
+        if v not in stok:
+            stok.append(v)
+    return stok
+
+
+def buat_data_stok_gudang(seed, tier=1):
+    """Data Stok Gudang sebagai array of arrays.
+
+    Tier 1: 10 barang; urutkan Stok menaik; ringkasan Habis/Menipis/Aman.
+    Tier 2: 15 barang; urutkan Stok menurun; ringkasan per kategori.
+    Tier 3: 20 barang; urutkan Nama A-Z; ringkasan status + kategori.
+    Seed sama -> 10 barang pertama dan Stoknya sama di semua tier.
+    """
+    rng = buat_rng_dari_seed(seed)
+    if tier == 1:
+        n = 10
+    elif tier == 2:
+        n = 15
+    elif tier == 3:
+        n = 20
+    else:
+        raise ValueError(f"Tier tidak dikenal: {tier}")
+    stok = _stok_unik(rng, n)
+    aoa = [["Nama Barang", "Kategori", "Stok"]]
+    for i in range(n):
+        nama, kategori = DAFTAR_BARANG_STOK[i]
+        aoa.append([nama, kategori, stok[i]])
+    if tier == 1:
+        ringkasan = RINGKASAN_STATUS_STOK
+    elif tier == 2:
+        ringkasan = RINGKASAN_KATEGORI_STOK
+    else:
+        ringkasan = RINGKASAN_STATUS_STOK + RINGKASAN_KATEGORI_STOK
+    for label in ringkasan:
+        aoa.append([label, None, None])
+    return aoa
+
+
 def buat_data_tugas(tugas_id, seed, tier=1):
     """Data tugas sebagai array of arrays untuk sheet "Data".
 

@@ -98,16 +98,18 @@ def test_masukan_tidak_sah_ditolak(kolam_delapan):
 
 
 def test_kolam_kecil_tetap_jalan_tiga_jenis():
-    """Registri sungguhan (3 jenis): ketiga jenis tampil tiap hari,
+    """Registri sungguhan (4 jenis, 7.5): set harian 3 dari 4 jenis,
     deterministik, tiket sah — aturan tanpa-ulang belum bisa berlaku."""
     a = terbitkan_harian("pemain-a", "Magang", 1, GARAM_TES)
     b = terbitkan_harian("pemain-a", "Magang", 1, GARAM_TES)
     assert a == b
-    assert sorted(t["jenis"] for t in a["tugas"]) == [
+    assert len({t["jenis"] for t in a["tugas"]}) == 3
+    assert {t["jenis"] for t in a["tugas"]} <= {
         "absensi",
         "penilaian_magang",
         "rekap_penjualan",
-    ]
+        "stok_gudang",
+    }
     for t in a["tugas"]:
         muatan = periksa_tiket(t["tiket"], GARAM_TES)
         assert muatan["jenis"] == t["jenis"]

@@ -97,3 +97,35 @@ def test_tier_tidak_dikenal_ditolak():
 
     with pytest.raises(ValueError):
         buat_data_tugas("rekap_penjualan", "fixture-tahap2", 4)
+
+
+# --- 7.5: stok_gudang ---
+
+def test_bentuk_stok_gudang():
+    """Tiap tier: header + data + ringkasan; Stok 0-40 tanpa ulang."""
+    for tier, n, ringkasan in (
+        (1, 10, ["Habis (Stok 0)", "Menipis (Stok 1-9)", "Aman (Stok 10+)"]),
+        (2, 15, ["ATK", "Elektronik", "Kebersihan"]),
+        (3, 20, ["Habis (Stok 0)", "Menipis (Stok 1-9)", "Aman (Stok 10+)",
+                 "ATK", "Elektronik", "Kebersihan"]),
+    ):
+        aoa = buat_data_tugas("stok_gudang", "fixture-tahap2", tier)
+        assert len(aoa) == 1 + n + len(ringkasan)
+        assert all(len(baris) == 3 for baris in aoa)
+        assert aoa[0] == ["Nama Barang", "Kategori", "Stok"]
+        assert [b[0] for b in aoa[1 + n:]] == ringkasan
+        stok = [b[2] for b in aoa[1:1 + n]]
+        assert len(set(stok)) == n  # tanpa ulang
+        assert all(isinstance(v, int) and 0 <= v <= 40 for v in stok)
+        assert all(b[1] in ("ATK", "Elektronik", "Kebersihan") for b in aoa[1:1 + n])
+        assert len({b[0] for b in aoa[1:1 + n]}) == n  # nama unik
+
+
+def test_stok_paritas_tier():
+    """Seed sama -> 10 barang pertama dan Stoknya sama di semua tier."""
+    t1 = buat_data_tugas("stok_gudang", "fixture-tahap2", 1)
+    t2 = buat_data_tugas("stok_gudang", "fixture-tahap2", 2)
+    t3 = buat_data_tugas("stok_gudang", "fixture-tahap2", 3)
+    assert t1[1:11] == t2[1:11] == t3[1:11]
+    assert t2[11:16] == t3[11:16]
+    assert t1 != t2 != t3

@@ -1,10 +1,10 @@
-"""Tes mesin pemeriksa (3.4 + 7.3): 45 fixtures cocok (skor dan kode)
+"""Tes mesin pemeriksa (3.4 + 7.3 + 7.5): 60 fixtures cocok (skor dan kode)
 dengan manifest, plus kasus sheet hilang, tugas tidak dikenal, dan
 file bukan .xlsx.
 
-Fixture berasal dari Langkah 2.3 (backend/tests/fixtures/; 15 tier 1)
-dan 7.3 (30 tier 2-3); manifes mencatat skor/lulus/kode yang diharapkan
-dari pemeriksa.
+Fixture berasal dari Langkah 2.3 (backend/tests/fixtures/; 15 tier 1),
+7.3 (30 tier 2-3) dan 7.5 (15 stok_gudang); manifes mencatat skor/lulus/kode
+yang diharapkan dari pemeriksa.
 """
 
 import io
@@ -23,9 +23,9 @@ def _muat_manifes():
         return json.load(f)
 
 
-def test_45_fixtures_cocok():
+def test_60_fixtures_cocok():
     manifes = _muat_manifes()
-    assert len(manifes["fixtures"]) == 45
+    assert len(manifes["fixtures"]) == 60
     cache_aturan = {}
     gagal = []
     for entri in manifes["fixtures"]:
@@ -50,7 +50,7 @@ def test_45_fixtures_cocok():
 
 def test_centang_lengkap_dan_poin_total_100():
     manifes = _muat_manifes()
-    for tugas in ["rekap_penjualan", "absensi", "penilaian_magang"]:
+    for tugas in ["rekap_penjualan", "absensi", "penilaian_magang", "stok_gudang"]:
         for tier in (1, 2, 3):
             aturan = muat_aturan(tugas, tier)
             assert sum(c.get("points") or 0 for c in aturan["checks"]) == 100
@@ -182,3 +182,139 @@ def test_template_tier2_skor_100_lewat_periksa():
     hasil = periksa_bytes(data, "fixture-tahap2", aturan, tier=2)
     assert hasil["skor"] == 5
     assert hasil["kode"] == []
+
+
+# --- 7.5: stok_gudang — evaluator hitung_bersyarat/kurang, cek urutan/filter ---
+
+def test_evaluator_hitung_bersyarat_dan_kurang():
+    """T1 stok: Habis/Menipis/Aman dari data seed; T2: jumlah per kategori."""
+    from app.checker import alamat_sasaran, nilai_harapan
+    from app.generator import buat_data_tugas
+
+    aoa = buat_data_tugas("stok_gudang", "fixture-tahap2", 1)
+    aturan = muat_aturan("stok_gudang", 1)
+    stok = [b[2] for b in aoa[1:11]]
+    harapan = {}
+    for cek in aturan["checks"]:
+        if cek.get("type") != "value":
+            continue
+        a = alamat_sasaran(cek)[0]
+        harapan[cek["cell"]] = nilai_harapan(cek, aoa, a["kolom"], a["baris"], aturan["checks"])
+    assert harapan["B12"] == sum(1 for v in stok if v == 0)
+    assert harapan["B13"] == sum(1 for v in stok if 1 <= v <= 9)
+    assert harapan["B14"] == sum(1 for v in stok if v >= 10)
+
+    aoa2 = buat_data_tugas("stok_gudang", "fixture-tahap2", 2)
+    aturan2 = muat_aturan("stok_gudang", 2)
+    for cek, kategori in zip(
+        [c for c in aturan2["checks"] if c.get("type") == "value"],
+        ["ATK", "Elektronik", "Kebersihan"],
+    ):
+        a = alamat_sasaran(cek)[0]
+        assert nilai_harapan(cek, aoa2, a["kolom"], a["baris"], aturan2["checks"]) == sum(
+            1 for b in aoa2[1:16] if b[1] == kategori
+        )
+
+
+def _bangun_stok(tier, urut=None, tukar_kolom=False, pakai_filter=True):
+    """Workbook Stok Gudang untuk tes cek urutan/filter: tabel (diurutkan
+    bila `urut` = "naik"/"turun"/"nama"), jumlah sebagai angka literal
+    (tanpa rumus — jadi formula_uses gagal dengan kode "hard"), filter
+    bila `pakai_filter`. Kembalikan bytes .xlsx."""
+    import io
+
+    from openpyxl import Workbook
+
+    from app.checker import alamat_sasaran, nilai_harapan
+    from app.generator import buat_data_tugas
+
+    aoa = buat_data_tugas("stok_gudang", "fixture-tahap2", tier)
+    aturan = muat_aturan("stok_gudang", tier)
+    n = 10 if tier == 1 else 15 if tier == 2 else 20
+    header, data, ringkasan = aoa[0], [list(b) for b in aoa[1:1 + n]], aoa[1 + n:]
+    if urut == "naik":
+        data.sort(key=lambda b: b[2])
+    elif urut == "turun":
+        data.sort(key=lambda b: b[2], reverse=True)
+    elif urut == "nama":
+        data.sort(key=lambda b: b[0])
+    elif tukar_kolom:
+        # Salah kaprah: hanya kolom Stok yang diurutkan, baris lain tetap.
+        stok_urut = sorted(b[2] for b in data)
+        for baris, stok_baru in zip(data, stok_urut):
+            baris[2] = stok_baru
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Data"
+    for baris in [header] + data + ringkasan:
+        ws.append(list(baris))
+    for cek in aturan["checks"]:
+        if cek.get("type") != "value":
+            continue
+        a = alamat_sasaran(cek)[0]
+        harapan = nilai_harapan(cek, aoa, a["kolom"], a["baris"], aturan["checks"])
+        ws.cell(row=a["baris"], column=a["kolom"] + 1, value=harapan)
+    if pakai_filter:
+        ws.auto_filter.ref = f"A1:C{1 + n}"
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+def test_urutan_lolos_tabel_urut_filter_menyala():
+    """T1 terurut naik + filter: semua centang lulus kecuali formula_uses
+    (jumlah ditulis angka literal di tes ini) -> 90, kode hard."""
+    aturan = muat_aturan("stok_gudang", 1)
+    data = _bangun_stok(1, urut="naik", pakai_filter=True)
+    hasil = periksa_bytes(data, "fixture-tahap2", aturan, tier=1)
+    assert hasil["skor"] == 90
+    assert hasil["kode"] == ["hard"]
+    centang = {c["label"]: c for c in hasil["centang"]}
+    assert centang["Tabel terurut Stok menaik, baris tetap utuh (A2:C11)"]["lulus"]
+    assert centang["Filter otomatis terpasang (A1:C11)"]["lulus"]
+
+
+def test_urutan_gagal_tabel_acak():
+    aturan = muat_aturan("stok_gudang", 1)
+    data = _bangun_stok(1, urut=None, pakai_filter=True)
+    hasil = periksa_bytes(data, "fixture-tahap2", aturan, tier=1)
+    assert hasil["skor"] == 55  # 90 - 35 urutan
+    assert hasil["kode"] == ["urutan", "hard"]
+
+
+def test_urutan_gagal_satu_kolom_saja():
+    """Hanya kolom Stok yang diurutkan (baris tertukar isinya): urutan gagal."""
+    aturan = muat_aturan("stok_gudang", 1)
+    data = _bangun_stok(1, tukar_kolom=True, pakai_filter=True)
+    hasil = periksa_bytes(data, "fixture-tahap2", aturan, tier=1)
+    assert hasil["skor"] == 55
+    assert hasil["kode"] == ["urutan", "hard"]
+
+
+def test_filter_mati_kurangi_lima():
+    aturan = muat_aturan("stok_gudang", 1)
+    data = _bangun_stok(1, urut="naik", pakai_filter=False)
+    hasil = periksa_bytes(data, "fixture-tahap2", aturan, tier=1)
+    assert hasil["skor"] == 85  # 90 - 5 filter
+    assert hasil["kode"] == ["filter", "hard"]
+
+
+def test_urutan_turun_dan_nama_tier2_tier3():
+    # T2: formula_uses 10 poin -> 90; T3: formula_uses 5 poin -> 95.
+    for tier, urut, skor in ((2, "turun", 90), (3, "nama", 95)):
+        aturan = muat_aturan("stok_gudang", tier)
+        data = _bangun_stok(tier, urut=urut, pakai_filter=True)
+        hasil = periksa_bytes(data, "fixture-tahap2", aturan, tier=tier)
+        assert hasil["skor"] == skor, (tier, hasil)
+        assert hasil["kode"] == ["hard"]
+
+
+def test_template_stok_kosong():
+    """Template kosong: hanya no_errors lulus; urutan + filter gagal."""
+    from app.template import template_ke_bytes
+
+    aturan = muat_aturan("stok_gudang", 1)
+    data = template_ke_bytes("stok_gudang", "fixture-tahap2")
+    hasil = periksa_bytes(data, "fixture-tahap2", aturan)
+    assert hasil["skor"] == 5
+    assert hasil["kode"] == ["urutan", "filter"]

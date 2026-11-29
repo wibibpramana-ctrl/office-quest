@@ -1,0 +1,116 @@
+{
+  "tugas": "stok_gudang",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "urutan",
+      "range": "A2:C21",
+      "kolom": "A",
+      "arah": "naik",
+      "points": 25,
+      "label": "Tabel terurut Nama A-Z, baris tetap utuh (A2:C21)"
+    },
+    {
+      "type": "value",
+      "cell": "B22",
+      "evaluator": {
+        "jenis": "hitung_bersyarat",
+        "range": "C2:C21",
+        "operator": "=",
+        "kriteria": 0
+      },
+      "points": 10,
+      "label": "Jumlah Habis benar (B22)"
+    },
+    {
+      "type": "value",
+      "cell": "B23",
+      "evaluator": {
+        "jenis": "kurang",
+        "a": {
+          "jenis": "hitung_bersyarat",
+          "range": "C2:C21",
+          "operator": "<",
+          "kriteria": 10
+        },
+        "b": {
+          "jenis": "hitung_bersyarat",
+          "range": "C2:C21",
+          "operator": "=",
+          "kriteria": 0
+        }
+      },
+      "points": 10,
+      "label": "Jumlah Menipis benar (B23)"
+    },
+    {
+      "type": "value",
+      "cell": "B24",
+      "evaluator": {
+        "jenis": "hitung_bersyarat",
+        "range": "C2:C21",
+        "operator": ">=",
+        "kriteria": 10
+      },
+      "points": 10,
+      "label": "Jumlah Aman benar (B24)"
+    },
+    {
+      "type": "value",
+      "cell": "B25",
+      "evaluator": {
+        "jenis": "hitung_bersyarat",
+        "range": "B2:B21",
+        "operator": "=",
+        "kriteria": "ATK"
+      },
+      "points": 10,
+      "label": "Jumlah ATK benar (B25)"
+    },
+    {
+      "type": "value",
+      "cell": "B26",
+      "evaluator": {
+        "jenis": "hitung_bersyarat",
+        "range": "B2:B21",
+        "operator": "=",
+        "kriteria": "Elektronik"
+      },
+      "points": 10,
+      "label": "Jumlah Elektronik benar (B26)"
+    },
+    {
+      "type": "value",
+      "cell": "B27",
+      "evaluator": {
+        "jenis": "hitung_bersyarat",
+        "range": "B2:B21",
+        "operator": "=",
+        "kriteria": "Kebersihan"
+      },
+      "points": 10,
+      "label": "Jumlah Kebersihan benar (B27)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "B22:B27",
+      "functions": [
+        "COUNTIF"
+      ],
+      "points": 5,
+      "label": "Jumlah memakai rumus hitung (B22:B27)"
+    },
+    {
+      "type": "filter_aktif",
+      "range": "A1:C21",
+      "points": 5,
+      "label": "Filter otomatis terpasang (A1:C21)"
+    },
+    {
+      "type": "no_errors",
+      "points": 5,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}

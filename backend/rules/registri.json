@@ -72,6 +72,32 @@
         "2": "Tolong nilai anak magang. Ada 15 peserta — hitung rata-rata dan nilai akhir (Teori 40%, Praktik 60%), lalu beri keterangan Lulus jika nilai akhir 75 ke atas, selain itu Remedial.",
         "3": "Tolong nilai anak magang. Ada 20 peserta dan tiga komponen — hitung rata-rata dan nilai akhir (Teori 30%, Praktik 50%, Tugas 20%), lalu beri keterangan Lulus jika nilai akhir 75 ke atas, selain itu Remedial."
       }
+    },
+    {
+      "aturan": "stok_gudang.json",
+      "brief": [
+        "Pagi! Tolong cek stok gudang ya. Urutkan barang dari stok paling sedikit, lalu hitung berapa yang habis, menipis, dan aman. Kirim balik sebelum jam 5.",
+        "Gudang minta laporan stok. Urutkan tabel berdasarkan Stok dari yang paling sedikit, lalu hitung jumlah barang Habis, Menipis, dan Aman di bawah."
+      ],
+      "generator": "buat_data_stok_gudang",
+      "id": "stok_gudang",
+      "jabatan_minimal": "Magang",
+      "nama": "Stok Gudang",
+      "nama_file_template": "Template Stok Gudang.xlsx",
+      "skill": [
+        "Urutkan",
+        "Filter Otomatis",
+        "COUNTIF"
+      ],
+      "tier": [
+        1,
+        2,
+        3
+      ],
+      "brief_tier": {
+        "2": "Pagi! Tolong cek stok gudang ya. Ada 15 barang — urutkan dari stok paling BANYAK, lalu hitung jumlah barang tiap kategori (ATK, Elektronik, Kebersihan). Kirim balik sebelum jam 5.",
+        "3": "Pagi! Tolong cek stok gudang ya. Ada 20 barang — urutkan berdasarkan Nama Barang A sampai Z, lalu hitung jumlah barang Habis, Menipis, dan Aman, serta jumlah tiap kategori. Kirim balik sebelum jam 5."
+      }
     }
   ],
   "versi": 1

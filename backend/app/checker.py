@@ -16,8 +16,9 @@ sel SheetJS: ``rumus`` (= ``sel.f``, tanpa "="), ``nilai`` (= ``sel.v``,
 nilai cache atau literal), ``error`` (= ``sel.t === "e"``).
 
 Jenis cek Tahap 1 yang didukung: value, value_each, is_formula,
-formula_uses, no_errors. (Jenis baru — sheet_ada, urutan, filter_aktif,
-format_angka, bersih — dibuat saat dibutuhkan, lihat skema 2.1.)
+formula_uses, no_errors. Jenis baru yang sudah dibuat (7.5): urutan,
+filter_aktif — lihat skema 2.1. (Sisanya — sheet_ada, format_angka,
+bersih — dibuat saat dibutuhkan.)
 """
 
 import io
@@ -33,7 +34,7 @@ from app.generator import buat_data_tugas
 from app.registri import ambil_jenis, jenis_dikenal
 
 TOLERANSI_NILAI = 0.01
-URUTAN_KODE = ["altered", "nocache", "err", "rowval", "sum", "hard"]
+URUTAN_KODE = ["altered", "nocache", "err", "rowval", "urutan", "filter", "format", "sum", "hard"]
 
 _DIR_RULES = Path(__file__).resolve().parent.parent / "rules"
 
@@ -118,6 +119,7 @@ class Sel:
 class Lembar:
     nama: str
     sel: dict = field(default_factory=dict)  # (kolom, baris) -> Sel
+    filter_ref: str | None = None  # rentang filter otomatis, mis. "A1:C11"
 
 
 def _peta_sel_aliran(data, nama_sheet):
@@ -183,14 +185,40 @@ def _peta_sel_aliran(data, nama_sheet):
     return peta
 
 
-def muat_lembar(data, nama_sheet):
+def _baca_filter(data, nama_sheet):
+    """Rentang filter otomatis satu sheet (``ws.auto_filter.ref``).
+
+    Lembar aliran (``read_only``) tidak mengenal ``auto_filter`` — baca
+    sekali lagi tanpa ``read_only``. Hanya dipanggil bila aturan memakai
+    cek ``filter_aktif`` (7.5), supaya file besar tanpa cek itu tetap
+    dibaca lewat aliran saja."""
+    try:
+        wb = load_workbook(io.BytesIO(data), data_only=False, read_only=False)
+    except Exception:
+        return None
+    try:
+        if nama_sheet not in wb.sheetnames:
+            return None
+        ref = wb[nama_sheet].auto_filter.ref
+        return ref if ref else None
+    except Exception:
+        return None
+    finally:
+        try:
+            wb.close()
+        except Exception:
+            pass
+
+
+def muat_lembar(data, nama_sheet, butuh_filter=False):
     """Baca bytes .xlsx, kembalikan Lembar bernama itu, atau None bila
     sheet tidak ada / file tidak bisa dibaca (diperlakukan seperti
     sheet tidak ada, sama seperti wb null di periksaWorkbook)."""
     peta = _peta_sel_aliran(data, nama_sheet)
     if peta is None:
         return None
-    return Lembar(nama=nama_sheet, sel=peta)
+    filter_ref = _baca_filter(data, nama_sheet) if butuh_filter else None
+    return Lembar(nama=nama_sheet, sel=peta, filter_ref=filter_ref)
 
 
 def ambil_sel(lembar, kolom, baris):
@@ -499,6 +527,59 @@ def nilai_harapan(cek, aoa, kolom, baris, daftar_cek):
             return None
         return total * (1 - diskon / 100)
 
+    if jenis == "hitung_bersyarat":
+        # COUNTIF satu kriteria atas satu range: hitung sel di range yang
+        # memenuhi kriteria (angka dengan operator, teks dengan "=" / "<>").
+        daftar = parse_range(ev.get("range", ""))
+        operator = str(ev.get("operator", "="))
+        kriteria = ev.get("kriteria")
+        hitung = 0
+        for a in daftar:
+            n = nilai_harapan_sel(aoa, a["kolom"], a["baris"])
+            if n is None:
+                continue
+            if (
+                isinstance(kriteria, (int, float))
+                and not isinstance(kriteria, bool)
+                and isinstance(n, (int, float))
+                and not isinstance(n, bool)
+            ):
+                if operator == "=":
+                    cocok = angka_sama(n, kriteria)
+                elif operator == "<":
+                    cocok = n < kriteria
+                elif operator == "<=":
+                    cocok = n <= kriteria
+                elif operator == ">":
+                    cocok = n > kriteria
+                elif operator == ">=":
+                    cocok = n >= kriteria
+                elif operator == "<>":
+                    cocok = not angka_sama(n, kriteria)
+                else:
+                    return None
+            else:
+                teks_n = str(n)
+                teks_k = "" if kriteria is None else str(kriteria)
+                if operator == "=":
+                    cocok = teks_n == teks_k
+                elif operator == "<>":
+                    cocok = teks_n != teks_k
+                else:
+                    return None
+            if cocok:
+                hitung += 1
+        return hitung
+
+    if jenis == "kurang":
+        # Selisih dua nilai harapan (evaluator bersarang), mis. COUNTIF
+        # "<10" dikurangi COUNTIF "=0" untuk rentang 1-9.
+        a = nilai_harapan({"evaluator": ev.get("a")}, aoa, kolom, baris, daftar_cek)
+        b = nilai_harapan({"evaluator": ev.get("b")}, aoa, kolom, baris, daftar_cek)
+        if a is None or b is None:
+            return None
+        return a - b
+
     if jenis == "ambang":
         nilai_rujukan = nilai_harapan_kolom_rujukan(
             cek, aoa, kolom_ke_indeks(ev.get("kolom", "")), baris, daftar_cek
@@ -545,6 +626,10 @@ def label_cek(cek, nama_sheet):
         return "Rumus " + sasaran + " memakai " + " atau ".join(cek.get("functions") or [])
     if tipe == "no_errors":
         return "Tidak ada sel error di sheet " + nama_sheet
+    if tipe == "urutan":
+        return "Tabel terurut " + teks_sasaran(cek)
+    if tipe == "filter_aktif":
+        return "Filter otomatis terpasang " + teks_sasaran(cek)
     return "Cek " + str(tipe) + (" " + sasaran if sasaran else "")
 
 
@@ -758,6 +843,90 @@ def periksa_lembar(lembar, seed, aturan, batas_waktu=None, *, tier=1):
                 tandai("err")
             detail = "Tidak ada sel error." if lulus else "Sel error ditemukan: " + ", ".join(sel_error) + "."
 
+        elif tipe == "urutan":
+            sasaran = alamat_sasaran(cek)
+            baris_no = sorted({a["baris"] for a in sasaran})
+            kolom_range = sorted({a["kolom"] for a in sasaran})
+            kolom_kunci = (
+                kolom_ke_indeks(cek["kolom"])
+                if cek.get("kolom")
+                else (sasaran[0]["kolom"] if sasaran else 0)
+            )
+            arah = str(cek.get("arah", "naik")).lower()
+            # 1) Kunci terurut pada arah yang diminta.
+            kunci = []
+            for b in baris_no:
+                sel = ambil_sel(lembar, kolom_kunci, b)
+                nilai = None
+                if sel is not None:
+                    nilai = nilai_cache_angka(sel)
+                    if nilai is None and isinstance(sel.nilai, str) and sel.nilai != "":
+                        nilai = sel.nilai
+                kunci.append(nilai)
+            terurut = True
+            for i in range(len(kunci) - 1):
+                a, b = kunci[i], kunci[i + 1]
+                if a is None or b is None:
+                    terurut = False
+                    break
+                if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+                    benar = a <= b if arah == "naik" else a >= b
+                else:
+                    sa, sb = str(a), str(b)
+                    benar = sa <= sb if arah == "naik" else sa >= sb
+                if not benar:
+                    terurut = False
+                    break
+            # 2) Baris tetap utuh: multiset baris file sama dengan multiset
+            # baris referensi (tidak ada sel yang tertukar antarbaris).
+            def _kanonis(v):
+                n = _ke_angka(v)
+                return ("n", n) if n is not None else ("t", "" if v is None else str(v))
+
+            rujukan = sorted(
+                tuple(
+                    _kanonis(aoa[b - 1][k] if k < len(aoa[b - 1]) else None)
+                    for k in kolom_range
+                )
+                for b in baris_no
+                if 0 < b <= len(aoa)
+            )
+            aktual = []
+            for b in baris_no:
+                baris_file = []
+                for k in kolom_range:
+                    sel = ambil_sel(lembar, k, b)
+                    baris_file.append(None if sel is None else sel.nilai)
+                aktual.append(tuple(_kanonis(v) for v in baris_file))
+            utuh = sorted(aktual) == rujukan
+            lulus = terurut and utuh
+            if not lulus:
+                tandai("urutan")
+            if lulus:
+                detail = "Tabel terurut " + ("menaik" if arah == "naik" else "menurun") + " dan baris utuh."
+            elif not terurut:
+                detail = "Tabel belum terurut seperti yang diminta."
+            else:
+                detail = "Tabel terurut, tapi ada baris yang tertukar isinya."
+
+        elif tipe == "filter_aktif":
+            sasaran = alamat_sasaran(cek)
+            ref_filter = getattr(lembar, "filter_ref", None)
+            lulus = False
+            if ref_filter:
+                daftar_filter = parse_range(ref_filter)
+                tercakup = {(a["kolom"], a["baris"]) for a in daftar_filter}
+                lulus = bool(sasaran) and all(
+                    (a["kolom"], a["baris"]) in tercakup for a in sasaran
+                )
+            if not lulus:
+                tandai("filter")
+            detail = (
+                "Filter otomatis terpasang."
+                if lulus
+                else "Filter otomatis belum terpasang pada tabel."
+            )
+
         else:
             detail = "Jenis cek belum didukung: " + str(tipe) + "."
 
@@ -778,7 +947,9 @@ def periksa_lembar(lembar, seed, aturan, batas_waktu=None, *, tier=1):
 def periksa_bytes(data, seed, aturan, batas_waktu=None, *, tier=1):
     """Periksa bytes file .xlsx dengan aturan cek."""
     nama_sheet = (aturan or {}).get("sheet") or "Data"
-    lembar = muat_lembar(data, nama_sheet)
+    daftar_cek = (aturan or {}).get("checks") or []
+    butuh_filter = any(cek.get("type") == "filter_aktif" for cek in daftar_cek)
+    lembar = muat_lembar(data, nama_sheet, butuh_filter=butuh_filter)
     return periksa_lembar(lembar, seed, aturan, batas_waktu, tier=tier)
 
 

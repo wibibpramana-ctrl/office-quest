@@ -1,6 +1,6 @@
 {
   "seed": "fixture-tahap2",
-  "dibuat": "Langkah 2.3 Tahap 2 + 7.3 (30 fixture tier 2-3)",
+  "dibuat": "Langkah 2.3 Tahap 2 + 7.3 (30 fixture tier 2-3) + 7.5 (15 fixture stok_gudang)",
   "keterangan": "15 kasus #uji dari halaman uji pemeriksa rekonstruksi (docs/baseline.md). skor/lulus/kode adalah hasil yang diharapkan pemeriksa JS; mesin Python (3.4) harus memberi hasil yang sama.",
   "fixtures": [
     {
@@ -457,6 +457,165 @@
     {
       "file": "uji-penilaian_magang-t3-data-diubah.xlsx",
       "tugas": "penilaian_magang",
+      "tier": 3,
+      "varian": "data-diubah",
+      "skor": 100,
+      "lulus": true,
+      "kode": [
+        "altered"
+      ]
+    },
+    {
+      "file": "uji-stok_gudang-benar.xlsx",
+      "tugas": "stok_gudang",
+      "tier": 1,
+      "varian": "benar",
+      "skor": 100,
+      "lulus": true,
+      "kode": []
+    },
+    {
+      "file": "uji-stok_gudang-nilai-salah.xlsx",
+      "tugas": "stok_gudang",
+      "tier": 1,
+      "varian": "nilai-salah",
+      "skor": 85,
+      "lulus": true,
+      "kode": [
+        "sum"
+      ]
+    },
+    {
+      "file": "uji-stok_gudang-manual.xlsx",
+      "tugas": "stok_gudang",
+      "tier": 1,
+      "varian": "manual",
+      "skor": 90,
+      "lulus": true,
+      "kode": [
+        "hard"
+      ]
+    },
+    {
+      "file": "uji-stok_gudang-error.xlsx",
+      "tugas": "stok_gudang",
+      "tier": 1,
+      "varian": "error",
+      "skor": 70,
+      "lulus": true,
+      "kode": [
+        "err"
+      ]
+    },
+    {
+      "file": "uji-stok_gudang-data-diubah.xlsx",
+      "tugas": "stok_gudang",
+      "tier": 1,
+      "varian": "data-diubah",
+      "skor": 100,
+      "lulus": true,
+      "kode": [
+        "altered"
+      ]
+    },
+    {
+      "file": "uji-stok_gudang-t2-benar.xlsx",
+      "tugas": "stok_gudang",
+      "tier": 2,
+      "varian": "benar",
+      "skor": 100,
+      "lulus": true,
+      "kode": []
+    },
+    {
+      "file": "uji-stok_gudang-t2-nilai-salah.xlsx",
+      "tugas": "stok_gudang",
+      "tier": 2,
+      "varian": "nilai-salah",
+      "skor": 85,
+      "lulus": true,
+      "kode": [
+        "sum"
+      ]
+    },
+    {
+      "file": "uji-stok_gudang-t2-manual.xlsx",
+      "tugas": "stok_gudang",
+      "tier": 2,
+      "varian": "manual",
+      "skor": 90,
+      "lulus": true,
+      "kode": [
+        "hard"
+      ]
+    },
+    {
+      "file": "uji-stok_gudang-t2-error.xlsx",
+      "tugas": "stok_gudang",
+      "tier": 2,
+      "varian": "error",
+      "skor": 70,
+      "lulus": true,
+      "kode": [
+        "err"
+      ]
+    },
+    {
+      "file": "uji-stok_gudang-t2-data-diubah.xlsx",
+      "tugas": "stok_gudang",
+      "tier": 2,
+      "varian": "data-diubah",
+      "skor": 100,
+      "lulus": true,
+      "kode": [
+        "altered"
+      ]
+    },
+    {
+      "file": "uji-stok_gudang-t3-benar.xlsx",
+      "tugas": "stok_gudang",
+      "tier": 3,
+      "varian": "benar",
+      "skor": 100,
+      "lulus": true,
+      "kode": []
+    },
+    {
+      "file": "uji-stok_gudang-t3-nilai-salah.xlsx",
+      "tugas": "stok_gudang",
+      "tier": 3,
+      "varian": "nilai-salah",
+      "skor": 90,
+      "lulus": true,
+      "kode": [
+        "sum"
+      ]
+    },
+    {
+      "file": "uji-stok_gudang-t3-manual.xlsx",
+      "tugas": "stok_gudang",
+      "tier": 3,
+      "varian": "manual",
+      "skor": 95,
+      "lulus": true,
+      "kode": [
+        "hard"
+      ]
+    },
+    {
+      "file": "uji-stok_gudang-t3-error.xlsx",
+      "tugas": "stok_gudang",
+      "tier": 3,
+      "varian": "error",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "err"
+      ]
+    },
+    {
+      "file": "uji-stok_gudang-t3-data-diubah.xlsx",
+      "tugas": "stok_gudang",
       "tier": 3,
       "varian": "data-diubah",
       "skor": 100,

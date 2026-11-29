@@ -1,0 +1,26 @@
+{
+  "id": "stok_gudang",
+  "judul": "Stok Gudang",
+  "dari": "Pak Bima",
+  "deadline": "Kirim sebelum jam 5",
+  "skill": [
+    "Urutkan",
+    "Filter Otomatis",
+    "COUNTIF"
+  ],
+  "brief": "Pagi! Tolong cek stok gudang ya. Urutkan barang dari stok paling sedikit, lalu hitung berapa yang habis, menipis, dan aman. Kirim balik sebelum jam 5.",
+  "ringkas": "Urutkan stok, lalu hitung jumlah per status.",
+  "lampiran": {
+    "nama": "Template Stok Gudang.xlsx"
+  },
+  "hint": [
+    "Urutkan dulu tabelnya, baru hitung — angka yang sudah urut lebih mudah dicek.",
+    "Ada fungsi yang menghitung sel yang cocok dengan satu kriteria.",
+    "Kriteria angka ditulis langsung, kriteria teks ditulis dalam tanda kutip."
+  ],
+  "trik": [
+    "Pilih satu sel di dalam tabel, lalu Data > Urutkan — Excel ikut menyertakan semua kolom.",
+    "Nyalakan Filter dari tab Data untuk melihat barang yang stoknya menipis.",
+    "Simpan dengan Ctrl+S dari Excel."
+  ]
+}

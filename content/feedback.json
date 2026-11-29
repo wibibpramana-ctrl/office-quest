@@ -43,5 +43,15 @@
     "Belum bisa saya terima. Perbaiki lalu kirim ulang.",
     "Maaf, laporan ini belum bisa saya terima. Coba perbaiki dulu, lalu kirim ulang.",
     "Belum lolos. Tenang saja, perbaiki yang salah lalu kirim lagi sebelum jam 5."
+  ],
+  "urutan": [
+    "Tabelnya belum urut. Urutkan berdasarkan kolom yang diminta, dari kecil ke besar.",
+    "Urutan barangnya masih acak. Pilih satu sel di tabel, lalu Data > Urutkan.",
+    "Ada baris yang tertukar isinya — urutkan seluruh tabel sekaligus, jangan satu kolom saja."
+  ],
+  "filter": [
+    "Filternya belum menyala. Nyalakan Filter dari tab Data supaya tabel bisa disaring.",
+    "Saya tidak melihat filter di tabel ini. Klik satu sel di header, lalu Data > Filter.",
+    "Nyalakan dulu filter otomatisnya, baru hitung barang yang stoknya menipis."
   ]
 }

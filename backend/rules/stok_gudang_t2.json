@@ -1,0 +1,71 @@
+{
+  "tugas": "stok_gudang",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "urutan",
+      "range": "A2:C16",
+      "kolom": "C",
+      "arah": "turun",
+      "points": 35,
+      "label": "Tabel terurut Stok menurun, baris tetap utuh (A2:C16)"
+    },
+    {
+      "type": "value",
+      "cell": "B17",
+      "evaluator": {
+        "jenis": "hitung_bersyarat",
+        "range": "B2:B16",
+        "operator": "=",
+        "kriteria": "ATK"
+      },
+      "points": 15,
+      "label": "Jumlah ATK benar (B17)"
+    },
+    {
+      "type": "value",
+      "cell": "B18",
+      "evaluator": {
+        "jenis": "hitung_bersyarat",
+        "range": "B2:B16",
+        "operator": "=",
+        "kriteria": "Elektronik"
+      },
+      "points": 15,
+      "label": "Jumlah Elektronik benar (B18)"
+    },
+    {
+      "type": "value",
+      "cell": "B19",
+      "evaluator": {
+        "jenis": "hitung_bersyarat",
+        "range": "B2:B16",
+        "operator": "=",
+        "kriteria": "Kebersihan"
+      },
+      "points": 15,
+      "label": "Jumlah Kebersihan benar (B19)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "B17:B19",
+      "functions": [
+        "COUNTIF"
+      ],
+      "points": 10,
+      "label": "Jumlah memakai rumus hitung (B17:B19)"
+    },
+    {
+      "type": "filter_aktif",
+      "range": "A1:C16",
+      "points": 5,
+      "label": "Filter otomatis terpasang (A1:C16)"
+    },
+    {
+      "type": "no_errors",
+      "points": 5,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}

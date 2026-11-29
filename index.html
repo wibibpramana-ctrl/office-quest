@@ -5800,6 +5800,23 @@
               <p class="task__selesai" data-penanda-selesai="penilaian_magang" hidden>✓ Selesai</p>
               <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="penilaian_magang" disabled>Terkunci</button>
             </li>
+
+            <li class="task task--locked" data-jobdesk-tugas="stok_gudang">
+              <div class="task__head">
+                <div>
+                  <h3 class="task__title">Stok Gudang</h3>
+                  <p class="task__from">
+                    <span class="task__from-line">Dari Pak Bima</span>
+                    <span class="task__from-line">Cek stok gudang</span>
+                  </p>
+                </div>
+                <span class="badge badge--locked" data-jobdesk-lencana="stok_gudang">🔒 Terkunci</span>
+              </div>
+              <p class="task__skill">Skill: Urutkan, Filter Otomatis, COUNTIF</p>
+              <p class="task__slot" data-jobdesk-slot="stok_gudang"></p>
+              <p class="task__selesai" data-penanda-selesai="stok_gudang" hidden>✓ Selesai</p>
+              <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="stok_gudang" disabled>Terkunci</button>
+            </li>
           </ul>
         </aside>
 
@@ -6420,6 +6437,32 @@
             "sebelum kirim, cek ada satu orang tepat 75",
           ],
         },
+        stok_gudang: {
+          id: "stok_gudang",
+          judul: "Stok Gudang",
+          dari: "Pak Bima",
+          deadline: "Kirim sebelum jam 5",
+          skill: ["Urutkan", "Filter Otomatis", "COUNTIF"],
+          brief:
+            "Pagi! Tolong cek stok gudang ya. Urutkan barang dari stok paling sedikit, lalu hitung berapa yang habis, menipis, dan aman. Kirim balik sebelum jam 5.",
+          ringkas: "Urutkan stok, lalu hitung jumlah per status.",
+          lampiran: { nama: "Template Stok Gudang.xlsx" },
+          // Hint Rina: arah jawaban dalam tiga tingkat (konsep,
+          // nama fungsi, bentuk kriteria).
+          hint: [
+            "Urutkan dulu tabelnya, baru hitung — angka yang sudah urut lebih mudah dicek.",
+            "Ada fungsi yang menghitung sel yang cocok dengan satu kriteria.",
+            "Kriteria angka ditulis langsung, kriteria teks ditulis dalam tanda kutip.",
+          ],
+          // Trik Dito: trik alat dan pengecekan, tidak
+          // membocorkan jawaban (cara mengurutkan seluruh
+          // tabel, menyalakan filter, cara menyimpan file).
+          trik: [
+            "Pilih satu sel di dalam tabel, lalu Data > Urutkan — Excel ikut menyertakan semua kolom.",
+            "Nyalakan Filter dari tab Data untuk melihat barang yang stoknya menipis.",
+            "Simpan dengan Ctrl+S dari Excel.",
+          ],
+        },
       };
 
       // Data Tantangan (rekonstruksi 4.1). Daftar placeholder
@@ -6541,6 +6584,16 @@
           "Belum bisa saya terima. Perbaiki lalu kirim ulang.",
           "Maaf, laporan ini belum bisa saya terima. Coba perbaiki dulu, lalu kirim ulang.",
           "Belum lolos. Tenang saja, perbaiki yang salah lalu kirim lagi sebelum jam 5.",
+        ],
+        urutan: [
+          "Tabelnya belum urut. Urutkan berdasarkan kolom yang diminta, dari kecil ke besar.",
+          "Urutan barangnya masih acak. Pilih satu sel di tabel, lalu Data > Urutkan.",
+          "Ada baris yang tertukar isinya — urutkan seluruh tabel sekaligus, jangan satu kolom saja.",
+        ],
+        filter: [
+          "Filternya belum menyala. Nyalakan Filter dari tab Data supaya tabel bisa disaring.",
+          "Saya tidak melihat filter di tabel ini. Klik satu sel di header, lalu Data > Filter.",
+          "Nyalakan dulu filter otomatisnya, baru hitung barang yang stoknya menipis.",
         ],
       };
 
@@ -6704,6 +6757,7 @@
         { kunci: "tugas", berkas: "content/tugas/rekap_penjualan.json" },
         { kunci: "tugas", berkas: "content/tugas/absensi.json" },
         { kunci: "tugas", berkas: "content/tugas/penilaian_magang.json" },
+        { kunci: "tugas", berkas: "content/tugas/stok_gudang.json" },
         { kunci: "wawancara", berkas: "content/wawancara.json" },
       ];
 
@@ -6799,7 +6853,10 @@
             tugasBaru.forEach(function (h) { tugasGabung[h.data.id] = h.data; });
             // 6.9: DATA_TUGAS tidak lagi berisi `checks` (aturan
             // cek hanya di server), jadi bandingkan langsung.
-            if (Object.keys(tugasGabung).length === 3 &&
+            // 7.5: jumlah jenis tugas mengikuti DAFTAR_KONTEN
+            // (kolam kini 4 jenis), bukan angka 3 yang tertulis.
+            const jumlahTugasKonten = DAFTAR_KONTEN.filter(function (item) { return item.kunci === "tugas"; }).length;
+            if (Object.keys(tugasGabung).length === jumlahTugasKonten &&
                 JSON.stringify(tugasGabung) !== JSON.stringify(DATA_TUGAS)) {
               DATA_TUGAS = tugasGabung;
               berubah = true;
@@ -7266,6 +7323,15 @@
           });
           urutanTugasHariIni().forEach(function (id) {
             if (kartu[id]) daftar.appendChild(kartu[id]);
+          });
+          // 7.5: kartu yang bukan tugas hari ini disembunyikan
+          // (kolam kini 4 jenis, set harian tetap 3) supaya Jobdesk
+          // hanya menampilkan tiga tugas hari ini; tanpa set harian,
+          // urutanTugasHariIni() mengembalikan semua jenis, jadi
+          // tidak ada yang disembunyikan.
+          const urutan = urutanTugasHariIni();
+          Object.keys(kartu).forEach(function (id) {
+            kartu[id].style.display = urutan.indexOf(id) === -1 ? "none" : "";
           });
           urutanTugasHariIni().forEach(function (id) {
             const label = daftar.querySelector('[data-jobdesk-slot="' + id + '"]');

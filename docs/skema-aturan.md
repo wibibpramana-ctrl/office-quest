@@ -39,6 +39,7 @@ menilai file .xlsx dengan aturan yang sama persis seperti pemeriksa browser.
 | `label` | string | Ya | Teks tampil di daftar centang hasil |
 | `nama` | string | Bila sheet | Nama sheet yang harus ada (untuk `sheet_ada`) |
 | `arah` | string | Bila urutan | `"naik"` atau `"turun"` (untuk `urutan`) |
+| `kolom` | string | Bila urutan | Huruf kolom kunci urutan, mis. `"C"` (untuk `urutan`; bila kosong, kolom pertama range) |
 | `format` | string | Bila format | `"mata_uang"` atau `"persen"` (untuk `format_angka`) |
 
 Satu cek memakai `range` ATAU `cell`, tidak keduanya. `evaluator` hanya untuk
@@ -56,14 +57,14 @@ seperti `periksaWorkbook` di `index.html`):
 | `is_formula` | Semua sel di `range` berisi rumus. Angka ketikan tanpa rumus → `hard`. Sel kosong tidak menghasilkan kode. | `hard` |
 | `formula_uses` | Semua sel di sasaran berisi rumus yang memakai salah satu fungsi di `functions`. Fungsi lain → `sum`. Angka ketikan → `hard`. | `sum`, `hard` |
 | `no_errors` | Tidak ada sel error (tipe `e`) di sheet. Ada → `err`. | `err` |
+| `urutan` (7.5) | Data di `range` terurut `arah` (`naik`/`turun`) menurut kolom kunci `kolom`, dengan tiap baris tetap utuh (multiset baris file sama dengan multiset baris referensi — mengurutkan satu kolom saja gagal). | `urutan` |
+| `filter_aktif` (7.5) | Filter otomatis terpasang pada `range` (rentang `auto_filter` mencakup range). | `filter` |
 
 Jenis baru (untuk tugas Fase 7; mesinnya dibuat di Fase 3/7):
 
 | Jenis | Arti | Kode bila gagal |
 |---|---|---|
 | `sheet_ada` | Sheet bernama `nama` ada di workbook. | `altered` |
-| `urutan` | Data di `range` terurut `arah` (`naik`/`turun`) dengan tiap baris tetap utuh (tidak ada baris yang tertukar isinya). | `urutan` |
-| `filter_aktif` | Filter otomatis terpasang pada `range`. | `filter` |
 | `format_angka` | Format `format` (`mata_uang`/`persen`) terpasang pada `range`. | `format` |
 | `bersih` | Data rusak di `range` sudah dibersihkan (angka bertipe teks jadi angka, baris ganda hilang, spasi liar terpotong, sel error teratasi) — untuk modifier "Perbaiki file rusak". | `bersih` |
 
@@ -89,10 +90,10 @@ tugas itu). `evaluator` selalu objek `{ "jenis": ..., ...parameter }`.
 | `ambang` | `kolom`, `operator` (`>=`, `>`, `<=`, `<`, `=`, `<>`), `ambang` (number), `maka`, `selain` | `if(D>=75,'Lulus','Remedial')` | Bandingkan nilai harapan kolom rujukan pada baris yang sama dengan angka; hasilnya `maka` bila benar, `selain` bila salah (teks atau angka) |
 | `bagi` | `pembilang` (evaluator), `penyebut` (evaluator) | — (direncanakan) | Pembagian dua nilai harapan (untuk margin/markup) |
 | `tambah` | `suku` (array evaluator) | — (direncanakan) | Jumlah beberapa nilai harapan |
-| `kurang` | `a` (evaluator), `b` (evaluator) | — (direncanakan) | Selisih dua nilai harapan |
 | `bulat` | `nilai` (evaluator), `tempat` (number) | — (direncanakan) | Pembulatan (ROUND) ke `tempat` desimal |
 | `jumlah_bersyarat` | `range`, `kriteria` | — (direncanakan, SUMIF) | Jumlah sel di range yang memenuhi kriteria |
-| `hitung_bersyarat` | `range`, `kriteria` | — (direncanakan, COUNTIFS) | Hitung sel di range yang memenuhi kriteria |
+| `hitung_bersyarat` (7.5) | `range`, `operator` (`=`, `<`, `<=`, `>`, `>=`, `<>`), `kriteria` (angka/teks) | COUNTIF satu kriteria | Hitung sel di range yang memenuhi kriteria |
+| `kurang` (7.5) | `a` (evaluator), `b` (evaluator) | — | Selisih dua nilai harapan (evaluator boleh bersarang) |
 
 Evaluator `direncanakan` belum dipakai tugas Tahap 1; dipakai saat jenis tugas
 baru dibuat (Fase 7) dan mesinnya dibuat di Fase 3/7. Parameter evaluator boleh

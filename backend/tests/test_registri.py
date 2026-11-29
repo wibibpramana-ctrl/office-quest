@@ -12,7 +12,12 @@ from app.tiket import GalatTiket, terbitkan_tiket
 
 
 def test_tiga_jenis_lama_dalam_urutan():
-    assert daftar_jenis() == ["rekap_penjualan", "absensi", "penilaian_magang"]
+    assert daftar_jenis() == [
+        "rekap_penjualan",
+        "absensi",
+        "penilaian_magang",
+        "stok_gudang",
+    ]
 
 
 def test_entri_lengkap_dan_konsisten():
