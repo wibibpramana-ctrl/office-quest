@@ -1,6 +1,6 @@
 {
   "seed": "fixture-tahap2",
-  "dibuat": "Langkah 2.3 Tahap 2 + 7.3 (30 fixture tier 2-3) + 7.5 (15 fixture stok_gudang) + 7.6 (15 fixture anggaran_acara)",
+  "dibuat": "Langkah 2.3 Tahap 2 + 7.3 (30 fixture tier 2-3) + 7.5 (15 fixture stok_gudang) + 7.6 (15 fixture anggaran_acara) + 7.7 (15 fixture bonus_sales)",
   "keterangan": "15 kasus #uji dari halaman uji pemeriksa rekonstruksi (docs/baseline.md). skor/lulus/kode adalah hasil yang diharapkan pemeriksa JS; mesin Python (3.4) harus memberi hasil yang sama.",
   "fixtures": [
     {
@@ -778,6 +778,168 @@
     {
       "file": "uji-anggaran_acara-t3-data-diubah.xlsx",
       "tugas": "anggaran_acara",
+      "tier": 3,
+      "varian": "data-diubah",
+      "skor": 100,
+      "lulus": true,
+      "kode": [
+        "altered"
+      ]
+    },
+    {
+      "file": "uji-bonus_sales-benar.xlsx",
+      "tugas": "bonus_sales",
+      "tier": 1,
+      "varian": "benar",
+      "skor": 100,
+      "lulus": true,
+      "kode": []
+    },
+    {
+      "file": "uji-bonus_sales-nilai-salah.xlsx",
+      "tugas": "bonus_sales",
+      "tier": 1,
+      "varian": "nilai-salah",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "rowval"
+      ]
+    },
+    {
+      "file": "uji-bonus_sales-manual.xlsx",
+      "tugas": "bonus_sales",
+      "tier": 1,
+      "varian": "manual",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "format",
+        "hard"
+      ]
+    },
+    {
+      "file": "uji-bonus_sales-error.xlsx",
+      "tugas": "bonus_sales",
+      "tier": 1,
+      "varian": "error",
+      "skor": 70,
+      "lulus": true,
+      "kode": [
+        "err"
+      ]
+    },
+    {
+      "file": "uji-bonus_sales-data-diubah.xlsx",
+      "tugas": "bonus_sales",
+      "tier": 1,
+      "varian": "data-diubah",
+      "skor": 100,
+      "lulus": true,
+      "kode": [
+        "altered"
+      ]
+    },
+    {
+      "file": "uji-bonus_sales-t2-benar.xlsx",
+      "tugas": "bonus_sales",
+      "tier": 2,
+      "varian": "benar",
+      "skor": 100,
+      "lulus": true,
+      "kode": []
+    },
+    {
+      "file": "uji-bonus_sales-t2-nilai-salah.xlsx",
+      "tugas": "bonus_sales",
+      "tier": 2,
+      "varian": "nilai-salah",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "rowval"
+      ]
+    },
+    {
+      "file": "uji-bonus_sales-t2-manual.xlsx",
+      "tugas": "bonus_sales",
+      "tier": 2,
+      "varian": "manual",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "format",
+        "hard"
+      ]
+    },
+    {
+      "file": "uji-bonus_sales-t2-error.xlsx",
+      "tugas": "bonus_sales",
+      "tier": 2,
+      "varian": "error",
+      "skor": 70,
+      "lulus": true,
+      "kode": [
+        "err"
+      ]
+    },
+    {
+      "file": "uji-bonus_sales-t2-data-diubah.xlsx",
+      "tugas": "bonus_sales",
+      "tier": 2,
+      "varian": "data-diubah",
+      "skor": 100,
+      "lulus": true,
+      "kode": [
+        "altered"
+      ]
+    },
+    {
+      "file": "uji-bonus_sales-t3-benar.xlsx",
+      "tugas": "bonus_sales",
+      "tier": 3,
+      "varian": "benar",
+      "skor": 100,
+      "lulus": true,
+      "kode": []
+    },
+    {
+      "file": "uji-bonus_sales-t3-nilai-salah.xlsx",
+      "tugas": "bonus_sales",
+      "tier": 3,
+      "varian": "nilai-salah",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "rowval"
+      ]
+    },
+    {
+      "file": "uji-bonus_sales-t3-manual.xlsx",
+      "tugas": "bonus_sales",
+      "tier": 3,
+      "varian": "manual",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "format",
+        "hard"
+      ]
+    },
+    {
+      "file": "uji-bonus_sales-t3-error.xlsx",
+      "tugas": "bonus_sales",
+      "tier": 3,
+      "varian": "error",
+      "skor": 70,
+      "lulus": true,
+      "kode": [
+        "err"
+      ]
+    },
+    {
+      "file": "uji-bonus_sales-t3-data-diubah.xlsx",
+      "tugas": "bonus_sales",
       "tier": 3,
       "varian": "data-diubah",
       "skor": 100,

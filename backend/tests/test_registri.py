@@ -18,6 +18,7 @@ def test_tiga_jenis_lama_dalam_urutan():
         "penilaian_magang",
         "stok_gudang",
         "anggaran_acara",
+        "bonus_sales",
     ]
 
 
@@ -38,6 +39,7 @@ def test_nama_file_template_sama_dengan_yang_lama():
     assert nama_file_template("absensi") == "Template Absensi Karyawan.xlsx"
     assert nama_file_template("penilaian_magang") == "Template Penilaian Magang.xlsx"
     assert nama_file_template("anggaran_acara") == "Template Anggaran Acara.xlsx"
+    assert nama_file_template("bonus_sales") == "Template Bonus Sales.xlsx"
 
 
 def test_skill_dan_brief_sama_dengan_yang_lama():

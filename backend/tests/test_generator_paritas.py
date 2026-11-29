@@ -161,3 +161,37 @@ def test_anggaran_paritas_tier():
     assert t1[1:11] == t2[1:11] == t3[1:11]
     assert t2[11:16] == t3[11:16]
     assert t1 != t2 != t3
+
+
+# --- 7.7: bonus_sales ---
+
+def test_bentuk_bonus_sales():
+    """Tiap tier: header (4 kolom) + data + 4 baris ringkasan;
+    Penjualan kelipatan Rp100.000, Rp500.000-Rp30.000.000; empat
+    baris pertama mewakili keempat tingkat bonus."""
+    from app.generator import persen_bonus
+
+    for tier, n in ((1, 10), (2, 15), (3, 20)):
+        aoa = buat_data_tugas("bonus_sales", "fixture-tahap2", tier)
+        assert len(aoa) == 1 + n + 4
+        assert aoa[0] == ["Nama Sales", "Penjualan", "Bonus %", "Bonus (Rp)"]
+        assert [b[0] for b in aoa[1 + n:]] == [
+            "Total Penjualan",
+            "Total Bonus",
+            "Rata-rata Bonus %",
+            "Sales Bonus 10% ke atas",
+        ]
+        penjualan = [b[1] for b in aoa[1:1 + n]]
+        assert all(isinstance(v, int) and 500000 <= v <= 30000000 and v % 100000 == 0 for v in penjualan)
+        assert len({b[0] for b in aoa[1:1 + n]}) == n  # nama unik
+        assert {persen_bonus(p) for p in penjualan[:4]} == {0, 0.05, 0.10, 0.15}
+
+
+def test_bonus_paritas_tier():
+    """Seed sama -> 10 sales pertama dan Penjualannya sama di semua tier."""
+    t1 = buat_data_tugas("bonus_sales", "fixture-tahap2", 1)
+    t2 = buat_data_tugas("bonus_sales", "fixture-tahap2", 2)
+    t3 = buat_data_tugas("bonus_sales", "fixture-tahap2", 3)
+    assert t1[1:11] == t2[1:11] == t3[1:11]
+    assert t2[11:16] == t3[11:16]
+    assert t1 != t2 != t3

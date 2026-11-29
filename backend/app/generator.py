@@ -533,6 +533,82 @@ def buat_data_anggaran_acara(seed, tier=1):
     return aoa
 
 
+DAFTAR_NAMA_SALES = [
+    "Andi",
+    "Budi",
+    "Citra",
+    "Dewi",
+    "Eko",
+    "Fitri",
+    "Gita",
+    "Hadi",
+    "Intan",
+    "Joko",
+    "Kirana",
+    "Lestari",
+    "Made",
+    "Nadia",
+    "Putri",
+    "Rizky",
+    "Sari",
+    "Tono",
+    "Wulan",
+    "Yudi",
+]
+
+# Batas bonus bertingkat (IF bertingkat): penjualan >= batas -> persen.
+# Di bawah Rp5.000.000 -> 0%; Rp5-10 juta -> 5%; Rp10-20 juta -> 10%;
+# Rp20 juta ke atas -> 15%.
+TINGKAT_BONUS = [(20000000, 0.15), (10000000, 0.10), (5000000, 0.05)]
+
+
+def persen_bonus(penjualan):
+    """Persen bonus dari penjualan (dipakai tes paritas & dokumentasi)."""
+    for batas, persen in TINGKAT_BONUS:
+        if penjualan >= batas:
+            return persen
+    return 0
+
+
+def buat_data_bonus_sales(seed, tier=1):
+    """Data Bonus Sales sebagai array of arrays.
+
+    Baris 1: header Nama Sales | Penjualan | Bonus % | Bonus (Rp).
+    Baris 2..(1+n) sales (Penjualan kelipatan Rp100.000, Rp500.000-
+    Rp30.000.000). Empat baris pertama dipaksa mewakili keempat
+    tingkat bonus (di bawah 5 jt, 5-10 jt, 10-20 jt, 20 jt ke atas)
+    supaya tiap tier melatih semua cabang IF. Di bawah tabel:
+    "Total Penjualan" (kolom B), "Total Bonus" (kolom D),
+    "Rata-rata Bonus %" (kolom C), "Sales Bonus 10% ke atas"
+    (kolom C, hitung). Seed sama -> 10 sales pertama dan
+    Penjualannya sama di semua tier.
+    """
+    rng = buat_rng_dari_seed(seed)
+    if tier == 1:
+        n = 10
+    elif tier == 2:
+        n = 15
+    elif tier == 3:
+        n = 20
+    else:
+        raise ValueError(f"Tier tidak dikenal: {tier}")
+    penjualan = [
+        (5 + math.floor(rng() * 45)) * 100000,
+        (50 + math.floor(rng() * 50)) * 100000,
+        (100 + math.floor(rng() * 100)) * 100000,
+        (200 + math.floor(rng() * 101)) * 100000,
+    ]
+    penjualan += [(5 + math.floor(rng() * 296)) * 100000 for _ in range(n - 4)]
+    aoa = [["Nama Sales", "Penjualan", "Bonus %", "Bonus (Rp)"]]
+    for i in range(n):
+        aoa.append([DAFTAR_NAMA_SALES[i], penjualan[i], None, None])
+    aoa.append(["Total Penjualan", None, None, None])
+    aoa.append(["Total Bonus", None, None, None])
+    aoa.append(["Rata-rata Bonus %", None, None, None])
+    aoa.append(["Sales Bonus 10% ke atas", None, None, None])
+    return aoa
+
+
 def buat_data_tugas(tugas_id, seed, tier=1):
     """Data tugas sebagai array of arrays untuk sheet "Data".
 

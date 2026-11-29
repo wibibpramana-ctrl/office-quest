@@ -1,132 +1,157 @@
 {
-  "jenis": [
-    {
-      "aturan": "rekap_penjualan.json",
-      "brief": [
-        "Pagi! Tolong rekap penjualan minggu ini ya. Isi kolom Total, lalu hitung total seluruh penjualan dan rata-rata per produk. Kirim balik sebelum jam 5."
-      ],
-      "generator": "buat_data_tugas1",
-      "id": "rekap_penjualan",
-      "jabatan_minimal": "Magang",
-      "nama": "Rekap Penjualan Mingguan",
-      "nama_file_template": "Template Rekap Penjualan Mingguan.xlsx",
-      "skill": [
-        "perkalian",
-        "SUM",
-        "AVERAGE"
-      ],
-      "tier": [
-        1,
-        2,
-        3
-      ],
-      "brief_tier": {
-        "2": "Pagi! Tolong rekap penjualan minggu ini ya. Isi kolom Total dan Total Setelah Diskon, lalu hitung total dan rata-rata keduanya. Kirim balik sebelum jam 5.",
-        "3": "Pagi! Tolong rekap penjualan minggu ini ya. Ada 25 produk dalam 3 kategori — isi kolom Total, lalu subtotal tiap kategori, total, dan rata-rata. Sebagian harga tertulis sebagai teks, jadi pastikan rumusnya tetap jalan. Kirim balik sebelum jam 5."
-      }
-    },
-    {
-      "aturan": "absensi.json",
-      "brief": [
-        "Bu Wati dari HRD minta rekap absensi minggu ini. Hitung hadir, izin, dan alfa tiap karyawan, lalu totalnya di bawah."
-      ],
-      "generator": "buat_data_tugas2",
-      "id": "absensi",
-      "jabatan_minimal": "Magang",
-      "nama": "Absensi Karyawan",
-      "nama_file_template": "Template Absensi Karyawan.xlsx",
-      "skill": [
-        "COUNTIF",
-        "SUM"
-      ],
-      "tier": [
-        1,
-        2,
-        3
-      ],
-      "brief_tier": {
-        "2": "Bu Wati dari HRD minta rekap absensi minggu ini. Ada 15 karyawan dan status baru: Terlambat. Hitung hadir, izin, alfa, dan terlambat tiap karyawan, lalu totalnya di bawah.",
-        "3": "Bu Wati dari HRD minta rekap absensi dua minggu ini. Ada 20 karyawan, 10 hari kerja, dan status Terlambat. Hitung hadir, izin, alfa, dan terlambat, lalu persentase kehadiran tiap karyawan dan totalnya di bawah."
-      }
-    },
-    {
-      "aturan": "penilaian_magang.json",
-      "brief": [
-        "Tolong nilai anak magang. Hitung rata-rata teori dan praktik, lalu beri keterangan Lulus jika 75 ke atas, selain itu Remedial."
-      ],
-      "generator": "buat_data_tugas3",
-      "id": "penilaian_magang",
-      "jabatan_minimal": "Magang",
-      "nama": "Penilaian Magang",
-      "nama_file_template": "Template Penilaian Magang.xlsx",
-      "skill": [
-        "AVERAGE",
-        "IF"
-      ],
-      "tier": [
-        1,
-        2,
-        3
-      ],
-      "brief_tier": {
-        "2": "Tolong nilai anak magang. Ada 15 peserta — hitung rata-rata dan nilai akhir (Teori 40%, Praktik 60%), lalu beri keterangan Lulus jika nilai akhir 75 ke atas, selain itu Remedial.",
-        "3": "Tolong nilai anak magang. Ada 20 peserta dan tiga komponen — hitung rata-rata dan nilai akhir (Teori 30%, Praktik 50%, Tugas 20%), lalu beri keterangan Lulus jika nilai akhir 75 ke atas, selain itu Remedial."
-      }
-    },
-    {
-      "aturan": "stok_gudang.json",
-      "brief": [
-        "Pagi! Tolong cek stok gudang ya. Urutkan barang dari stok paling sedikit, lalu hitung berapa yang habis, menipis, dan aman. Kirim balik sebelum jam 5.",
-        "Gudang minta laporan stok. Urutkan tabel berdasarkan Stok dari yang paling sedikit, lalu hitung jumlah barang Habis, Menipis, dan Aman di bawah."
-      ],
-      "generator": "buat_data_stok_gudang",
-      "id": "stok_gudang",
-      "jabatan_minimal": "Magang",
-      "nama": "Stok Gudang",
-      "nama_file_template": "Template Stok Gudang.xlsx",
-      "skill": [
-        "Urutkan",
-        "Filter Otomatis",
-        "COUNTIF"
-      ],
-      "tier": [
-        1,
-        2,
-        3
-      ],
-      "brief_tier": {
-        "2": "Pagi! Tolong cek stok gudang ya. Ada 15 barang — urutkan dari stok paling BANYAK, lalu hitung jumlah barang tiap kategori (ATK, Elektronik, Kebersihan). Kirim balik sebelum jam 5.",
-        "3": "Pagi! Tolong cek stok gudang ya. Ada 20 barang — urutkan berdasarkan Nama Barang A sampai Z, lalu hitung jumlah barang Habis, Menipis, dan Aman, serta jumlah tiap kategori. Kirim balik sebelum jam 5."
-      }
-    },
-    {
-      "aturan": "anggaran_acara.json",
-      "brief": [
-        "Pagi! Tolong hitung anggaran acara kantor ya. Total biaya, total tiap kategori, dan persen tiap kategori dari anggaran total. Anggarannya ada di pojok kanan atas file. Kirim balik sebelum jam 5.",
-        "Acara kantor minggu depan butuh laporan anggaran. Hitung total biaya dengan SUM, total tiap kategori dengan SUMIF, dan persen tiap kategori dari anggaran total."
-      ],
-      "generator": "buat_data_anggaran_acara",
-      "id": "anggaran_acara",
-      "jabatan_minimal": "Magang",
-      "nama": "Anggaran Acara",
-      "nama_file_template": "Template Anggaran Acara.xlsx",
-      "skill": [
-        "SUM",
-        "SUMIF",
-        "Referensi Absolut",
-        "Format Mata Uang",
-        "Format Persen"
-      ],
-      "tier": [
-        1,
-        2,
-        3
-      ],
-      "brief_tier": {
-        "2": "Pagi! Tolong hitung anggaran acara kantor ya. Ada 15 item — total biaya, total tiap kategori (Konsumsi, Dekorasi, Sewa, Dokumentasi), dan persen tiap kategori dari anggaran total. Kirim balik sebelum jam 5.",
-        "3": "Pagi! Tolong hitung anggaran acara kantor ya. Ada 20 item — total biaya, total tiap kategori, dan persen tiap kategori dari anggaran total. Kirim balik sebelum jam 5."
-      }
-    }
-  ],
-  "versi": 1
+ "jenis": [
+  {
+   "aturan": "rekap_penjualan.json",
+   "brief": [
+    "Pagi! Tolong rekap penjualan minggu ini ya. Isi kolom Total, lalu hitung total seluruh penjualan dan rata-rata per produk. Kirim balik sebelum jam 5."
+   ],
+   "generator": "buat_data_tugas1",
+   "id": "rekap_penjualan",
+   "jabatan_minimal": "Magang",
+   "nama": "Rekap Penjualan Mingguan",
+   "nama_file_template": "Template Rekap Penjualan Mingguan.xlsx",
+   "skill": [
+    "perkalian",
+    "SUM",
+    "AVERAGE"
+   ],
+   "tier": [
+    1,
+    2,
+    3
+   ],
+   "brief_tier": {
+    "2": "Pagi! Tolong rekap penjualan minggu ini ya. Isi kolom Total dan Total Setelah Diskon, lalu hitung total dan rata-rata keduanya. Kirim balik sebelum jam 5.",
+    "3": "Pagi! Tolong rekap penjualan minggu ini ya. Ada 25 produk dalam 3 kategori — isi kolom Total, lalu subtotal tiap kategori, total, dan rata-rata. Sebagian harga tertulis sebagai teks, jadi pastikan rumusnya tetap jalan. Kirim balik sebelum jam 5."
+   }
+  },
+  {
+   "aturan": "absensi.json",
+   "brief": [
+    "Bu Wati dari HRD minta rekap absensi minggu ini. Hitung hadir, izin, dan alfa tiap karyawan, lalu totalnya di bawah."
+   ],
+   "generator": "buat_data_tugas2",
+   "id": "absensi",
+   "jabatan_minimal": "Magang",
+   "nama": "Absensi Karyawan",
+   "nama_file_template": "Template Absensi Karyawan.xlsx",
+   "skill": [
+    "COUNTIF",
+    "SUM"
+   ],
+   "tier": [
+    1,
+    2,
+    3
+   ],
+   "brief_tier": {
+    "2": "Bu Wati dari HRD minta rekap absensi minggu ini. Ada 15 karyawan dan status baru: Terlambat. Hitung hadir, izin, alfa, dan terlambat tiap karyawan, lalu totalnya di bawah.",
+    "3": "Bu Wati dari HRD minta rekap absensi dua minggu ini. Ada 20 karyawan, 10 hari kerja, dan status Terlambat. Hitung hadir, izin, alfa, dan terlambat, lalu persentase kehadiran tiap karyawan dan totalnya di bawah."
+   }
+  },
+  {
+   "aturan": "penilaian_magang.json",
+   "brief": [
+    "Tolong nilai anak magang. Hitung rata-rata teori dan praktik, lalu beri keterangan Lulus jika 75 ke atas, selain itu Remedial."
+   ],
+   "generator": "buat_data_tugas3",
+   "id": "penilaian_magang",
+   "jabatan_minimal": "Magang",
+   "nama": "Penilaian Magang",
+   "nama_file_template": "Template Penilaian Magang.xlsx",
+   "skill": [
+    "AVERAGE",
+    "IF"
+   ],
+   "tier": [
+    1,
+    2,
+    3
+   ],
+   "brief_tier": {
+    "2": "Tolong nilai anak magang. Ada 15 peserta — hitung rata-rata dan nilai akhir (Teori 40%, Praktik 60%), lalu beri keterangan Lulus jika nilai akhir 75 ke atas, selain itu Remedial.",
+    "3": "Tolong nilai anak magang. Ada 20 peserta dan tiga komponen — hitung rata-rata dan nilai akhir (Teori 30%, Praktik 50%, Tugas 20%), lalu beri keterangan Lulus jika nilai akhir 75 ke atas, selain itu Remedial."
+   }
+  },
+  {
+   "aturan": "stok_gudang.json",
+   "brief": [
+    "Pagi! Tolong cek stok gudang ya. Urutkan barang dari stok paling sedikit, lalu hitung berapa yang habis, menipis, dan aman. Kirim balik sebelum jam 5.",
+    "Gudang minta laporan stok. Urutkan tabel berdasarkan Stok dari yang paling sedikit, lalu hitung jumlah barang Habis, Menipis, dan Aman di bawah."
+   ],
+   "generator": "buat_data_stok_gudang",
+   "id": "stok_gudang",
+   "jabatan_minimal": "Magang",
+   "nama": "Stok Gudang",
+   "nama_file_template": "Template Stok Gudang.xlsx",
+   "skill": [
+    "Urutkan",
+    "Filter Otomatis",
+    "COUNTIF"
+   ],
+   "tier": [
+    1,
+    2,
+    3
+   ],
+   "brief_tier": {
+    "2": "Pagi! Tolong cek stok gudang ya. Ada 15 barang — urutkan dari stok paling BANYAK, lalu hitung jumlah barang tiap kategori (ATK, Elektronik, Kebersihan). Kirim balik sebelum jam 5.",
+    "3": "Pagi! Tolong cek stok gudang ya. Ada 20 barang — urutkan berdasarkan Nama Barang A sampai Z, lalu hitung jumlah barang Habis, Menipis, dan Aman, serta jumlah tiap kategori. Kirim balik sebelum jam 5."
+   }
+  },
+  {
+   "aturan": "anggaran_acara.json",
+   "brief": [
+    "Pagi! Tolong hitung anggaran acara kantor ya. Total biaya, total tiap kategori, dan persen tiap kategori dari anggaran total. Anggarannya ada di pojok kanan atas file. Kirim balik sebelum jam 5.",
+    "Acara kantor minggu depan butuh laporan anggaran. Hitung total biaya dengan SUM, total tiap kategori dengan SUMIF, dan persen tiap kategori dari anggaran total."
+   ],
+   "generator": "buat_data_anggaran_acara",
+   "id": "anggaran_acara",
+   "jabatan_minimal": "Magang",
+   "nama": "Anggaran Acara",
+   "nama_file_template": "Template Anggaran Acara.xlsx",
+   "skill": [
+    "SUM",
+    "SUMIF",
+    "Referensi Absolut",
+    "Format Mata Uang",
+    "Format Persen"
+   ],
+   "tier": [
+    1,
+    2,
+    3
+   ],
+   "brief_tier": {
+    "2": "Pagi! Tolong hitung anggaran acara kantor ya. Ada 15 item — total biaya, total tiap kategori (Konsumsi, Dekorasi, Sewa, Dokumentasi), dan persen tiap kategori dari anggaran total. Kirim balik sebelum jam 5.",
+    "3": "Pagi! Tolong hitung anggaran acara kantor ya. Ada 20 item — total biaya, total tiap kategori, dan persen tiap kategori dari anggaran total. Kirim balik sebelum jam 5."
+   }
+  },
+  {
+   "id": "bonus_sales",
+   "nama": "Bonus Sales",
+   "jabatan_minimal": "Magang",
+   "skill": [
+    "IF Bertingkat",
+    "Persen"
+   ],
+   "generator": "buat_data_bonus_sales",
+   "aturan": "bonus_sales.json",
+   "nama_file_template": "Template Bonus Sales.xlsx",
+   "tier": [
+    1,
+    2,
+    3
+   ],
+   "brief": [
+    "Pagi! Tolong hitung bonus sales bulan ini ya. Bonus % dari penjualan: di bawah Rp5 juta 0%, Rp5–10 juta 5%, Rp10–20 juta 10%, Rp20 juta ke atas 15%. Pakai IF bertingkat untuk Bonus %, lalu hitung Bonus (Rp) dan ringkasannya. Kirim balik sebelum jam 5.",
+    "Sales bulan ini butuh laporan bonus. Hitung Bonus % tiap sales dengan IF bertingkat dari penjualannya, lalu Bonus (Rp), total penjualan, total bonus, rata-rata bonus %, dan jumlah sales yang bonusnya 10% ke atas."
+   ],
+   "brief_tier": {
+    "2": "Pagi! Tolong hitung bonus sales bulan ini ya. Ada 15 sales — Bonus % dari penjualan: di bawah Rp5 juta 0%, Rp5–10 juta 5%, Rp10–20 juta 10%, Rp20 juta ke atas 15%. Pakai IF bertingkat, lalu hitung Bonus (Rp) dan ringkasannya. Kirim balik sebelum jam 5.",
+    "3": "Pagi! Tolong hitung bonus sales bulan ini ya. Ada 20 sales — Bonus % dari penjualan: di bawah Rp5 juta 0%, Rp5–10 juta 5%, Rp10–20 juta 10%, Rp20 juta ke atas 15%. Pakai IF bertingkat, lalu hitung Bonus (Rp) dan ringkasannya. Kirim balik sebelum jam 5."
+   }
+  }
+ ],
+ "versi": 1
 }

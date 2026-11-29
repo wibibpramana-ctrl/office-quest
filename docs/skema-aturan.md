@@ -93,8 +93,13 @@ tugas itu). `evaluator` selalu objek `{ "jenis": ..., ...parameter }`.
 | `bulat` | `nilai` (evaluator), `tempat` (number) | — (direncanakan) | Pembulatan (ROUND) ke `tempat` desimal |
 | `jumlah_bersyarat` | `range`, `kriteria` | — (direncanakan, SUMIF) | Jumlah sel di range yang memenuhi kriteria |
 | `jumlah_kriteria` (7.6) | `range`, `kolom_kriteria`, `kriteria` (satu nilai langsung — teks/angka — atau daftar sejajar sel sasaran) | SUMIF | Jumlah nilai di `range` pada baris yang kolom kriterianya sama dengan kriteria (bentuk daftar dipakai value_each rekap T3) |
-| `hitung_bersyarat` (7.5) | `range`, `operator` (`=`, `<`, `<=`, `>`, `>=`, `<>`), `kriteria` (angka/teks) | COUNTIF satu kriteria | Hitung sel di range yang memenuhi kriteria |
+| `hitung_bersyarat` (7.5) | `range`, `operator` (`=`, `<`, `<=`, `>`, `>=`, `<>`), `kriteria` (angka/teks) | COUNTIF satu kriteria | Hitung sel di range yang memenuhi kriteria (7.7: bila selnya jawaban dari cek `value_each` lain — mis. Bonus % dari IF bertingkat — nilainya diambil dari cek itu, bukan dari data seed) |
 | `kurang` (7.5) | `a` (evaluator), `b` (evaluator) | — | Selisih dua nilai harapan (evaluator boleh bersarang) |
+| `if_bertingkat` (7.7) | `kolom`, `tingkat` (daftar `{batas, nilai}` urut dari batas terbesar), `lainnya` | IF bertingkat | Bandingkan nilai harapan kolom rujukan dengan daftar batas; batas pertama yang terpenuhi (`>= batas`) menentukan nilai; bila tidak ada yang terpenuhi, pakai `lainnya` |
+
+Evaluator `kali` (7.7): bila salah satu kolomnya bukan data seed (mis.
+Bonus % hasil IF bertingkat), nilainya diambil dari cek `value_each`
+lain yang mencakup sel itu — sama seperti `_agregat`.
 
 Evaluator `direncanakan` belum dipakai tugas Tahap 1; dipakai saat jenis tugas
 baru dibuat (Fase 7) dan mesinnya dibuat di Fase 3/7. Parameter evaluator boleh

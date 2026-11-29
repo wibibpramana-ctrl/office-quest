@@ -1,9 +1,10 @@
-"""Tes mesin pemeriksa (3.4 + 7.3 + 7.5 + 7.6): 75 fixtures cocok (skor dan kode)
+"""Tes mesin pemeriksa (3.4 + 7.3 + 7.5 + 7.6 + 7.7): 90 fixtures cocok (skor dan kode)
 dengan manifest, plus kasus sheet hilang, tugas tidak dikenal, dan
 file bukan .xlsx.
 
 Fixture berasal dari Langkah 2.3 (backend/tests/fixtures/; 15 tier 1),
-7.3 (30 tier 2-3), 7.5 (15 stok_gudang) dan 7.6 (15 anggaran_acara); manifes mencatat skor/lulus/kode
+7.3 (30 tier 2-3), 7.5 (15 stok_gudang), 7.6 (15 anggaran_acara) dan
+7.7 (15 bonus_sales); manifes mencatat skor/lulus/kode
 yang diharapkan dari pemeriksa.
 """
 
@@ -25,9 +26,9 @@ def _muat_manifes():
         return json.load(f)
 
 
-def test_75_fixtures_cocok():
+def test_90_fixtures_cocok():
     manifes = _muat_manifes()
-    assert len(manifes["fixtures"]) == 75
+    assert len(manifes["fixtures"]) == 90
     cache_aturan = {}
     gagal = []
     for entri in manifes["fixtures"]:
@@ -52,7 +53,7 @@ def test_75_fixtures_cocok():
 
 def test_centang_lengkap_dan_poin_total_100():
     manifes = _muat_manifes()
-    for tugas in ["rekap_penjualan", "absensi", "penilaian_magang", "stok_gudang", "anggaran_acara"]:
+    for tugas in ["rekap_penjualan", "absensi", "penilaian_magang", "stok_gudang", "anggaran_acara", "bonus_sales"]:
         for tier in (1, 2, 3):
             aturan = muat_aturan(tugas, tier)
             assert sum(c.get("points") or 0 for c in aturan["checks"]) == 100
@@ -432,6 +433,114 @@ def test_template_anggaran_kosong():
 
     aturan = muat_aturan("anggaran_acara", 1)
     data = template_ke_bytes("anggaran_acara", "fixture-tahap2")
+    hasil = periksa_bytes(data, "fixture-tahap2", aturan)
+    assert hasil["skor"] == 5
+    assert hasil["kode"] == ["format"]
+
+
+# --- 7.7: bonus_sales — evaluator if_bertingkat, kali + hitung_bersyarat pakai rujukan ---
+
+def _bangun_bonus(tier, pakai_format=True, format_salah=False):
+    """Workbook Bonus Sales untuk tes format: semua sel jawaban sebagai
+    angka literal (tanpa rumus — jadi cek rumus gagal dengan kode
+    "hard"), format Rupiah/persen bila `pakai_format` (atau format
+    '#,##0' tanpa Rp + persen sebagai angka biasa bila
+    `format_salah`). Kembalikan bytes .xlsx."""
+    import io
+
+    from openpyxl import Workbook
+
+    from app.checker import alamat_sasaran, nilai_harapan
+    from app.generator import buat_data_tugas
+
+    aoa = buat_data_tugas("bonus_sales", "fixture-tahap2", tier)
+    aturan = muat_aturan("bonus_sales", tier)
+    n = 10 if tier == 1 else 15 if tier == 2 else 20
+    akhir = 1 + n
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Data"
+    for baris in aoa:
+        ws.append(list(baris))
+    for cek in aturan["checks"]:
+        if cek.get("type") not in ("value", "value_each"):
+            continue
+        for a in alamat_sasaran(cek):
+            harapan = nilai_harapan(cek, aoa, a["kolom"], a["baris"], aturan["checks"])
+            ws.cell(row=a["baris"], column=a["kolom"] + 1, value=harapan)
+    if pakai_format:
+        for r in range(2, akhir + 1):
+            ws.cell(row=r, column=4).number_format = '"Rp"#,##0'
+            ws.cell(row=r, column=3).number_format = "0.00%"
+    elif format_salah:
+        # Angka ribuan tanpa "Rp", persen sebagai angka biasa.
+        for r in range(2, akhir + 1):
+            ws.cell(row=r, column=4).number_format = "#,##0"
+            ws.cell(row=r, column=3).number_format = "0.00"
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+def test_evaluator_if_bertingkat_kali_dan_hitung():
+    """T1 bonus: Bonus % dari IF bertingkat (keempat tingkat muncul);
+    Bonus (Rp) = Penjualan x Bonus % (kali pakai rujukan kolom C);
+    total, rata-rata, dan hitung sales >= 10% cocok dengan hitungan
+    tangan dari data seed."""
+    from app.checker import alamat_sasaran, nilai_harapan
+    from app.generator import buat_data_tugas, persen_bonus
+
+    aoa = buat_data_tugas("bonus_sales", "fixture-tahap2", 1)
+    aturan = muat_aturan("bonus_sales", 1)
+    harapan = {}
+    for cek in aturan["checks"]:
+        if cek.get("type") not in ("value", "value_each"):
+            continue
+        for a in alamat_sasaran(cek):
+            harapan[(a["kolom"], a["baris"])] = nilai_harapan(
+                cek, aoa, a["kolom"], a["baris"], aturan["checks"]
+            )
+    for r in range(2, 12):
+        assert harapan[(2, r)] == persen_bonus(aoa[r - 1][1])
+        assert harapan[(3, r)] == pytest.approx(aoa[r - 1][1] * persen_bonus(aoa[r - 1][1]))
+    penjualan = [b[1] for b in aoa[1:11]]
+    bonus_rp = [p * persen_bonus(p) for p in penjualan]
+    assert harapan[(1, 12)] == sum(penjualan)
+    assert harapan[(3, 13)] == pytest.approx(sum(bonus_rp))
+    assert harapan[(2, 14)] == pytest.approx(sum(persen_bonus(p) for p in penjualan) / 10)
+    assert harapan[(2, 15)] == sum(1 for p in penjualan if persen_bonus(p) >= 0.1)
+    # Keempat tingkat bonus muncul di tier 1 (baris 2-5 dipaksa).
+    assert {harapan[(2, r)] for r in range(2, 6)} == {0, 0.05, 0.10, 0.15}
+
+
+def test_format_angka_bonus_lolos_bila_format_benar():
+    """T1 berformat Rupiah + persen: semua centang nilai lulus, hanya
+    cek rumus yang gagal (angka literal) -> 90, kode hard."""
+    aturan = muat_aturan("bonus_sales", 1)
+    data = _bangun_bonus(1, pakai_format=True)
+    hasil = periksa_bytes(data, "fixture-tahap2", aturan, tier=1)
+    assert hasil["skor"] == 90
+    assert hasil["kode"] == ["hard"]
+    centang = {c["label"]: c for c in hasil["centang"]}
+    assert centang["Bonus (Rp) berformat Rupiah (D2:D11)"]["lulus"]
+    assert centang["Bonus % berformat persen (C2:C11)"]["lulus"]
+
+
+def test_format_angka_bonus_gagal_tanpa_format():
+    """T1 tanpa format: -10 (dua cek format) dari 90 -> 80, kode format + hard."""
+    aturan = muat_aturan("bonus_sales", 1)
+    data = _bangun_bonus(1, pakai_format=False)
+    hasil = periksa_bytes(data, "fixture-tahap2", aturan, tier=1)
+    assert hasil["skor"] == 80
+    assert hasil["kode"] == ["format", "hard"]
+
+
+def test_template_bonus_kosong():
+    """Template kosong: hanya no_errors lulus (5); format gagal."""
+    from app.template import template_ke_bytes
+
+    aturan = muat_aturan("bonus_sales", 1)
+    data = template_ke_bytes("bonus_sales", "fixture-tahap2")
     hasil = periksa_bytes(data, "fixture-tahap2", aturan)
     assert hasil["skor"] == 5
     assert hasil["kode"] == ["format"]

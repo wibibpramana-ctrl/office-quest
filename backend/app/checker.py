@@ -18,7 +18,9 @@ nilai cache atau literal), ``error`` (= ``sel.t === "e"``).
 Jenis cek Tahap 1 yang didukung: value, value_each, is_formula,
 formula_uses, no_errors. Jenis baru yang sudah dibuat (7.5): urutan,
 filter_aktif; (7.6): format_angka — lihat skema 2.1. (Sisanya —
-sheet_ada, bersih — dibuat saat dibutuhkan.)
+sheet_ada, bersih — dibuat saat dibutuhkan.) Evaluator baru (7.7):
+if_bertingkat; kali dan hitung_bersyarat memakai nilai rujukan dari
+cek value_each lain bila kolomnya bukan data seed.
 """
 
 import io
@@ -393,7 +395,12 @@ def nilai_harapan(cek, aoa, kolom, baris, daftar_cek):
     if jenis == "kali":
         hasil = 1
         for huruf in ev.get("kolom", []):
-            n = nilai_harapan_sel(aoa, kolom_ke_indeks(huruf), baris)
+            idx = kolom_ke_indeks(huruf)
+            n = nilai_harapan_sel(aoa, idx, baris)
+            if n is None:
+                # Kolom jawaban (mis. Bonus % dari IF bertingkat):
+                # nilainya dari cek value_each lain yang mencakup sel itu.
+                n = nilai_harapan_kolom_rujukan(cek, aoa, idx, baris, daftar_cek)
             if not isinstance(n, (int, float)) or isinstance(n, bool) or not math.isfinite(n):
                 return None
             hasil *= n
@@ -568,6 +575,10 @@ def nilai_harapan(cek, aoa, kolom, baris, daftar_cek):
         for a in daftar:
             n = nilai_harapan_sel(aoa, a["kolom"], a["baris"])
             if n is None:
+                # Sel jawaban (mis. Bonus % dari IF bertingkat): nilainya
+                # dari cek value_each lain yang mencakup sel itu.
+                n = nilai_harapan_kolom_rujukan(cek, aoa, a["kolom"], a["baris"], daftar_cek)
+            if n is None:
                 continue
             if (
                 isinstance(kriteria, (int, float))
@@ -634,6 +645,23 @@ def nilai_harapan(cek, aoa, kolom, baris, daftar_cek):
         else:
             return None
         return ev.get("maka") if kondisi else ev.get("selain")
+
+    if jenis == "if_bertingkat":
+        # IF bertingkat (7.7): bandingkan nilai rujukan kolom dengan
+        # daftar batas dari yang terbesar; batas pertama yang terpenuhi
+        # (>= batas) menentukan nilai; bila tidak ada yang terpenuhi,
+        # pakai "lainnya". Daftar "tingkat" di aturan harus urut dari
+        # batas terbesar ke terkecil.
+        nilai_rujukan = nilai_harapan_kolom_rujukan(
+            cek, aoa, kolom_ke_indeks(ev.get("kolom", "")), baris, daftar_cek
+        )
+        if not isinstance(nilai_rujukan, (int, float)) or isinstance(nilai_rujukan, bool) or not math.isfinite(nilai_rujukan):
+            return None
+        for tingkat in ev.get("tingkat", []):
+            batas = tingkat.get("batas")
+            if isinstance(batas, (int, float)) and not isinstance(batas, bool) and nilai_rujukan >= batas:
+                return tingkat.get("nilai")
+        return ev.get("lainnya")
 
     return None
 
