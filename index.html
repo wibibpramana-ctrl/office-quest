@@ -9658,16 +9658,16 @@
       }
 
       // Bangun satu file jawaban contoh (.xlsx sebagai
-      // Uint8Array) untuk satu tugas dan satu varian dari
-      // template seed saat ini. Nilai cache setiap sel jawaban
-      // SELALU diambil dari nilaiHarapanUntuk — sumber
-      // kebenaran yang sama dengan pemeriksa — untuk sel yang
-      // tercakup cek value_each atau value.
-      function buatFileUji(tugasId, varianId) {
-        const generator = GENERATOR_TEMPLATE[tugasId];
+      // Uint8Array) untuk satu tugas dan satu varian dari data
+      // template server (aoa) — BUKAN dari seed pemain, karena
+      // server memeriksa dengan benih turunannya (lihat 6.4).
+      // Nilai cache setiap sel jawaban SELALU diambil dari
+      // nilaiHarapanUntuk — sumber kebenaran yang sama dengan
+      // pemeriksa — untuk sel yang tercakup cek value_each
+      // atau value.
+      function buatFileUji(tugasId, varianId, aoa) {
         const aturan = DATA_TUGAS[tugasId].checks;
         const daftarCek = aturan.checks;
-        const aoa = generator.buat(state.seed);
         const ws = XLSX.utils.aoa_to_sheet(aoa);
 
         // Varian "data-diubah": satu sel data ASLI diubah di
@@ -9726,20 +9726,86 @@
       // baris) untuk tautan "Unduh" di tabel.
       let hasilUjiTerakhir = [];
 
-      // Jalankan pemeriksa ke kelima varian untuk tiap tugas
-      // dan kembalikan daftar hasil: per baris berisi tugas,
-      // varian, hasil yang diharapkan, hasil sebenarnya,
+      // Hasil gagal untuk satu baris #uji bila server tidak
+      // bisa dihubungi: skor 0, tidak lulus, kode "galat" —
+      // baris ditandai "✗ Beda", TIDAK diam-diam kembali ke
+      // pemeriksa lokal, supaya hasilnya jujur.
+      function hasilUjiGagal() {
+        return { skor: 0, lulus: false, kode: ["galat"] };
+      }
+
+      // Unduh template satu tugas dari server lalu baca data
+      // (aoa) dari sheet "Data" — data yang sama dengan yang
+      // dipakai server untuk memeriksa. Kembalikan null bila
+      // tiket/template gagal.
+      async function ambilAoaTemplateUji(tugasId, tiket) {
+        try {
+          const respons = await fetch(
+            ALAMAT_SERVER + "/tugas/template?tiket=" + encodeURIComponent(tiket.tiket),
+          );
+          if (!respons.ok) return null;
+          const buffer = await respons.arrayBuffer();
+          const wb = XLSX.read(new Uint8Array(buffer), { type: "array" });
+          const ws = wb.Sheets["Data"];
+          if (!ws) return null;
+          return XLSX.utils.sheet_to_json(ws, { header: 1, defval: null, raw: true });
+        } catch (e) {
+          return null;
+        }
+      }
+
+      // Kirim satu file uji ke POST /periksa dan kembalikan
+      // {skor, lulus, kode} — atau null bila gagal. Tidak
+      // menampilkan toast dan tidak mengubah progres pemain.
+      async function periksaFileUjiKeServer(tiket, bytes, namaFile) {
+        try {
+          const data = new FormData();
+          data.append("tiket", tiket.tiket);
+          data.append("file", new File([bytes], namaFile, {
+            type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          }));
+          const respons = await fetch(ALAMAT_SERVER + "/periksa", { method: "POST", body: data });
+          if (!respons.ok) return null;
+          const hasil = await respons.json();
+          if (
+            !hasil ||
+            typeof hasil.skor !== "number" ||
+            typeof hasil.lulus !== "boolean" ||
+            !Array.isArray(hasil.kode)
+          ) return null;
+          return { skor: hasil.skor, lulus: hasil.lulus, kode: hasil.kode.slice() };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      // Jalankan pemeriksa LEWAT SERVER ke kelima varian untuk
+      // tiap tugas dan kembalikan daftar hasil: per baris berisi
+      // tugas, varian, hasil yang diharapkan, hasil sebenarnya,
       // penanda cocok, byte file, dan nama file unduhan.
       // "Cocok" berarti skor, status lulus, DAN daftar kode
-      // sama persis.
-      function jalankanUjiPemeriksaan() {
+      // sama persis. kemajuan(nomor, total) dipanggil sesudah
+      // tiap kasus selesai (bila diberikan).
+      async function jalankanUjiPemeriksaan(kemajuan) {
         const daftar = [];
-        Object.keys(DATA_TUGAS).forEach(function (tugasId) {
-          VARIAN_UJI.forEach(function (varian, i) {
-            const bytes = buatFileUji(tugasId, varian.id);
-            const periksa = periksaFileXlsx(bytes, state.seed, DATA_TUGAS[tugasId].checks);
+        let nomor = 0;
+        const total = Object.keys(DATA_TUGAS).length * VARIAN_UJI.length;
+        for (const tugasId of Object.keys(DATA_TUGAS)) {
+          const tiket = await mintaTiketTugas(tugasId);
+          const aoa = tiket ? await ambilAoaTemplateUji(tugasId, tiket) : null;
+          for (let i = 0; i < VARIAN_UJI.length; i++) {
+            const varian = VARIAN_UJI[i];
             const diharapkan = HASIL_UJI_DIHARAPKAN[tugasId][i];
-            const sebenarnya = { skor: periksa.skor, lulus: periksa.lulus, kode: periksa.kode.slice() };
+            const namaFile = "uji-" + tugasId + "-" + varian.id + ".xlsx";
+            let bytes = null;
+            let sebenarnya = hasilUjiGagal();
+            if (aoa) {
+              bytes = buatFileUji(tugasId, varian.id, aoa);
+              const hasil = await periksaFileUjiKeServer(tiket, bytes, namaFile);
+              if (hasil) sebenarnya = hasil;
+            }
+            nomor++;
+            if (typeof kemajuan === "function") kemajuan(nomor, total);
             const cocok =
               sebenarnya.skor === diharapkan.skor &&
               sebenarnya.lulus === diharapkan.lulus &&
@@ -9752,10 +9818,10 @@
               sebenarnya: sebenarnya,
               cocok: cocok,
               bytes: bytes,
-              namaFile: "uji-" + tugasId + "-" + varian.id + ".xlsx",
+              namaFile: namaFile,
             });
-          });
-        });
+          }
+        }
         return daftar;
       }
 
@@ -9775,7 +9841,7 @@
       // yang sama dengan yang diperiksa).
       function unduhFileUji(indeks) {
         const baris = hasilUjiTerakhir[indeks];
-        if (!baris) return;
+        if (!baris || !baris.bytes) return;
         const blob = new Blob([baris.bytes], {
           type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         });
@@ -9794,23 +9860,38 @@
       // Jalankan pengujian dari seed saat ini dan render
       // tabelnya. Bila SheetJS belum termuat (offline),
       // tampilkan pesan ramah dan jangan crash.
-      function renderHasilUji() {
+      // Penanda satu jalan uji sedang berjalan — klik "Uji
+      // ulang" kedua diabaikan sampai jalan pertama selesai,
+      // supaya dua jalan tidak saling menimpa tabel.
+      let sedangUji = false;
+
+      async function renderHasilUji() {
         const seedEl = document.getElementById("uji-seed");
         const ringkasanEl = document.getElementById("uji-ringkasan");
         const pesanEl = document.getElementById("uji-pesan");
         const bungkusEl = document.getElementById("uji-tabel-bungkus");
         const isiEl = document.getElementById("uji-tabel-isi");
         if (!seedEl || !ringkasanEl || !pesanEl || !bungkusEl || !isiEl) return;
+        if (sedangUji) return;
         seedEl.textContent = "Seed saat ini: " + state.seed;
         if (typeof XLSX === "undefined" || !XLSX || !XLSX.utils || !XLSX.read) {
+          pesanEl.textContent = "Pemeriksa belum siap. Periksa koneksi internet, lalu coba lagi.";
           pesanEl.hidden = false;
           bungkusEl.hidden = true;
           ringkasanEl.textContent = "";
           hasilUjiTerakhir = [];
           return;
         }
+        sedangUji = true;
+        pesanEl.textContent = "Memeriksa 15 kasus lewat server…";
+        pesanEl.hidden = false;
+        bungkusEl.hidden = true;
+        ringkasanEl.textContent = "";
+        hasilUjiTerakhir = await jalankanUjiPemeriksaan(function (nomor, total) {
+          pesanEl.textContent = "Memeriksa… kasus " + nomor + " dari " + total + ".";
+        });
+        sedangUji = false;
         pesanEl.hidden = true;
-        hasilUjiTerakhir = jalankanUjiPemeriksaan();
         let jumlahCocok = 0;
         isiEl.textContent = "";
         hasilUjiTerakhir.forEach(function (baris, indeks) {
