@@ -1,16 +1,17 @@
 // scripts/uji-frontend.js — regresi frontend portabel untuk CI (4.1).
 // Adaptasi dari harness lokal uji-2.3.js: fixtures backend/tests/fixtures/
-// ada dan bisa dibaca, dan pemeriksa JS di index.html memberi
-// skor/lulus/kode sesuai manifest.json (plus bisa dibuat ulang identik
-// dari seed).
+// ada dan bisa dibaca + punya sheet Data, manifes cocok (15 entri),
+// dan index.html tidak lagi berisi pemeriksa/generator/aturan cek
+// (6.9: skor/lulus/kode tiap fixture dibuktikan backend pytest,
+// backend/tests/test_checker.py — bukan lagi pemeriksa frontend).
 //
 // Dijalankan:  node scripts/uji-frontend.js
 //   (dari root repo; butuh SheetJS: npm install --no-save xlsx@0.18.5)
 // Keluar 0 bila semua cek lolos; 1 bila ada yang gagal.
 //
-// Catatan: regresi penuh 1055 cek (harness lokal ~/workspace/oq-test/)
+// Catatan: regresi penuh (harness lokal ~/workspace/oq-test/)
 // tetap dijalankan lokal sebelum dorong; yang di CI adalah inti
-// pemeriksa ini (138 cek).
+// ini (71 cek).
 const fs = require('fs');
 const path = require('path');
 
@@ -38,7 +39,7 @@ const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)];
 let src = scripts[scripts.length - 1][1];
 src = src.replace(/^\s*init\(\);\s*$/m, '');
-src += `\nglobalThis.__g = { state, DATA_TUGAS, periksaFileXlsx, buatFileUji, HASIL_UJI_DIHARAPKAN, GENERATOR_TEMPLATE };`;
+src += `\nglobalThis.__g = { state, DATA_TUGAS };`;
 eval(src);
 const G = globalThis.__g;
 
@@ -55,6 +56,11 @@ cek('manifest punya 15 entri', Array.isArray(manifes.fixtures) && manifes.fixtur
 const TUGAS = ['rekap_penjualan', 'absensi', 'penilaian_magang'];
 const VARIAN = ['benar', 'nilai-salah', 'manual', 'error', 'data-diubah'];
 cek('semua kombinasi tugas x varian ada', TUGAS.every((t) => VARIAN.every((v) => manifes.fixtures.some((f) => f.tugas === t && f.varian === v))));
+// 6.9: index.html tidak berisi pemeriksa/generator/aturan cek/#uji/SheetJS.
+['GENERATOR_TEMPLATE', 'periksaFileXlsx', 'periksaWorkbook', 'buatDataTugas',
+  'XLSX', 'xlsx.full.min.js', 'checks: {', 'data-layar="uji"'].forEach((s) => {
+  cek('tidak ada ' + s + ' di index.html', !html.includes(s));
+});
 G.state.seed = manifes.seed;
 manifes.fixtures.forEach((f) => {
   const p = `${f.file}: `;
@@ -67,17 +73,6 @@ manifes.fixtures.forEach((f) => {
   try { wb = XLSX.read(bytes, { type: 'buffer', cellFormula: true }); cek(p + 'bisa dibaca SheetJS', true); }
   catch (e) { cek(p + 'bisa dibaca SheetJS', false, e.message); }
   if (wb) cek(p + 'punya sheet Data', !!wb.Sheets.Data, Object.keys(wb.Sheets).join(','));
-  const hasil = G.periksaFileXlsx(new Uint8Array(bytes), manifes.seed, G.DATA_TUGAS[f.tugas].checks);
-  cek(p + 'skor sesuai manifes', hasil.skor === f.skor, `dapat ${hasil.skor}, manifes ${f.skor}`);
-  cek(p + 'lulus sesuai manifes', hasil.lulus === f.lulus, `dapat ${hasil.lulus}, manifes ${f.lulus}`);
-  cek(p + 'kode sesuai manifes', hasil.kode.join(',') === f.kode.join(','), `dapat [${hasil.kode}], manifes [${f.kode}]`);
-  const diharap = G.HASIL_UJI_DIHARAPKAN[f.tugas][VARIAN.indexOf(f.varian)];
-  cek(p + 'manifes cocok HASIL_UJI_DIHARAPKAN', f.skor === diharap.skor && f.lulus === diharap.lulus && f.kode.join(',') === diharap.kode.join(','));
-  // 6.6: buatFileUji butuh aoa dari template (bukan lagi dari seed
-  // di dalam fungsi) — bangun dari generator dengan seed fixture,
-  // sama seperti sebelum 6.6, supaya file dibuat ulang identik.
-  const ulang = G.buatFileUji(f.tugas, f.varian, G.GENERATOR_TEMPLATE[f.tugas].buat(manifes.seed));
-  cek(p + 'bisa dibuat ulang identik dari seed', Buffer.compare(Buffer.from(ulang), bytes) === 0, `panjang ulang ${ulang.length} vs file ${bytes.length}`);
 });
 console.log(`\nHASIL uji-frontend: ${lolos} lolos, ${gagal} gagal`);
 if (gagal > 0) { console.log('Yang gagal:'); gagalApa.forEach((g) => console.log(' -', g)); process.exit(1); }

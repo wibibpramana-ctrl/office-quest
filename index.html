@@ -14,8 +14,6 @@
       href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Patrick+Hand&display=swap"
       rel="stylesheet"
     />
-    <!-- SheetJS 0.18.5 (dipatok) untuk membuat file template .xlsx Tugas 1 -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
     <style>
       /* ============================================================
@@ -76,7 +74,6 @@
            putih untuk tag berwarna (8.2). */
         --sedang: #a85a00;
         --badge-teks: #ffffff;
-        --uji-line: rgba(15, 42, 36, 0.28);
 
         --focus-ring: #d8c28a;
 
@@ -2096,8 +2093,7 @@
         gap: 10px;
       }
 
-      /* Pesan ramah bila template belum bisa diunduh (mis. SheetJS
-         belum termuat karena offline) — tampil sebagai toast */
+      /* Pesan ramah bila template belum bisa diunduh — tampil sebagai toast */
       .unduh-toast {
         position: fixed;
         left: 50%;
@@ -2260,92 +2256,6 @@
         max-width: var(--width-teks);
       }
 
-      /* ============================================================
-         LAYAR UJI PEMERIKSA — halaman tersembunyi yang hanya
-         tampil bila alamat berakhiran #uji (tidak ada di
-         navigasi). Tabel hasil bisa digulir menyamping di HP
-         supaya kolomnya tidak terpotong.
-         ============================================================ */
-      .uji {
-        margin-top: 16px;
-        max-width: 880px;
-      }
-
-      .uji__seed {
-        color: var(--card-muted);
-        font-size: 0.9rem;
-        font-weight: 700;
-      }
-
-      .uji__ringkasan {
-        margin-top: 4px;
-        font-family: var(--font-display);
-        font-size: 1.3rem;
-        line-height: 1.3;
-      }
-
-      .uji__aksi {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin-top: 14px;
-      }
-
-      .uji__pesan {
-        margin-top: 14px;
-        font-weight: 700;
-      }
-
-      .uji__tabel-bungkus {
-        margin-top: 16px;
-        overflow-x: auto;
-      }
-
-      .uji__tabel {
-        width: 100%;
-        min-width: 660px;
-        border-collapse: collapse;
-        font-size: 0.9rem;
-      }
-
-      .uji__tabel th,
-      .uji__tabel td {
-        border: 1px solid var(--uji-line);
-        padding: 8px 10px;
-        text-align: left;
-        vertical-align: top;
-      }
-
-      .uji__tabel th {
-        background: var(--lampiran-bg);
-        font-weight: 800;
-      }
-
-      .uji__baris--beda {
-        background: var(--err-tint);
-      }
-
-      .uji__hasil--cocok {
-        color: var(--ok);
-        font-weight: 800;
-        white-space: nowrap;
-      }
-
-      .uji__hasil--beda {
-        color: var(--err);
-        font-weight: 800;
-        white-space: nowrap;
-      }
-
-      .uji__unduh {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-        padding: 0 8px;
-        color: inherit;
-        font-weight: 800;
-        white-space: nowrap;
-      }
 
       /* ============================================================
          5E. POP-UP KARAKTER — muncul saat karakter di adegan
@@ -5994,9 +5904,10 @@
                 <h2 class="tugas__kepala-judul" id="tugas-nilai-kepala">Penilaian</h2>
               </div>
               <div class="tugas__isi tugas-nilai__isi">
-                <!-- Panel Penilaian: rincian poin per aturan cek
-                     untuk tugas yang dipilih (isi di 3.3). Setelah
-                     mengunggah, panel ini diganti kartu Hasil (3.4). -->
+                <!-- Panel Penilaian: nama tugas dan hadiahnya
+                     (isi di 3.3). Rubrik per kriteria dihapus 6.9 —
+                     aturan cek hanya di server. Setelah mengunggah,
+                     panel ini diganti kartu Hasil (3.4). -->
                 <div class="tugas-nilai__panel" id="tugas-nilai-panel">
                   <p class="tugas-nilai__untuk">Skor untuk: <span id="tugas-nilai-judul">Rekap Penjualan Mingguan</span></p>
                   <ul class="tugas-nilai__rincian" id="tugas-nilai-rincian"></ul>
@@ -6203,7 +6114,6 @@
           </div>
         </section>
 
-        <!-- ============ LAYAR UJI (tersembunyi: hanya tampil bila alamat berakhiran #uji; tidak ada item navigasi) ============ -->
         <!-- ============ LAYAR MASUK (5.3) ============
              Gerbang akun: tampil sebelum game bila pemain belum
              masuk. Tab Masuk / Daftar, dan tautan "Lupa kata
@@ -6268,37 +6178,6 @@
               <input class="masuk__input" id="masuk-tamu-nama" name="nama_panggilan_tamu" type="text" autocomplete="nickname" maxlength="30" placeholder="Misalnya: Wibi">
               <button type="button" class="btn-primary btn-primary--full" id="masuk-tamu-mulai">Mulai sebagai Tamu</button>
               <button type="button" class="btn-secondary" id="masuk-tamu-tutup">Kembali</button>
-            </div>
-          </div>
-        </section>
-        <section class="screen" data-layar="uji" aria-labelledby="uji-title" hidden>
-          <h1 class="scene-title" id="uji-title" tabindex="-1">Uji Pemeriksa</h1>
-          <p class="screen__desc">
-            Halaman uji pemeriksa laporan: lima file jawaban contoh dibuat dari template seed saat ini untuk tiap tugas,
-            lalu dijalankan ke pemeriksa. Hasil sebenarnya dibandingkan dengan hasil yang diharapkan.
-          </p>
-          <div class="card uji">
-            <p class="uji__seed" id="uji-seed"></p>
-            <p class="uji__ringkasan" id="uji-ringkasan"></p>
-            <div class="uji__aksi">
-              <button type="button" class="btn-primary" id="btn-uji-ulang">Jalankan ulang</button>
-              <button type="button" class="btn-primary" id="btn-uji-kembali">Kembali ke Kantor</button>
-            </div>
-            <p class="uji__pesan" id="uji-pesan" hidden>Pemeriksa belum siap. Periksa koneksi internet, lalu coba lagi.</p>
-            <div class="uji__tabel-bungkus" id="uji-tabel-bungkus" hidden>
-              <table class="uji__tabel">
-                <thead>
-                  <tr>
-                    <th scope="col">Tugas</th>
-                    <th scope="col">Varian</th>
-                    <th scope="col">Diharapkan</th>
-                    <th scope="col">Sebenarnya</th>
-                    <th scope="col">Hasil</th>
-                    <th scope="col">Unduh</th>
-                  </tr>
-                </thead>
-                <tbody id="uji-tabel-isi"></tbody>
-              </table>
             </div>
           </div>
         </section>
@@ -6465,23 +6344,6 @@
             "Blok D2:D11 dan lihat bar status untuk cek cepat.",
             "Simpan dengan Ctrl+S dari Excel.",
           ],
-          // Aturan cek generik (PROJECT.md §12) — dijalankan oleh
-          // mesin pemeriksa periksaWorkbook di bawah: skor
-          // maksimum 100, lulus bila skor >= pass (70).
-          checks: {
-            task: "rekap_penjualan",
-            sheet: "Data",
-            pass: 70,
-            checks: [
-              { range: "D2:D11", type: "value_each", expected: "B*C", points: 30, label: "Total per produk benar (D2:D11)" },
-              { range: "D2:D11", type: "is_formula", points: 15, label: "Total diisi dengan rumus (D2:D11)" },
-              { cell: "D12", type: "value", expected: "sum(D2:D11)", points: 20, label: "Total penjualan benar (D12)" },
-              { cell: "D12", type: "formula_uses", functions: ["SUM", "SUBTOTAL"], points: 10, label: "Total penjualan memakai rumus jumlah (D12)" },
-              { cell: "D13", type: "value", expected: "avg(D2:D11)", points: 15, label: "Rata-rata benar (D13)" },
-              { cell: "D13", type: "formula_uses", functions: ["AVERAGE"], points: 5, label: "Rata-rata memakai rumus rata-rata (D13)" },
-              { type: "no_errors", points: 5, label: "Tidak ada error di file" },
-            ],
-          },
         },
         absensi: {
           id: "absensi",
@@ -6507,22 +6369,6 @@
             "kunci rentang dengan F4 bila perlu",
             "cek total di bawah harus 50 jika dijumlahkan semua kolom",
           ],
-          // Aturan cek generik (PROJECT.md §12) — dijalankan oleh
-          // mesin pemeriksa yang sama dengan Tugas 1. Ekspresi
-          // "countif(B:F, H|I|A)" dan "sum(kolom)" didukung
-          // evaluator nilai harapan di bawah.
-          checks: {
-            task: "absensi",
-            sheet: "Data",
-            pass: 70,
-            checks: [
-              { range: "G2:I11", type: "value_each", expected: "countif(B:F, H|I|A)", points: 45, label: "Jumlah H/I/A tiap karyawan benar (G2:I11)" },
-              { range: "G2:I11", type: "formula_uses", functions: ["COUNTIF"], points: 25, label: "Jumlah memakai rumus hitung (G2:I11)" },
-              { range: "G12:I12", type: "value_each", expected: "sum(kolom)", points: 15, label: "Total di bawah benar (G12:I12)" },
-              { range: "G12:I12", type: "formula_uses", functions: ["SUM", "SUBTOTAL"], points: 5, label: "Total memakai rumus jumlah (G12:I12)" },
-              { type: "no_errors", points: 10, label: "Tidak ada error di file" },
-            ],
-          },
         },
         penilaian_magang: {
           id: "penilaian_magang",
@@ -6548,23 +6394,6 @@
             "teks dalam rumus ditulis dengan tanda kutip",
             "sebelum kirim, cek ada satu orang tepat 75",
           ],
-          // Aturan cek generik (PROJECT.md §12) — dijalankan oleh
-          // mesin pemeriksa yang sama dengan Tugas 1 dan 2.
-          // Ekspresi "avg(B,C)" (rata-rata daftar kolom) dan
-          // "if(D>=75,'Lulus','Remedial')" (hasil teks bersyarat)
-          // didukung evaluator nilai harapan di bawah.
-          checks: {
-            task: "penilaian_magang",
-            sheet: "Data",
-            pass: 70,
-            checks: [
-              { range: "D2:D11", type: "value_each", expected: "avg(B,C)", points: 25, label: "Rata-rata tiap peserta benar (D2:D11)" },
-              { range: "D2:D11", type: "formula_uses", functions: ["AVERAGE"], points: 10, label: "Rata-rata memakai rumus rata-rata (D2:D11)" },
-              { range: "E2:E11", type: "value_each", expected: "if(D>=75,'Lulus','Remedial')", points: 35, label: "Keterangan Lulus/Remedial benar (E2:E11)" },
-              { range: "E2:E11", type: "formula_uses", functions: ["IF"], points: 20, label: "Keterangan memakai rumus keputusan (E2:E11)" },
-              { type: "no_errors", points: 10, label: "Tidak ada error di file" },
-            ],
-          },
         },
       };
 
@@ -6943,18 +6772,10 @@
             }
             const tugasGabung = {};
             tugasBaru.forEach(function (h) { tugasGabung[h.data.id] = h.data; });
-            // DATA_TUGAS masih berisi `checks`; bandingkan dengan
-            // salinan tanpa `checks` supaya tidak selalu "berbeda".
-            const tugasLama = {};
-            Object.keys(DATA_TUGAS).forEach(function (id) {
-              const salin = {};
-              Object.keys(DATA_TUGAS[id]).forEach(function (k) {
-                if (k !== "checks") salin[k] = DATA_TUGAS[id][k];
-              });
-              tugasLama[id] = salin;
-            });
+            // 6.9: DATA_TUGAS tidak lagi berisi `checks` (aturan
+            // cek hanya di server), jadi bandingkan langsung.
             if (Object.keys(tugasGabung).length === 3 &&
-                JSON.stringify(tugasGabung) !== JSON.stringify(tugasLama)) {
+                JSON.stringify(tugasGabung) !== JSON.stringify(DATA_TUGAS)) {
               DATA_TUGAS = tugasGabung;
               berubah = true;
             }
@@ -6989,7 +6810,6 @@
         toko: "toko-title",
         tantangan: "tantangan-title",
         koleksi: "koleksi-title",
-        uji: "uji-title",
       };
 
       // 2. STATE
@@ -7491,26 +7311,6 @@
         jadwalkanSimpanServer();
       }
 
-      // ============================================================
-      // GENERATOR DATA TUGAS 1 & 2 + PEMBUAT TEMPLATE .XLSX
-      // Data pseudo-random deterministik dari seed pemain:
-      // hash string seed (FNV-1a) lalu mulberry32. Tidak memakai
-      // Math.random di jalur generator; urutan pemanggilan rng
-      // tetap (Qty lalu Harga per baris) supaya seed yang sama
-      // selalu menghasilkan data yang sama.
-      // ============================================================
-      const DAFTAR_PRODUK_TUGAS1 = [
-        "Kopi Bubuk",
-        "Teh Celup",
-        "Gula Pasir",
-        "Beras Premium",
-        "Minyak Goreng",
-        "Tepung Terigu",
-        "Susu UHT",
-        "Mie Instan",
-        "Sabun Mandi",
-        "Sampo",
-      ];
 
       // ============================================================
       // AKUN (5.3) — gerbang masuk: daftar, masuk, keluar, dan
@@ -8476,10 +8276,8 @@
       // Periksa sesi tersimpan saat halaman dimuat. Selalu
       // menampilkan layar Masuk dulu (tanpa sesi, langsung
       // berhenti di sana); bila token ada dan masih berlaku,
-      // pemain langsung masuk game. Halaman #uji tidak memakai
-      // gerbang ini.
+      // pemain langsung masuk game.
       async function periksaSesiTersimpan() {
-        if (window.location.hash === "#uji") return false;
         const token = muatSesi();
         if (!token) {
           tampilkanLayar("masuk");
@@ -8506,139 +8304,6 @@
         return false;
       }
 
-      // Hash FNV-1a 32-bit untuk string seed.
-      function hashSeedFNV1a(str) {
-        let h = 0x811c9dc5;
-        const s = String(str == null ? "" : str);
-        for (let i = 0; i < s.length; i++) {
-          h ^= s.charCodeAt(i);
-          h = Math.imul(h, 0x01000193);
-        }
-        return h >>> 0;
-      }
-
-      // PRNG mulberry32: mengembalikan fungsi penghasil angka [0,1).
-      function mulberry32(a) {
-        let t = a >>> 0;
-        return function () {
-          t += 0x6d2b79f5;
-          let r = t;
-          r = Math.imul(r ^ (r >>> 15), r | 1);
-          r ^= r + Math.imul(r ^ (r >>> 7), r | 61);
-          return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-        };
-      }
-
-      function buatRngDariSeed(seed) {
-        return mulberry32(hashSeedFNV1a(seed));
-      }
-
-      // Data Tugas 1 sebagai array of arrays untuk sheet "Data":
-      // baris 1 header Produk/Qty/Harga/Total; baris 2-11 produk
-      // (Qty 5-50, Harga kelipatan 500 dari 2.000-21.500, Total
-      // kosong); baris 12 "Total Penjualan"; baris 13 "Rata-rata".
-      function buatDataTugas1(seed) {
-        const rng = buatRngDariSeed(seed);
-        const aoa = [["Produk", "Qty", "Harga", "Total"]];
-        for (let i = 0; i < DAFTAR_PRODUK_TUGAS1.length; i++) {
-          const qty = 5 + Math.floor(rng() * 46); // 5-50 inklusif
-          const harga = 2000 + Math.floor(rng() * 40) * 500; // 2.000-21.500, kelipatan 500
-          aoa.push([DAFTAR_PRODUK_TUGAS1[i], qty, harga, null]);
-        }
-        aoa.push(["Total Penjualan", null, null, null]);
-        aoa.push(["Rata-rata", null, null, null]);
-        return aoa;
-      }
-
-      // Daftar nama karyawan tetap untuk Tugas 2.
-      const DAFTAR_NAMA_TUGAS2 = [
-        "Andi",
-        "Budi",
-        "Citra",
-        "Dewi",
-        "Eko",
-        "Fitri",
-        "Gilang",
-        "Hana",
-        "Irfan",
-        "Joko",
-      ];
-
-      // Data Tugas 2 sebagai array of arrays untuk sheet "Data":
-      // baris 1 header Nama/hari Senin-Jumat/Hadir/Izin/Alfa;
-      // baris 2-11 nama karyawan dengan status H/I/A per hari
-      // (rng < 0,7 -> H; < 0,9 -> I; sisanya A), kolom
-      // Hadir/Izin/Alfa kosong; baris 12 "Total" dengan semua
-      // sel lain kosong. PRNG yang sama dengan Tugas 1 dan
-      // urutan pemanggilan tetap (Senin sampai Jumat per baris),
-      // jadi seed yang sama selalu menghasilkan data yang sama.
-      function buatDataTugas2(seed) {
-        const rng = buatRngDariSeed(seed);
-        const aoa = [
-          ["Nama", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Hadir", "Izin", "Alfa"],
-        ];
-        for (let i = 0; i < DAFTAR_NAMA_TUGAS2.length; i++) {
-          const baris = [DAFTAR_NAMA_TUGAS2[i]];
-          for (let hari = 0; hari < 5; hari++) {
-            const r = rng();
-            baris.push(r < 0.7 ? "H" : r < 0.9 ? "I" : "A");
-          }
-          baris.push(null, null, null);
-          aoa.push(baris);
-        }
-        aoa.push(["Total", null, null, null, null, null, null, null, null]);
-        return aoa;
-      }
-
-      // Daftar nama peserta tetap untuk Tugas 3.
-      const DAFTAR_NAMA_TUGAS3 = [
-        "Arif",
-        "Bunga",
-        "Candra",
-        "Dina",
-        "Fajar",
-        "Gita",
-        "Hendra",
-        "Intan",
-        "Kartika",
-        "Lukman",
-      ];
-
-      // Data Tugas 3 sebagai array of arrays untuk sheet "Data":
-      // baris 1 header Nama/Nilai Teori/Nilai Praktik/Rata-rata/
-      // Keterangan; baris 2-11 peserta dengan Nilai Teori dan
-      // Nilai Praktik bilangan bulat 50-100, kolom Rata-rata dan
-      // Keterangan kosong. Tanpa baris total. PRNG yang sama
-      // dengan Tugas 1/2 dan urutan pemanggilan tetap (20 nilai
-      // B/C, lalu indeks baris paksa, lalu B baris paksa), jadi
-      // seed yang sama selalu menghasilkan data yang sama.
-      // Tepat satu peserta dibuat rata-ratanya 75 (B + C = 150):
-      // baris lain yang kebetulan berjumlah 150 digeser C-nya
-      // ±1 supaya jumlahnya bukan 150, lalu baris paksa diisi
-      // B acak 50-100 dan C = 150 - B.
-      function buatDataTugas3(seed) {
-        const rng = buatRngDariSeed(seed);
-        const nilai = [];
-        for (let i = 0; i < DAFTAR_NAMA_TUGAS3.length; i++) {
-          const teori = 50 + Math.floor(rng() * 51); // 50-100 inklusif
-          const praktik = 50 + Math.floor(rng() * 51); // 50-100 inklusif
-          nilai.push([teori, praktik]);
-        }
-        const indeksPaksa = Math.floor(rng() * DAFTAR_NAMA_TUGAS3.length);
-        for (let i = 0; i < nilai.length; i++) {
-          if (i === indeksPaksa) continue;
-          if (nilai[i][0] + nilai[i][1] === 150) {
-            nilai[i][1] = nilai[i][1] < 100 ? nilai[i][1] + 1 : nilai[i][1] - 1;
-          }
-        }
-        const teoriPaksa = 50 + Math.floor(rng() * 51); // 50-100 inklusif
-        nilai[indeksPaksa] = [teoriPaksa, 150 - teoriPaksa];
-        const aoa = [["Nama", "Nilai Teori", "Nilai Praktik", "Rata-rata", "Keterangan"]];
-        for (let i = 0; i < DAFTAR_NAMA_TUGAS3.length; i++) {
-          aoa.push([DAFTAR_NAMA_TUGAS3[i], nilai[i][0], nilai[i][1], null, null]);
-        }
-        return aoa;
-      }
 
       let timerToastUnduh = null;
 
@@ -8656,45 +8321,22 @@
         }, 4000);
       }
 
-      // Pesan bila template belum bisa diunduh (mis. SheetJS
-      // belum termuat karena offline).
+      // Pesan bila template belum bisa diunduh.
       function tampilkanPesanUnduhGagal() {
         tampilkanToast("Template belum bisa diunduh. Periksa koneksi internet, lalu coba lagi.");
       }
 
-      // Peta tugas -> generator data + nama file template.
-      // Tugas tanpa entri di sini belum punya template, dan
-      // tombol "Unduh Template" disembunyikan untuk tugas itu
-      // (lihat renderTugasAktif).
-      const GENERATOR_TEMPLATE = {
-        rekap_penjualan: {
-          buat: buatDataTugas1,
-          namaFile: "Template Rekap Penjualan Mingguan.xlsx",
-        },
-        absensi: {
-          buat: buatDataTugas2,
-          namaFile: "Template Absensi Karyawan.xlsx",
-        },
-        penilaian_magang: {
-          buat: buatDataTugas3,
-          namaFile: "Template Penilaian Magang.xlsx",
-        },
-      };
-
-      // Buat workbook SheetJS dari data seed pemain saat ini
-      // untuk tugas yang diberikan, lalu unduh dengan nama file
-      // templatenya. Bila SheetJS belum termuat (offline),
-      // tampilkan pesan ramah.
       // ============================================================
       // 6.2: TIKET TUGAS DARI BACKEND
       // Tiap tugas minta tiket ke server sebelum datanya dipakai.
       // Tiket disimpan per tugas (state.tiket) dan dipakai ulang
       // sesudah muat ulang — tidak minta baru bila masih berlaku
       // (sampai 02.00 WIB besok). Benih tugas dibaca dari tiket
-      // (muatan.benih, base64 — tanpa garam); generator +
-      // pemeriksa lokal memakai benih itu. Benih yang dikirim
-      // adalah seed pemain, supaya data tugas tidak berubah
-      // bagi pemain yang sedang mengerjakan tugas lama.
+      // (muatan.benih, base64 — tanpa garam); server memakai
+      // benih itu untuk membuat template dan memeriksa jawaban
+      // (6.9: generator + pemeriksa lokal dihapus dari file ini).
+      // Benih yang dikirim adalah seed pemain, supaya data tugas
+      // tidak berubah bagi pemain yang sedang mengerjakan tugas lama.
       // Tamu tetap bisa main (diputuskan Wibi 29 Nov 2026):
       // ID tamu memakai nama tamunya.
       // ============================================================
@@ -8808,8 +8450,8 @@
       }
 
       async function unduhTemplate(tugasId) {
-        const generator = GENERATOR_TEMPLATE[tugasId];
-        if (!generator) return;
+        const tugas = DATA_TUGAS[tugasId];
+        if (!tugas || !tugas.lampiran) return;
         // 6.2: data tugas berasal dari tiket server.
         const tiket = await mintaTiketTugas(tugasId);
         if (!tiket) {
@@ -8839,7 +8481,7 @@
           const url = URL.createObjectURL(blob);
           const tautan = document.createElement("a");
           tautan.href = url;
-          tautan.download = generator.namaFile;
+          tautan.download = (tugas.lampiran && tugas.lampiran.nama) || "Template.xlsx";
           document.body.appendChild(tautan);
           tautan.click();
           tautan.remove();
@@ -8859,1160 +8501,15 @@
         }
       }
 
-      // ============================================================
-      // MESIN PEMERIKSA GENERIK (PROJECT.md §12)
-      // Fungsi murni: tidak menyentuh DOM dan tidak mengubah
-      // state. periksaWorkbook(wb, seed, aturan) menerima
-      // workbook hasil XLSX.read(..., {type: "array",
-      // cellFormula: true}), seed pemain, dan aturan cek JSON
-      // (mis. DATA_TUGAS.rekap_penjualan.checks), lalu
-      // mengembalikan:
-      //   { skor, lulus,
-      //     centang: [{label, lulus, poin, poinMaks, detail}],
-      //     kode: [...] }
-      // Nilai harapan SELALU dihitung dari data seed —
-      // generatornya dipilih dari aturan.task (rekap_penjualan
-      // -> buatDataTugas1, absensi -> buatDataTugas2,
-      // penilaian_magang -> buatDataTugas3) — bukan
-      // dari file yang diunggah, jadi mengubah angka di file
-      // tidak bisa mengubah target.
-      // Angka dibandingkan dengan toleransi 0,01; nilai sel
-      // dibaca dari cache SheetJS (.v) dan rumus dari .f.
-      // Kode masalah yang mungkin muncul, selalu dalam urutan
-      // tetap ini dan tanpa duplikat:
-      //   altered — data sumber (sel tak-kosong baris 2-11 di
-      //             luar range cek) diubah, sheet tidak ada,
-      //             atau tugas pada aturan tidak dikenal
-      //   nocache — sel yang diperiksa punya rumus tapi nilai
-      //             cache-nya kosong
-      //   err     — ada sel error (t "e") di sheet
-      //   rowval  — ada nilai per baris yang terbaca tapi tidak
-      //             cocok (bukan sekadar cache kosong)
-      //   sum     — nilai total/rata-rata terbaca tapi belum
-      //             tepat, atau rumusnya memakai fungsi yang
-      //             tidak diizinkan
-      //   hard    — sel berisi angka ketikan, bukan rumus
-      // UI unggah dan tampilan hasilnya ada di bagian UNGGAH
-      // LAPORAN + BALASAN PAK BIMA di bawah.
-      // ============================================================
-      const TOLERANSI_NILAI = 0.01;
-      const URUTAN_KODE = ["altered", "nocache", "err", "rowval", "sum", "hard"];
 
-      // Baca file .xlsx (ArrayBuffer/Uint8Array) menjadi workbook
-      // SheetJS dengan cellFormula aktif, supaya rumus (.f) dan
-      // nilai cache (.v) sama-sama tersedia untuk diperiksa.
-      // Mengembalikan null bila SheetJS belum termuat.
-      function bacaWorkbookXlsx(data) {
-        if (typeof XLSX === "undefined" || !XLSX || !XLSX.read) return null;
-        return XLSX.read(data, { type: "array", cellFormula: true });
-      }
-
-      // Pintu masuk dari data file mentah: baca lalu periksa.
-      function periksaFileXlsx(data, seed, aturan) {
-        return periksaWorkbook(bacaWorkbookXlsx(data), seed, aturan);
-      }
-
-      // --- Alamat sel & range (A1) ---
-      // Parser sendiri (bukan XLSX.utils) supaya mesin tetap
-      // murni dan bisa diuji tanpa memuat workbook beneran.
-
-      function kolomKeIndeks(huruf) {
-        let idx = 0;
-        const s = String(huruf).toUpperCase();
-        for (let i = 0; i < s.length; i++) idx = idx * 26 + (s.charCodeAt(i) - 64);
-        return idx - 1; // A -> 0
-      }
-
-      function indeksKeKolom(idx) {
-        let s = "";
-        let n = idx + 1;
-        while (n > 0) {
-          const sisa = (n - 1) % 26;
-          s = String.fromCharCode(65 + sisa) + s;
-          n = Math.floor((n - 1) / 26);
-        }
-        return s;
-      }
-
-      // "D12" -> {kolom: 3, baris: 12} (baris tetap 1-based agar
-      // sejajar dengan nomor baris Excel dan indeks AOA seed).
-      function parseAlamatSel(teks) {
-        const m = /^\s*\$?([A-Za-z]+)\$?(\d+)\s*$/.exec(String(teks));
-        if (!m) return null;
-        return { kolom: kolomKeIndeks(m[1]), baris: parseInt(m[2], 10) };
-      }
-
-      function namaSel(kolom, baris) {
-        return indeksKeKolom(kolom) + String(baris);
-      }
-
-      // "D2:D11" (atau satu sel "D12") -> daftar alamat
-      // {kolom, baris} berurutan baris per baris.
-      function parseRange(teks) {
-        const bagian = String(teks).split(":");
-        const awal = parseAlamatSel(bagian[0]);
-        if (!awal) return [];
-        const akhir = bagian.length > 1 ? parseAlamatSel(bagian[1]) : awal;
-        if (!akhir) return [];
-        const daftar = [];
-        for (let b = awal.baris; b <= akhir.baris; b++) {
-          for (let k = awal.kolom; k <= akhir.kolom; k++) {
-            daftar.push({ kolom: k, baris: b });
-          }
-        }
-        return daftar;
-      }
-
-      // Daftar alamat yang menjadi sasaran satu aturan cek:
-      // field range bila ada, kalau tidak field cell.
-      function alamatSasaran(cek) {
-        if (cek.range) return parseRange(cek.range);
-        if (cek.cell) {
-          const a = parseAlamatSel(cek.cell);
-          return a ? [a] : [];
-        }
-        return [];
-      }
-
-      function teksSasaran(cek) {
-        return cek.range || cek.cell || "";
-      }
-
-      function ambilSel(ws, kolom, baris) {
-        if (!ws) return null;
-        return ws[namaSel(kolom, baris)] || null;
-      }
-
-      // Nilai cache sel sebagai angka; null bila sel kosong,
-      // tidak ada, atau isinya bukan angka yang bisa dibaca.
-      function nilaiCacheAngka(sel) {
-        if (!sel || sel.t === "e" || sel.v === undefined || sel.v === null || sel.v === "") return null;
-        const n = typeof sel.v === "number" ? sel.v : Number(sel.v);
-        return isFinite(n) ? n : null;
-      }
-
-      // Sel "berisi angka": punya nilai cache berupa angka,
-      // apa pun rumusnya. Sel kosong tidak termasuk; sel error
-      // juga tidak (nilai .v-nya kode error, bukan angka isian).
-      function selBerisiAngka(sel) {
-        return !!sel && sel.t !== "e" && typeof sel.v === "number" && isFinite(sel.v);
-      }
-
-      function selPunyaRumus(sel) {
-        return !!sel && typeof sel.f === "string" && sel.f.trim() !== "";
-      }
-
-      // Cache kosong: sel tidak punya nilai cache yang bisa
-      // dipakai (undefined/null/teks kosong).
-      function cacheKosong(sel) {
-        return !sel || sel.v === undefined || sel.v === null || sel.v === "";
-      }
-
-      function angkaSama(a, b) {
-        return Math.abs(a - b) <= TOLERANSI_NILAI;
-      }
-
-      function formatAngka(n) {
-        if (typeof n !== "number" || !isFinite(n)) return "—";
-        return String(Math.round(n * 100) / 100);
-      }
-
-      // --- Nilai harapan dari data seed ---
-      // aoa adalah hasil buatDataTugas1(seed): aoa[baris-1]
-      // adalah baris Excel itu. Kolom yang tidak terisi di
-      // template (kolom Total) dihitung dari kolom sumbernya:
-      // Total per baris = Qty * Harga. Struktur ini yang
-      // diperluas bila tugas berikutnya punya kolom turunan lain.
-      function nilaiHarapanSel(aoa, kolom, baris) {
-        const barisData = aoa[baris - 1];
-        if (!barisData) return null;
-        const langsung = barisData[kolom];
-        if (typeof langsung === "number") return langsung;
-        if (langsung !== null && langsung !== undefined) return langsung;
-        if (kolom === 3 && baris >= 2 && baris <= 11) {
-          const qty = barisData[1];
-          const harga = barisData[2];
-          if (typeof qty === "number" && typeof harga === "number") return qty * harga;
-        }
-        return null;
-      }
-
-      // --- Evaluator ekspresi kecil (TANPA eval) ---
-      // Bentuk yang didukung untuk field "expected":
-      //   "sum(RANGE)" / "avg(RANGE)" — agregat atas nilai
-      //     harapan range itu (huruf besar/kecil bebas).
-      //   Ekspresi aritmetika per baris dengan operand huruf
-      //     kolom, angka, dan operator + - * / serta kurung —
-      //     mis. "B*C": huruf kolom dibaca dari nilai harapan
-      //     baris yang sedang diperiksa.
-      // Struktur parser rekursif ini siap ditambah operator
-      // atau fungsi agregat lain untuk tugas berikutnya.
-
-      function evaluasiAgregat(ekspresi, aoa) {
-        const m = /^\s*(sum|avg|average)\s*\(\s*([^()]+?)\s*\)\s*$/i.exec(ekspresi);
-        if (!m) return null;
-        const daftar = parseRange(m[2]);
-        if (!daftar.length) return null;
-        let total = 0;
-        let hitung = 0;
-        for (let i = 0; i < daftar.length; i++) {
-          const n = nilaiHarapanSel(aoa, daftar[i].kolom, daftar[i].baris);
-          if (typeof n === "number" && isFinite(n)) {
-            total += n;
-            hitung++;
-          }
-        }
-        if (!hitung) return null;
-        return m[1].toLowerCase() === "sum" ? total : total / hitung;
-      }
-
-      // Parser aritmetika kecil: token berupa angka, huruf kolom
-      // (A-Z, dibaca dari baris `baris` pada data seed), dan
-      // operator + - * / ( ). Mengembalikan null bila ekspresi
-      // tidak dikenal atau ada nilai yang tidak tersedia.
-      function evaluasiEkspresiBaris(ekspresi, aoa, baris) {
-        const s = String(ekspresi);
-        let pos = 0;
-
-        function lewatiSpasi() {
-          while (pos < s.length && /\s/.test(s[pos])) pos++;
-        }
-
-        function parseEkspresi() {
-          let nilai = parseSuku();
-          if (nilai === null) return null;
-          for (;;) {
-            lewatiSpasi();
-            const op = s[pos];
-            if (op !== "+" && op !== "-") return nilai;
-            pos++;
-            const kanan = parseSuku();
-            if (kanan === null) return null;
-            nilai = op === "+" ? nilai + kanan : nilai - kanan;
-          }
-        }
-
-        function parseSuku() {
-          let nilai = parseFaktor();
-          if (nilai === null) return null;
-          for (;;) {
-            lewatiSpasi();
-            const op = s[pos];
-            if (op !== "*" && op !== "/") return nilai;
-            pos++;
-            const kanan = parseFaktor();
-            if (kanan === null) return null;
-            nilai = op === "*" ? nilai * kanan : nilai / kanan;
-          }
-        }
-
-        function parseFaktor() {
-          lewatiSpasi();
-          if (pos >= s.length) return null;
-          const ch = s[pos];
-          if (ch === "(") {
-            pos++;
-            const nilai = parseEkspresi();
-            if (nilai === null) return null;
-            lewatiSpasi();
-            if (s[pos] !== ")") return null;
-            pos++;
-            return nilai;
-          }
-          if (ch === "-") {
-            pos++;
-            const nilai = parseFaktor();
-            return nilai === null ? null : -nilai;
-          }
-          if (/[0-9.]/.test(ch)) {
-            const m = /^\d*\.?\d+/.exec(s.slice(pos));
-            if (!m) return null;
-            pos += m[0].length;
-            return parseFloat(m[0]);
-          }
-          if (/[A-Za-z]/.test(ch)) {
-            const m = /^[A-Za-z]+/.exec(s.slice(pos));
-            pos += m[0].length;
-            const nilai = nilaiHarapanSel(aoa, kolomKeIndeks(m[0]), baris);
-            return typeof nilai === "number" && isFinite(nilai) ? nilai : null;
-          }
-          return null;
-        }
-
-        const hasil = parseEkspresi();
-        lewatiSpasi();
-        if (hasil === null || pos !== s.length) return null;
-        return hasil;
-      }
-
-      // Nilai harapan untuk satu aturan pada satu sel. Selain
-      // agregat (sum/avg atas range) dan ekspresi per baris,
-      // evaluator mendukung dua bentuk untuk Tugas 2:
-      //   "countif(B:F, H|I|A)" — hitung sel pada rentang kolom
-      //     B-F di baris yang sama (pada AOA seed) yang sama
-      //     dengan kriteria kolom sel ini. Kriteria dipilih dari
-      //     daftar berurutan "H|I|A" menurut urutan kolom target
-      //     dalam range cek: kolom target pertama memakai
-      //     kriteria pertama, dan seterusnya.
-      //   "sum(kolom)" — jumlah nilai harapan sel pada kolom
-      //     yang sama di baris 2-11; tiap nilai harapan dihitung
-      //     dari aturan value_each countif (dalam daftarCek)
-      //     yang mencakup kolom itu.
-      // Dua bentuk lagi untuk Tugas 3:
-      //   "avg(B,C)" — rata-rata nilai harapan kolom-kolom yang
-      //     disebut (daftar kolom, bukan range) pada baris yang
-      //     sama.
-      //   "if(D>=75,'Lulus','Remedial')" — hasil bersyarat:
-      //     nilai harapan kolom yang dirujuk (D) pada baris yang
-      //     sama dibandingkan dengan angka memakai operator
-      //     >=, >, <=, <, =, atau <>; hasilnya nilai then atau
-      //     else (teks dalam tanda kutip, atau angka). Nilai
-      //     kolom rujukan diambil lewat nilaiHarapanKolomRujukan.
-      // daftarCek adalah seluruh aturan cek pada aturan yang
-      // sama, dipakai oleh "sum(kolom)" dan "if(...)".
-      function nilaiHarapanUntuk(cek, aoa, kolom, baris, daftarCek) {
-        if (cek.expected === undefined || cek.expected === null) return null;
-        if (typeof cek.expected === "number") return cek.expected;
-        const ekspresi = String(cek.expected);
-
-        const mCountif = /^\s*countif\(\s*([A-Za-z]+)\s*:\s*([A-Za-z]+)\s*,\s*([^()]+?)\s*\)\s*$/i.exec(
-          ekspresi,
-        );
-        if (mCountif) {
-          const kriteriaDaftar = mCountif[3].split("|").map(function (k) {
-            return k.trim().replace(/^["']|["']$/g, "");
-          });
-          const kolomTarget = [];
-          alamatSasaran(cek).forEach(function (a) {
-            if (kolomTarget.indexOf(a.kolom) === -1) kolomTarget.push(a.kolom);
-          });
-          const kriteria = kriteriaDaftar[kolomTarget.indexOf(kolom)];
-          if (kriteria === undefined) return null;
-          const barisData = aoa[baris - 1];
-          if (!barisData) return null;
-          const kolAwal = kolomKeIndeks(mCountif[1]);
-          const kolAkhir = kolomKeIndeks(mCountif[2]);
-          let hitung = 0;
-          for (let k = kolAwal; k <= kolAkhir; k++) {
-            if (barisData[k] === kriteria) hitung++;
-          }
-          return hitung;
-        }
-
-        if (/^\s*sum\(\s*kolom\s*\)\s*$/i.test(ekspresi)) {
-          if (!daftarCek) return null;
-          let cekCountif = null;
-          for (let i = 0; i < daftarCek.length; i++) {
-            const lain = daftarCek[i];
-            if (
-              lain.type === "value_each" &&
-              typeof lain.expected === "string" &&
-              /^\s*countif\(/i.test(lain.expected) &&
-              alamatSasaran(lain).some(function (a) {
-                return a.kolom === kolom;
-              })
-            ) {
-              cekCountif = lain;
-              break;
-            }
-          }
-          if (!cekCountif) return null;
-          let total = 0;
-          for (let b = 2; b <= 11; b++) {
-            const n = nilaiHarapanUntuk(cekCountif, aoa, kolom, b, daftarCek);
-            if (n === null) return null;
-            total += n;
-          }
-          return total;
-        }
-
-        const mIf = /^\s*if\(\s*([A-Za-z]+)\s*(>=|<=|<>|>|<|=)\s*(-?\d+(?:\.\d+)?)\s*,\s*(.+?)\s*,\s*(.+?)\s*\)\s*$/i.exec(
-          ekspresi,
-        );
-        if (mIf) {
-          const nilaiRujukan = nilaiHarapanKolomRujukan(
-            cek,
-            aoa,
-            kolomKeIndeks(mIf[1]),
-            baris,
-            daftarCek,
-          );
-          if (typeof nilaiRujukan !== "number" || !isFinite(nilaiRujukan)) return null;
-          const ambang = parseFloat(mIf[3]);
-          let kondisi;
-          switch (mIf[2]) {
-            case ">=":
-              kondisi = nilaiRujukan >= ambang;
-              break;
-            case ">":
-              kondisi = nilaiRujukan > ambang;
-              break;
-            case "<=":
-              kondisi = nilaiRujukan <= ambang;
-              break;
-            case "<":
-              kondisi = nilaiRujukan < ambang;
-              break;
-            case "=":
-              kondisi = angkaSama(nilaiRujukan, ambang);
-              break;
-            case "<>":
-              kondisi = !angkaSama(nilaiRujukan, ambang);
-              break;
-            default:
-              return null;
-          }
-          return nilaiCabangIf(kondisi ? mIf[4] : mIf[5]);
-        }
-
-        const mAvgKolom = /^\s*(?:avg|average)\(\s*([A-Za-z]+(?:\s*,\s*[A-Za-z]+)+)\s*\)\s*$/i.exec(
-          ekspresi,
-        );
-        if (mAvgKolom) {
-          const daftarKolom = mAvgKolom[1].split(",");
-          let total = 0;
-          for (let i = 0; i < daftarKolom.length; i++) {
-            const n = nilaiHarapanSel(aoa, kolomKeIndeks(daftarKolom[i].trim()), baris);
-            if (typeof n !== "number" || !isFinite(n)) return null;
-            total += n;
-          }
-          return total / daftarKolom.length;
-        }
-
-        const agregat = evaluasiAgregat(ekspresi, aoa);
-        if (agregat !== null) return agregat;
-        return evaluasiEkspresiBaris(ekspresi, aoa, baris);
-      }
-
-      // Nilai satu cabang (then/else) ekspresi "if(...)": teks
-      // dalam tanda kutip tunggal/ganda dikembalikan sebagai
-      // string tanpa kutip; selain itu angka bila bisa dibaca
-      // sebagai angka, atau teks apa adanya.
-      function nilaiCabangIf(teks) {
-        const t = String(teks).trim();
-        const mKutip = /^'(.*)'$/.exec(t) || /^"(.*)"$/.exec(t);
-        if (mKutip) return mKutip[1];
-        const n = Number(t);
-        return t !== "" && isFinite(n) ? n : t;
-      }
-
-      // Nilai harapan kolom yang dirujuk kondisi "if(...)"
-      // pada satu baris: pertama dari nilai harapan aturan
-      // value_each LAIN dalam aturan yang sama yang mencakup
-      // sel itu (mis. aturan "avg(B,C)" untuk kolom D pada
-      // Tugas 3); bila tidak ada, dari data seed bila kolom itu
-      // berisi data asli. Mengembalikan null bila keduanya
-      // tidak tersedia.
-      function nilaiHarapanKolomRujukan(cekIni, aoa, kolom, baris, daftarCek) {
-        if (daftarCek) {
-          for (let i = 0; i < daftarCek.length; i++) {
-            const lain = daftarCek[i];
-            if (
-              lain !== cekIni &&
-              lain.type === "value_each" &&
-              typeof lain.expected === "string" &&
-              !/^\s*if\s*\(/i.test(lain.expected) &&
-              alamatSasaran(lain).some(function (a) {
-                return a.kolom === kolom && a.baris === baris;
-              })
-            ) {
-              const n = nilaiHarapanUntuk(lain, aoa, kolom, baris, daftarCek);
-              if (n !== null && n !== undefined) return n;
-            }
-          }
-        }
-        return nilaiHarapanSel(aoa, kolom, baris);
-      }
-
-      // Nama fungsi yang dipakai sebuah rumus, dari regex atas
-      // teks rumus (tanpa "=" di depan), huruf besar semua:
-      // "SUM(D2:D11)+AVERAGE(...)" -> ["SUM", "AVERAGE"].
-      function namaFungsiRumus(rumus) {
-        const hasil = [];
-        const re = /([A-Za-z][A-Za-z0-9_.]*)\s*\(/g;
-        let m;
-        while ((m = re.exec(String(rumus))) !== null) {
-          const nama = m[1].toUpperCase();
-          if (hasil.indexOf(nama) === -1) hasil.push(nama);
-        }
-        return hasil;
-      }
-
-      // Label daftar centang untuk satu aturan cek.
-      function labelCek(cek, namaSheet) {
-        const sasaran = teksSasaran(cek);
-        switch (cek.type) {
-          case "value":
-            return "Nilai " + sasaran + " sesuai harapan";
-          case "value_each":
-            return "Nilai " + sasaran + " benar di semua baris";
-          case "is_formula":
-            return sasaran + " diisi rumus, bukan angka ketikan";
-          case "formula_uses":
-            return (
-              "Rumus " + sasaran + " memakai " + (cek.functions || []).join(" atau ")
-            );
-          case "no_errors":
-            return "Tidak ada sel error di sheet " + namaSheet;
-          default:
-            return "Cek " + cek.type + (sasaran ? " " + sasaran : "");
-        }
-      }
-
-      // Deteksi data diubah: bandingkan semua sel TAK-KOSONG
-      // pada AOA seed di baris data 2-11 dengan file, KECUALI
-      // sel yang tercakup aturan cek (itu memang wilayah
-      // jawaban pemain). Untuk Tugas 1 yang terbanding adalah
-      // A2:C11; untuk Tugas 2 menjadi A2:F11. Header baris 1
-      // dan label baris 12-13 tidak dibandingkan. Satu sel saja
-      // berbeda -> data dianggap diubah.
-      function dataDiubah(ws, aoa, daftarCek) {
-        const tercakup = {};
-        (daftarCek || []).forEach(function (cek) {
-          alamatSasaran(cek).forEach(function (a) {
-            tercakup[a.kolom + ":" + a.baris] = true;
-          });
-        });
-        for (let baris = 2; baris <= 11; baris++) {
-          const barisData = aoa[baris - 1];
-          if (!barisData) continue;
-          for (let kolom = 0; kolom < barisData.length; kolom++) {
-            if (tercakup[kolom + ":" + baris]) continue;
-            const mentah = barisData[kolom];
-            if (mentah === null || mentah === undefined || mentah === "") continue;
-            const harapan = nilaiHarapanSel(aoa, kolom, baris);
-            const sel = ambilSel(ws, kolom, baris);
-            if (typeof harapan === "number") {
-              const aktual = nilaiCacheAngka(sel);
-              if (aktual === null || !angkaSama(aktual, harapan)) return true;
-            } else {
-              const teksAktual = sel && sel.v !== undefined && sel.v !== null ? String(sel.v) : "";
-              const teksHarapan = harapan === undefined || harapan === null ? "" : String(harapan);
-              if (teksAktual !== teksHarapan) return true;
-            }
-          }
-        }
-        return false;
-      }
-
-      // Mesin utama. wb boleh null/tidak berbentuk workbook —
-      // diperlakukan sama seperti sheet tidak ada.
-      function periksaWorkbook(wb, seed, aturan) {
-        const namaSheet = (aturan && aturan.sheet) || "Data";
-        const batasLulus = aturan && typeof aturan.pass === "number" ? aturan.pass : 70;
-        const daftarCek = aturan && Array.isArray(aturan.checks) ? aturan.checks : [];
-        // Generator data seed dipilih dari aturan.task; nilai
-        // harapan selalu berasal dari AOA generator itu.
-        const generatorTugas =
-          aturan && aturan.task === "absensi"
-            ? buatDataTugas2
-            : aturan && aturan.task === "penilaian_magang"
-              ? buatDataTugas3
-              : aturan && aturan.task === "rekap_penjualan"
-                ? buatDataTugas1
-                : null;
-        // Tugas tidak dikenal: skor 0 dan kode altered, semua
-        // cek tercatat gagal supaya daftar centang tetap lengkap.
-        if (!generatorTugas) {
-          return {
-            skor: 0,
-            lulus: false,
-            centang: daftarCek.map(function (cek) {
-              return {
-                label: labelCek(cek, namaSheet),
-                lulus: false,
-                poin: 0,
-                poinMaks: cek.points || 0,
-                detail: "Aturan cek untuk tugas ini tidak dikenal.",
-              };
-            }),
-            kode: ["altered"],
-          };
-        }
-        const aoa = generatorTugas(seed);
-        const ws =
-          wb && wb.Sheets && wb.SheetNames && wb.SheetNames.indexOf(namaSheet) !== -1
-            ? wb.Sheets[namaSheet]
-            : null;
-
-        // Sheet tidak ada: skor 0 dan kode altered, semua cek
-        // tercatat gagal supaya daftar centang tetap lengkap.
-        if (!ws) {
-          return {
-            skor: 0,
-            lulus: false,
-            centang: daftarCek.map(function (cek) {
-              return {
-                label: labelCek(cek, namaSheet),
-                lulus: false,
-                poin: 0,
-                poinMaks: cek.points || 0,
-                detail: "Sheet “" + namaSheet + "” tidak ditemukan di file.",
-              };
-            }),
-            kode: ["altered"],
-          };
-        }
-
-        const kodeAda = {};
-        function tandaiKode(kode) {
-          kodeAda[kode] = true;
-        }
-
-        if (dataDiubah(ws, aoa, daftarCek)) tandaiKode("altered");
-
-        let skor = 0;
-        const centang = daftarCek.map(function (cek) {
-          const poinMaks = cek.points || 0;
-          let lulus = false;
-          let detail = "";
-
-          if (cek.type === "value") {
-            const sasaran = alamatSasaran(cek);
-            const target = sasaran[0];
-            const sel = target ? ambilSel(ws, target.kolom, target.baris) : null;
-            const harapan = target ? nilaiHarapanUntuk(cek, aoa, target.kolom, target.baris, daftarCek) : null;
-            if (selPunyaRumus(sel) && cacheKosong(sel)) tandaiKode("nocache");
-            const aktual = nilaiCacheAngka(sel);
-            if (harapan !== null && aktual !== null && angkaSama(aktual, harapan)) {
-              lulus = true;
-              detail = teksSasaran(cek) + " = " + formatAngka(aktual) + ", sesuai harapan.";
-            } else if (aktual === null) {
-              detail =
-                "Nilai " + teksSasaran(cek) + " tidak bisa dibaca" +
-                (harapan !== null ? " (diharapkan " + formatAngka(harapan) + ")" : "") + ".";
-            } else {
-              // Nilai terbaca tapi salah: angka total/rata-rata
-              // belum tepat -> kode "sum". Cabang aktual === null
-              // di atas (nilai tidak bisa dibaca, mis. cache
-              // kosong) tidak menghasilkan kode ini — di sana
-              // hanya "nocache" yang berlaku.
-              if (harapan !== null) tandaiKode("sum");
-              detail =
-                teksSasaran(cek) + " = " + formatAngka(aktual) +
-                ", diharapkan " + formatAngka(harapan) + ".";
-            }
-          } else if (cek.type === "value_each") {
-            const sasaran = alamatSasaran(cek);
-            let benar = 0;
-            let adaSalahTerbaca = false;
-            sasaran.forEach(function (a) {
-              const sel = ambilSel(ws, a.kolom, a.baris);
-              if (selPunyaRumus(sel) && cacheKosong(sel)) tandaiKode("nocache");
-              const harapan = nilaiHarapanUntuk(cek, aoa, a.kolom, a.baris, daftarCek);
-              if (typeof harapan === "string") {
-                // Nilai harapan berupa teks (mis. hasil IF
-                // "Lulus"/"Remedial"): sel benar hanya bila
-                // cache-nya teks yang persis sama (peka huruf
-                // besar/kecil). Sel kosong, berisi angka, atau
-                // tanpa cache -> gagal; teks terbaca yang salah
-                // (atau angka terbaca) menandai nilai salah.
-                if (sel && sel.t !== "e" && typeof sel.v === "string" && sel.v !== "") {
-                  if (sel.v === harapan) {
-                    benar++;
-                  } else {
-                    adaSalahTerbaca = true;
-                  }
-                } else if (selBerisiAngka(sel)) {
-                  adaSalahTerbaca = true;
-                }
-                return;
-              }
-              const aktual = nilaiCacheAngka(sel);
-              if (harapan !== null && aktual !== null) {
-                if (angkaSama(aktual, harapan)) {
-                  benar++;
-                } else {
-                  adaSalahTerbaca = true;
-                }
-              }
-            });
-            lulus = sasaran.length > 0 && benar === sasaran.length;
-            // Kode masalah hanya bila ada nilai yang terbaca
-            // tapi salah. Bila semua kegagalan karena nilai tidak
-            // bisa dibaca (rumus tanpa cache), kodenya cukup
-            // "nocache" — kode nilai akan menyesatkan. Kodenya
-            // "sum" bila range seluruhnya di baris total (baris
-            // 12 ke bawah), selain itu "rowval".
-            if (!lulus && adaSalahTerbaca) {
-              const semuaBarisTotal =
-                sasaran.length > 0 &&
-                sasaran.every(function (a) {
-                  return a.baris >= 12;
-                });
-              tandaiKode(semuaBarisTotal ? "sum" : "rowval");
-            }
-            detail = benar + " dari " + sasaran.length + " sel benar.";
-          } else if (cek.type === "is_formula") {
-            const sasaran = alamatSasaran(cek);
-            let berumus = 0;
-            let adaHard = false;
-            sasaran.forEach(function (a) {
-              const sel = ambilSel(ws, a.kolom, a.baris);
-              if (selPunyaRumus(sel)) {
-                berumus++;
-              } else if (selBerisiAngka(sel)) {
-                // Angka ketikan tanpa rumus -> hard. Sel kosong
-                // tidak menghasilkan kode hard.
-                adaHard = true;
-              }
-            });
-            if (adaHard) tandaiKode("hard");
-            lulus = sasaran.length > 0 && berumus === sasaran.length;
-            detail = berumus + " dari " + sasaran.length + " sel berisi rumus.";
-          } else if (cek.type === "formula_uses") {
-            const sasaran = alamatSasaran(cek);
-            const diizinkan = (cek.functions || []).map(function (f) {
-              return String(f).toUpperCase();
-            });
-            let semuaOk = sasaran.length > 0;
-            const terdeteksi = [];
-            sasaran.forEach(function (a) {
-              const sel = ambilSel(ws, a.kolom, a.baris);
-              if (selPunyaRumus(sel)) {
-                const fungsi = namaFungsiRumus(sel.f);
-                fungsi.forEach(function (f) {
-                  if (terdeteksi.indexOf(f) === -1) terdeteksi.push(f);
-                });
-                const cocok = fungsi.some(function (f) {
-                  return diizinkan.indexOf(f) !== -1;
-                });
-                if (!cocok) {
-                  semuaOk = false;
-                  tandaiKode("sum");
-                }
-              } else if (selBerisiAngka(sel)) {
-                semuaOk = false;
-                tandaiKode("hard");
-              } else {
-                semuaOk = false;
-              }
-            });
-            lulus = semuaOk;
-            detail = terdeteksi.length
-              ? "Fungsi terdeteksi: " + terdeteksi.join(", ") +
-                " (diizinkan: " + diizinkan.join(", ") + ")."
-              : "Tidak ada rumus di " + teksSasaran(cek) + ".";
-          } else if (cek.type === "no_errors") {
-            const selError = [];
-            Object.keys(ws).forEach(function (kunci) {
-              if (kunci.charAt(0) === "!") return;
-              const sel = ws[kunci];
-              if (sel && sel.t === "e") selError.push(kunci);
-            });
-            lulus = selError.length === 0;
-            if (!lulus) tandaiKode("err");
-            detail = lulus
-              ? "Tidak ada sel error."
-              : "Sel error ditemukan: " + selError.join(", ") + ".";
-          } else {
-            detail = "Jenis cek belum didukung: " + cek.type + ".";
-          }
-
-          const poin = lulus ? poinMaks : 0;
-          skor += poin;
-          return { label: labelCek(cek, namaSheet), lulus: lulus, poin: poin, poinMaks: poinMaks, detail: detail };
-        });
-
-        return {
-          skor: skor,
-          lulus: skor >= batasLulus,
-          centang: centang,
-          kode: URUTAN_KODE.filter(function (k) {
-            return !!kodeAda[k];
-          }),
-        };
-      }
-
-      // ============================================================
-      // HALAMAN UJI PEMERIKSA (tersembunyi, alamat berakhiran
-      // #uji) — membuat lima file jawaban contoh dari template
-      // seed saat ini untuk tiap tugas, menjalankan pemeriksa
-      // ke semuanya, lalu membandingkan hasil sebenarnya dengan
-      // hasil yang diharapkan dalam satu tabel.
-      // Halaman ini TIDAK mengubah state game: pemeriksaan
-      // memanggil periksaFileXlsx langsung (fungsi murni),
-      // tanpa pesan chat, hadiah, atau simpanProgres.
-      // ============================================================
-
-      // Lima varian file jawaban contoh, berurutan sama untuk
-      // tiap tugas; urutan ini juga urutan baris tabel dan
-      // urutan entri HASIL_UJI_DIHARAPKAN per tugas.
-      const VARIAN_UJI = [
-        { id: "benar", label: "Benar + rumus" },
-        { id: "nilai-salah", label: "Nilai salah" },
-        { id: "manual", label: "Angka manual" },
-        { id: "error", label: "Ada error" },
-        { id: "data-diubah", label: "Data diubah" },
-      ];
-
-      // Hasil yang diharapkan per tugas per varian, diturunkan
-      // dari aturan cek tiap tugas dan konstruksi variannya:
-      // satu nilai salah hanya menggagalkan cek value_each
-      // yang mencakupnya (Tugas 1: 30 poin -> skor 70 tetap
-      // lulus; Tugas 3: 25 poin -> skor 75 tetap lulus; Tugas 2:
-      // 45 poin -> skor 55 gagal), angka manual menggagalkan
-      // cek rumus (kode hard), sel error menggagalkan cek
-      // nilainya + no_errors (kode err), dan data asli yang
-      // diubah terdeteksi sebagai altered sementara jawaban
-      // untuk data seed asli tetap benar (skor tetap 100).
-      const HASIL_UJI_DIHARAPKAN = {
-        rekap_penjualan: [
-          { skor: 100, lulus: true, kode: [] },
-          { skor: 70, lulus: true, kode: ["rowval"] },
-          { skor: 70, lulus: true, kode: ["hard"] },
-          { skor: 50, lulus: false, kode: ["err"] },
-          { skor: 100, lulus: true, kode: ["altered"] },
-        ],
-        absensi: [
-          { skor: 100, lulus: true, kode: [] },
-          { skor: 55, lulus: false, kode: ["rowval"] },
-          { skor: 70, lulus: true, kode: ["hard"] },
-          { skor: 20, lulus: false, kode: ["err"] },
-          { skor: 100, lulus: true, kode: ["altered"] },
-        ],
-        penilaian_magang: [
-          { skor: 100, lulus: true, kode: [] },
-          { skor: 75, lulus: true, kode: ["rowval"] },
-          { skor: 70, lulus: true, kode: ["hard"] },
-          { skor: 55, lulus: false, kode: ["err"] },
-          { skor: 100, lulus: true, kode: ["altered"] },
-        ],
-      };
-
-      // Rumus (tanpa tanda "=") untuk satu sel jawaban pada
-      // satu tugas, mengikuti peta rumus tiap tugas. Mengembalikan
-      // null untuk sel di luar peta.
-      function rumusUjiUntuk(tugasId, kolom, baris) {
-        if (tugasId === "rekap_penjualan") {
-          if (baris >= 2 && baris <= 11) return "B" + baris + "*C" + baris;
-          if (baris === 12) return "SUM(D2:D11)";
-          if (baris === 13) return "AVERAGE(D2:D11)";
-        } else if (tugasId === "absensi") {
-          if (baris >= 2 && baris <= 11) {
-            // Kolom G/H/I menghitung kriteria H/I/A berurutan,
-            // sama seperti urutan "H|I|A" di aturan cek.
-            const kriteria = ["H", "I", "A"][kolom - 6];
-            if (!kriteria) return null;
-            return 'COUNTIF(B' + baris + ":F" + baris + ',"' + kriteria + '")';
-          }
-          if (baris === 12) {
-            const kol = indeksKeKolom(kolom);
-            return "SUM(" + kol + "2:" + kol + "11)";
-          }
-        } else if (tugasId === "penilaian_magang") {
-          if (kolom === 3 && baris >= 2 && baris <= 11) return "AVERAGE(B" + baris + ":C" + baris + ")";
-          if (kolom === 4 && baris >= 2 && baris <= 11) return 'IF(D' + baris + '>=75,"Lulus","Remedial")';
-        }
-        return null;
-      }
-
-      // Alamat sel nilai pertama dari cek value_each pertama
-      // satu tugas (Tugas 1: D2, Tugas 2: G2, Tugas 3: D2) —
-      // sel yang diubah oleh varian "nilai-salah" dan "error".
-      function selNilaiPertamaUji(daftarCek) {
-        for (let i = 0; i < daftarCek.length; i++) {
-          if (daftarCek[i].type !== "value_each") continue;
-          const sasaran = alamatSasaran(daftarCek[i]);
-          if (sasaran.length) return sasaran[0];
-        }
-        return null;
-      }
-
-      // Bangun satu file jawaban contoh (.xlsx sebagai
-      // Uint8Array) untuk satu tugas dan satu varian dari data
-      // template server (aoa) — BUKAN dari seed pemain, karena
-      // server memeriksa dengan benih turunannya (lihat 6.4).
-      // Nilai cache setiap sel jawaban SELALU diambil dari
-      // nilaiHarapanUntuk — sumber kebenaran yang sama dengan
-      // pemeriksa — untuk sel yang tercakup cek value_each
-      // atau value.
-      function buatFileUji(tugasId, varianId, aoa) {
-        const aturan = DATA_TUGAS[tugasId].checks;
-        const daftarCek = aturan.checks;
-        const ws = XLSX.utils.aoa_to_sheet(aoa);
-
-        // Varian "data-diubah": satu sel data ASLI diubah di
-        // salinan file; jawaban di bawah tetap dihitung dari
-        // data seed asli, jadi pemeriksa menandai altered
-        // sementara semua cek jawaban tetap lulus.
-        if (varianId === "data-diubah") {
-          if (tugasId === "absensi") {
-            const sekarang = aoa[1][1];
-            const pengganti = sekarang === "H" ? "I" : sekarang === "I" ? "H" : "H";
-            ws["B2"] = { t: "s", v: pengganti };
-          } else {
-            ws["B2"] = { t: "n", v: aoa[1][1] + 1 };
-          }
-        }
-
-        // Isi semua sel jawaban yang tercakup cek nilai.
-        daftarCek.forEach(function (cek) {
-          if (cek.type !== "value" && cek.type !== "value_each") return;
-          alamatSasaran(cek).forEach(function (a) {
-            const harapan = nilaiHarapanUntuk(cek, aoa, a.kolom, a.baris, daftarCek);
-            if (harapan === null || harapan === undefined) return;
-            const alamat = namaSel(a.kolom, a.baris);
-            const teks = typeof harapan === "string";
-            if (varianId === "manual") {
-              ws[alamat] = teks ? { t: "s", v: harapan } : { t: "n", v: harapan };
-            } else {
-              const rumus = rumusUjiUntuk(tugasId, a.kolom, a.baris);
-              ws[alamat] = teks
-                ? { t: "s", f: rumus, v: harapan }
-                : { t: "n", f: rumus, v: harapan };
-            }
-          });
-        });
-
-        const pertama = selNilaiPertamaUji(daftarCek);
-        if (pertama) {
-          const alamatPertama = namaSel(pertama.kolom, pertama.baris);
-          if (varianId === "nilai-salah") {
-            // Nilai cache sel pertama +1, rumusnya tetap; sel
-            // lain (termasuk agregat) tidak dihitung ulang.
-            const sel = ws[alamatPertama];
-            if (sel && typeof sel.v === "number") sel.v = sel.v + 1;
-          } else if (varianId === "error") {
-            ws[alamatPertama] = { t: "e", v: "#DIV/0!" };
-          }
-        }
-
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, "Data");
-        const hasil = XLSX.write(wb, { bookType: "xlsx", type: "array" });
-        return hasil instanceof Uint8Array ? hasil : new Uint8Array(hasil);
-      }
-
-      // Hasil pengujian terakhir (termasuk byte file tiap
-      // baris) untuk tautan "Unduh" di tabel.
-      let hasilUjiTerakhir = [];
-
-      // Hasil gagal untuk satu baris #uji bila server tidak
-      // bisa dihubungi: skor 0, tidak lulus, kode "galat" —
-      // baris ditandai "✗ Beda", TIDAK diam-diam kembali ke
-      // pemeriksa lokal, supaya hasilnya jujur.
-      function hasilUjiGagal() {
-        return { skor: 0, lulus: false, kode: ["galat"] };
-      }
-
-      // Unduh template satu tugas dari server lalu baca data
-      // (aoa) dari sheet "Data" — data yang sama dengan yang
-      // dipakai server untuk memeriksa. Kembalikan null bila
-      // tiket/template gagal.
-      async function ambilAoaTemplateUji(tugasId, tiket) {
-        try {
-          const respons = await fetch(
-            ALAMAT_SERVER + "/tugas/template?tiket=" + encodeURIComponent(tiket.tiket),
-          );
-          if (!respons.ok) return null;
-          const buffer = await respons.arrayBuffer();
-          const wb = XLSX.read(new Uint8Array(buffer), { type: "array" });
-          const ws = wb.Sheets["Data"];
-          if (!ws) return null;
-          return XLSX.utils.sheet_to_json(ws, { header: 1, defval: null, raw: true });
-        } catch (e) {
-          return null;
-        }
-      }
-
-      // Kirim satu file uji ke POST /periksa dan kembalikan
-      // {skor, lulus, kode} — atau null bila gagal. Tidak
-      // menampilkan toast dan tidak mengubah progres pemain.
-      async function periksaFileUjiKeServer(tiket, bytes, namaFile) {
-        try {
-          const data = new FormData();
-          data.append("tiket", tiket.tiket);
-          data.append("file", new File([bytes], namaFile, {
-            type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-          }));
-          const respons = await fetch(ALAMAT_SERVER + "/periksa", { method: "POST", body: data });
-          if (!respons.ok) return null;
-          const hasil = await respons.json();
-          if (
-            !hasil ||
-            typeof hasil.skor !== "number" ||
-            typeof hasil.lulus !== "boolean" ||
-            !Array.isArray(hasil.kode)
-          ) return null;
-          return { skor: hasil.skor, lulus: hasil.lulus, kode: hasil.kode.slice() };
-        } catch (e) {
-          return null;
-        }
-      }
-
-      // Jalankan pemeriksa LEWAT SERVER ke kelima varian untuk
-      // tiap tugas dan kembalikan daftar hasil: per baris berisi
-      // tugas, varian, hasil yang diharapkan, hasil sebenarnya,
-      // penanda cocok, byte file, dan nama file unduhan.
-      // "Cocok" berarti skor, status lulus, DAN daftar kode
-      // sama persis. kemajuan(nomor, total) dipanggil sesudah
-      // tiap kasus selesai (bila diberikan).
-      async function jalankanUjiPemeriksaan(kemajuan) {
-        const daftar = [];
-        let nomor = 0;
-        const total = Object.keys(DATA_TUGAS).length * VARIAN_UJI.length;
-        for (const tugasId of Object.keys(DATA_TUGAS)) {
-          const tiket = await mintaTiketTugas(tugasId);
-          const aoa = tiket ? await ambilAoaTemplateUji(tugasId, tiket) : null;
-          for (let i = 0; i < VARIAN_UJI.length; i++) {
-            const varian = VARIAN_UJI[i];
-            const diharapkan = HASIL_UJI_DIHARAPKAN[tugasId][i];
-            const namaFile = "uji-" + tugasId + "-" + varian.id + ".xlsx";
-            let bytes = null;
-            let sebenarnya = hasilUjiGagal();
-            if (aoa) {
-              bytes = buatFileUji(tugasId, varian.id, aoa);
-              const hasil = await periksaFileUjiKeServer(tiket, bytes, namaFile);
-              if (hasil) sebenarnya = hasil;
-            }
-            nomor++;
-            if (typeof kemajuan === "function") kemajuan(nomor, total);
-            const cocok =
-              sebenarnya.skor === diharapkan.skor &&
-              sebenarnya.lulus === diharapkan.lulus &&
-              sebenarnya.kode.join(",") === diharapkan.kode.join(",");
-            daftar.push({
-              tugasId: tugasId,
-              judulTugas: DATA_TUGAS[tugasId].judul,
-              varian: varian,
-              diharapkan: diharapkan,
-              sebenarnya: sebenarnya,
-              cocok: cocok,
-              bytes: bytes,
-              namaFile: namaFile,
-            });
-          }
-        }
-        return daftar;
-      }
-
-      // Ringkasan satu hasil untuk sel tabel: skor, status
-      // lulus, dan daftar kode (atau "tanpa kode").
-      function ringkasanHasilUji(hasil) {
-        return (
-          hasil.skor +
-          " · " +
-          (hasil.lulus ? "Lulus" : "Gagal") +
-          " · " +
-          (hasil.kode.length ? hasil.kode.join(", ") : "tanpa kode")
-        );
-      }
-
-      // Unduh file .xlsx satu baris hasil uji (Blob dari byte
-      // yang sama dengan yang diperiksa).
-      function unduhFileUji(indeks) {
-        const baris = hasilUjiTerakhir[indeks];
-        if (!baris || !baris.bytes) return;
-        const blob = new Blob([baris.bytes], {
-          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        });
-        const url = URL.createObjectURL(blob);
-        const tautan = document.createElement("a");
-        tautan.href = url;
-        tautan.download = baris.namaFile;
-        document.body.appendChild(tautan);
-        tautan.click();
-        tautan.remove();
-        setTimeout(function () {
-          URL.revokeObjectURL(url);
-        }, 1000);
-      }
-
-      // Jalankan pengujian dari seed saat ini dan render
-      // tabelnya. Bila SheetJS belum termuat (offline),
-      // tampilkan pesan ramah dan jangan crash.
-      // Penanda satu jalan uji sedang berjalan — klik "Uji
-      // ulang" kedua diabaikan sampai jalan pertama selesai,
-      // supaya dua jalan tidak saling menimpa tabel.
-      let sedangUji = false;
-
-      async function renderHasilUji() {
-        const seedEl = document.getElementById("uji-seed");
-        const ringkasanEl = document.getElementById("uji-ringkasan");
-        const pesanEl = document.getElementById("uji-pesan");
-        const bungkusEl = document.getElementById("uji-tabel-bungkus");
-        const isiEl = document.getElementById("uji-tabel-isi");
-        if (!seedEl || !ringkasanEl || !pesanEl || !bungkusEl || !isiEl) return;
-        if (sedangUji) return;
-        seedEl.textContent = "Seed saat ini: " + state.seed;
-        if (typeof XLSX === "undefined" || !XLSX || !XLSX.utils || !XLSX.read) {
-          pesanEl.textContent = "Pemeriksa belum siap. Periksa koneksi internet, lalu coba lagi.";
-          pesanEl.hidden = false;
-          bungkusEl.hidden = true;
-          ringkasanEl.textContent = "";
-          hasilUjiTerakhir = [];
-          return;
-        }
-        sedangUji = true;
-        pesanEl.textContent = "Memeriksa 15 kasus lewat server…";
-        pesanEl.hidden = false;
-        bungkusEl.hidden = true;
-        ringkasanEl.textContent = "";
-        hasilUjiTerakhir = await jalankanUjiPemeriksaan(function (nomor, total) {
-          pesanEl.textContent = "Memeriksa… kasus " + nomor + " dari " + total + ".";
-        });
-        sedangUji = false;
-        pesanEl.hidden = true;
-        let jumlahCocok = 0;
-        isiEl.textContent = "";
-        hasilUjiTerakhir.forEach(function (baris, indeks) {
-          if (baris.cocok) jumlahCocok++;
-          const tr = document.createElement("tr");
-          if (!baris.cocok) tr.className = "uji__baris--beda";
-          const selTugas = document.createElement("td");
-          selTugas.textContent = baris.judulTugas;
-          const selVarian = document.createElement("td");
-          selVarian.textContent = baris.varian.label;
-          const selHarap = document.createElement("td");
-          selHarap.textContent = ringkasanHasilUji(baris.diharapkan);
-          const selNyata = document.createElement("td");
-          selNyata.textContent = ringkasanHasilUji(baris.sebenarnya);
-          const selHasil = document.createElement("td");
-          selHasil.textContent = baris.cocok ? "✓ Cocok" : "✗ Beda";
-          selHasil.className = baris.cocok ? "uji__hasil--cocok" : "uji__hasil--beda";
-          const selUnduh = document.createElement("td");
-          const tautan = document.createElement("a");
-          tautan.href = "#";
-          tautan.className = "uji__unduh";
-          tautan.textContent = "Unduh";
-          tautan.setAttribute("download", baris.namaFile);
-          tautan.addEventListener("click", function (event) {
-            event.preventDefault();
-            unduhFileUji(indeks);
-          });
-          selUnduh.appendChild(tautan);
-          tr.appendChild(selTugas);
-          tr.appendChild(selVarian);
-          tr.appendChild(selHarap);
-          tr.appendChild(selNyata);
-          tr.appendChild(selHasil);
-          tr.appendChild(selUnduh);
-          isiEl.appendChild(tr);
-        });
-        ringkasanEl.textContent = jumlahCocok + " dari " + hasilUjiTerakhir.length + " cocok";
-        bungkusEl.hidden = false;
-      }
-
-      // Layar uji hanya tampil bila alamat berakhiran #uji:
-      // saat dimuat dan setiap kali hash berubah. Bila hash
-      // dihapus saat layar uji sedang tampil, kembali ke
-      // Kantor. Tidak ada item navigasi yang menuju ke sini.
-      function tanganiHashUji() {
-        if (window.location.hash === "#uji") {
-          tampilkanLayar("uji");
-          renderHasilUji();
-        } else if (state.layar === "uji") {
-          tampilkanLayar(state.akun || state.tamu ? "kantor" : "masuk");
-        }
-      }
 
       // ============================================================
       // UNGGAH LAPORAN + BALASAN PAK BIMA (PROJECT.md §13)
       // Kontrol unggah ada di kartu tugas aktif, di bawah tombol
       // Unduh Template. File .xlsx (maks 2 MB) dibaca sebagai
-      // ArrayBuffer lalu diperiksa periksaFileXlsx dengan checks
-      // tugas aktif. Setelah pemeriksaan:
+      // ArrayBuffer lalu dikirim ke server (POST /periksa)
+      // bersama tiket tugas — pemeriksaan tidak lagi dilakukan
+      // di HP (6.9: pemeriksa lokal dihapus). Setelah pemeriksaan:
       //   - hadiah dan status tugas diterapkan lewat
       //     terapkanHadiah (PROJECT.md §11),
       //   - chat Pak Bima menerima pesan pemain "Laporan
@@ -10028,7 +8525,7 @@
 
       // Pilih kalimat balasan Pak Bima dari hasil pemeriksaan:
       // bila ada kode masalah, pakai kode PERTAMA menurut urutan
-      // mesin (hasil.kode sudah terurut URUTAN_KODE); bila tidak
+      // server (hasil.kode sudah terurut dari server); bila tidak
       // ada, pakai skor (>=90 ok90, >=70 ok70, <70 fail). Dari
       // daftar kode terpilih, ambil satu variasi secara acak.
       function pilihBalasanBima(hasil) {
@@ -10253,8 +8750,7 @@
           selesai();
           return;
         }
-        const aturan = tugasId ? DATA_TUGAS[tugasId].checks : null;
-        if (!aturan) {
+        if (!tugasId || !DATA_TUGAS[tugasId]) {
           selesai();
           return;
         }
@@ -10321,10 +8817,9 @@
       }
 
       // Isi kartu tugas di layar Tugas dari DATA_TUGAS (judul,
-      // brief, meta). Kontrol unggah hanya tampil bila tugas
-      // punya aturan cek (checks) dan tombol "Unduh Template"
-      // hanya untuk tugas yang punya generator template (lihat
-      // GENERATOR_TEMPLATE: Tugas 1, Tugas 2, dan Tugas 3).
+      // brief, meta). Kontrol unggah dan tombol "Unduh Template"
+      // tampil bila tugas punya lampiran template (semua tugas
+      // punya; template dibuat server dari tiket, 6.3).
       // Bila modeSelesai benar (tombol "Lihat hasil"), kedua
       // kontrol disembunyikan karena tugasnya sudah selesai.
       // Bila tidak ada tugas (id null — semua tugas selesai),
@@ -11534,31 +10029,18 @@
         const totalEl = document.getElementById("tugas-nilai-total");
         if (!panel || !judulEl || !rincianEl) return;
         const tugas = id && DATA_TUGAS[id];
-        if (!tugas || !tugas.checks || !Array.isArray(tugas.checks.checks)) {
+        if (!tugas) {
           panel.hidden = true;
           return;
         }
+        // 6.9: rubrik per kriteria dihapus dari frontend (aturan
+        // cek kini hanya di server). Panel hanya menampilkan
+        // nama tugas dan hadiahnya; rincian poin tidak lagi ada.
         panel.hidden = false;
         judulEl.textContent = tugas.judul || "";
         rincianEl.innerHTML = "";
-        let total = 0;
-        tugas.checks.checks.forEach(function (cek) {
-          total += cek.points || 0;
-          const li = document.createElement("li");
-          li.className = "tugas-nilai__baris";
-          const label = document.createElement("span");
-          label.className = "tugas-nilai__label";
-          label.textContent = cek.label || "";
-          const poin = document.createElement("span");
-          poin.className = "tugas-nilai__poin";
-          poin.textContent = (cek.points || 0) + " poin";
-          li.appendChild(label);
-          li.appendChild(poin);
-          rincianEl.appendChild(li);
-        });
         if (totalEl) {
-          totalEl.textContent =
-            "Total: " + total + " poin · Lulus: " + (tugas.checks.pass || 70) + " poin ke atas";
+          totalEl.textContent = "Lulus bila skor 70 ke atas.";
         }
       }
 
@@ -11626,9 +10108,9 @@
           return;
         }
         const tugas = DATA_TUGAS[id];
-        if (unggahEl) unggahEl.hidden = modeSelesai ? true : !tugas.checks;
-        if (btnUnduhEl) btnUnduhEl.hidden = modeSelesai ? true : !GENERATOR_TEMPLATE[id];
-        if (templateEl) templateEl.hidden = modeSelesai ? true : !GENERATOR_TEMPLATE[id];
+        if (unggahEl) unggahEl.hidden = modeSelesai ? true : !tugas.lampiran;
+        if (btnUnduhEl) btnUnduhEl.hidden = modeSelesai ? true : !tugas.lampiran;
+        if (templateEl) templateEl.hidden = modeSelesai ? true : !tugas.lampiran;
         if (namaTemplateEl) {
           namaTemplateEl.textContent = (tugas.lampiran && tugas.lampiran.nama) || "";
         }
@@ -13531,29 +12013,6 @@
           });
         });
 
-        // Halaman uji tersembunyi (#uji): "Jalankan ulang"
-        // menjalankan ulang pengujian dari seed saat ini;
-        // "Kembali ke Kantor" membuka layar Kantor dan
-        // menghapus hash tanpa memuat ulang halaman. Hash
-        // diperiksa saat halaman dimuat dan setiap kali
-        // berubah.
-        const btnUjiUlang = document.getElementById("btn-uji-ulang");
-        if (btnUjiUlang) {
-          btnUjiUlang.addEventListener("click", renderHasilUji);
-        }
-        const btnUjiKembali = document.getElementById("btn-uji-kembali");
-        if (btnUjiKembali) {
-          btnUjiKembali.addEventListener("click", function () {
-            try {
-              history.replaceState(null, "", window.location.pathname + window.location.search);
-            } catch (e) {
-              /* hash tidak terhapus pun layar tetap kembali */
-            }
-            tampilkanLayar(state.akun || state.tamu ? "kantor" : "masuk");
-          });
-        }
-        window.addEventListener("hashchange", tanganiHashUji);
-        tanganiHashUji();
 
         // Cadangan adegan lama: bila gambar adegan gagal dimuat,
         // tampilkan lapisan .scene-fallback (gambar latar kantor
@@ -13573,7 +12032,7 @@
         // selama terbuka (aria-modal), seperti dialog "Ulang".
         // Panel hanya tampil di sini — saat muat awal, setelah
         // render awal dan penanganan hash — bila tanda "sudah
-        // dilihat" belum ada dan alamat tidak berakhiran #uji.
+        // dilihat" belum ada.
         const latarPanelPanduan = document.getElementById("panel-panduan");
         document.getElementById("panel-panduan-mulai").addEventListener("click", tutupPanelPanduan);
         latarPanelPanduan.addEventListener("click", function (event) {
@@ -13598,11 +12057,8 @@
         // 5.3: gerbang masuk — pemain tanpa sesi melihat layar
         // Masuk; pemain dengan sesi yang masih berlaku langsung
         // masuk game (panel "Sebelum mulai" dibuka dari
-        // masukKeGame bila belum pernah dilihat). Halaman #uji
-        // tidak memakai gerbang ini.
-        if (window.location.hash !== "#uji") {
-          periksaSesiTersimpan();
-        }
+        // masukKeGame bila belum pernah dilihat).
+        periksaSesiTersimpan();
 
         // 1.5: muat konten dari content/*.json di latar belakang.
         // Bila gagal, data tertanam dipakai dan game tetap jalan.
