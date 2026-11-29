@@ -7159,24 +7159,47 @@
         }
       }
 
+      // 6.7: simpanan lama (tanpa versi — v1 maupun v2 dari
+      // sebelum 6.7) dipindah ke format v2: tanda versi: 2, dan
+      // XP dinaikkan bila level lama (kurva lama) lebih tinggi
+      // dari level baru (aturan tidak menurunkan, §9). Pindah
+      // kunci ke v2 TIDAK di sini — terjadi lewat aliran migrasi
+      // (kirimMigrasi / muatProgresDariServer). Kunci v1 dibiarkan
+      // apa adanya. Simpanan yang sudah berversi tidak disentuh.
+      function migrasiKeV2(data) {
+        if (!data || typeof data !== "object" || data.versi === 2) return data;
+        const levelLama = hitungLevelLama(data.xp);
+        const levelBaru = hitungLevel(data.xp);
+        if (levelLama > levelBaru) {
+          data.xp = naikkanXpKeAmbang(data.xp, levelLama);
+        }
+        data.versi = 2;
+        return data;
+      }
+
       // 5.4: kunci v2 didahulukan; v1 hanya dibaca bila v2 belum
       // ada (pemain lama yang belum migrasi). Kunci yang dipakai
       // dicatat di kunciSimpan supaya simpanProgres menulis ke
       // tempat yang sama; tanpa simpanan apa pun kembali ke v1.
+      // 6.7: simpanan tanpa versi dimigrasikan (XP + versi) dulu
+      // — tapi kunci v1 tetap dipakai di sini: bila muatProgres
+      // langsung memakai kunci v2, tawarkanMigrasi mengira
+      // simpanan sudah bermigrasi (dariV2) dan dialog "Pindahkan
+      // progres lamamu?" tidak pernah muncul.
       function muatProgres() {
         const dariV2 = bacaSimpananKunci(KUNCI_PENYIMPANAN_V2);
         if (dariV2) {
           kunciSimpan = KUNCI_PENYIMPANAN_V2;
           capWaktuMuat =
             typeof dariV2.disimpan_pada === "number" ? dariV2.disimpan_pada : 0;
-          return dariV2;
+          return migrasiKeV2(dariV2);
         }
         const dariV1 = bacaSimpananKunci(KUNCI_PENYIMPANAN);
         if (dariV1) {
           kunciSimpan = KUNCI_PENYIMPANAN;
           capWaktuMuat =
             typeof dariV1.disimpan_pada === "number" ? dariV1.disimpan_pada : 0;
-          return dariV1;
+          return migrasiKeV2(dariV1);
         }
         kunciSimpan = KUNCI_PENYIMPANAN;
         capWaktuMuat = 0;
@@ -7184,15 +7207,39 @@
       }
 
       // ============================================================
-      // LEVEL, JABATAN, DAN HADIAH (PROJECT.md §11)
-      // Level naik tiap 250 XP: level = min(floor(xp/250)+1, 4).
-      // Jabatan mengikuti level dari daftar di bawah ini.
+      // LEVEL, JABATAN, DAN HADIAH (6.7 — model ekonomi 26 Nov 2026)
+      // Kurva baru: ambang kumulatif 0 / 1.000 / 7.000 / 27.000 /
+      // 87.000 / 287.000 XP untuk level 1–6. Jabatan mengikuti
+      // level dari daftar di bawah ini.
       // ============================================================
-      const DAFTAR_JABATAN = ["Magang", "Staff", "Senior", "Manager"];
+      const DAFTAR_JABATAN = ["Magang", "Staff", "Senior", "Supervisor", "Manager", "Direktur"];
+      // Ambang XP untuk MENCAPAI tiap level (indeks = level - 1).
+      const AMBANG_LEVEL = [0, 1000, 7000, 27000, 87000, 287000];
 
       function hitungLevel(xp) {
         const n = typeof xp === "number" && isFinite(xp) && xp > 0 ? xp : 0;
+        let level = 1;
+        for (let i = 1; i < AMBANG_LEVEL.length; i++) {
+          if (n >= AMBANG_LEVEL[i]) level = i + 1;
+        }
+        return level;
+      }
+
+      // Level kurva lama (250 XP/level, maks 4) — hanya untuk
+      // migrasi 6.7: membandingkan level lama simpanan lama
+      // dengan level baru, supaya pemain tidak turun level.
+      function hitungLevelLama(xp) {
+        const n = typeof xp === "number" && isFinite(xp) && xp > 0 ? xp : 0;
         return Math.min(Math.floor(n / 250) + 1, 4);
+      }
+
+      // Naikkan XP ke ambang level yang diminta bila XP sekarang
+      // di bawahnya (aturan tidak menurunkan, §9); kembalikan XP
+      // sesudah penyesuaian.
+      function naikkanXpKeAmbang(xp, level) {
+        const n = typeof xp === "number" && isFinite(xp) && xp > 0 ? xp : 0;
+        const ambang = AMBANG_LEVEL[Math.min(Math.max(level || 1, 1), AMBANG_LEVEL.length) - 1];
+        return Math.max(n, ambang);
       }
 
       function jabatanDariLevel(level) {
@@ -7214,11 +7261,16 @@
         const jabatan = jabatanDariLevel(level);
         const levelEl = document.getElementById("topbar-level");
         if (levelEl) levelEl.textContent = "Level " + level + " · " + jabatan;
-        const dalamLevel = level >= 4 ? 250 : state.xp % 250;
+        // 6.7: progres dalam level memakai ambang kurva baru.
+        // Di level tertinggi bar penuh ("Maks").
+        const awal = AMBANG_LEVEL[level - 1];
+        const akhir = level >= AMBANG_LEVEL.length ? null : AMBANG_LEVEL[level];
+        const dalamLevel = akhir === null ? 1 : state.xp - awal;
+        const batas = akhir === null ? 1 : akhir - awal;
         const xpTeksEl = document.getElementById("topbar-xp-teks");
-        if (xpTeksEl) xpTeksEl.textContent = dalamLevel + " / 250 XP";
+        if (xpTeksEl) xpTeksEl.textContent = akhir === null ? "Maks" : dalamLevel + " / " + batas + " XP";
         const fillEl = document.getElementById("topbar-xp-fill");
-        if (fillEl) fillEl.style.width = (dalamLevel / 250) * 100 + "%";
+        if (fillEl) fillEl.style.width = (dalamLevel / batas) * 100 + "%";
         const trackEl = document.getElementById("topbar-xp-track");
         if (trackEl) trackEl.setAttribute("aria-valuenow", String(dalamLevel));
         const koinTeksEl = document.getElementById("topbar-koin-teks");
@@ -7406,6 +7458,8 @@
           localStorage.setItem(
             kunciSimpan,
             JSON.stringify({
+              // 6.7: format simpanan v2.
+              versi: 2,
               seed: state.seed,
               xp: state.xp,
               koin: state.koin,
@@ -8234,6 +8288,14 @@
         if (!paksa && !lokalSegar && !serverLebihBaru) return false;
         if (typeof jauh.xp === "number") state.xp = jauh.xp;
         if (typeof jauh.koin === "number") state.koin = jauh.koin;
+        // 6.7: level server dari sebelum kurva baru (tersimpan di
+        // baris progres) tidak boleh menurunkan pemain — naikkan
+        // XP ke ambang level itu bila lebih tinggi dari level
+        // baru. Level yang tersimpan sesudah kurva baru sudah
+        // sejalan, jadi penyesuaian ini tidak jalan lagi.
+        if (typeof jauh.level === "number" && jauh.level > hitungLevel(state.xp)) {
+          state.xp = naikkanXpKeAmbang(state.xp, jauh.level);
+        }
         const dibangun = bangunChatDariDaftar(jauh.chat);
         state.chat = dibangun.chat;
         state.belumDibaca = dibangun.belumDibaca;

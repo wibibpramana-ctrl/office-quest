@@ -111,7 +111,7 @@ def test_simpan_dan_baca_bulat(klien, jalur_db):
     progres = jawaban.json()["progres"]
     assert progres["xp"] == 800
     assert progres["koin"] == 1500
-    assert progres["level"] == 4
+    assert progres["level"] == 1
     assert progres["energi"] == 100
     assert len(progres["chat"]) == 2
     assert progres["chat"][0]["isi"] == "Selamat pagi, ada tugas baru."
@@ -131,7 +131,7 @@ def test_simpan_dan_baca_bulat(klien, jalur_db):
     assert '"rina": 2' in pengaturan[0]["preferensi_json"]
 
 
-@pytest.mark.parametrize("xp,level", [(0, 1), (250, 2), (1000, 4)])
+@pytest.mark.parametrize("xp,level", [(0, 1), (1000, 2), (7000, 3)])
 def test_simpan_level(klien, xp, level):
     token = _daftar(klien).json()["token"]
     jawaban = _simpan(klien, token, {"xp": xp, "koin": 0})
@@ -157,7 +157,7 @@ def test_simpan_menimpa(klien, jalur_db):
     assert jawaban.status_code == 200
     progres = jawaban.json()["progres"]
     assert progres["xp"] == 300
-    assert progres["level"] == 2
+    assert progres["level"] == 1
     assert progres["chat"] == []
     assert progres["hint"] == {}
     assert progres["inventori"] == []

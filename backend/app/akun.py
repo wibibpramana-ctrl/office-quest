@@ -217,11 +217,22 @@ def info_akun_publik(baris):
 # --- Migrasi progres lokal ke akun (Fase 5.4) ---
 
 
+# Ambang XP untuk MENCAPAI tiap level (indeks = level - 1) —
+# model ekonomi 26 Nov 2026 (Fase 6.7), sama dengan
+# AMBANG_LEVEL di frontend.
+AMBANG_LEVEL = (0, 1000, 7000, 27000, 87000, 287000)
+
+
 def hitung_level(xp):
-    """Level dari XP — sama dengan hitungLevel di frontend (model lama:
-    250 XP/level, maks 4). Model ekonomi baru (Fase 6) akan menggantikannya."""
+    """Level dari XP — sama dengan hitungLevel di frontend (model ekonomi
+    26 Nov 2026: ambang kumulatif 0 / 1.000 / 7.000 / 27.000 / 87.000 /
+    287.000 XP untuk level 1–6)."""
     n = xp if isinstance(xp, int) and not isinstance(xp, bool) and xp > 0 else 0
-    return min(n // 250 + 1, 4)
+    level = 1
+    for i in range(1, len(AMBANG_LEVEL)):
+        if n >= AMBANG_LEVEL[i]:
+            level = i + 1
+    return level
 
 
 def _validasi_nilai_migrasi(nama, nilai, kode="migrasi_tidak_valid", label="migrasi"):

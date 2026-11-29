@@ -72,11 +72,17 @@ def _progres(jalur_db, akun_id):
 
 def test_hitung_level():
     assert hitung_level(0) == 1
-    assert hitung_level(249) == 1
-    assert hitung_level(250) == 2
-    assert hitung_level(999) == 4
-    assert hitung_level(1000) == 4
-    assert hitung_level(10_000_000) == 4
+    assert hitung_level(999) == 1
+    assert hitung_level(1000) == 2
+    assert hitung_level(6999) == 2
+    assert hitung_level(7000) == 3
+    assert hitung_level(26999) == 3
+    assert hitung_level(27000) == 4
+    assert hitung_level(86999) == 4
+    assert hitung_level(87000) == 5
+    assert hitung_level(286999) == 5
+    assert hitung_level(287000) == 6
+    assert hitung_level(10_000_000) == 6
 
 
 def test_migrasi_berhasil_akun_baru(klien, jalur_db):
@@ -85,10 +91,10 @@ def test_migrasi_berhasil_akun_baru(klien, jalur_db):
     assert jawaban.status_code == 200
     assert jawaban.json() == {
         "status": "ok",
-        "progres": {"xp": 800, "koin": 5000, "level": 4, "pesan_chat": 2},
+        "progres": {"xp": 800, "koin": 5000, "level": 1, "pesan_chat": 2},
     }
     baris, pesan = _progres(jalur_db, isi["id"])
-    assert (baris["xp"], baris["koin"], baris["level"]) == (800, 5000, 4)
+    assert (baris["xp"], baris["koin"], baris["level"]) == (800, 5000, 1)
     assert len(pesan) == 2
     assert pesan[0]["karakter"] == "bima"
     assert pesan[0]["pengirim"] == "bima"
@@ -99,7 +105,7 @@ def test_migrasi_berhasil_akun_baru(klien, jalur_db):
     assert pesan[1]["dibaca"] == 0
 
 
-@pytest.mark.parametrize("xp,level", [(0, 1), (250, 2), (1000, 4)])
+@pytest.mark.parametrize("xp,level", [(0, 1), (1000, 2), (7000, 3)])
 def test_migrasi_level(klien, jalur_db, xp, level):
     isi = _daftar(klien).json()
     jawaban = _migrasi(klien, isi["token"], xp=xp)
@@ -198,9 +204,9 @@ def test_migrasi_chat_kosong(klien, jalur_db):
     assert jawaban.json()["progres"] == {
         "xp": 300,
         "koin": 100,
-        "level": 2,
+        "level": 1,
         "pesan_chat": 0,
     }
     baris, pesan = _progres(jalur_db, isi["id"])
-    assert (baris["xp"], baris["koin"], baris["level"]) == (300, 100, 2)
+    assert (baris["xp"], baris["koin"], baris["level"]) == (300, 100, 1)
     assert len(pesan) == 0
