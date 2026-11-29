@@ -1,0 +1,154 @@
+{
+  "tugas": "anggaran_acara",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "cell": "C12",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "sum",
+        "range": "C2:C11"
+      },
+      "points": 10,
+      "label": "Total Biaya benar (C12)"
+    },
+    {
+      "type": "value",
+      "cell": "C13",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "C2:C11",
+        "kolom_kriteria": "B",
+        "kriteria": "Konsumsi"
+      },
+      "points": 10,
+      "label": "Total Konsumsi benar (C13)"
+    },
+    {
+      "type": "value",
+      "cell": "C14",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "C2:C11",
+        "kolom_kriteria": "B",
+        "kriteria": "Dekorasi"
+      },
+      "points": 10,
+      "label": "Total Dekorasi benar (C14)"
+    },
+    {
+      "type": "value",
+      "cell": "C15",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "C2:C11",
+        "kolom_kriteria": "B",
+        "kriteria": "Sewa"
+      },
+      "points": 10,
+      "label": "Total Sewa benar (C15)"
+    },
+    {
+      "type": "value",
+      "cell": "C16",
+      "evaluator": {
+        "jenis": "bagi",
+        "pembilang": {
+          "jenis": "jumlah_kriteria",
+          "range": "C2:C11",
+          "kolom_kriteria": "B",
+          "kriteria": "Konsumsi"
+        },
+        "penyebut": {
+          "jenis": "tetap",
+          "nilai": 5000000
+        }
+      },
+      "points": 10,
+      "label": "Persen Konsumsi benar (C16)"
+    },
+    {
+      "type": "value",
+      "cell": "C17",
+      "evaluator": {
+        "jenis": "bagi",
+        "pembilang": {
+          "jenis": "jumlah_kriteria",
+          "range": "C2:C11",
+          "kolom_kriteria": "B",
+          "kriteria": "Dekorasi"
+        },
+        "penyebut": {
+          "jenis": "tetap",
+          "nilai": 5000000
+        }
+      },
+      "points": 10,
+      "label": "Persen Dekorasi benar (C17)"
+    },
+    {
+      "type": "value",
+      "cell": "C18",
+      "evaluator": {
+        "jenis": "bagi",
+        "pembilang": {
+          "jenis": "jumlah_kriteria",
+          "range": "C2:C11",
+          "kolom_kriteria": "B",
+          "kriteria": "Sewa"
+        },
+        "penyebut": {
+          "jenis": "tetap",
+          "nilai": 5000000
+        }
+      },
+      "points": 10,
+      "label": "Persen Sewa benar (C18)"
+    },
+    {
+      "type": "formula_uses",
+      "cell": "C12",
+      "functions": [
+        "SUM"
+      ],
+      "points": 5,
+      "label": "Total memakai rumus SUM (C12)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "C13:C15",
+      "functions": [
+        "SUMIF"
+      ],
+      "points": 5,
+      "label": "Total kategori memakai rumus SUMIF (C13:C15)"
+    },
+    {
+      "type": "is_formula",
+      "range": "C16:C18",
+      "points": 5,
+      "label": "Persen diisi rumus, bukan angka ketikan (C16:C18)"
+    },
+    {
+      "type": "format_angka",
+      "range": "C2:C12",
+      "format": "mata_uang",
+      "points": 5,
+      "label": "Biaya dan total berformat Rupiah (C2:C12)"
+    },
+    {
+      "type": "format_angka",
+      "range": "C16:C18",
+      "format": "persen",
+      "points": 5,
+      "label": "Persen berformat persen (C16:C18)"
+    },
+    {
+      "type": "no_errors",
+      "points": 5,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}

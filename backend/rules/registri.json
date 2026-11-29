@@ -98,6 +98,34 @@
         "2": "Pagi! Tolong cek stok gudang ya. Ada 15 barang — urutkan dari stok paling BANYAK, lalu hitung jumlah barang tiap kategori (ATK, Elektronik, Kebersihan). Kirim balik sebelum jam 5.",
         "3": "Pagi! Tolong cek stok gudang ya. Ada 20 barang — urutkan berdasarkan Nama Barang A sampai Z, lalu hitung jumlah barang Habis, Menipis, dan Aman, serta jumlah tiap kategori. Kirim balik sebelum jam 5."
       }
+    },
+    {
+      "aturan": "anggaran_acara.json",
+      "brief": [
+        "Pagi! Tolong hitung anggaran acara kantor ya. Total biaya, total tiap kategori, dan persen tiap kategori dari anggaran total. Anggarannya ada di pojok kanan atas file. Kirim balik sebelum jam 5.",
+        "Acara kantor minggu depan butuh laporan anggaran. Hitung total biaya dengan SUM, total tiap kategori dengan SUMIF, dan persen tiap kategori dari anggaran total."
+      ],
+      "generator": "buat_data_anggaran_acara",
+      "id": "anggaran_acara",
+      "jabatan_minimal": "Magang",
+      "nama": "Anggaran Acara",
+      "nama_file_template": "Template Anggaran Acara.xlsx",
+      "skill": [
+        "SUM",
+        "SUMIF",
+        "Referensi Absolut",
+        "Format Mata Uang",
+        "Format Persen"
+      ],
+      "tier": [
+        1,
+        2,
+        3
+      ],
+      "brief_tier": {
+        "2": "Pagi! Tolong hitung anggaran acara kantor ya. Ada 15 item — total biaya, total tiap kategori (Konsumsi, Dekorasi, Sewa, Dokumentasi), dan persen tiap kategori dari anggaran total. Kirim balik sebelum jam 5.",
+        "3": "Pagi! Tolong hitung anggaran acara kantor ya. Ada 20 item — total biaya, total tiap kategori, dan persen tiap kategori dari anggaran total. Kirim balik sebelum jam 5."
+      }
     }
   ],
   "versi": 1

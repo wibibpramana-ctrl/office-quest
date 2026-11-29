@@ -469,6 +469,70 @@ def buat_data_stok_gudang(seed, tier=1):
     return aoa
 
 
+DAFTAR_ITEM_ANGGARAN = [
+    ("Nasi Kotak", "Konsumsi"),
+    ("Bunga Meja", "Dekorasi"),
+    ("Sewa Aula", "Sewa"),
+    ("Snack Box", "Konsumsi"),
+    ("Balon Dekorasi", "Dekorasi"),
+    ("Sewa Kursi", "Sewa"),
+    ("Air Mineral", "Konsumsi"),
+    ("Spanduk", "Dekorasi"),
+    ("Sewa Sound System", "Sewa"),
+    ("Kopi & Teh", "Konsumsi"),
+    ("Fotografer", "Dokumentasi"),
+    ("Cetak Undangan", "Dokumentasi"),
+    ("Sewa Proyektor", "Sewa"),
+    ("Video Dokumentasi", "Dokumentasi"),
+    ("Album Foto", "Dokumentasi"),
+    ("Bensin Antar Jemput", "Transportasi"),
+    ("Sewa Bus", "Transportasi"),
+    ("Biaya Parkir", "Transportasi"),
+    ("Buah Potong", "Konsumsi"),
+    ("Lampu Hias", "Dekorasi"),
+]
+
+KATEGORI_ANGGARAN = {
+    1: ["Konsumsi", "Dekorasi", "Sewa"],
+    2: ["Konsumsi", "Dekorasi", "Sewa", "Dokumentasi"],
+    3: ["Konsumsi", "Dekorasi", "Sewa", "Dokumentasi", "Transportasi"],
+}
+
+ANGGARAN_TOTAL = {1: 5000000, 2: 8000000, 3: 12000000}
+
+
+def buat_data_anggaran_acara(seed, tier=1):
+    """Data Anggaran Acara sebagai array of arrays.
+
+    Baris 1: header Item | Kategori | Biaya + sel anggaran (F1
+    "Anggaran Acara", G1 total anggaran per tier). Baris 2..(1+n) item
+    (Biaya kelipatan Rp10.000, Rp50.000-Rp500.000). Di bawah tabel:
+    "Total Biaya", total tiap kategori, lalu "% <kategori>" (persen
+    dari anggaran total). Seed sama -> 10 item pertama dan Biayanya
+    sama di semua tier.
+    """
+    rng = buat_rng_dari_seed(seed)
+    if tier == 1:
+        n = 10
+    elif tier == 2:
+        n = 15
+    elif tier == 3:
+        n = 20
+    else:
+        raise ValueError(f"Tier tidak dikenal: {tier}")
+    biaya = [(5 + math.floor(rng() * 46)) * 10000 for _ in range(n)]
+    aoa = [["Item", "Kategori", "Biaya", None, None, "Anggaran Acara", ANGGARAN_TOTAL[tier]]]
+    for i in range(n):
+        nama, kategori = DAFTAR_ITEM_ANGGARAN[i]
+        aoa.append([nama, kategori, biaya[i]])
+    aoa.append(["Total Biaya", None, None])
+    for kategori in KATEGORI_ANGGARAN[tier]:
+        aoa.append([kategori, None, None])
+    for kategori in KATEGORI_ANGGARAN[tier]:
+        aoa.append([f"% {kategori}", None, None])
+    return aoa
+
+
 def buat_data_tugas(tugas_id, seed, tier=1):
     """Data tugas sebagai array of arrays untuk sheet "Data".
 

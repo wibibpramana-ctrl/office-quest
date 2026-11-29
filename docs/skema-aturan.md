@@ -59,13 +59,13 @@ seperti `periksaWorkbook` di `index.html`):
 | `no_errors` | Tidak ada sel error (tipe `e`) di sheet. Ada → `err`. | `err` |
 | `urutan` (7.5) | Data di `range` terurut `arah` (`naik`/`turun`) menurut kolom kunci `kolom`, dengan tiap baris tetap utuh (multiset baris file sama dengan multiset baris referensi — mengurutkan satu kolom saja gagal). | `urutan` |
 | `filter_aktif` (7.5) | Filter otomatis terpasang pada `range` (rentang `auto_filter` mencakup range). | `filter` |
+| `format_angka` (7.6) | Format `format` (`mata_uang`/`persen`) terpasang pada semua sel di `range` ("mata_uang" = format mengandung "Rp", "persen" = mengandung "%"). | `format` |
 
 Jenis baru (untuk tugas Fase 7; mesinnya dibuat di Fase 3/7):
 
 | Jenis | Arti | Kode bila gagal |
 |---|---|---|
 | `sheet_ada` | Sheet bernama `nama` ada di workbook. | `altered` |
-| `format_angka` | Format `format` (`mata_uang`/`persen`) terpasang pada `range`. | `format` |
 | `bersih` | Data rusak di `range` sudah dibersihkan (angka bertipe teks jadi angka, baris ganda hilang, spasi liar terpotong, sel error teratasi) — untuk modifier "Perbaiki file rusak". | `bersih` |
 
 Ditunda (Tahap 5): `chart_ada` (grafik ada), `pivot_ada` (PivotTable ada).
@@ -88,10 +88,11 @@ tugas itu). `evaluator` selalu objek `{ "jenis": ..., ...parameter }`.
 | `hitung_kriteria` | `kolom` (range kolom, mis. `"B:F"`), `kriteria` (array, mis. `["H", "I", "A"]`) | `countif(B:F, H\|I\|A)` | Hitung sel pada rentang kolom di baris yang sama yang sama dengan kriteria. Kriteria dipilih dari daftar berurutan menurut urutan kolom target dalam range cek: kolom target pertama memakai kriteria pertama, dan seterusnya |
 | `jumlah_kolom` | `baris_awal` (2), `baris_akhir` (11) | `sum(kolom)` | Jumlah nilai harapan sel pada kolom yang sama di baris `baris_awal`–`baris_akhir`; tiap nilai harapan dihitung dari aturan `value_each` `hitung_kriteria` yang mencakup kolom itu |
 | `ambang` | `kolom`, `operator` (`>=`, `>`, `<=`, `<`, `=`, `<>`), `ambang` (number), `maka`, `selain` | `if(D>=75,'Lulus','Remedial')` | Bandingkan nilai harapan kolom rujukan pada baris yang sama dengan angka; hasilnya `maka` bila benar, `selain` bila salah (teks atau angka) |
-| `bagi` | `pembilang` (evaluator), `penyebut` (evaluator) | — (direncanakan) | Pembagian dua nilai harapan (untuk margin/markup) |
+| `bagi` (7.6) | `pembilang` (evaluator), `penyebut` (evaluator) — atau bentuk lama `kolom` + `pembagi` tetap | — | Pembagian dua nilai harapan (untuk margin/markup, persen dari anggaran) |
 | `tambah` | `suku` (array evaluator) | — (direncanakan) | Jumlah beberapa nilai harapan |
 | `bulat` | `nilai` (evaluator), `tempat` (number) | — (direncanakan) | Pembulatan (ROUND) ke `tempat` desimal |
 | `jumlah_bersyarat` | `range`, `kriteria` | — (direncanakan, SUMIF) | Jumlah sel di range yang memenuhi kriteria |
+| `jumlah_kriteria` (7.6) | `range`, `kolom_kriteria`, `kriteria` (satu nilai langsung — teks/angka — atau daftar sejajar sel sasaran) | SUMIF | Jumlah nilai di `range` pada baris yang kolom kriterianya sama dengan kriteria (bentuk daftar dipakai value_each rekap T3) |
 | `hitung_bersyarat` (7.5) | `range`, `operator` (`=`, `<`, `<=`, `>`, `>=`, `<>`), `kriteria` (angka/teks) | COUNTIF satu kriteria | Hitung sel di range yang memenuhi kriteria |
 | `kurang` (7.5) | `a` (evaluator), `b` (evaluator) | — | Selisih dua nilai harapan (evaluator boleh bersarang) |
 

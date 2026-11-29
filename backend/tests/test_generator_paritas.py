@@ -129,3 +129,35 @@ def test_stok_paritas_tier():
     assert t1[1:11] == t2[1:11] == t3[1:11]
     assert t2[11:16] == t3[11:16]
     assert t1 != t2 != t3
+
+
+# --- 7.6: anggaran_acara ---
+
+def test_bentuk_anggaran_acara():
+    """Tiap tier: header (7 kolom, anggaran di G1) + data + ringkasan;
+    Biaya kelipatan Rp10.000, Rp50.000-Rp500.000."""
+    for tier, n, kats, anggaran in (
+        (1, 10, ["Konsumsi", "Dekorasi", "Sewa"], 5000000),
+        (2, 15, ["Konsumsi", "Dekorasi", "Sewa", "Dokumentasi"], 8000000),
+        (3, 20, ["Konsumsi", "Dekorasi", "Sewa", "Dokumentasi", "Transportasi"], 12000000),
+    ):
+        aoa = buat_data_tugas("anggaran_acara", "fixture-tahap2", tier)
+        assert len(aoa) == 1 + n + 1 + 2 * len(kats)
+        assert aoa[0] == ["Item", "Kategori", "Biaya", None, None, "Anggaran Acara", anggaran]
+        assert aoa[1 + n][0] == "Total Biaya"
+        assert [b[0] for b in aoa[2 + n:2 + n + len(kats)]] == kats
+        assert [b[0] for b in aoa[2 + n + len(kats):]] == [f"% {k}" for k in kats]
+        biaya = [b[2] for b in aoa[1:1 + n]]
+        assert all(isinstance(v, int) and 50000 <= v <= 500000 and v % 10000 == 0 for v in biaya)
+        assert all(b[1] in kats for b in aoa[1:1 + n])
+        assert len({b[0] for b in aoa[1:1 + n]}) == n  # nama unik
+
+
+def test_anggaran_paritas_tier():
+    """Seed sama -> 10 item pertama dan Biayanya sama di semua tier."""
+    t1 = buat_data_tugas("anggaran_acara", "fixture-tahap2", 1)
+    t2 = buat_data_tugas("anggaran_acara", "fixture-tahap2", 2)
+    t3 = buat_data_tugas("anggaran_acara", "fixture-tahap2", 3)
+    assert t1[1:11] == t2[1:11] == t3[1:11]
+    assert t2[11:16] == t3[11:16]
+    assert t1 != t2 != t3

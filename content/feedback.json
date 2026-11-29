@@ -53,5 +53,10 @@
     "Filternya belum menyala. Nyalakan Filter dari tab Data supaya tabel bisa disaring.",
     "Saya tidak melihat filter di tabel ini. Klik satu sel di header, lalu Data > Filter.",
     "Nyalakan dulu filter otomatisnya, baru hitung barang yang stoknya menipis."
+  ],
+  "format": [
+    "Format angkanya belum benar. Kolom Biaya dan total harus berformat Rupiah (Rp), persennya berformat persen.",
+    "Saya lihat angkanya benar, tapi formatnya masih umum. Ubah Biaya jadi Rupiah dan persen jadi format persen.",
+    "Format Rupiah dan persennya belum dipasang. Blok selnya, lalu pilih format dari toolbar angka."
   ]
 }

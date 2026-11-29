@@ -1,0 +1,185 @@
+{
+  "tugas": "anggaran_acara",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "cell": "C17",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "sum",
+        "range": "C2:C16"
+      },
+      "points": 14,
+      "label": "Total Biaya benar (C17)"
+    },
+    {
+      "type": "value",
+      "cell": "C18",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "C2:C16",
+        "kolom_kriteria": "B",
+        "kriteria": "Konsumsi"
+      },
+      "points": 7,
+      "label": "Total Konsumsi benar (C18)"
+    },
+    {
+      "type": "value",
+      "cell": "C19",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "C2:C16",
+        "kolom_kriteria": "B",
+        "kriteria": "Dekorasi"
+      },
+      "points": 7,
+      "label": "Total Dekorasi benar (C19)"
+    },
+    {
+      "type": "value",
+      "cell": "C20",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "C2:C16",
+        "kolom_kriteria": "B",
+        "kriteria": "Sewa"
+      },
+      "points": 7,
+      "label": "Total Sewa benar (C20)"
+    },
+    {
+      "type": "value",
+      "cell": "C21",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "C2:C16",
+        "kolom_kriteria": "B",
+        "kriteria": "Dokumentasi"
+      },
+      "points": 7,
+      "label": "Total Dokumentasi benar (C21)"
+    },
+    {
+      "type": "value",
+      "cell": "C22",
+      "evaluator": {
+        "jenis": "bagi",
+        "pembilang": {
+          "jenis": "jumlah_kriteria",
+          "range": "C2:C16",
+          "kolom_kriteria": "B",
+          "kriteria": "Konsumsi"
+        },
+        "penyebut": {
+          "jenis": "tetap",
+          "nilai": 8000000
+        }
+      },
+      "points": 7,
+      "label": "Persen Konsumsi benar (C22)"
+    },
+    {
+      "type": "value",
+      "cell": "C23",
+      "evaluator": {
+        "jenis": "bagi",
+        "pembilang": {
+          "jenis": "jumlah_kriteria",
+          "range": "C2:C16",
+          "kolom_kriteria": "B",
+          "kriteria": "Dekorasi"
+        },
+        "penyebut": {
+          "jenis": "tetap",
+          "nilai": 8000000
+        }
+      },
+      "points": 7,
+      "label": "Persen Dekorasi benar (C23)"
+    },
+    {
+      "type": "value",
+      "cell": "C24",
+      "evaluator": {
+        "jenis": "bagi",
+        "pembilang": {
+          "jenis": "jumlah_kriteria",
+          "range": "C2:C16",
+          "kolom_kriteria": "B",
+          "kriteria": "Sewa"
+        },
+        "penyebut": {
+          "jenis": "tetap",
+          "nilai": 8000000
+        }
+      },
+      "points": 7,
+      "label": "Persen Sewa benar (C24)"
+    },
+    {
+      "type": "value",
+      "cell": "C25",
+      "evaluator": {
+        "jenis": "bagi",
+        "pembilang": {
+          "jenis": "jumlah_kriteria",
+          "range": "C2:C16",
+          "kolom_kriteria": "B",
+          "kriteria": "Dokumentasi"
+        },
+        "penyebut": {
+          "jenis": "tetap",
+          "nilai": 8000000
+        }
+      },
+      "points": 7,
+      "label": "Persen Dokumentasi benar (C25)"
+    },
+    {
+      "type": "formula_uses",
+      "cell": "C17",
+      "functions": [
+        "SUM"
+      ],
+      "points": 5,
+      "label": "Total memakai rumus SUM (C17)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "C18:C21",
+      "functions": [
+        "SUMIF"
+      ],
+      "points": 5,
+      "label": "Total kategori memakai rumus SUMIF (C18:C21)"
+    },
+    {
+      "type": "is_formula",
+      "range": "C22:C25",
+      "points": 5,
+      "label": "Persen diisi rumus, bukan angka ketikan (C22:C25)"
+    },
+    {
+      "type": "format_angka",
+      "range": "C2:C17",
+      "format": "mata_uang",
+      "points": 5,
+      "label": "Biaya dan total berformat Rupiah (C2:C17)"
+    },
+    {
+      "type": "format_angka",
+      "range": "C22:C25",
+      "format": "persen",
+      "points": 5,
+      "label": "Persen berformat persen (C22:C25)"
+    },
+    {
+      "type": "no_errors",
+      "points": 5,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}

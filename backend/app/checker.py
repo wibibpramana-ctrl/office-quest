@@ -17,8 +17,8 @@ nilai cache atau literal), ``error`` (= ``sel.t === "e"``).
 
 Jenis cek Tahap 1 yang didukung: value, value_each, is_formula,
 formula_uses, no_errors. Jenis baru yang sudah dibuat (7.5): urutan,
-filter_aktif — lihat skema 2.1. (Sisanya — sheet_ada, format_angka,
-bersih — dibuat saat dibutuhkan.)
+filter_aktif; (7.6): format_angka — lihat skema 2.1. (Sisanya —
+sheet_ada, bersih — dibuat saat dibutuhkan.)
 """
 
 import io
@@ -113,6 +113,7 @@ class Sel:
     rumus: str | None = None  # tanpa "=", seperti sel.f
     nilai: object = None      # nilai cache / literal, seperti sel.v
     error: bool = False       # sel.t === "e"
+    format: str | None = None  # number_format openpyxl, mis. '"Rp"#,##0' / '0.00%'
 
 
 @dataclass
@@ -170,7 +171,10 @@ def _peta_sel_aliran(data, nama_sheet):
             # Sel yang benar-benar kosong di kedua pemuatan tidak dicatat.
             if rumus is None and nilai is None and not error:
                 continue
-            peta[(kolom, baris_no)] = Sel(rumus=rumus, nilai=nilai, error=error)
+            peta[(kolom, baris_no)] = Sel(
+                rumus=rumus, nilai=nilai, error=error,
+                format=getattr(sel, "number_format", None),
+            )
     # Sel yang hanya ada di pemuatan cache (nilai tanpa rumus).
     for (kolom, baris_no), sel_cache in cache.items():
         if (kolom, baris_no) in peta:
@@ -179,7 +183,10 @@ def _peta_sel_aliran(data, nama_sheet):
         error = sel_cache.data_type == "e"
         if nilai is None and not error:
             continue
-        peta[(kolom, baris_no)] = Sel(rumus=None, nilai=nilai, error=error)
+        peta[(kolom, baris_no)] = Sel(
+            rumus=None, nilai=nilai, error=error,
+            format=getattr(sel_cache, "number_format", None),
+        )
     wb_rumus.close()
     wb_cache.close()
     return peta
@@ -450,18 +457,24 @@ def nilai_harapan(cek, aoa, kolom, baris, daftar_cek):
 
     if jenis == "jumlah_kriteria":
         # SUMIF: jumlahkan kolom "range" pada baris yang kolom kriterianya
-        # sama dengan kriteria sel sasaran (daftar "kriteria" sejajar
-        # dengan urutan sel sasaran, seperti hitung_kriteria).
-        kriteria_daftar = ev.get("kriteria", [])
-        sasaran = alamat_sasaran(cek)
-        posisi = None
-        for i, a in enumerate(sasaran):
-            if a["kolom"] == kolom and a["baris"] == baris:
-                posisi = i
-                break
-        if posisi is None or posisi >= len(kriteria_daftar):
-            return None
-        kriteria = kriteria_daftar[posisi]
+        # sama dengan kriteria. Dua bentuk "kriteria": satu nilai langsung
+        # (teks/angka, 7.6 — untuk sel tunggal, mis. pembilang "bagi"),
+        # atau daftar sejajar dengan urutan sel sasaran (seperti
+        # hitung_kriteria; dipakai value_each rekap T3).
+        kriteria_ev = ev.get("kriteria")
+        if isinstance(kriteria_ev, (str, int, float)) and not isinstance(kriteria_ev, bool):
+            kriteria = kriteria_ev
+        else:
+            kriteria_daftar = kriteria_ev or []
+            sasaran = alamat_sasaran(cek)
+            posisi = None
+            for i, a in enumerate(sasaran):
+                if a["kolom"] == kolom and a["baris"] == baris:
+                    posisi = i
+                    break
+            if posisi is None or posisi >= len(kriteria_daftar):
+                return None
+            kriteria = kriteria_daftar[posisi]
         daftar = parse_range(ev.get("range", ""))
         if not daftar:
             return None
@@ -496,7 +509,25 @@ def nilai_harapan(cek, aoa, kolom, baris, daftar_cek):
         return total
 
     if jenis == "bagi":
-        # Nilai kolom rujukan dibagi pembagi tetap (mis. Hadir / 10 hari).
+        # Pembagian dua nilai harapan. Dua bentuk: (7.6, sesuai skema §4)
+        # "pembilang"/"penyebut" sebagai evaluator bersarang (mis. persen
+        # = SUMIF kategori / anggaran tetap); atau bentuk lama (7.3)
+        # "kolom" rujukan pada baris yang sama dibagi "pembagi" tetap
+        # (mis. Hadir / 10 hari).
+        if isinstance(ev.get("pembilang"), dict) and isinstance(ev.get("penyebut"), dict):
+            a = nilai_harapan({"evaluator": ev.get("pembilang")}, aoa, kolom, baris, daftar_cek)
+            b = nilai_harapan({"evaluator": ev.get("penyebut")}, aoa, kolom, baris, daftar_cek)
+            if (
+                not isinstance(a, (int, float))
+                or isinstance(a, bool)
+                or not math.isfinite(a)
+                or not isinstance(b, (int, float))
+                or isinstance(b, bool)
+                or not math.isfinite(b)
+                or b == 0
+            ):
+                return None
+            return a / b
         nilai_rujukan = nilai_harapan_kolom_rujukan(
             cek, aoa, kolom_ke_indeks(ev.get("kolom", "")), baris, daftar_cek
         )
@@ -630,6 +661,8 @@ def label_cek(cek, nama_sheet):
         return "Tabel terurut " + teks_sasaran(cek)
     if tipe == "filter_aktif":
         return "Filter otomatis terpasang " + teks_sasaran(cek)
+    if tipe == "format_angka":
+        return "Format " + str(cek.get("format", "")) + " terpasang " + teks_sasaran(cek)
     return "Cek " + str(tipe) + (" " + sasaran if sasaran else "")
 
 
@@ -925,6 +958,35 @@ def periksa_lembar(lembar, seed, aturan, batas_waktu=None, *, tier=1):
                 "Filter otomatis terpasang."
                 if lulus
                 else "Filter otomatis belum terpasang pada tabel."
+            )
+
+        elif tipe == "format_angka":
+            # Format angka terpasang pada semua sel sasaran (7.6):
+            # "mata_uang" = format mengandung "Rp", "persen" = mengandung
+            # "%". Sel yang tidak ada di file (kosong) ikut gagal.
+            sasaran = alamat_sasaran(cek)
+            bentuk = str(cek.get("format", "")).lower()
+            cocok = 0
+            for a in sasaran:
+                sel = ambil_sel(lembar, a["kolom"], a["baris"])
+                fmt = "" if sel is None or sel.format is None else str(sel.format)
+                if bentuk == "mata_uang":
+                    ok = "Rp" in fmt
+                elif bentuk == "persen":
+                    ok = "%" in fmt
+                else:
+                    ok = False
+                if ok:
+                    cocok += 1
+            lulus = len(sasaran) > 0 and cocok == len(sasaran)
+            if not lulus:
+                tandai("format")
+            detail = (
+                f"{cocok} dari {len(sasaran)} sel berformat "
+                + ("Rupiah." if bentuk == "mata_uang" else "persen." if bentuk == "persen" else "tidak dikenal.")
+                if lulus
+                else f"Hanya {cocok} dari {len(sasaran)} sel berformat "
+                + ("Rupiah." if bentuk == "mata_uang" else "persen." if bentuk == "persen" else "tidak dikenal.")
             )
 
         else:

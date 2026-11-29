@@ -1,0 +1,216 @@
+{
+  "tugas": "anggaran_acara",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "cell": "C22",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "sum",
+        "range": "C2:C21"
+      },
+      "points": 10,
+      "label": "Total Biaya benar (C22)"
+    },
+    {
+      "type": "value",
+      "cell": "C23",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "C2:C21",
+        "kolom_kriteria": "B",
+        "kriteria": "Konsumsi"
+      },
+      "points": 6,
+      "label": "Total Konsumsi benar (C23)"
+    },
+    {
+      "type": "value",
+      "cell": "C24",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "C2:C21",
+        "kolom_kriteria": "B",
+        "kriteria": "Dekorasi"
+      },
+      "points": 6,
+      "label": "Total Dekorasi benar (C24)"
+    },
+    {
+      "type": "value",
+      "cell": "C25",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "C2:C21",
+        "kolom_kriteria": "B",
+        "kriteria": "Sewa"
+      },
+      "points": 6,
+      "label": "Total Sewa benar (C25)"
+    },
+    {
+      "type": "value",
+      "cell": "C26",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "C2:C21",
+        "kolom_kriteria": "B",
+        "kriteria": "Dokumentasi"
+      },
+      "points": 6,
+      "label": "Total Dokumentasi benar (C26)"
+    },
+    {
+      "type": "value",
+      "cell": "C27",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "C2:C21",
+        "kolom_kriteria": "B",
+        "kriteria": "Transportasi"
+      },
+      "points": 6,
+      "label": "Total Transportasi benar (C27)"
+    },
+    {
+      "type": "value",
+      "cell": "C28",
+      "evaluator": {
+        "jenis": "bagi",
+        "pembilang": {
+          "jenis": "jumlah_kriteria",
+          "range": "C2:C21",
+          "kolom_kriteria": "B",
+          "kriteria": "Konsumsi"
+        },
+        "penyebut": {
+          "jenis": "tetap",
+          "nilai": 12000000
+        }
+      },
+      "points": 6,
+      "label": "Persen Konsumsi benar (C28)"
+    },
+    {
+      "type": "value",
+      "cell": "C29",
+      "evaluator": {
+        "jenis": "bagi",
+        "pembilang": {
+          "jenis": "jumlah_kriteria",
+          "range": "C2:C21",
+          "kolom_kriteria": "B",
+          "kriteria": "Dekorasi"
+        },
+        "penyebut": {
+          "jenis": "tetap",
+          "nilai": 12000000
+        }
+      },
+      "points": 6,
+      "label": "Persen Dekorasi benar (C29)"
+    },
+    {
+      "type": "value",
+      "cell": "C30",
+      "evaluator": {
+        "jenis": "bagi",
+        "pembilang": {
+          "jenis": "jumlah_kriteria",
+          "range": "C2:C21",
+          "kolom_kriteria": "B",
+          "kriteria": "Sewa"
+        },
+        "penyebut": {
+          "jenis": "tetap",
+          "nilai": 12000000
+        }
+      },
+      "points": 6,
+      "label": "Persen Sewa benar (C30)"
+    },
+    {
+      "type": "value",
+      "cell": "C31",
+      "evaluator": {
+        "jenis": "bagi",
+        "pembilang": {
+          "jenis": "jumlah_kriteria",
+          "range": "C2:C21",
+          "kolom_kriteria": "B",
+          "kriteria": "Dokumentasi"
+        },
+        "penyebut": {
+          "jenis": "tetap",
+          "nilai": 12000000
+        }
+      },
+      "points": 6,
+      "label": "Persen Dokumentasi benar (C31)"
+    },
+    {
+      "type": "value",
+      "cell": "C32",
+      "evaluator": {
+        "jenis": "bagi",
+        "pembilang": {
+          "jenis": "jumlah_kriteria",
+          "range": "C2:C21",
+          "kolom_kriteria": "B",
+          "kriteria": "Transportasi"
+        },
+        "penyebut": {
+          "jenis": "tetap",
+          "nilai": 12000000
+        }
+      },
+      "points": 6,
+      "label": "Persen Transportasi benar (C32)"
+    },
+    {
+      "type": "formula_uses",
+      "cell": "C22",
+      "functions": [
+        "SUM"
+      ],
+      "points": 5,
+      "label": "Total memakai rumus SUM (C22)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "C23:C27",
+      "functions": [
+        "SUMIF"
+      ],
+      "points": 5,
+      "label": "Total kategori memakai rumus SUMIF (C23:C27)"
+    },
+    {
+      "type": "is_formula",
+      "range": "C28:C32",
+      "points": 5,
+      "label": "Persen diisi rumus, bukan angka ketikan (C28:C32)"
+    },
+    {
+      "type": "format_angka",
+      "range": "C2:C22",
+      "format": "mata_uang",
+      "points": 5,
+      "label": "Biaya dan total berformat Rupiah (C2:C22)"
+    },
+    {
+      "type": "format_angka",
+      "range": "C28:C32",
+      "format": "persen",
+      "points": 5,
+      "label": "Persen berformat persen (C28:C32)"
+    },
+    {
+      "type": "no_errors",
+      "points": 5,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}

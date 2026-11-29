@@ -5817,6 +5817,22 @@
               <p class="task__selesai" data-penanda-selesai="stok_gudang" hidden>✓ Selesai</p>
               <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="stok_gudang" disabled>Terkunci</button>
             </li>
+            <li class="task task--locked" data-jobdesk-tugas="anggaran_acara">
+              <div class="task__head">
+                <div>
+                  <h3 class="task__title">Anggaran Acara</h3>
+                  <p class="task__from">
+                    <span class="task__from-line">Dari Pak Bima</span>
+                    <span class="task__from-line">Hitung anggaran acara</span>
+                  </p>
+                </div>
+                <span class="badge badge--locked" data-jobdesk-lencana="anggaran_acara">🔒 Terkunci</span>
+              </div>
+              <p class="task__skill">Skill: SUM, SUMIF, Referensi Absolut, Format Mata Uang, Format Persen</p>
+              <p class="task__slot" data-jobdesk-slot="anggaran_acara"></p>
+              <p class="task__selesai" data-penanda-selesai="anggaran_acara" hidden>✓ Selesai</p>
+              <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="anggaran_acara" disabled>Terkunci</button>
+            </li>
           </ul>
         </aside>
 
@@ -6463,6 +6479,32 @@
             "Simpan dengan Ctrl+S dari Excel.",
           ],
         },
+        anggaran_acara: {
+          id: "anggaran_acara",
+          judul: "Anggaran Acara",
+          dari: "Pak Bima",
+          deadline: "Kirim sebelum jam 5",
+          skill: ["SUM", "SUMIF", "Referensi Absolut", "Format Mata Uang", "Format Persen"],
+          brief:
+            "Pagi! Tolong hitung anggaran acara kantor ya. Total biaya, total tiap kategori, dan persen tiap kategori dari anggaran total. Anggarannya ada di pojok kanan atas file. Kirim balik sebelum jam 5.",
+          ringkas: "Hitung total, total tiap kategori, dan persen dari anggaran.",
+          lampiran: { nama: "Template Anggaran Acara.xlsx" },
+          // Hint Rina: arah jawaban dalam tiga tingkat (konsep,
+          // nama fungsi, referensi absolut + format).
+          hint: [
+            "Total biaya dijumlahkan dengan SUM — satu rumus untuk seluruh kolom Biaya.",
+            "Total tiap kategori pakai SUMIF: kriterianya nama kategori, ditulis dalam tanda kutip.",
+            "Persen = total kategori dibagi anggaran total. Kunci sel anggarannya dengan $ supaya rumusnya bisa disalin ke bawah — lalu format selnya sebagai persen.",
+          ],
+          // Trik Dito: trik alat dan pengecekan, tidak
+          // membocorkan jawaban (cara mengisi SUMIF, tombol F4
+          // untuk referensi absolut, cara membuka Format Sel).
+          trik: [
+            "Ketik =SUMIF( lalu sorot kolom Kategori — Excel mengisi rangenya sendiri.",
+            "Tekan F4 sesudah memilih sel anggaran untuk mengubahnya jadi $G$1.",
+            "Format Rupiah ada di toolbar angka — atau tekan Ctrl+1 untuk membuka Format Sel.",
+          ],
+        },
       };
 
       // Data Tantangan (rekonstruksi 4.1). Daftar placeholder
@@ -6594,6 +6636,11 @@
           "Filternya belum menyala. Nyalakan Filter dari tab Data supaya tabel bisa disaring.",
           "Saya tidak melihat filter di tabel ini. Klik satu sel di header, lalu Data > Filter.",
           "Nyalakan dulu filter otomatisnya, baru hitung barang yang stoknya menipis.",
+        ],
+        format: [
+          "Format angkanya belum benar. Kolom Biaya dan total harus berformat Rupiah (Rp), persennya berformat persen.",
+          "Saya lihat angkanya benar, tapi formatnya masih umum. Ubah Biaya jadi Rupiah dan persen jadi format persen.",
+          "Format Rupiah dan persennya belum dipasang. Blok selnya, lalu pilih format dari toolbar angka.",
         ],
       };
 
@@ -6758,6 +6805,7 @@
         { kunci: "tugas", berkas: "content/tugas/absensi.json" },
         { kunci: "tugas", berkas: "content/tugas/penilaian_magang.json" },
         { kunci: "tugas", berkas: "content/tugas/stok_gudang.json" },
+        { kunci: "tugas", berkas: "content/tugas/anggaran_acara.json" },
         { kunci: "wawancara", berkas: "content/wawancara.json" },
       ];
 
