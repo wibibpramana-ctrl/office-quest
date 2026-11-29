@@ -38,7 +38,7 @@ const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)];
 let src = scripts[scripts.length - 1][1];
 src = src.replace(/^\s*init\(\);\s*$/m, '');
-src += `\nglobalThis.__g = { state, DATA_TUGAS, periksaFileXlsx, buatFileUji, HASIL_UJI_DIHARAPKAN };`;
+src += `\nglobalThis.__g = { state, DATA_TUGAS, periksaFileXlsx, buatFileUji, HASIL_UJI_DIHARAPKAN, GENERATOR_TEMPLATE };`;
 eval(src);
 const G = globalThis.__g;
 
@@ -73,7 +73,10 @@ manifes.fixtures.forEach((f) => {
   cek(p + 'kode sesuai manifes', hasil.kode.join(',') === f.kode.join(','), `dapat [${hasil.kode}], manifes [${f.kode}]`);
   const diharap = G.HASIL_UJI_DIHARAPKAN[f.tugas][VARIAN.indexOf(f.varian)];
   cek(p + 'manifes cocok HASIL_UJI_DIHARAPKAN', f.skor === diharap.skor && f.lulus === diharap.lulus && f.kode.join(',') === diharap.kode.join(','));
-  const ulang = G.buatFileUji(f.tugas, f.varian);
+  // 6.6: buatFileUji butuh aoa dari template (bukan lagi dari seed
+  // di dalam fungsi) — bangun dari generator dengan seed fixture,
+  // sama seperti sebelum 6.6, supaya file dibuat ulang identik.
+  const ulang = G.buatFileUji(f.tugas, f.varian, G.GENERATOR_TEMPLATE[f.tugas].buat(manifes.seed));
   cek(p + 'bisa dibuat ulang identik dari seed', Buffer.compare(Buffer.from(ulang), bytes) === 0, `panjang ulang ${ulang.length} vs file ${bytes.length}`);
 });
 console.log(`\nHASIL uji-frontend: ${lolos} lolos, ${gagal} gagal`);
