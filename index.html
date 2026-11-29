@@ -7003,6 +7003,9 @@
         level: 1,
         tugas: {},
         tugasAktif: null,
+        // 6.2: tiket tugas dari server, per tugas
+        // {tiket, kedaluwarsa} — dipakai ulang sesudah muat ulang.
+        tiket: {},
         hint: {},
         chat: {},
         chatAktif: null,
@@ -7270,6 +7273,8 @@
         simpanProgres();
         perbaruiJobdesk();
         renderTugasAktif();
+        // 6.2: minta tiket tugas baru selagi pemain membaca brief.
+        pastikanTiketTugas(id);
       }
 
       // Setelah sebuah tugas lulus: tugas berikutnya (bila ada)
@@ -7406,6 +7411,7 @@
               koin: state.koin,
               tugas: state.tugas,
               tugasAktif: state.tugasAktif,
+              tiket: state.tiket,
               hint: state.hint,
               chat: state.chat,
               belumDibaca: state.belumDibaca,
@@ -8602,15 +8608,120 @@
       // untuk tugas yang diberikan, lalu unduh dengan nama file
       // templatenya. Bila SheetJS belum termuat (offline),
       // tampilkan pesan ramah.
-      function unduhTemplate(tugasId) {
+      // ============================================================
+      // 6.2: TIKET TUGAS DARI BACKEND
+      // Tiap tugas minta tiket ke server sebelum datanya dipakai.
+      // Tiket disimpan per tugas (state.tiket) dan dipakai ulang
+      // sesudah muat ulang — tidak minta baru bila masih berlaku
+      // (sampai 02.00 WIB besok). Benih tugas dibaca dari tiket
+      // (muatan.benih, base64 — tanpa garam); generator +
+      // pemeriksa lokal memakai benih itu. Benih yang dikirim
+      // adalah seed pemain, supaya data tugas tidak berubah
+      // bagi pemain yang sedang mengerjakan tugas lama.
+      // Tamu tetap bisa main (diputuskan Wibi 29 Nov 2026):
+      // ID tamu memakai nama tamunya.
+      // ============================================================
+      function idPemainUntukTiket() {
+        if (state.akun && state.akun.nama_akun) return state.akun.nama_akun;
+        if (state.tamu && state.tamu.nama_panggilan) return "tamu-" + state.tamu.nama_panggilan;
+        return "tamu-Kamu";
+      }
+      function benihDariTiket(teksTiket) {
+        try {
+          if (!teksTiket || typeof teksTiket !== "string") return null;
+          let biasa = teksTiket.replace(/-/g, "+").replace(/_/g, "/");
+          while (biasa.length % 4 !== 0) biasa += "=";
+          const teks = typeof atob === "function" ? atob(biasa) : Buffer.from(biasa, "base64").toString("utf-8");
+          const amplop = JSON.parse(teks);
+          const benih = amplop && amplop.muatan && amplop.muatan.benih;
+          return typeof benih === "string" && benih ? benih : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      function normalisasiTiket(nilai) {
+        if (!nilai || typeof nilai !== "object" || Array.isArray(nilai)) return {};
+        const hasil = {};
+        Object.keys(nilai).forEach(function (id) {
+          const entri = nilai[id];
+          if (entri && typeof entri === "object" && typeof entri.tiket === "string" && typeof entri.kedaluwarsa === "string") {
+            hasil[id] = { tiket: entri.tiket, kedaluwarsa: entri.kedaluwarsa };
+          }
+        });
+        return hasil;
+      }
+      function tiketTugas(tugasId) {
+        const entri = state.tiket && state.tiket[tugasId];
+        if (!entri || typeof entri.tiket !== "string") return null;
+        if (typeof entri.kedaluwarsa === "string") {
+          const akhir = Date.parse(entri.kedaluwarsa);
+          if (!isNaN(akhir) && Date.now() >= akhir) return null;
+        }
+        return entri;
+      }
+      function benihTugas(tugasId) {
+        const entri = tiketTugas(tugasId);
+        if (entri) {
+          const benih = benihDariTiket(entri.tiket);
+          if (benih) return benih;
+        }
+        return state.seed;
+      }
+      let tiketDiminta = {};
+      async function mintaTiketTugas(tugasId) {
+        if (!tugasId || !DATA_TUGAS[tugasId]) return null;
+        const ada = tiketTugas(tugasId);
+        if (ada) return ada;
+        if (tiketDiminta[tugasId]) return tiketDiminta[tugasId];
+        const janji = (async function () {
+          const respons = await panggilApi("/tugas/tiket", {
+            metode: "POST",
+            badan: {
+              jenis: tugasId,
+              tier: 1,
+              id_pemain: idPemainUntukTiket(),
+              benih: state.seed,
+            },
+          });
+          if (respons.ok && respons.data && respons.data.tiket) {
+            const entri = { tiket: respons.data.tiket, kedaluwarsa: respons.data.kedaluwarsa || "" };
+            if (!state.tiket || typeof state.tiket !== "object") state.tiket = {};
+            state.tiket[tugasId] = entri;
+            simpanProgres();
+            return entri;
+          }
+          return null;
+        })();
+        tiketDiminta[tugasId] = janji;
+        try {
+          return await janji;
+        } finally {
+          delete tiketDiminta[tugasId];
+        }
+      }
+      async function pastikanTiketTugas(tugasId) {
+        const entri = await mintaTiketTugas(tugasId);
+        if (!entri) {
+          tampilkanToast("Tidak bisa terhubung ke server. Coba lagi saat mengunduh template.");
+        }
+        return entri;
+      }
+
+      async function unduhTemplate(tugasId) {
         const generator = GENERATOR_TEMPLATE[tugasId];
         if (!generator) return;
         if (typeof XLSX === "undefined" || !XLSX || !XLSX.utils) {
           tampilkanPesanUnduhGagal();
           return;
         }
+        // 6.2: data tugas berasal dari tiket server.
+        const tiket = await mintaTiketTugas(tugasId);
+        if (!tiket) {
+          tampilkanToast("Tidak bisa minta tiket. Periksa internet, lalu coba lagi.");
+          return;
+        }
         try {
-          const aoa = generator.buat(state.seed);
+          const aoa = generator.buat(benihTugas(tugasId));
           const ws = XLSX.utils.aoa_to_sheet(aoa);
           const wb = XLSX.utils.book_new();
           XLSX.utils.book_append_sheet(wb, ws, "Data");
@@ -9965,7 +10076,7 @@
           .then(function (buffer) {
             let hasil = null;
             try {
-              hasil = periksaFileXlsx(new Uint8Array(buffer), state.seed, aturan);
+              hasil = periksaFileXlsx(new Uint8Array(buffer), benihTugas(tugasId), aturan);
             } catch (e) {
               hasil = null;
             }
@@ -11401,6 +11512,10 @@
           tugasTerpilihId = null;
           renderTugasAktif();
           aturModeGrid3("penilaian");
+          // 6.2: minta tiket tugas aktif selagi pemain membaca
+          // brief, supaya unduhan tidak menunggu server.
+          const tugasBuka = tugasAktifId();
+          if (tugasBuka) pastikanTiketTugas(tugasBuka);
         }
 
         // Masuk layar Tantangan selalu merender ulang kategori
@@ -12604,6 +12719,8 @@
         state.hint = {};
         // 5.7: tingkat wawancara ikut kembali ke awal.
         state.tingkatWawancara = null;
+        // 6.2: tiket tugas ikut kembali ke awal.
+        state.tiket = {};
         state.chat = {};
         state.belumDibaca = {};
         state.chatAktif = null;
@@ -12744,6 +12861,8 @@
           // 5.7: tingkat wawancara tersimpan; nilai tak dikenal
           // kembali ke null (bawaan, jatah hint penuh).
           state.tingkatWawancara = normalisasiTingkat(progresTersimpan.tingkatWawancara);
+          // 6.2: tiket tugas tersimpan; bentuk rusak kembali ke {}.
+          state.tiket = normalisasiTiket(progresTersimpan.tiket);
           // Simpan kembali bentuk baru hasil normalisasi, supaya
           // simpanan lama (string status) ikut diperbarui.
           simpanProgres();
