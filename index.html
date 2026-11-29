@@ -2503,6 +2503,18 @@
         margin-top: 6px;
       }
 
+      /* 7.4: label slot + tier tugas harian di kartu Jobdesk.
+         Kosong (belum ada set harian) tidak memakan tempat. */
+      .task__slot {
+        font-size: 0.82rem;
+        color: var(--card-muted);
+        margin-top: 2px;
+      }
+
+      .task__slot:empty {
+        display: none;
+      }
+
       .task .btn-primary {
         margin-top: 10px;
         font-size: 0.92rem;
@@ -3342,6 +3354,16 @@
         font-size: 0.88rem;
         color: var(--card-muted);
         line-height: 1.45;
+      }
+
+      /* 7.4: label slot + tier di kartu daftar Tugas. */
+      .tugas-kartu__slot {
+        font-size: 0.82rem;
+        color: var(--card-muted);
+      }
+
+      .tugas-kartu__slot:empty {
+        display: none;
       }
 
       /* --- Grid 3: panel Penilaian --- */
@@ -5743,6 +5765,7 @@
                 <span class="badge badge--new" data-jobdesk-lencana="rekap_penjualan">Baru</span>
               </div>
               <p class="task__skill">Skill: perkalian, SUM, AVERAGE</p>
+              <p class="task__slot" data-jobdesk-slot="rekap_penjualan"></p>
               <p class="task__selesai" data-penanda-selesai="rekap_penjualan" hidden>✓ Selesai</p>
               <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="rekap_penjualan">Mulai Tugas</button>
             </li>
@@ -5759,6 +5782,7 @@
                 <span class="badge badge--locked" data-jobdesk-lencana="absensi">🔒 Terkunci</span>
               </div>
               <p class="task__skill">Skill: COUNTIF, SUM</p>
+              <p class="task__slot" data-jobdesk-slot="absensi"></p>
               <p class="task__selesai" data-penanda-selesai="absensi" hidden>✓ Selesai</p>
               <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="absensi" disabled>Terkunci</button>
             </li>
@@ -5772,6 +5796,7 @@
                 <span class="badge badge--locked" data-jobdesk-lencana="penilaian_magang">🔒 Terkunci</span>
               </div>
               <p class="task__skill">Skill: AVERAGE, IF</p>
+              <p class="task__slot" data-jobdesk-slot="penilaian_magang"></p>
               <p class="task__selesai" data-penanda-selesai="penilaian_magang" hidden>✓ Selesai</p>
               <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="penilaian_magang" disabled>Terkunci</button>
             </li>
@@ -6826,6 +6851,11 @@
         // 6.2: tiket tugas dari server, per tugas
         // {tiket, kedaluwarsa} — dipakai ulang sesudah muat ulang.
         tiket: {},
+        // 7.4: set tugas harian dari server {tanggal, tugas:
+        // [{slot, jenis, tier, tiket}]} — hanya lokal (seperti
+        // tiket); server menghitung ulang set yang sama dari
+        // garam + pemain + tanggal, jadi tidak perlu disinkronkan.
+        tugasHarian: null,
         hint: {},
         chat: {},
         chatAktif: null,
@@ -6901,7 +6931,8 @@
       // Mengembalikan {tugas, tugasAktif} dalam bentuk baru.
       function normalisasiStatusTugas(dataTugas, tugasAktifTersimpan) {
         const STATUS_VALID = ["terkunci", "baru", "dikerjakan", "selesai"];
-        const kunci = Object.keys(DATA_TUGAS);
+        // 7.4: urutan mengikuti set harian (atau urutan tetap bila belum ada set).
+        const kunci = urutanTugasHariIni();
         const tugas = {};
         let sebelumnyaSemuaSelesai = true;
         kunci.forEach(function (id) {
@@ -7127,7 +7158,8 @@
       // kosong, dan tugas aktif adalah Tugas 1. Dipanggil di
       // init (jalur permainan baru) dan ulangDariAwal.
       function inisialisasiStatusTugas() {
-        const kunci = Object.keys(DATA_TUGAS);
+        // 7.4: urutan mengikuti set harian (atau urutan tetap bila belum ada set).
+        const kunci = urutanTugasHariIni();
         state.tugas = {};
         kunci.forEach(function (id, i) {
           state.tugas[id] = { status: i === 0 ? "baru" : "terkunci", hasilTerakhir: null };
@@ -7156,7 +7188,8 @@
       // oleh kirimBriefTugasAktif yang dipanggil pemanggil
       // setelah fungsi ini.
       function bukaTugasBerikutnya(tugasIdLulus) {
-        const kunci = Object.keys(DATA_TUGAS);
+        // 7.4: tugas berikutnya mengikuti urutan slot hari ini.
+        const kunci = urutanTugasHariIni();
         const idx = kunci.indexOf(tugasIdLulus);
         const berikutnya = idx >= 0 && idx + 1 < kunci.length ? kunci[idx + 1] : null;
         if (!berikutnya) {
@@ -7221,6 +7254,24 @@
 
       // Alias sesuai istilah render yang dipakai di bagian lain.
       function renderJobdesk() {
+        // 7.4: susun kartu Jobdesk mengikuti urutan slot hari ini
+        // (pemanasan, inti, tantang) dan isi label slot + tier
+        // tiap kartu. Tanpa set harian, urutan dan label tetap
+        // seperti HTML awal.
+        const daftar = document.querySelector(".task-list");
+        if (daftar) {
+          const kartu = {};
+          daftar.querySelectorAll("[data-jobdesk-tugas]").forEach(function (el) {
+            kartu[el.getAttribute("data-jobdesk-tugas")] = el;
+          });
+          urutanTugasHariIni().forEach(function (id) {
+            if (kartu[id]) daftar.appendChild(kartu[id]);
+          });
+          urutanTugasHariIni().forEach(function (id) {
+            const label = daftar.querySelector('[data-jobdesk-slot="' + id + '"]');
+            if (label) label.textContent = labelTugasHarian(id);
+          });
+        }
         perbaruiJobdesk();
       }
 
@@ -7286,6 +7337,8 @@
               tugas: state.tugas,
               tugasAktif: state.tugasAktif,
               tiket: state.tiket,
+              // 7.4: set tugas harian (lokal saja).
+              tugasHarian: state.tugasHarian,
               hint: state.hint,
               chat: state.chat,
               belumDibaca: state.belumDibaca,
@@ -7391,6 +7444,8 @@
         tampilkanLayar("kantor");
         if (!panduanSudahDilihat()) bukaPanelPanduan();
         tampilkanToast("Selamat datang, " + panggilan + "! (Mode Tamu)");
+        // 7.4: tamu juga mendapat tiga tugas hari ini (id "tamu-nama").
+        muatTugasHarian(false);
       }
 
       // Panel tamu: tampilkan kolom nama (terisi nama terakhir),
@@ -8411,7 +8466,8 @@
             metode: "POST",
             badan: {
               jenis: tugasId,
-              tier: 1,
+              // 7.4: tier dari set harian (1 bila belum ada set).
+              tier: tierTugasHarian(tugasId),
               id_pemain: idPemainUntukTiket(),
               benih: state.seed,
             },
@@ -8844,7 +8900,8 @@
         if (!daftar) return;
         daftar.innerHTML = "";
         const dipilih = tugasDipilihId();
-        Object.keys(DATA_TUGAS).forEach(function (id) {
+        // 7.4: urutan mengikuti slot hari ini (pemanasan, inti, tantang).
+        urutanTugasHariIni().forEach(function (id) {
           const tugas = DATA_TUGAS[id];
           const status = statusTugas(id);
           const btn = document.createElement("button");
@@ -8889,7 +8946,12 @@
           const brief = document.createElement("span");
           brief.className = "tugas-kartu__brief";
           brief.textContent = tugas.ringkas || tugas.brief || "";
+          // 7.4: label slot + tier hari ini (kosong bila belum ada set).
+          const slot = document.createElement("span");
+          slot.className = "tugas-kartu__slot";
+          slot.textContent = labelTugasHarian(id);
           btn.appendChild(baris);
+          btn.appendChild(slot);
           btn.appendChild(brief);
           btn.addEventListener("click", function () {
             pilihTugas(id);
@@ -10119,6 +10181,9 @@
         const bagian = [];
         if (tugas.dari) bagian.push("Dari " + tugas.dari);
         if (tugas.skill && tugas.skill.length) bagian.push("Skill: " + tugas.skill.join(", "));
+        // 7.4: slot + tier hari ini untuk tugas aktif.
+        const labelHarian = labelTugasHarian(id);
+        if (labelHarian) bagian.push(labelHarian);
         metaEl.textContent = bagian.join(" · ");
       }
 
@@ -10306,6 +10371,239 @@
       }
 
       // ============================================================
+      // 7.4: TUGAS HARIAN — tiga tugas hari ini dari server
+      // (POST /tugas/harian, 7.2). Set disimpan lokal di
+      // state.tugasHarian {tanggal, tugas: [{slot, jenis, tier,
+      // tiket}]}; server menghitung set yang sama dari garam +
+      // pemain + tanggal, jadi set tidak perlu disinkronkan ke
+      // server (seperti tiket). Tanggal dan jam dari server
+      // (§5.2); jam perangkat hanya dipakai sebagai gerbang
+      // "perlukah bertanya" — jam yang salah hanya menyebabkan
+      // satu panggilan ekstra, tidak pernah set yang salah.
+      // Tugas yang tidak dikerjakan hangus saat hari berganti
+      // tanpa hukuman: set baru menggantikan status lama.
+      // ============================================================
+
+      const URUTAN_SLOT = ["pemanasan", "inti", "tantang"];
+      const LABEL_SLOT = { pemanasan: "Pemanasan", inti: "Inti", tantang: "Tantang" };
+
+      // Tanggal WIB (YYYY-MM-DD) dari sebuah waktu (ms).
+      function tanggalDariWaktu(waktu) {
+        try {
+          return new Date(waktu).toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+        } catch (e) {
+          return new Date(waktu).toISOString().slice(0, 10);
+        }
+      }
+
+      // Tanggal hari ini menurut jam perangkat (WIB) — hanya gerbang.
+      function tanggalHariIniWIB() {
+        return tanggalDariWaktu(Date.now());
+      }
+
+      // 7.3: tier efektif pemain = yang lebih besar dari tier
+      // awal wawancara (pemula 1, menengah 1, mahir 2, belum/
+      // dilewati 1) dan tier jabatan (Magang 1, Staff 2, Senior
+      // ke atas 3). Cermin backend/app/harian.py tier_pemain.
+      function tierPemain() {
+        const dariWawancara =
+          state.tingkatWawancara === "mahir"
+            ? 2
+            : 1;
+        const jabatan = jabatanSaatIni();
+        const dariJabatan = jabatan === "Staff" ? 2 : jabatan === "Magang" ? 1 : 3;
+        return Math.max(dariWawancara, dariJabatan);
+      }
+
+      // Entri set harian untuk satu jenis tugas (atau null).
+      function entriTugasHarian(tugasId) {
+        const set = state.tugasHarian;
+        if (!set || !Array.isArray(set.tugas)) return null;
+        for (let i = 0; i < set.tugas.length; i++) {
+          if (set.tugas[i] && set.tugas[i].jenis === tugasId) return set.tugas[i];
+        }
+        return null;
+      }
+
+      // Tier tugas itu di set harian; 1 bila tidak ada set.
+      function tierTugasHarian(tugasId) {
+        const entri = entriTugasHarian(tugasId);
+        return entri && typeof entri.tier === "number" ? entri.tier : 1;
+      }
+
+      // Label slot + tier untuk satu jenis tugas ("" bila tidak ada set).
+      function labelTugasHarian(tugasId) {
+        const entri = entriTugasHarian(tugasId);
+        if (!entri) return "";
+        return (LABEL_SLOT[entri.slot] || entri.slot) + " · Tier " + entri.tier;
+      }
+
+      // Urutan tugas hari ini (slot pemanasan, inti, tantang);
+      // tanpa set harian, kembali ke urutan tetap DATA_TUGAS.
+      function urutanTugasHariIni() {
+        const set = state.tugasHarian;
+        if (set && Array.isArray(set.tugas) && set.tugas.length > 0) {
+          const urutan = [];
+          set.tugas.forEach(function (entri) {
+            if (entri && entri.jenis && DATA_TUGAS[entri.jenis] && urutan.indexOf(entri.jenis) === -1) {
+              urutan.push(entri.jenis);
+            }
+          });
+          if (urutan.length > 0) return urutan;
+        }
+        return Object.keys(DATA_TUGAS);
+      }
+
+      // Validasi set harian (dari server atau simpanan lokal):
+      // tanggal YYYY-MM-DD + tepat 3 entri (satu per slot, jenis
+      // dikenal, tier 1–3, tiket string). Bentuk rusak -> null.
+      function normalisasiTugasHarian(nilai) {
+        if (!nilai || typeof nilai !== "object" || Array.isArray(nilai)) return null;
+        if (typeof nilai.tanggal !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(nilai.tanggal)) return null;
+        if (!Array.isArray(nilai.tugas) || nilai.tugas.length !== 3) return null;
+        const slotTerlihat = {};
+        const tugas = [];
+        for (let i = 0; i < nilai.tugas.length; i++) {
+          const entri = nilai.tugas[i];
+          if (!entri || typeof entri !== "object") return null;
+          if (URUTAN_SLOT.indexOf(entri.slot) === -1) return null;
+          if (slotTerlihat[entri.slot]) return null;
+          slotTerlihat[entri.slot] = true;
+          if (!entri.jenis || !DATA_TUGAS[entri.jenis]) return null;
+          if (typeof entri.tier !== "number" || entri.tier < 1 || entri.tier > 3) return null;
+          if (typeof entri.tiket !== "string" || !entri.tiket) return null;
+          tugas.push({
+            slot: entri.slot,
+            jenis: entri.jenis,
+            tier: entri.tier,
+            tiket: entri.tiket,
+            kedaluwarsa: typeof entri.kedaluwarsa === "string" ? entri.kedaluwarsa : "",
+          });
+        }
+        tugas.sort(function (a, b) {
+          return URUTAN_SLOT.indexOf(a.slot) - URUTAN_SLOT.indexOf(b.slot);
+        });
+        return { tanggal: nilai.tanggal, tugas: tugas };
+      }
+
+      // True bila belum ada tugas di set hari ini yang mulai
+      // dikerjakan atau selesai — set boleh diganti tanpa
+      // mengganggu progres (dipakai ganti tier sesudah wawancara).
+      function setHarianBelumDikerjakan() {
+        const set = state.tugasHarian;
+        if (!set || !Array.isArray(set.tugas)) return true;
+        for (let i = 0; i < set.tugas.length; i++) {
+          const status = statusTugas(set.tugas[i].jenis);
+          if (status === "dikerjakan" || status === "selesai") return false;
+        }
+        return true;
+      }
+
+      // Terapkan set harian yang sudah divalidasi. Mengembalikan
+      // true bila set berubah (hari berganti, atau set hari yang
+      // sama diganti tiernya sesudah wawancara dan belum ada
+      // tugas yang dikerjakan). Set yang sama persis hanya
+      // memperbarui tiketnya. Tugas yang tidak dikerjakan di set
+      // lama hangus tanpa hukuman — statusnya direset mengikuti
+      // set baru (pertama "baru", sisanya "terkunci").
+      function terapkanSetHarian(data) {
+        const setBaru = normalisasiTugasHarian(data);
+        if (!setBaru) return false;
+        const lama = state.tugasHarian;
+        const sama =
+          lama &&
+          lama.tanggal === setBaru.tanggal &&
+          lama.tugas.length === setBaru.tugas.length &&
+          lama.tugas.every(function (entri, i) {
+            return (
+              entri.jenis === setBaru.tugas[i].jenis &&
+              entri.tier === setBaru.tugas[i].tier &&
+              entri.slot === setBaru.tugas[i].slot
+            );
+          });
+        if (sama) {
+          // Set sudah dipakai: perbarui tiketnya saja.
+          setBaru.tugas.forEach(function (entri) {
+            if (!state.tiket || typeof state.tiket !== "object") state.tiket = {};
+            state.tiket[entri.jenis] = { tiket: entri.tiket, kedaluwarsa: entri.kedaluwarsa || "" };
+          });
+          state.tugasHarian = setBaru;
+          simpanProgres();
+          return false;
+        }
+        // Set hari yang sama hanya boleh diganti bila belum ada
+        // tugas yang dikerjakan (misalnya tier naik sesudah
+        // wawancara); bila sudah ada yang dikerjakan, set hari
+        // ini dipertahankan sampai besok.
+        if (lama && lama.tanggal === setBaru.tanggal && !setHarianBelumDikerjakan()) return false;
+        state.tugasHarian = setBaru;
+        if (!state.tiket || typeof state.tiket !== "object") state.tiket = {};
+        setBaru.tugas.forEach(function (entri) {
+          state.tiket[entri.jenis] = { tiket: entri.tiket, kedaluwarsa: entri.kedaluwarsa || "" };
+        });
+        // Status mengikuti set baru: pertama "baru", sisanya
+        // "terkunci"; hasil terakhir dihapus (tugas baru).
+        state.tugas = {};
+        setBaru.tugas.forEach(function (entri, i) {
+          state.tugas[entri.jenis] = { status: i === 0 ? "baru" : "terkunci", hasilTerakhir: null };
+        });
+        state.tugasAktif = setBaru.tugas.length ? setBaru.tugas[0].jenis : null;
+        simpanProgres();
+        kirimBriefHarian();
+        perbaruiJobdesk();
+        renderTugasAktif();
+        return true;
+      }
+
+      // Nomor permintaan terakhir — jawaban dari permintaan lama
+      // yang terlambat diabaikan (misalnya minta tier 1 sebelum
+      // wawancara, lalu minta tier 2 sesudahnya).
+      let nomorMintaHarian = 0;
+
+      // Muat set tugas hari ini dari server dan terapkan.
+      // paksa=true melewati gerbang tanggal (dipakai sesudah
+      // wawancara, saat tier bisa naik). Gagal (jaringan/server)
+      // diam-diam: set lama (atau tugas tetap) tetap tampil dan
+      // dicoba lagi saat masuk atau buka layar Tugas berikutnya.
+      // Tidak pernah melempar.
+      async function muatTugasHarian(paksa) {
+        try {
+          if (
+            !paksa &&
+            state.tugasHarian &&
+            state.tugasHarian.tanggal === tanggalHariIniWIB()
+          ) {
+            return false;
+          }
+          const nomor = ++nomorMintaHarian;
+          const respons = await panggilApi("/tugas/harian", {
+            metode: "POST",
+            pesanLambat: false,
+            badan: {
+              id_pemain: idPemainUntukTiket(),
+              jabatan: jabatanSaatIni(),
+              tier: tierPemain(),
+            },
+          });
+          if (nomor !== nomorMintaHarian) return false;
+          if (!respons.ok || !respons.data || !respons.data.tugas) return false;
+          return terapkanSetHarian(respons.data);
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // Kirim brief harian Pak Bima untuk ketiga tugas hari ini,
+      // sekali per tugas per hari (penjaga ada di kirimBriefTugas).
+      function kirimBriefHarian() {
+        const set = state.tugasHarian;
+        if (!set || !Array.isArray(set.tugas)) return;
+        set.tugas.forEach(function (entri) {
+          if (entri && entri.jenis) kirimBriefTugas(entri.jenis, set.tanggal);
+        });
+      }
+
+      // ============================================================
       // MEKANISME BRIEF TUGAS — Pak Bima mengirim brief ke chat
       // setiap kali sebuah tugas terbuka: Tugas 1 saat permainan
       // mulai, Tugas 2 setelah Tugas 1 lulus, Tugas 3 setelah
@@ -10322,23 +10620,33 @@
       // dari ulangDariAwal (setelah seedChat). TIDAK dipanggil
       // saat pindah layar, jadi tidak ada kirim ulang.
       // ============================================================
-      function kirimBriefTugas(tugasId) {
+      // 7.4: tanggal (YYYY-MM-DD) membuat penjaga "sekali per
+      // tugas" berlaku per hari — jenis yang sama boleh muncul
+      // lagi di hari lain dan briefnya dikirim lagi. Tanpa
+      // tanggal (jalur lama), sekali saja seperti sebelumnya.
+      // Pesan lama tanpa penanda tanggal dianggap dari hari
+      // yang sama bila waktunya memang hari itu, supaya simpanan
+      // lama tidak menerima brief ganda di hari peralihan.
+      function kirimBriefTugas(tugasId, tanggal) {
         const tugas = DATA_TUGAS[tugasId];
         if (!tugas || !tugas.brief) return;
         if (!state.chat.bima) state.chat.bima = [];
         const sudahTerkirim = state.chat.bima.some(function (pesan) {
-          if (pesan.briefUntuk === tugasId) return true;
-          // Kompatibel simpanan lama: brief Tugas 1 yang disemai
-          // seedChat versi lama tidak punya penanda briefUntuk.
-          return (
-            pesan.teks === tugas.brief &&
-            pesan.lampiran &&
-            tugas.lampiran &&
-            pesan.lampiran.nama === tugas.lampiran.nama
-          );
+          const cocok =
+            pesan.briefUntuk === tugasId ||
+            (!pesan.briefUntuk &&
+              pesan.teks === tugas.brief &&
+              pesan.lampiran &&
+              tugas.lampiran &&
+              pesan.lampiran.nama === tugas.lampiran.nama);
+          if (!cocok) return false;
+          if (!tanggal) return true;
+          const tanggalPesan = pesan.briefTanggal || tanggalDariWaktu(pesan.waktu);
+          return tanggalPesan === tanggal;
         });
         if (sudahTerkirim) return;
         const pesanBaru = { dari: "bima", teks: tugas.brief, briefUntuk: tugasId, waktu: Date.now() };
+        if (tanggal) pesanBaru.briefTanggal = tanggal;
         if (tugas.lampiran) pesanBaru.lampiran = tugas.lampiran;
         state.chat.bima.push(pesanBaru);
         state.belumDibaca.bima = (state.belumDibaca.bima || 0) + 1;
@@ -10360,7 +10668,8 @@
       function kirimBriefTugasAktif() {
         const tugasId = tugasAktifId();
         if (tugasId && DATA_TUGAS[tugasId] && DATA_TUGAS[tugasId].brief) {
-          kirimBriefTugas(tugasId);
+          // 7.4: tanggal set harian supaya penjaga berlaku per hari.
+          kirimBriefTugas(tugasId, state.tugasHarian ? state.tugasHarian.tanggal : null);
         }
       }
 
@@ -11079,6 +11388,9 @@
           false
         );
         akunBaruSesi = false;
+        // 7.4: tingkat baru bisa menaikkan tier — muat ulang set
+        // hari ini (paksa; set yang belum dikerjakan boleh diganti).
+        muatTugasHarian(true);
       }
 
       function lewatiWawancara() {
@@ -11108,6 +11420,10 @@
       }
 
       function cobaMulaiWawancara() {
+        // 7.4: titik kumpul sesudah masuk / migrasi / panel
+        // panduan — muat tugas harian (tidak menunggu; gagal
+        // diam-diam, tugas lama tetap tampil).
+        muatTugasHarian(false);
         if (!akunBaruSesi || wawancara.aktif || !state.akun) return;
         mulaiWawancara();
       }
@@ -11431,6 +11747,8 @@
         state.tingkatWawancara = null;
         // 6.2: tiket tugas ikut kembali ke awal.
         state.tiket = {};
+        // 7.4: set tugas harian ikut kembali ke awal.
+        state.tugasHarian = null;
         state.chat = {};
         state.belumDibaca = {};
         state.chatAktif = null;
@@ -11537,7 +11855,12 @@
             if (tujuan === "chat") state.chatAktif = null;
             tampilkanLayar(tujuan);
             if (tujuan === "chat") sinkronkanLayarChat();
-            if (tujuan === "tugas") sinkronkanLayarTugas();
+            if (tujuan === "tugas") {
+              sinkronkanLayarTugas();
+              // 7.4: hari bisa berganti selagi halaman terbuka —
+              // periksa set harian (dibatasi gerbang tanggal).
+              muatTugasHarian(false);
+            }
             if (tujuan === "tantangan") sinkronkanLayarTantangan();
             if (tujuan === "toko") sinkronkanLayarToko();
           });
@@ -11573,6 +11896,8 @@
           state.tingkatWawancara = normalisasiTingkat(progresTersimpan.tingkatWawancara);
           // 6.2: tiket tugas tersimpan; bentuk rusak kembali ke {}.
           state.tiket = normalisasiTiket(progresTersimpan.tiket);
+          // 7.4: set tugas harian tersimpan; bentuk rusak kembali ke null.
+          state.tugasHarian = normalisasiTugasHarian(progresTersimpan.tugasHarian);
           // Simpan kembali bentuk baru hasil normalisasi, supaya
           // simpanan lama (string status) ikut diperbarui.
           simpanProgres();
