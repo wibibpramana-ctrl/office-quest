@@ -7585,6 +7585,33 @@
       // permintaan gagal total (offline). Tanpa pewaktu:
       // setTimeout tidak dipakai supaya perilaku di lingkungan
       // uji tetap sinkron.
+      // 6.1: pesan jujur bila server lambat — satu pembantu
+      // untuk semua panggilan backend di dalam game. Pesan
+      // tampil sesudah 5 detik dan bertahan sampai panggilan
+      // selesai (bukan toast 4 detik biasa).
+      let timerPesanLambat = null;
+      function hentikanPesanLambat() {
+        if (timerPesanLambat !== null) {
+          clearTimeout(timerPesanLambat);
+          timerPesanLambat = null;
+        }
+        const toastLambat = document.getElementById("unduh-toast");
+        if (toastLambat && toastLambat.textContent === "Server sedang dibangunkan, tunggu sebentar…") {
+          toastLambat.hidden = true;
+        }
+      }
+      function mulaiPesanLambat() {
+        hentikanPesanLambat();
+        timerPesanLambat = setTimeout(function () {
+          if (timerToastUnduh) clearTimeout(timerToastUnduh);
+          const toastLambat = document.getElementById("unduh-toast");
+          if (toastLambat) {
+            toastLambat.textContent = "Server sedang dibangunkan, tunggu sebentar…";
+            toastLambat.hidden = false;
+          }
+        }, 5000);
+      }
+
       async function panggilApi(jalur, opsi) {
         const pilihan = opsi || {};
         if (typeof fetch !== "function") {
@@ -7592,6 +7619,9 @@
         }
         const kepala = { "Content-Type": "application/json" };
         if (pilihan.token) kepala.Authorization = "Bearer " + pilihan.token;
+        // 6.1: pesan jujur bila server lambat; login memakai
+        // pengatur waktunya sendiri (pesanLambat: false).
+        if (pilihan.pesanLambat !== false) mulaiPesanLambat();
         try {
           const jawaban = await fetch(ALAMAT_SERVER + jalur, {
             method: pilihan.metode || "GET",
@@ -7607,6 +7637,8 @@
           return { ok: jawaban.ok, status: jawaban.status, data: data, jaringan: false };
         } catch (e) {
           return { ok: false, status: 0, data: null, jaringan: true };
+        } finally {
+          if (pilihan.pesanLambat !== false) hentikanPesanLambat();
         }
       }
 
@@ -8220,6 +8252,7 @@
         mulaiTimerLambatMasuk();
         const respons = await panggilApi("/akun/masuk", {
           metode: "POST",
+          pesanLambat: false,
           badan: { nama_akun: nama, kata_sandi: sandi, perangkat: "web" },
         });
         hentikanTimerLambatMasuk();
@@ -8299,6 +8332,7 @@
         mulaiTimerLambatMasuk();
         const respons = await panggilApi("/akun/daftar", {
           metode: "POST",
+          pesanLambat: false,
           badan: {
             nama_akun: nama,
             kata_sandi: sandi,
