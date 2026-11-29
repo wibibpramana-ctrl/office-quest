@@ -10025,9 +10025,10 @@
       }
 
       // Tangani file yang dipilih dari input unggah. File bukan
-      // .xlsx, lebih dari 2 MB, rusak/tidak terbaca, atau
-      // SheetJS belum termuat -> pesan ramah lewat toast, tanpa
-      // menjalankan pemeriksaan. Input selalu dikosongkan
+      // .xlsx atau lebih dari 2 MB -> pesan ramah lewat toast,
+      // tanpa mengirim ke server. Pemeriksaan dilakukan server
+      // (POST /periksa); bila gagal, pesan ramah tanpa hasil.
+      // Input selalu dikosongkan
       // setelah ditangani supaya file yang sama bisa diunggah
       // ulang.
       function tanganiUnggahLaporan(event) {
@@ -10047,11 +10048,6 @@
           selesai();
           return;
         }
-        if (typeof XLSX === "undefined" || !XLSX || !XLSX.read) {
-          tampilkanToast("Pemeriksa belum siap. Periksa koneksi internet, lalu coba lagi.");
-          selesai();
-          return;
-        }
         const tugasId = tugasAktifId();
         if (tugasId && statusTugas(tugasId) === "selesai") {
           tampilkanToast("Tugas ini sudah selesai, jadi tidak bisa diunggah lagi.");
@@ -10063,30 +10059,62 @@
           selesai();
           return;
         }
-        if (statusTugas(tugasId) === "selesai") {
-          tampilkanToast("Tugas ini sudah selesai, jadi tidak bisa diunggah lagi.");
-          selesai();
-          return;
-        }
-        file
-          .arrayBuffer()
-          .then(function (buffer) {
-            let hasil = null;
-            try {
-              hasil = periksaFileXlsx(new Uint8Array(buffer), benihTugas(tugasId), aturan);
-            } catch (e) {
-              hasil = null;
-            }
-            if (!hasil) {
-              tampilkanToast("File tidak bisa dibaca. Pastikan file-nya .xlsx yang valid.");
-              return;
-            }
-            prosesHasilPemeriksaan(hasil);
-          })
+        periksaLaporanKeServer(tugasId, file)
           .catch(function () {
-            tampilkanToast("File tidak bisa dibaca. Pastikan file-nya .xlsx yang valid.");
+            tampilkanToast("Tidak bisa terhubung ke server. Periksa internet, lalu coba lagi.");
           })
           .then(selesai);
+      }
+
+      // Kirim file laporan + tiket ke POST /periksa; hasilnya
+      // (skor, lulus, centang, kode) diteruskan ke
+      // prosesHasilPemeriksaan, sama seperti hasil pemeriksa
+      // lokal dulu. Bila tiket tidak bisa diminta, server tidak
+      // terjangkau, atau file ditolak -> pesan ramah, tanpa hasil.
+      async function periksaLaporanKeServer(tugasId, file) {
+        const tiket = await mintaTiketTugas(tugasId);
+        if (!tiket) {
+          tampilkanToast("Tidak bisa minta tiket. Periksa internet, lalu coba lagi.");
+          return;
+        }
+        const data = new FormData();
+        data.append("tiket", tiket.tiket);
+        data.append("file", file, file.name);
+        mulaiPesanLambat();
+        try {
+          const respons = await fetch(ALAMAT_SERVER + "/periksa", { method: "POST", body: data });
+          if (!respons.ok) {
+            let kode = null;
+            try {
+              const galat = await respons.json();
+              kode = galat && galat.detail && galat.detail.kode;
+            } catch (e) {}
+            if (respons.status === 410 || kode === "tiket_kedaluwarsa") {
+              tampilkanToast("Tiket tugas sudah kedaluwarsa. Muat ulang halaman, lalu coba lagi.");
+            } else if (respons.status === 413 || respons.status === 415 || respons.status === 422) {
+              tampilkanToast("File ditolak server. Periksa format dan ukuran file, lalu coba lagi.");
+            } else {
+              tampilkanToast("Pemeriksaan belum bisa dilakukan. Coba lagi sebentar lagi.");
+            }
+            return;
+          }
+          const hasil = await respons.json();
+          if (
+            !hasil ||
+            typeof hasil.skor !== "number" ||
+            typeof hasil.lulus !== "boolean" ||
+            !Array.isArray(hasil.centang) ||
+            !Array.isArray(hasil.kode)
+          ) {
+            tampilkanToast("Pemeriksaan belum bisa dilakukan. Coba lagi sebentar lagi.");
+            return;
+          }
+          prosesHasilPemeriksaan(hasil);
+        } catch (e) {
+          tampilkanToast("Tidak bisa terhubung ke server. Periksa internet, lalu coba lagi.");
+        } finally {
+          hentikanPesanLambat();
+        }
       }
 
       // Isi kartu tugas di layar Tugas dari DATA_TUGAS (judul,
