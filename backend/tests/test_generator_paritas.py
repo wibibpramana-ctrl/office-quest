@@ -74,3 +74,26 @@ def test_tugas_tidak_dikenal_ditolak():
     except ValueError:
         return
     raise AssertionError("tugas asing seharusnya ditolak")
+
+
+# --- 7.3: tier 2-3 ---
+
+def test_tier_beda_data_tier1_tetap():
+    """Tier 2/3 menghasilkan data berbeda; tier 1 sama seperti sebelumnya."""
+    from app.generator import buat_data_tugas
+
+    for tugas in ("rekap_penjualan", "absensi", "penilaian_magang"):
+        t1 = buat_data_tugas(tugas, "fixture-tahap2", 1)
+        t2 = buat_data_tugas(tugas, "fixture-tahap2", 2)
+        t3 = buat_data_tugas(tugas, "fixture-tahap2", 3)
+        assert t1 != t2 != t3
+        assert len(t2) > len(t1) and len(t3) > len(t2)
+
+
+def test_tier_tidak_dikenal_ditolak():
+    from app.generator import buat_data_tugas
+
+    import pytest
+
+    with pytest.raises(ValueError):
+        buat_data_tugas("rekap_penjualan", "fixture-tahap2", 4)

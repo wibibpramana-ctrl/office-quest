@@ -34,6 +34,31 @@ TIER_MAKS = 3
 SLOT = ("pemanasan", "inti", "tantang")
 TANGGAL_AWAL = date(2026, 11, 1)  # jangkar deterministik pilihan harian
 
+# Tier awal dari hasil wawancara (7.3, diputuskan Wibi 29 Nov 2026):
+# pemula 1, menengah 1, mahir 2, dilewati/belum wawancara 1.
+TIER_AWAL_WAWANCARA = {"pemula": 1, "menengah": 1, "mahir": 2}
+
+# Tier dari jabatan (7.3): Magang 1, Staff 2, Senior ke atas 3.
+TIER_JABATAN = {"Magang": 1, "Staff": 2, "Senior": 3, "Supervisor": 3, "Manager": 3, "Direktur": 3}
+
+
+def tier_awal(tingkat_wawancara):
+    """Tier awal pemain dari hasil wawancara (None/asing -> 1)."""
+    if tingkat_wawancara is None:
+        return 1
+    return TIER_AWAL_WAWANCARA.get(tingkat_wawancara, 1)
+
+
+def tier_dari_jabatan(jabatan):
+    """Tier dari jabatan pemain (jabatan asing -> GalatHarian)."""
+    return TIER_JABATAN[URUTAN_JABATAN[_tingkat(jabatan)]]
+
+
+def tier_pemain(tingkat_wawancara, jabatan):
+    """Tier efektif pemain: yang lebih besar dari tier awal wawancara
+    dan tier jabatan."""
+    return max(tier_awal(tingkat_wawancara), tier_dari_jabatan(jabatan))
+
 
 class GalatHarian(Exception):
     """Pilihan harian tidak bisa dibuat; ``kode`` untuk mesin (dan HTTP)."""

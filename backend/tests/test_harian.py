@@ -154,3 +154,31 @@ def test_endpoint_masukan_tidak_sah():
         "/tugas/harian", json={"id_pemain": "", "jabatan": "Magang", "tier": 1}
     )
     assert resp.status_code == 400
+
+
+# --- 7.3: pemetaan tier pemain ---
+
+def test_tier_awal_wawancara():
+    assert harian.tier_awal("pemula") == 1
+    assert harian.tier_awal("menengah") == 1
+    assert harian.tier_awal("mahir") == 2
+    assert harian.tier_awal(None) == 1
+    assert harian.tier_awal("asing") == 1
+
+
+def test_tier_dari_jabatan():
+    assert harian.tier_dari_jabatan("Magang") == 1
+    assert harian.tier_dari_jabatan("Staff") == 2
+    for jabatan in ("Senior", "Supervisor", "Manager", "Direktur"):
+        assert harian.tier_dari_jabatan(jabatan) == 3
+    with pytest.raises(GalatHarian):
+        harian.tier_dari_jabatan("Bos Besar")
+
+
+def test_tier_pemain_mengambil_yang_terbesar():
+    assert harian.tier_pemain("pemula", "Magang") == 1
+    assert harian.tier_pemain("mahir", "Magang") == 2
+    assert harian.tier_pemain("pemula", "Staff") == 2
+    assert harian.tier_pemain("mahir", "Staff") == 2
+    assert harian.tier_pemain("pemula", "Senior") == 3
+    assert harian.tier_pemain("mahir", "Direktur") == 3

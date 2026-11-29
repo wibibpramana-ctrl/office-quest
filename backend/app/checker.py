@@ -268,32 +268,44 @@ def nama_fungsi_rumus(rumus):
 # Nilai harapan dari data seed
 # ---------------------------------------------------------------------------
 
+def _ke_angka(nilai):
+    """Angka dari sel: bilangan apa adanya, teks angka (mis. "12500"
+    pada tier 3 rekap) diurai jadi bilangan, selain itu None."""
+    if isinstance(nilai, bool):
+        return None
+    if isinstance(nilai, (int, float)):
+        return nilai if math.isfinite(nilai) else None
+    if isinstance(nilai, str):
+        try:
+            angka = float(nilai.strip())
+        except ValueError:
+            return None
+        return angka if math.isfinite(angka) else None
+    return None
+
+
 def nilai_harapan_sel(aoa, kolom, baris):
-    """Port nilaiHarapanSel: baca sel AOA seed; kolom D baris 2-11 = B*C."""
+    """Port nilaiHarapanSel: baca sel AOA seed; kolom D baris data = B*C."""
     if baris - 1 < 0 or baris - 1 >= len(aoa):
         return None
     baris_data = aoa[baris - 1]
     if kolom < 0 or kolom >= len(baris_data):
         return None
     langsung = baris_data[kolom]
-    if isinstance(langsung, (int, float)) and not isinstance(langsung, bool):
-        return langsung
+    angka = _ke_angka(langsung)
+    if angka is not None:
+        return angka
     if langsung is not None:
         return langsung
-    if kolom == 3 and 2 <= baris <= 11:
-        qty = baris_data[1]
-        harga = baris_data[2]
-        if (
-            isinstance(qty, (int, float))
-            and isinstance(harga, (int, float))
-            and not isinstance(qty, bool)
-            and not isinstance(harga, bool)
-        ):
+    if kolom == 3 and baris >= 2:
+        qty = _ke_angka(baris_data[1])
+        harga = _ke_angka(baris_data[2])
+        if qty is not None and harga is not None:
             return qty * harga
     return None
 
 
-def _agregat(fungsi, aoa, range_teks):
+def _agregat(fungsi, aoa, range_teks, cek=None, daftar_cek=None):
     daftar = parse_range(range_teks)
     if not daftar:
         return None
@@ -301,6 +313,10 @@ def _agregat(fungsi, aoa, range_teks):
     hitung = 0
     for a in daftar:
         n = nilai_harapan_sel(aoa, a["kolom"], a["baris"])
+        if n is None and cek is not None:
+            # Sel jawaban (mis. Total Setelah Diskon, Kehadiran %):
+            # nilainya dari cek value_each lain yang mencakup sel itu.
+            n = nilai_harapan_kolom_rujukan(cek, aoa, a["kolom"], a["baris"], daftar_cek)
         if isinstance(n, (int, float)) and not isinstance(n, bool) and math.isfinite(n):
             total += n
             hitung += 1
@@ -337,7 +353,7 @@ def nilai_harapan(cek, aoa, kolom, baris, daftar_cek):
         return ev.get("nilai")
 
     if jenis == "agregat":
-        return _agregat(str(ev.get("fungsi", "sum")).lower(), aoa, ev.get("range", ""))
+        return _agregat(str(ev.get("fungsi", "sum")).lower(), aoa, ev.get("range", ""), cek, daftar_cek)
 
     if jenis == "kali":
         hasil = 1
@@ -404,6 +420,85 @@ def nilai_harapan(cek, aoa, kolom, baris, daftar_cek):
             total += n
         return total
 
+    if jenis == "jumlah_kriteria":
+        # SUMIF: jumlahkan kolom "range" pada baris yang kolom kriterianya
+        # sama dengan kriteria sel sasaran (daftar "kriteria" sejajar
+        # dengan urutan sel sasaran, seperti hitung_kriteria).
+        kriteria_daftar = ev.get("kriteria", [])
+        sasaran = alamat_sasaran(cek)
+        posisi = None
+        for i, a in enumerate(sasaran):
+            if a["kolom"] == kolom and a["baris"] == baris:
+                posisi = i
+                break
+        if posisi is None or posisi >= len(kriteria_daftar):
+            return None
+        kriteria = kriteria_daftar[posisi]
+        daftar = parse_range(ev.get("range", ""))
+        if not daftar:
+            return None
+        kol_kriteria = kolom_ke_indeks(ev.get("kolom_kriteria", ""))
+        total = 0
+        hitung = 0
+        for a in daftar:
+            r = a["baris"]
+            if r - 1 < 0 or r - 1 >= len(aoa):
+                continue
+            baris_data = aoa[r - 1]
+            if kol_kriteria >= len(baris_data) or baris_data[kol_kriteria] != kriteria:
+                continue
+            n = nilai_harapan_sel(aoa, a["kolom"], r)
+            if isinstance(n, (int, float)) and not isinstance(n, bool) and math.isfinite(n):
+                total += n
+                hitung += 1
+        return total if hitung else None
+
+    if jenis == "tertimbang":
+        # Jumlah berbobot: sum(bobot[i] * kolom[i]) pada baris yang sama.
+        total = 0
+        daftar_kolom = ev.get("kolom", [])
+        bobot = ev.get("bobot", [])
+        if len(daftar_kolom) != len(bobot) or not daftar_kolom:
+            return None
+        for huruf, w in zip(daftar_kolom, bobot):
+            n = nilai_harapan_sel(aoa, kolom_ke_indeks(huruf), baris)
+            if not isinstance(n, (int, float)) or isinstance(n, bool) or not math.isfinite(n):
+                return None
+            total += w * n
+        return total
+
+    if jenis == "bagi":
+        # Nilai kolom rujukan dibagi pembagi tetap (mis. Hadir / 10 hari).
+        nilai_rujukan = nilai_harapan_kolom_rujukan(
+            cek, aoa, kolom_ke_indeks(ev.get("kolom", "")), baris, daftar_cek
+        )
+        pembagi = ev.get("pembagi")
+        if (
+            not isinstance(nilai_rujukan, (int, float))
+            or isinstance(nilai_rujukan, bool)
+            or not math.isfinite(nilai_rujukan)
+            or not isinstance(pembagi, (int, float))
+            or isinstance(pembagi, bool)
+            or pembagi == 0
+        ):
+            return None
+        return nilai_rujukan / pembagi
+
+    if jenis == "diskon":
+        # Total Setelah Diskon = Total * (1 - Diskon/100).
+        total = nilai_harapan_sel(aoa, kolom_ke_indeks(ev.get("kolom_total", "")), baris)
+        diskon = nilai_harapan_sel(aoa, kolom_ke_indeks(ev.get("kolom_diskon", "")), baris)
+        if (
+            not isinstance(total, (int, float))
+            or isinstance(total, bool)
+            or not math.isfinite(total)
+            or not isinstance(diskon, (int, float))
+            or isinstance(diskon, bool)
+            or not math.isfinite(diskon)
+        ):
+            return None
+        return total * (1 - diskon / 100)
+
     if jenis == "ambang":
         nilai_rujukan = nilai_harapan_kolom_rujukan(
             cek, aoa, kolom_ke_indeks(ev.get("kolom", "")), baris, daftar_cek
@@ -454,25 +549,39 @@ def label_cek(cek, nama_sheet):
 
 
 def data_diubah(lembar, aoa, daftar_cek, batas_waktu=None):
-    """Sel sumber tak-kosong baris 2-11 di luar range cek berubah?"""
+    """Sel sumber tak-kosong di luar range cek berubah? Baris ringkasan
+    (labelnya "Total", "Rata-rata", atau "Subtotal") dilewati — hanya
+    baris data yang dibandingkan."""
     tercakup = set()
     for cek in daftar_cek or []:
         for a in alamat_sasaran(cek):
             tercakup.add((a["kolom"], a["baris"]))
-    for baris in range(2, 12):
+    for baris in range(2, len(aoa) + 1):
         if batas_waktu is not None:
             batas_waktu.periksa()
         if baris - 1 >= len(aoa):
             continue
         baris_data = aoa[baris - 1]
+        label = baris_data[0] if baris_data else None
+        if isinstance(label, str) and (
+            label.startswith("Total") or label.startswith("Rata-rata") or label.startswith("Subtotal")
+        ):
+            continue
         for kolom in range(len(baris_data)):
             if (kolom, baris) in tercakup:
                 continue
             mentah = baris_data[kolom]
             if mentah is None or mentah == "":
                 continue
-            harapan = nilai_harapan_sel(aoa, kolom, baris)
             sel = ambil_sel(lembar, kolom, baris)
+            if isinstance(mentah, str):
+                # Sel sumber bertipe teks (nama, status, kategori, harga
+                # teks tier 3): bandingkan sebagai teks, jangan dikira angka.
+                teks_aktual = "" if sel is None or sel.nilai is None else str(sel.nilai)
+                if teks_aktual != mentah:
+                    return True
+                continue
+            harapan = nilai_harapan_sel(aoa, kolom, baris)
             if isinstance(harapan, (int, float)) and not isinstance(harapan, bool):
                 aktual = nilai_cache_angka(sel)
                 if aktual is None or not angka_sama(aktual, harapan):
@@ -507,10 +616,11 @@ def _gagal_semua(daftar_cek, nama_sheet, detail):
     }
 
 
-def periksa_lembar(lembar, seed, aturan, batas_waktu=None):
+def periksa_lembar(lembar, seed, aturan, batas_waktu=None, *, tier=1):
     """Periksa satu lembar (sheet) dengan aturan cek. Mirip
     periksaWorkbook di JS; lembar=None berarti sheet tidak ada.
-    batas_waktu (punya metode periksa()) membatasi waktu proses (3.5)."""
+    batas_waktu (punya metode periksa()) membatasi waktu proses (3.5).
+    ``tier`` memilih data seed dan aturan cek tier itu."""
     nama_sheet = (aturan or {}).get("sheet") or "Data"
     batas_lulus = aturan.get("pass") if isinstance(aturan.get("pass"), (int, float)) else 70
     daftar_cek = aturan.get("checks") if isinstance(aturan.get("checks"), list) else []
@@ -521,7 +631,7 @@ def periksa_lembar(lembar, seed, aturan, batas_waktu=None):
     if lembar is None:
         return _gagal_semua(daftar_cek, nama_sheet, f"Sheet \u201c{nama_sheet}\u201d tidak ditemukan di file.")
 
-    aoa = buat_data_tugas(tugas_id, seed)
+    aoa = buat_data_tugas(tugas_id, seed, tier)
     kode_ada = set()
 
     def tandai(kode):
@@ -665,16 +775,28 @@ def periksa_lembar(lembar, seed, aturan, batas_waktu=None):
     }
 
 
-def periksa_bytes(data, seed, aturan, batas_waktu=None):
+def periksa_bytes(data, seed, aturan, batas_waktu=None, *, tier=1):
     """Periksa bytes file .xlsx dengan aturan cek."""
     nama_sheet = (aturan or {}).get("sheet") or "Data"
     lembar = muat_lembar(data, nama_sheet)
-    return periksa_lembar(lembar, seed, aturan, batas_waktu)
+    return periksa_lembar(lembar, seed, aturan, batas_waktu, tier=tier)
 
 
-def muat_aturan(tugas_id):
-    """Muat aturan cek JSON untuk satu jenis tugas (nama file dari registri)."""
+def muat_aturan(tugas_id, tier=1):
+    """Muat aturan cek JSON untuk satu jenis tugas dan satu tier.
+
+    Tier 1 memakai nama file dari registri; tier 2/3 memakai file yang
+    sama dengan akhiran ``_t2``/``_t3`` sebelum ``.json``. Tier harus
+    terdaftar di entri registri jenis itu."""
     entri = ambil_jenis(tugas_id)
-    path = _DIR_RULES / entri["aturan"]
+    if tier not in (entri.get("tier") or [1]):
+        raise ValueError(f"Tier {tier} tidak tersedia untuk tugas {tugas_id}")
+    nama_file = entri["aturan"]
+    if tier != 1:
+        if nama_file.endswith(".json"):
+            nama_file = nama_file[:-5] + f"_t{tier}.json"
+        else:
+            nama_file = nama_file + f"_t{tier}"
+    path = _DIR_RULES / nama_file
     with open(path, encoding="utf-8") as f:
         return json.load(f)

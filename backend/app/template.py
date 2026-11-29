@@ -16,9 +16,9 @@ from app.registri import ambil_jenis
 NAMA_SHEET = "Data"
 
 
-def buat_template(tugas_id, seed):
+def buat_template(tugas_id, seed, tier=1):
     """Workbook openpyxl berisi satu sheet "Data" dari data tugas."""
-    aoa = buat_data_tugas(tugas_id, seed)
+    aoa = buat_data_tugas(tugas_id, seed, tier)
     wb = Workbook()
     ws = wb.active
     ws.title = NAMA_SHEET
@@ -27,9 +27,9 @@ def buat_template(tugas_id, seed):
     return wb
 
 
-def template_ke_bytes(tugas_id, seed):
+def template_ke_bytes(tugas_id, seed, tier=1):
     """Template .xlsx sebagai bytes (siap diunduh / dikirim API)."""
-    wb = buat_template(tugas_id, seed)
+    wb = buat_template(tugas_id, seed, tier)
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()

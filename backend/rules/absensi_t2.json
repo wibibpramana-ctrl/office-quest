@@ -1,0 +1,58 @@
+{
+  "tugas": "absensi",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value_each",
+      "range": "G2:J16",
+      "evaluator": {
+        "jenis": "hitung_kriteria",
+        "kolom": "B:F",
+        "kriteria": [
+          "H",
+          "I",
+          "A",
+          "T"
+        ]
+      },
+      "points": 45,
+      "label": "Jumlah H/I/A/T tiap karyawan benar (G2:J16)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "G2:J16",
+      "functions": [
+        "COUNTIF"
+      ],
+      "points": 25,
+      "label": "Jumlah memakai rumus hitung (G2:J16)"
+    },
+    {
+      "type": "value_each",
+      "range": "G17:J17",
+      "evaluator": {
+        "jenis": "jumlah_kolom",
+        "baris_awal": 2,
+        "baris_akhir": 16
+      },
+      "points": 15,
+      "label": "Total di bawah benar (G17:J17)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "G17:J17",
+      "functions": [
+        "SUM",
+        "SUBTOTAL"
+      ],
+      "points": 5,
+      "label": "Total memakai rumus jumlah (G17:J17)"
+    },
+    {
+      "type": "no_errors",
+      "points": 10,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}

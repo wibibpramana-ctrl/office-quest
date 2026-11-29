@@ -1,0 +1,130 @@
+{
+  "tugas": "rekap_penjualan",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value_each",
+      "range": "D2:D16",
+      "evaluator": {
+        "jenis": "kali",
+        "kolom": [
+          "B",
+          "C"
+        ]
+      },
+      "points": 20,
+      "label": "Total per produk benar (D2:D16)"
+    },
+    {
+      "type": "is_formula",
+      "range": "D2:D16",
+      "points": 10,
+      "label": "Total diisi dengan rumus (D2:D16)"
+    },
+    {
+      "type": "value_each",
+      "range": "F2:F16",
+      "evaluator": {
+        "jenis": "diskon",
+        "kolom_total": "D",
+        "kolom_diskon": "E"
+      },
+      "points": 15,
+      "label": "Total Setelah Diskon benar (F2:F16)"
+    },
+    {
+      "type": "is_formula",
+      "range": "F2:F16",
+      "points": 10,
+      "label": "Total Setelah Diskon diisi dengan rumus (F2:F16)"
+    },
+    {
+      "type": "value",
+      "cell": "D17",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "sum",
+        "range": "D2:D16"
+      },
+      "points": 5,
+      "label": "Total Penjualan benar (D17)"
+    },
+    {
+      "type": "formula_uses",
+      "cell": "D17",
+      "functions": [
+        "SUM",
+        "SUBTOTAL"
+      ],
+      "points": 5,
+      "label": "Total Penjualan memakai rumus jumlah (D17)"
+    },
+    {
+      "type": "value",
+      "cell": "F17",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "sum",
+        "range": "F2:F16"
+      },
+      "points": 5,
+      "label": "Total Penjualan Setelah Diskon benar (F17)"
+    },
+    {
+      "type": "formula_uses",
+      "cell": "F17",
+      "functions": [
+        "SUM",
+        "SUBTOTAL"
+      ],
+      "points": 5,
+      "label": "Total Setelah Diskon memakai rumus jumlah (F17)"
+    },
+    {
+      "type": "value",
+      "cell": "D18",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "avg",
+        "range": "D2:D16"
+      },
+      "points": 5,
+      "label": "Rata-rata benar (D18)"
+    },
+    {
+      "type": "formula_uses",
+      "cell": "D18",
+      "functions": [
+        "AVERAGE"
+      ],
+      "points": 5,
+      "label": "Rata-rata memakai rumus rata-rata (D18)"
+    },
+    {
+      "type": "value",
+      "cell": "F18",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "avg",
+        "range": "F2:F16"
+      },
+      "points": 5,
+      "label": "Rata-rata Setelah Diskon benar (F18)"
+    },
+    {
+      "type": "formula_uses",
+      "cell": "F18",
+      "functions": [
+        "AVERAGE"
+      ],
+      "points": 5,
+      "label": "Rata-rata Setelah Diskon memakai rumus rata-rata (F18)"
+    },
+    {
+      "type": "no_errors",
+      "points": 5,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}

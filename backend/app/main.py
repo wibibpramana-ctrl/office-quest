@@ -266,7 +266,9 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
             muatan = periksa_tiket(tiket, garam)
         except GalatTiket as e:
             raise _galat_tiket_http(e) from None
-        isi = template_ke_bytes(muatan["jenis"], turunkan_seed(muatan["benih"], garam))
+        isi = template_ke_bytes(
+            muatan["jenis"], turunkan_seed(muatan["benih"], garam), muatan.get("tier", 1)
+        )
         catat("template", jenis=muatan["jenis"], ukuran=len(isi), ip=_ip_klien(request))
         return Response(
             content=isi,
@@ -285,9 +287,13 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
         batas = BatasWaktu(BATAS_WAKTU_DETIK)
         try:
             validasi_unggahan(data, file.filename, batas_waktu=batas)
-            aturan = muat_aturan(muatan["jenis"])
+            aturan = muat_aturan(muatan["jenis"], muatan.get("tier", 1))
             hasil = periksa_bytes(
-                data, turunkan_seed(muatan["benih"], garam), aturan, batas_waktu=batas
+                data,
+                turunkan_seed(muatan["benih"], garam),
+                aturan,
+                batas_waktu=batas,
+                tier=muatan.get("tier", 1),
             )
         except GalatValidasi as e:
             catat("periksa_gagal", jenis=muatan["jenis"], kode=e.kode, ukuran=len(data))

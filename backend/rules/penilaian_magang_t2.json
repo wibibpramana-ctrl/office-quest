@@ -1,0 +1,80 @@
+{
+  "tugas": "penilaian_magang",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value_each",
+      "range": "D2:D16",
+      "evaluator": {
+        "jenis": "rata_kolom",
+        "kolom": [
+          "B",
+          "C"
+        ]
+      },
+      "points": 15,
+      "label": "Rata-rata tiap peserta benar (D2:D16)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "D2:D16",
+      "functions": [
+        "AVERAGE"
+      ],
+      "points": 10,
+      "label": "Rata-rata memakai rumus rata-rata (D2:D16)"
+    },
+    {
+      "type": "value_each",
+      "range": "F2:F16",
+      "evaluator": {
+        "jenis": "tertimbang",
+        "kolom": [
+          "B",
+          "C"
+        ],
+        "bobot": [
+          0.4,
+          0.6
+        ]
+      },
+      "points": 20,
+      "label": "Nilai Akhir tiap peserta benar (F2:F16)"
+    },
+    {
+      "type": "is_formula",
+      "range": "F2:F16",
+      "points": 10,
+      "label": "Nilai Akhir diisi dengan rumus (F2:F16)"
+    },
+    {
+      "type": "value_each",
+      "range": "E2:E16",
+      "evaluator": {
+        "jenis": "ambang",
+        "kolom": "F",
+        "operator": ">=",
+        "ambang": 75,
+        "maka": "Lulus",
+        "selain": "Remedial"
+      },
+      "points": 20,
+      "label": "Keterangan Lulus/Remedial benar (E2:E16)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "E2:E16",
+      "functions": [
+        "IF"
+      ],
+      "points": 10,
+      "label": "Keterangan memakai rumus keputusan (E2:E16)"
+    },
+    {
+      "type": "no_errors",
+      "points": 15,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}

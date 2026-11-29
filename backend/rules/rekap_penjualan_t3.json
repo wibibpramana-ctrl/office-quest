@@ -1,0 +1,97 @@
+{
+  "tugas": "rekap_penjualan",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value_each",
+      "range": "D2:D26",
+      "evaluator": {
+        "jenis": "kali",
+        "kolom": [
+          "B",
+          "C"
+        ]
+      },
+      "points": 20,
+      "label": "Total per produk benar (D2:D26)"
+    },
+    {
+      "type": "is_formula",
+      "range": "D2:D26",
+      "points": 10,
+      "label": "Total diisi dengan rumus (D2:D26)"
+    },
+    {
+      "type": "value_each",
+      "range": "D27:D29",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "D2:D26",
+        "kolom_kriteria": "E",
+        "kriteria": [
+          "Makanan",
+          "Minuman",
+          "Perawatan"
+        ]
+      },
+      "points": 20,
+      "label": "Subtotal per kategori benar (D27:D29)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "D27:D29",
+      "functions": [
+        "SUMIF"
+      ],
+      "points": 10,
+      "label": "Subtotal memakai rumus jumlah per kategori (D27:D29)"
+    },
+    {
+      "type": "value",
+      "cell": "D30",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "sum",
+        "range": "D2:D26"
+      },
+      "points": 10,
+      "label": "Total Penjualan benar (D30)"
+    },
+    {
+      "type": "formula_uses",
+      "cell": "D30",
+      "functions": [
+        "SUM",
+        "SUBTOTAL"
+      ],
+      "points": 5,
+      "label": "Total Penjualan memakai rumus jumlah (D30)"
+    },
+    {
+      "type": "value",
+      "cell": "D31",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "avg",
+        "range": "D2:D26"
+      },
+      "points": 10,
+      "label": "Rata-rata benar (D31)"
+    },
+    {
+      "type": "formula_uses",
+      "cell": "D31",
+      "functions": [
+        "AVERAGE"
+      ],
+      "points": 5,
+      "label": "Rata-rata memakai rumus rata-rata (D31)"
+    },
+    {
+      "type": "no_errors",
+      "points": 10,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}

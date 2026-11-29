@@ -1,0 +1,83 @@
+{
+  "tugas": "penilaian_magang",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value_each",
+      "range": "E2:E21",
+      "evaluator": {
+        "jenis": "rata_kolom",
+        "kolom": [
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "points": 15,
+      "label": "Rata-rata tiap peserta benar (E2:E21)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "E2:E21",
+      "functions": [
+        "AVERAGE"
+      ],
+      "points": 10,
+      "label": "Rata-rata memakai rumus rata-rata (E2:E21)"
+    },
+    {
+      "type": "value_each",
+      "range": "F2:F21",
+      "evaluator": {
+        "jenis": "tertimbang",
+        "kolom": [
+          "B",
+          "C",
+          "D"
+        ],
+        "bobot": [
+          0.3,
+          0.5,
+          0.2
+        ]
+      },
+      "points": 20,
+      "label": "Nilai Akhir tiap peserta benar (F2:F21)"
+    },
+    {
+      "type": "is_formula",
+      "range": "F2:F21",
+      "points": 10,
+      "label": "Nilai Akhir diisi dengan rumus (F2:F21)"
+    },
+    {
+      "type": "value_each",
+      "range": "G2:G21",
+      "evaluator": {
+        "jenis": "ambang",
+        "kolom": "F",
+        "operator": ">=",
+        "ambang": 75,
+        "maka": "Lulus",
+        "selain": "Remedial"
+      },
+      "points": 20,
+      "label": "Keterangan Lulus/Remedial benar (G2:G21)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "G2:G21",
+      "functions": [
+        "IF"
+      ],
+      "points": 10,
+      "label": "Keterangan memakai rumus keputusan (G2:G21)"
+    },
+    {
+      "type": "no_errors",
+      "points": 15,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}

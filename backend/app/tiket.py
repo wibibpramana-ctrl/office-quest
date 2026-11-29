@@ -161,5 +161,7 @@ def periksa_tiket(teks_tiket, garam, sekarang=None):
 
 def data_untuk_tiket(muatan, garam):
     """Data tugas (AOA) untuk satu tiket yang sudah diperiksa:
-    seed produksi = benih publik tiket + garam."""
-    return buat_data_tugas(muatan["jenis"], turunkan_seed(muatan["benih"], garam))
+    seed produksi = benih publik tiket + garam; tier dari tiket."""
+    return buat_data_tugas(
+        muatan["jenis"], turunkan_seed(muatan["benih"], garam), muatan.get("tier", 1)
+    )

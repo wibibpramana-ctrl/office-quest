@@ -1,6 +1,6 @@
 // scripts/uji-frontend.js — regresi frontend portabel untuk CI (4.1).
 // Adaptasi dari harness lokal uji-2.3.js: fixtures backend/tests/fixtures/
-// ada dan bisa dibaca + punya sheet Data, manifes cocok (15 entri),
+// ada dan bisa dibaca + punya sheet Data, manifes cocok (45 entri),
 // dan index.html tidak lagi berisi pemeriksa/generator/aturan cek
 // (6.9: skor/lulus/kode tiap fixture dibuktikan backend pytest,
 // backend/tests/test_checker.py — bukan lagi pemeriksa frontend).
@@ -52,7 +52,7 @@ function cek(nama, kondisi, info) {
 const DIR = path.join(ROOT, 'backend', 'tests', 'fixtures');
 const manifes = JSON.parse(fs.readFileSync(path.join(DIR, 'manifest.json'), 'utf8'));
 cek('manifest punya seed', typeof manifes.seed === 'string' && manifes.seed.length > 0, manifes.seed);
-cek('manifest punya 15 entri', Array.isArray(manifes.fixtures) && manifes.fixtures.length === 15, 'dapat ' + (manifes.fixtures || []).length);
+cek('manifest punya 45 entri', Array.isArray(manifes.fixtures) && manifes.fixtures.length === 45, 'dapat ' + (manifes.fixtures || []).length);
 const TUGAS = ['rekap_penjualan', 'absensi', 'penilaian_magang'];
 const VARIAN = ['benar', 'nilai-salah', 'manual', 'error', 'data-diubah'];
 cek('semua kombinasi tugas x varian ada', TUGAS.every((t) => VARIAN.every((v) => manifes.fixtures.some((f) => f.tugas === t && f.varian === v))));

@@ -118,79 +118,288 @@ DAFTAR_NAMA_TUGAS3 = [
 ]
 
 
-def buat_data_tugas1(seed):
+DAFTAR_PRODUK_TAMBAHAN_T2 = [
+    "Kecap Manis",
+    "Saus Sambal",
+    "Kopi Sachet",
+    "Teh Botol",
+    "Gula Merah",
+]
+
+DAFTAR_PRODUK_TAMBAHAN_T3 = [
+    "Beras Ketan",
+    "Minyak Zaitun",
+    "Tepung Maizena",
+    "Susu Cokelat",
+    "Mie Telur",
+    "Sabun Cuci",
+    "Sampo Bayi",
+    "Pasta Gigi",
+    "Tisu Basah",
+    "Deterjen",
+]
+
+KATEGORI_PRODUK = {
+    "Kopi Bubuk": "Minuman",
+    "Teh Celup": "Minuman",
+    "Susu UHT": "Minuman",
+    "Kopi Sachet": "Minuman",
+    "Teh Botol": "Minuman",
+    "Susu Cokelat": "Minuman",
+    "Sabun Mandi": "Perawatan",
+    "Sampo": "Perawatan",
+    "Sabun Cuci": "Perawatan",
+    "Sampo Bayi": "Perawatan",
+    "Pasta Gigi": "Perawatan",
+    "Tisu Basah": "Perawatan",
+    "Deterjen": "Perawatan",
+}
+
+DISKON_T2 = [0, 5, 10, 15]
+
+
+def buat_data_tugas1(seed, tier=1):
     """Data Tugas 1 (rekap_penjualan) sebagai array of arrays.
 
-    Baris 1 header Produk/Qty/Harga/Total; baris 2-11 produk
+    Tier 1: baris 1 header Produk/Qty/Harga/Total; baris 2-11 produk
     (Qty 5-50, Harga kelipatan 500 dari 2.000-21.500, Total kosong);
     baris 12 "Total Penjualan"; baris 13 "Rata-rata".
+    Tier 2: 15 produk + kolom Diskon % dan Total Setelah Diskon;
+    baris 17 "Total Penjualan", baris 18 "Rata-rata".
+    Tier 3: 25 produk + kolom Kategori; sebagian Harga bertipe teks
+    (produk ke-5, 10, 15, 20, 25); baris 27-29 subtotal per kategori,
+    baris 30 "Total Penjualan", baris 31 "Rata-rata".
+    Seed sama -> Qty/Harga 10 produk pertama sama di semua tier.
     """
     rng = buat_rng_dari_seed(seed)
-    aoa = [["Produk", "Qty", "Harga", "Total"]]
-    for produk in DAFTAR_PRODUK_TUGAS1:
-        qty = 5 + math.floor(rng() * 46)  # 5-50 inklusif
-        harga = 2000 + math.floor(rng() * 40) * 500  # 2.000-21.500, kelipatan 500
-        aoa.append([produk, qty, harga, None])
-    aoa.append(["Total Penjualan", None, None, None])
-    aoa.append(["Rata-rata", None, None, None])
-    return aoa
+    if tier == 1:
+        aoa = [["Produk", "Qty", "Harga", "Total"]]
+        for produk in DAFTAR_PRODUK_TUGAS1:
+            qty = 5 + math.floor(rng() * 46)  # 5-50 inklusif
+            harga = 2000 + math.floor(rng() * 40) * 500  # 2.000-21.500, kelipatan 500
+            aoa.append([produk, qty, harga, None])
+        aoa.append(["Total Penjualan", None, None, None])
+        aoa.append(["Rata-rata", None, None, None])
+        return aoa
+    if tier == 2:
+        produk_semua = DAFTAR_PRODUK_TUGAS1 + DAFTAR_PRODUK_TAMBAHAN_T2
+        nilai = []
+        for _ in produk_semua:
+            qty = 5 + math.floor(rng() * 46)
+            harga = 2000 + math.floor(rng() * 40) * 500
+            nilai.append([qty, harga])
+        diskon = [DISKON_T2[math.floor(rng() * len(DISKON_T2))] for _ in produk_semua]
+        aoa = [["Produk", "Qty", "Harga", "Total", "Diskon %", "Total Setelah Diskon"]]
+        for i, produk in enumerate(produk_semua):
+            aoa.append([produk, nilai[i][0], nilai[i][1], None, diskon[i], None])
+        aoa.append(["Total Penjualan", None, None, None, None, None])
+        aoa.append(["Rata-rata", None, None, None, None, None])
+        return aoa
+    if tier == 3:
+        produk_semua = (
+            DAFTAR_PRODUK_TUGAS1 + DAFTAR_PRODUK_TAMBAHAN_T2 + DAFTAR_PRODUK_TAMBAHAN_T3
+        )
+        aoa = [["Produk", "Qty", "Harga", "Total", "Kategori"]]
+        for i, produk in enumerate(produk_semua):
+            qty = 5 + math.floor(rng() * 46)
+            harga = 2000 + math.floor(rng() * 40) * 500
+            harga_sel = str(harga) if i % 5 == 4 else harga
+            aoa.append([produk, qty, harga_sel, None, KATEGORI_PRODUK.get(produk, "Makanan")])
+        aoa.append(["Subtotal Makanan", None, None, None, None])
+        aoa.append(["Subtotal Minuman", None, None, None, None])
+        aoa.append(["Subtotal Perawatan", None, None, None, None])
+        aoa.append(["Total Penjualan", None, None, None, None])
+        aoa.append(["Rata-rata", None, None, None, None])
+        return aoa
+    raise ValueError(f"Tier tidak dikenal: {tier}")
 
 
-def buat_data_tugas2(seed):
+DAFTAR_NAMA_TAMBAHAN_T2 = [
+    "Lina",
+    "Made",
+    "Nina",
+    "Oka",
+    "Putri",
+]
+
+DAFTAR_NAMA_TAMBAHAN_T3 = [
+    "Rina",
+    "Sari",
+    "Tono",
+    "Udin",
+    "Wati",
+]
+
+
+def _status_absensi(rng, tier):
+    """Satu status absensi: tier 1 H/I/A (70/20/10), tier 2-3 H/I/A/T
+    (60/15/10/15)."""
+    r = rng()
+    if tier == 1:
+        return "H" if r < 0.7 else ("I" if r < 0.9 else "A")
+    if r < 0.6:
+        return "H"
+    if r < 0.75:
+        return "I"
+    if r < 0.85:
+        return "A"
+    return "T"
+
+
+def buat_data_tugas2(seed, tier=1):
     """Data Tugas 2 (absensi) sebagai array of arrays.
 
-    Baris 1 header Nama/hari Senin-Jumat/Hadir/Izin/Alfa;
+    Tier 1: baris 1 header Nama/hari Senin-Jumat/Hadir/Izin/Alfa;
     baris 2-11 nama karyawan dengan status H/I/A per hari
     (rng < 0,7 -> H; < 0,9 -> I; sisanya A), kolom Hadir/Izin/Alfa
     kosong; baris 12 "Total" dengan semua sel lain kosong.
+    Tier 2: 15 karyawan + status T (Terlambat), kolom Terlambat;
+    baris 17 "Total".
+    Tier 3: 20 karyawan, 10 hari kerja (2 minggu) + kolom Kehadiran %;
+    baris 22 "Total".
+    Seed sama -> 10 karyawan pertama dan 5 hari pertama sama di semua tier.
     """
     rng = buat_rng_dari_seed(seed)
-    aoa = [
-        ["Nama", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Hadir", "Izin", "Alfa"],
-    ]
-    for nama in DAFTAR_NAMA_TUGAS2:
-        baris = [nama]
-        for _ in range(5):
-            r = rng()
-            baris.append("H" if r < 0.7 else ("I" if r < 0.9 else "A"))
-        baris.extend([None, None, None])
-        aoa.append(baris)
-    aoa.append(["Total", None, None, None, None, None, None, None, None])
-    return aoa
+    if tier == 1:
+        aoa = [
+            ["Nama", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Hadir", "Izin", "Alfa"],
+        ]
+        for nama in DAFTAR_NAMA_TUGAS2:
+            baris = [nama]
+            for _ in range(5):
+                baris.append(_status_absensi(rng, 1))
+            baris.extend([None, None, None])
+            aoa.append(baris)
+        aoa.append(["Total", None, None, None, None, None, None, None, None])
+        return aoa
+    if tier == 2:
+        nama_semua = DAFTAR_NAMA_TUGAS2 + DAFTAR_NAMA_TAMBAHAN_T2
+        aoa = [
+            ["Nama", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Hadir", "Izin", "Alfa", "Terlambat"],
+        ]
+        for nama in nama_semua:
+            baris = [nama]
+            for _ in range(5):
+                baris.append(_status_absensi(rng, 2))
+            baris.extend([None, None, None, None])
+            aoa.append(baris)
+        aoa.append(["Total", None, None, None, None, None, None, None, None, None])
+        return aoa
+    if tier == 3:
+        nama_semua = DAFTAR_NAMA_TUGAS2 + DAFTAR_NAMA_TAMBAHAN_T2 + DAFTAR_NAMA_TAMBAHAN_T3
+        aoa = [
+            ["Nama", "Senin 1", "Selasa 1", "Rabu 1", "Kamis 1", "Jumat 1",
+             "Senin 2", "Selasa 2", "Rabu 2", "Kamis 2", "Jumat 2",
+             "Hadir", "Izin", "Alfa", "Terlambat", "Kehadiran %"],
+        ]
+        for nama in nama_semua:
+            baris = [nama]
+            for _ in range(10):
+                baris.append(_status_absensi(rng, 3))
+            baris.extend([None, None, None, None, None])
+            aoa.append(baris)
+        aoa.append(["Total"] + [None] * 15)
+        return aoa
+    raise ValueError(f"Tier tidak dikenal: {tier}")
 
 
-def buat_data_tugas3(seed):
+DAFTAR_NAMA_TUGAS3_T2 = [
+    "Maya",
+    "Nadia",
+    "Oscar",
+    "Prita",
+    "Rudi",
+]
+
+DAFTAR_NAMA_TUGAS3_T3 = [
+    "Sinta",
+    "Tania",
+    "Umar",
+    "Vina",
+    "Yoga",
+]
+
+
+def buat_data_tugas3(seed, tier=1):
     """Data Tugas 3 (penilaian_magang) sebagai array of arrays.
 
-    Baris 1 header Nama/Nilai Teori/Nilai Praktik/Rata-rata/
+    Tier 1: baris 1 header Nama/Nilai Teori/Nilai Praktik/Rata-rata/
     Keterangan; baris 2-11 peserta dengan Nilai Teori dan Nilai
     Praktik bilangan bulat 50-100, kolom Rata-rata dan Keterangan
     kosong. Tepat satu peserta dibuat rata-ratanya 75 (B + C = 150):
     baris lain yang kebetulan berjumlah 150 digeser C-nya +-1 supaya
     jumlahnya bukan 150, lalu baris paksa diisi B acak 50-100 dan
     C = 150 - B.
+    Tier 2: 15 peserta + kolom Nilai Akhir (Teori 40% + Praktik 60%);
+    Keterangan dari Nilai Akhir; tepat satu peserta Nilai Akhirnya 75
+    (2B + 3C = 375, baris paksa 60/85).
+    Tier 3: 20 peserta + kolom Nilai Tugas; Nilai Akhir =
+    Teori 30% + Praktik 50% + Tugas 20%; tepat satu peserta Nilai
+    Akhirnya 75 (3B + 5C + 2D = 750, baris paksa 70/80/70).
+    Seed sama -> nilai Teori/Praktik 10 peserta pertama sama di semua tier.
     """
     rng = buat_rng_dari_seed(seed)
-    nilai = []
-    for _ in DAFTAR_NAMA_TUGAS3:
-        teori = 50 + math.floor(rng() * 51)  # 50-100 inklusif
-        praktik = 50 + math.floor(rng() * 51)  # 50-100 inklusif
-        nilai.append([teori, praktik])
-    indeks_paksa = math.floor(rng() * len(DAFTAR_NAMA_TUGAS3))
-    for i in range(len(nilai)):
-        if i == indeks_paksa:
-            continue
-        if nilai[i][0] + nilai[i][1] == 150:
-            nilai[i][1] = nilai[i][1] + 1 if nilai[i][1] < 100 else nilai[i][1] - 1
-    teori_paksa = 50 + math.floor(rng() * 51)  # 50-100 inklusif
-    nilai[indeks_paksa] = [teori_paksa, 150 - teori_paksa]
-    aoa = [["Nama", "Nilai Teori", "Nilai Praktik", "Rata-rata", "Keterangan"]]
-    for i, nama in enumerate(DAFTAR_NAMA_TUGAS3):
-        aoa.append([nama, nilai[i][0], nilai[i][1], None, None])
-    return aoa
+    if tier == 1:
+        nilai = []
+        for _ in DAFTAR_NAMA_TUGAS3:
+            teori = 50 + math.floor(rng() * 51)  # 50-100 inklusif
+            praktik = 50 + math.floor(rng() * 51)  # 50-100 inklusif
+            nilai.append([teori, praktik])
+        indeks_paksa = math.floor(rng() * len(DAFTAR_NAMA_TUGAS3))
+        for i in range(len(nilai)):
+            if i == indeks_paksa:
+                continue
+            if nilai[i][0] + nilai[i][1] == 150:
+                nilai[i][1] = nilai[i][1] + 1 if nilai[i][1] < 100 else nilai[i][1] - 1
+        teori_paksa = 50 + math.floor(rng() * 51)  # 50-100 inklusif
+        nilai[indeks_paksa] = [teori_paksa, 150 - teori_paksa]
+        aoa = [["Nama", "Nilai Teori", "Nilai Praktik", "Rata-rata", "Keterangan"]]
+        for i, nama in enumerate(DAFTAR_NAMA_TUGAS3):
+            aoa.append([nama, nilai[i][0], nilai[i][1], None, None])
+        return aoa
+    if tier == 2:
+        nama_semua = DAFTAR_NAMA_TUGAS3 + DAFTAR_NAMA_TUGAS3_T2
+        nilai = []
+        for _ in nama_semua:
+            teori = 50 + math.floor(rng() * 51)
+            praktik = 50 + math.floor(rng() * 51)
+            nilai.append([teori, praktik])
+        indeks_paksa = math.floor(rng() * len(nama_semua))
+        for i in range(len(nilai)):
+            if i == indeks_paksa:
+                continue
+            if 2 * nilai[i][0] + 3 * nilai[i][1] == 375:
+                nilai[i][1] = nilai[i][1] + 1 if nilai[i][1] < 100 else nilai[i][1] - 1
+        nilai[indeks_paksa] = [60, 85]
+        aoa = [["Nama", "Nilai Teori", "Nilai Praktik", "Rata-rata", "Keterangan", "Nilai Akhir"]]
+        for i, nama in enumerate(nama_semua):
+            aoa.append([nama, nilai[i][0], nilai[i][1], None, None, None])
+        return aoa
+    if tier == 3:
+        nama_semua = (
+            DAFTAR_NAMA_TUGAS3 + DAFTAR_NAMA_TUGAS3_T2 + DAFTAR_NAMA_TUGAS3_T3
+        )
+        nilai = []
+        for _ in nama_semua:
+            teori = 50 + math.floor(rng() * 51)
+            praktik = 50 + math.floor(rng() * 51)
+            tugas = 50 + math.floor(rng() * 51)
+            nilai.append([teori, praktik, tugas])
+        indeks_paksa = math.floor(rng() * len(nama_semua))
+        for i in range(len(nilai)):
+            if i == indeks_paksa:
+                continue
+            if 3 * nilai[i][0] + 5 * nilai[i][1] + 2 * nilai[i][2] == 750:
+                nilai[i][2] = nilai[i][2] + 1 if nilai[i][2] < 100 else nilai[i][2] - 1
+        nilai[indeks_paksa] = [70, 80, 70]
+        aoa = [["Nama", "Nilai Teori", "Nilai Praktik", "Nilai Tugas", "Rata-rata", "Nilai Akhir", "Keterangan"]]
+        for i, nama in enumerate(nama_semua):
+            aoa.append([nama, nilai[i][0], nilai[i][1], nilai[i][2], None, None, None])
+        return aoa
+    raise ValueError(f"Tier tidak dikenal: {tier}")
 
 
-def buat_data_tugas(tugas_id, seed):
+def buat_data_tugas(tugas_id, seed, tier=1):
     """Data tugas sebagai array of arrays untuk sheet "Data".
 
     ``tugas_id`` diambil dari registri; fungsi generatornya dipanggil
@@ -201,7 +410,7 @@ def buat_data_tugas(tugas_id, seed):
         fungsi = globals()[entri["generator"]]
     except KeyError:
         raise ValueError(f"Generator tidak dikenal: {entri['generator']}") from None
-    return fungsi(seed)
+    return fungsi(seed, tier)
 
 
 def aoa_ke_json(aoa):

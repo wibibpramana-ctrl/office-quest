@@ -26,6 +26,7 @@ _KUNCI_WAJIB = (
     "aturan",
     "nama_file_template",
     "brief",
+    "tier",
 )
 
 _registri = None
@@ -53,6 +54,24 @@ def _validasi(data):
             raise ValueError(
                 f"File aturan jenis {entri['id']!r} tidak ada: {entri['aturan']}."
             )
+        tier = entri["tier"]
+        if (
+            not isinstance(tier, list)
+            or not tier
+            or any(not isinstance(t, int) or isinstance(t, bool) for t in tier)
+        ):
+            raise ValueError(f"Jenis {entri['id']!r} tanpa daftar tier yang sah.")
+        for t in tier:
+            if t == 1:
+                continue
+            nama = entri["aturan"]
+            nama_tier = nama[:-5] + f"_t{t}.json" if nama.endswith(".json") else nama + f"_t{t}"
+            if not (_DIR_RULES / nama_tier).is_file():
+                raise ValueError(
+                    f"File aturan tier {t} jenis {entri['id']!r} tidak ada: {nama_tier}."
+                )
+        if "brief_tier" in entri and not isinstance(entri["brief_tier"], dict):
+            raise ValueError(f"Jenis {entri['id']!r} brief_tier bukan objek.")
     return {entri["id"]: entri for entri in data["jenis"]}
 
 

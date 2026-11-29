@@ -1,0 +1,95 @@
+{
+  "tugas": "absensi",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value_each",
+      "range": "L2:O21",
+      "evaluator": {
+        "jenis": "hitung_kriteria",
+        "kolom": "B:K",
+        "kriteria": [
+          "H",
+          "I",
+          "A",
+          "T"
+        ]
+      },
+      "points": 35,
+      "label": "Jumlah H/I/A/T tiap karyawan benar (L2:O21)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "L2:O21",
+      "functions": [
+        "COUNTIF"
+      ],
+      "points": 15,
+      "label": "Jumlah memakai rumus hitung (L2:O21)"
+    },
+    {
+      "type": "value_each",
+      "range": "P2:P21",
+      "evaluator": {
+        "jenis": "bagi",
+        "kolom": "L",
+        "pembagi": 10
+      },
+      "points": 15,
+      "label": "Kehadiran % tiap karyawan benar (P2:P21)"
+    },
+    {
+      "type": "is_formula",
+      "range": "P2:P21",
+      "points": 5,
+      "label": "Kehadiran % diisi dengan rumus (P2:P21)"
+    },
+    {
+      "type": "value_each",
+      "range": "L22:O22",
+      "evaluator": {
+        "jenis": "jumlah_kolom",
+        "baris_awal": 2,
+        "baris_akhir": 21
+      },
+      "points": 10,
+      "label": "Total di bawah benar (L22:O22)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "L22:O22",
+      "functions": [
+        "SUM",
+        "SUBTOTAL"
+      ],
+      "points": 5,
+      "label": "Total memakai rumus jumlah (L22:O22)"
+    },
+    {
+      "type": "value",
+      "cell": "P22",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "avg",
+        "range": "P2:P21"
+      },
+      "points": 5,
+      "label": "Rata-rata Kehadiran % benar (P22)"
+    },
+    {
+      "type": "formula_uses",
+      "cell": "P22",
+      "functions": [
+        "AVERAGE"
+      ],
+      "points": 5,
+      "label": "Rata-rata Kehadiran % memakai rumus rata-rata (P22)"
+    },
+    {
+      "type": "no_errors",
+      "points": 5,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}
