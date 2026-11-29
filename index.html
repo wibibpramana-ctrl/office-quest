@@ -7620,7 +7620,7 @@
         }
         const detail = respons.data && respons.data.detail;
         const kode = detail && detail.kode;
-        if (kode === "kredensial_salah") return "Nama akun atau kata sandi salah. Coba lagi ya.";
+        if (kode === "kredensial_salah") return "Nama akun atau kata sandi salah. Coba lagi — atau ketuk 'Lupa kata sandi?' kalau kamu lupa.";
         if (kode === "nama_sudah_dipakai") return "Nama akun ini sudah dipakai. Coba nama lain.";
         if (kode === "email_sudah_dipakai") return "Email ini sudah dipakai akun lain.";
         if (kode === "sudah_punya_progres") return "Akun ini sudah punya progres.";
@@ -7653,6 +7653,25 @@
         elGalat.hidden = false;
       }
 
+      // Poles login: pengatur waktu status menunggu yang jujur
+      // (server gratis bangun ~1 menit) + fokus ke kolom salah.
+      let timerLambatMasuk = null;
+      function hentikanTimerLambatMasuk() {
+        if (timerLambatMasuk !== null) {
+          clearTimeout(timerLambatMasuk);
+          timerLambatMasuk = null;
+        }
+      }
+      function mulaiTimerLambatMasuk() {
+        hentikanTimerLambatMasuk();
+        timerLambatMasuk = setTimeout(function () {
+          tampilkanStatusMasuk("Server sedang bangun, tunggu sebentar…");
+        }, 5000);
+      }
+      function fokusEl(el) {
+        if (el && typeof el.focus === "function") el.focus();
+      }
+
       // Alih tab Masuk/Daftar di layar masuk.
       function aturTabMasuk(tab) {
         const masukAktif = tab !== "daftar";
@@ -7678,6 +7697,18 @@
         if (elGalat) elGalat.hidden = true;
         const elStatus = document.getElementById("masuk-status");
         if (elStatus) elStatus.hidden = true;
+        // Poles login: tombol kembali ke label awal (sesudah
+        // "Berhasil ✓" atau percobaan yang gagal).
+        const btnMasukForm = document.getElementById("masuk-btn-masuk");
+        if (btnMasukForm) {
+          btnMasukForm.disabled = false;
+          btnMasukForm.textContent = "Masuk";
+        }
+        const btnBuatForm = document.getElementById("daftar-btn-buat");
+        if (btnBuatForm) {
+          btnBuatForm.disabled = false;
+          btnBuatForm.textContent = "Buat akun";
+        }
       }
 
       // Masuk ke game setelah akun terbukti: simpan profil di
@@ -8175,6 +8206,8 @@
         const sandi = (sandiEl && sandiEl.value) || "";
         if (!nama || !sandi) {
           tampilkanGalatMasuk("Isi nama akun dan kata sandi dulu.");
+          // Poles login (1): fokus kembali ke kolom yang kosong.
+          fokusEl(!nama ? namaEl : sandiEl);
           return false;
         }
         const tombol = document.getElementById("masuk-btn-masuk");
@@ -8183,20 +8216,36 @@
           tombol.textContent = "Memeriksa…";
         }
         tampilkanStatusMasuk("Masuk…");
+        // Poles login (3): bila server lambat, status jadi jujur.
+        mulaiTimerLambatMasuk();
         const respons = await panggilApi("/akun/masuk", {
           metode: "POST",
           badan: { nama_akun: nama, kata_sandi: sandi, perangkat: "web" },
         });
+        hentikanTimerLambatMasuk();
+        if (respons.ok && respons.data && respons.data.token) {
+          simpanSesi(respons.data.token);
+          // Poles login (4): centang "Berhasil ✓" sebentar
+          // sebelum masuk game.
+          if (tombol) {
+            tombol.disabled = true;
+            tombol.textContent = "Berhasil ✓";
+          }
+          tampilkanStatusMasuk(null);
+          await new Promise(function (selesai) {
+            setTimeout(selesai, 700);
+          });
+          masukKeGame(respons.data.akun || null);
+          return true;
+        }
         if (tombol) {
           tombol.disabled = false;
           tombol.textContent = "Masuk";
         }
-        if (respons.ok && respons.data && respons.data.token) {
-          simpanSesi(respons.data.token);
-          masukKeGame(respons.data.akun || null);
-          return true;
-        }
         tampilkanGalatMasuk(pesanGalatAkun(respons, "Tidak bisa masuk. Coba lagi."));
+        // Poles login (1): fokus kembali ke kolom kata sandi
+        // (nama tetap terisi; galat tidak membocorkan mana yang salah).
+        fokusEl(sandiEl);
         return false;
       }
 
@@ -8217,22 +8266,27 @@
         const email = ((emailEl && emailEl.value) || "").trim();
         if (!POLA_NAMA_AKUN.test(nama)) {
           tampilkanGalatMasuk("Nama akun 3–30 karakter, diawali huruf, hanya huruf, angka, dan garis bawah.");
+          fokusEl(namaEl);
           return false;
         }
         if (sandi.length < 8 || sandi.length > 128) {
           tampilkanGalatMasuk("Kata sandi 8–128 karakter.");
+          fokusEl(sandiEl);
           return false;
         }
         if (ulang !== sandi) {
           tampilkanGalatMasuk("Ulangi kata sandi tidak sama dengan kata sandi.");
+          fokusEl(ulangEl);
           return false;
         }
         if (panggilan.length > 30) {
           tampilkanGalatMasuk("Nama panggilan maksimal 30 karakter.");
+          fokusEl(panggilanEl);
           return false;
         }
         if (email && !POLA_EMAIL.test(email)) {
           tampilkanGalatMasuk("Alamat email tidak valid.");
+          fokusEl(emailEl);
           return false;
         }
         const tombol = document.getElementById("daftar-btn-buat");
@@ -8241,6 +8295,8 @@
           tombol.textContent = "Membuat akun…";
         }
         tampilkanStatusMasuk("Membuat akun…");
+        // Poles login (3): bila server lambat, status jadi jujur.
+        mulaiTimerLambatMasuk();
         const respons = await panggilApi("/akun/daftar", {
           metode: "POST",
           badan: {
@@ -8251,18 +8307,35 @@
             perangkat: "web",
           },
         });
-        if (tombol) {
-          tombol.disabled = false;
-          tombol.textContent = "Buat akun";
-        }
+        hentikanTimerLambatMasuk();
         if (respons.ok && respons.data && respons.data.token) {
           simpanSesi(respons.data.token);
+          // Poles login (4): centang "Akun dibuat ✓" sebentar
+          // sebelum masuk game.
+          if (tombol) {
+            tombol.disabled = true;
+            tombol.textContent = "Akun dibuat ✓";
+          }
+          tampilkanStatusMasuk(null);
+          await new Promise(function (selesai) {
+            setTimeout(selesai, 700);
+          });
           const profil = Object.assign({}, respons.data);
           delete profil.token;
           masukKeGame(profil, true);
           return true;
         }
+        if (tombol) {
+          tombol.disabled = false;
+          tombol.textContent = "Buat akun";
+        }
         tampilkanGalatMasuk(pesanGalatAkun(respons, "Tidak bisa membuat akun. Coba lagi."));
+        // Poles login (1): fokus ke kolom yang bermasalah
+        // (nama sudah dipakai / email sudah dipakai); bila tidak
+        // diketahui, ke kolom pertama.
+        const kodeDaftar =
+          respons.data && respons.data.detail && respons.data.detail.kode;
+        fokusEl(kodeDaftar === "email_sudah_dipakai" ? emailEl : namaEl);
         return false;
       }
 
