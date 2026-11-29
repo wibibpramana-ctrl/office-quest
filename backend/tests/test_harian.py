@@ -1,0 +1,156 @@
+"""Tes pemilih tiga tugas harian (7.2, Bagian 5.2): deterministik per
+pemain per hari, tanpa jenis sama dua hari berturut-turut, tiap jenis
+terbuka muncul minimal sekali dalam tujuh hari, tier tiap slot benar,
+plus endpoint POST /tugas/harian.
+
+Aturan penuh diuji dengan kolam buatan 8 jenis (kolam sungguhan baru
+3 jenis — aturan "tanpa ulang kemarin" belum bisa berlaku di sana,
+lihat test_kolam_kecil).
+"""
+
+from datetime import date, timedelta
+
+import pytest
+from fastapi.testclient import TestClient
+
+import app.harian as harian
+from app.harian import GalatHarian, pilih_tugas_harian, terbitkan_harian
+from app.main import buat_app
+from app.tiket import periksa_tiket
+
+GARAM_TES = "garam-tes-7-2"
+TANGGAL_AWAL = date(2026, 11, 1)
+
+JENIS_BUATAN = [f"jenis_{i}" for i in range(1, 9)]
+
+
+@pytest.fixture
+def kolam_delapan(monkeypatch):
+    """Registri buatan: 8 jenis Magang (untuk menguji aturan penuh)."""
+    monkeypatch.setattr(harian, "daftar_jenis", lambda: list(JENIS_BUATAN))
+    monkeypatch.setattr(
+        harian, "ambil_jenis", lambda tid: {"id": tid, "jabatan_minimal": "Magang"}
+    )
+
+
+def _jenis(hari):
+    return [t["jenis"] for t in hari["tugas"]]
+
+
+def test_deterministik_dan_tiga_jenis_berbeda(kolam_delapan):
+    a = pilih_tugas_harian("pemain-a", "Magang", 1, GARAM_TES, tanggal="2026-11-15")
+    b = pilih_tugas_harian("pemain-a", "Magang", 1, GARAM_TES, tanggal="2026-11-15")
+    assert a == b
+    assert len(set(_jenis(a))) == 3
+
+
+def test_30_hari_tanpa_ulang_kemarin_dan_cakupan_7_hari(kolam_delapan):
+    hari_ini = []
+    for d in range(30):
+        tanggal = TANGGAL_AWAL + timedelta(days=d)
+        hari = pilih_tugas_harian("pemain-a", "Magang", 2, GARAM_TES, tanggal=tanggal)
+        hari_ini.append(set(_jenis(hari)))
+    for d in range(1, 30):
+        assert not (hari_ini[d] & hari_ini[d - 1]), f"hari {d} mengulang kemarin"
+    for d in range(24):
+        gabung = set().union(*hari_ini[d : d + 7])
+        assert gabung == set(JENIS_BUATAN), f"jendela hari {d} tidak mencakup semua jenis"
+
+
+def test_pemain_berbeda_hasil_berbeda(kolam_delapan):
+    beda = 0
+    for d in range(30):
+        tanggal = TANGGAL_AWAL + timedelta(days=d)
+        a = _jenis(pilih_tugas_harian("pemain-a", "Magang", 1, GARAM_TES, tanggal=tanggal))
+        b = _jenis(pilih_tugas_harian("pemain-b", "Magang", 1, GARAM_TES, tanggal=tanggal))
+        if a != b:
+            beda += 1
+    assert beda >= 25, "dua pemain hampir selalu mendapat tugas yang sama"
+
+
+def test_tier_slot(kolam_delapan):
+    def tier(tier_pemain):
+        hari = pilih_tugas_harian("pemain-a", "Magang", tier_pemain, GARAM_TES, tanggal="2026-11-15")
+        return [(t["slot"], t["tier"]) for t in hari["tugas"]]
+
+    assert tier(1) == [("pemanasan", 1), ("inti", 1), ("tantang", 2)]
+    assert tier(2) == [("pemanasan", 1), ("inti", 2), ("tantang", 3)]
+    assert tier(3) == [("pemanasan", 2), ("inti", 3), ("tantang", 3)]
+    assert tier(5) == [("pemanasan", 2), ("inti", 3), ("tantang", 3)]  # dijepit ke 3
+
+
+def test_benih_per_tugas_berbeda(kolam_delapan):
+    hari = pilih_tugas_harian("pemain-a", "Magang", 1, GARAM_TES, tanggal="2026-11-15")
+    benih = [t["benih"] for t in hari["tugas"]]
+    assert len(set(benih)) == 3
+    assert benih[0].startswith("harian-2026-11-15-pemain-a-")
+
+
+def test_masukan_tidak_sah_ditolak(kolam_delapan):
+    with pytest.raises(GalatHarian):
+        pilih_tugas_harian("", "Magang", 1, GARAM_TES, tanggal="2026-11-15")
+    with pytest.raises(GalatHarian):
+        pilih_tugas_harian("pemain-a", "Direktur Muda", 1, GARAM_TES, tanggal="2026-11-15")
+    with pytest.raises(GalatHarian):
+        pilih_tugas_harian("pemain-a", "Magang", 0, GARAM_TES, tanggal="2026-11-15")
+    with pytest.raises(GalatHarian):
+        pilih_tugas_harian("pemain-a", "Magang", 1, GARAM_TES, tanggal="2026-10-31")
+
+
+def test_kolam_kecil_tetap_jalan_tiga_jenis():
+    """Registri sungguhan (3 jenis): ketiga jenis tampil tiap hari,
+    deterministik, tiket sah — aturan tanpa-ulang belum bisa berlaku."""
+    a = terbitkan_harian("pemain-a", "Magang", 1, GARAM_TES)
+    b = terbitkan_harian("pemain-a", "Magang", 1, GARAM_TES)
+    assert a == b
+    assert sorted(t["jenis"] for t in a["tugas"]) == [
+        "absensi",
+        "penilaian_magang",
+        "rekap_penjualan",
+    ]
+    for t in a["tugas"]:
+        muatan = periksa_tiket(t["tiket"], GARAM_TES)
+        assert muatan["jenis"] == t["jenis"]
+        assert muatan["tier"] == t["tier"]
+
+
+def _klien():
+    return TestClient(buat_app(garam=GARAM_TES, batas_laju_per_menit=30))
+
+
+def test_endpoint_harian():
+    """Endpoint dengan registri sungguhan (3 jenis): tiga tugas + tiket sah,
+    panggil dua kali di hari yang sama -> identik."""
+    klien = _klien()
+    resp = klien.post(
+        "/tugas/harian", json={"id_pemain": "pemain-a", "jabatan": "Magang", "tier": 2}
+    )
+    assert resp.status_code == 200, resp.text
+    data = resp.json()
+    assert len(data["tugas"]) == 3
+    assert [t["slot"] for t in data["tugas"]] == ["pemanasan", "inti", "tantang"]
+    assert [t["tier"] for t in data["tugas"]] == [1, 2, 3]
+    for t in data["tugas"]:
+        muatan = periksa_tiket(t["tiket"], GARAM_TES)
+        assert muatan["jenis"] == t["jenis"]
+    # Panggil dua kali di hari yang sama -> identik.
+    resp2 = klien.post(
+        "/tugas/harian", json={"id_pemain": "pemain-a", "jabatan": "Magang", "tier": 2}
+    )
+    assert resp2.json() == data
+
+
+def test_endpoint_masukan_tidak_sah():
+    klien = _klien()
+    resp = klien.post(
+        "/tugas/harian", json={"id_pemain": "pemain-a", "jabatan": "Bos Besar", "tier": 1}
+    )
+    assert resp.status_code == 400
+    resp = klien.post(
+        "/tugas/harian", json={"id_pemain": "pemain-a", "jabatan": "Magang", "tier": 0}
+    )
+    assert resp.status_code == 400
+    resp = klien.post(
+        "/tugas/harian", json={"id_pemain": "", "jabatan": "Magang", "tier": 1}
+    )
+    assert resp.status_code == 400

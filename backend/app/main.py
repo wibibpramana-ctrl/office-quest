@@ -3,6 +3,7 @@
 Endpoint:
 - GET  /sehat            — cek hidup
 - POST /tugas/tiket      — terbitkan tiket satu jenis tugas
+- POST /tugas/harian     — tiga tugas hari ini (Fase 7.2)
 - GET  /tugas/template   — unduh template .xlsx (pakai tiket)
 - POST /periksa          — periksa file jawaban (tiket + file)
 - POST /akun/daftar      — daftar akun baru (Fase 5.2)
@@ -52,6 +53,7 @@ from app import akun as layanan_akun
 from app.akun import GalatAkun
 from app.checker import muat_aturan, periksa_bytes
 from app.db import buka_db
+from app.harian import GalatHarian, terbitkan_harian
 from app.template import nama_file_template, template_ke_bytes
 from app.tiket import (
     WIB,
@@ -174,6 +176,12 @@ class TiketMinta(BaseModel):
     modifier: str | None = None
 
 
+class HarianMinta(BaseModel):
+    id_pemain: str
+    jabatan: str
+    tier: int = 1
+
+
 def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
     app = FastAPI(title="Office Quest Backend")
 
@@ -240,6 +248,16 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
             "kedaluwarsa": muatan["kedaluwarsa"],
             "parameter_brief": _parameter_brief(muatan["jenis"], aoa),
         }
+
+    @app.post("/tugas/harian")
+    def tugas_harian(data: HarianMinta, request: Request):
+        garam = _dapatkan_garam(request)
+        try:
+            hasil = terbitkan_harian(data.id_pemain, data.jabatan, data.tier, garam)
+        except GalatHarian as e:
+            raise HTTPException(400, detail={"kode": e.kode, "pesan": e.pesan}) from None
+        catat("harian", jabatan=data.jabatan, tier=data.tier, ip=_ip_klien(request))
+        return hasil
 
     @app.get("/tugas/template")
     def unduh_template(tiket: str, request: Request):

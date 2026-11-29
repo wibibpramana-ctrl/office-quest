@@ -1,0 +1,183 @@
+"""Pemilih tiga tugas harian Office Quest (7.2, Bagian 5.2).
+
+Tiga slot per hari — pemanasan (satu tier di bawah), inti (sesuai tier),
+tantang (satu tier di atas, mentok tier 3) — dengan jenis yang dipilih
+acak tapi deterministik dari garam server + id pemain + tanggal, sehingga
+pemain yang sama di hari yang sama selalu mendapat tiga tugas yang sama
+tanpa perlu menyimpan apa pun di database.
+
+Aturan (Bagian 5.2):
+- Jenis yang sama tidak muncul dua hari berturut-turut.
+- Tiap jenis yang terbuka muncul minimal sekali dalam tujuh hari.
+- Bila kolam jenis terlalu kecil untuk menegakkan aturan (mis. baru 3
+  jenis untuk 3 slot), aturan dilonggarkan: hari itu memakai semua jenis
+  yang ada — aturan penuh berlaku sesudah kolam membesar (7.5–7.9).
+  Aturan penuh butuh kolam minimal 6 jenis (3 hari ini + 3 kemarin).
+
+Pilihan dihitung maju dari tanggal jangkar tetap, supaya pilihan satu
+tanggal tidak bergantung pada tanggal berapa kita bertanya — memanggil
+untuk tanggal mana pun selalu memberi hasil yang sama.
+
+Tanggal selalu tanggal WIB dari jam server, bukan dari perangkat.
+"""
+
+import hashlib
+import hmac
+from datetime import date, datetime, timedelta, timezone
+
+from app.generator import buat_rng_dari_seed
+from app.registri import ambil_jenis, daftar_jenis
+from app.tiket import WIB, benih_harian, terbitkan_tiket
+
+URUTAN_JABATAN = ("Magang", "Staff", "Senior", "Supervisor", "Manager", "Direktur")
+TIER_MAKS = 3
+SLOT = ("pemanasan", "inti", "tantang")
+TANGGAL_AWAL = date(2026, 11, 1)  # jangkar deterministik pilihan harian
+
+
+class GalatHarian(Exception):
+    """Pilihan harian tidak bisa dibuat; ``kode`` untuk mesin (dan HTTP)."""
+
+    def __init__(self, kode, pesan):
+        super().__init__(pesan)
+        self.kode = kode
+        self.pesan = pesan
+
+
+def _tingkat(jabatan):
+    try:
+        return URUTAN_JABATAN.index(jabatan)
+    except ValueError:
+        raise GalatHarian("jabatan_tidak_dikenal", f"Jabatan tidak dikenal: {jabatan}.") from None
+
+
+def _kolam(jabatan):
+    """Jenis tugas yang terbuka untuk jabatan (jabatan_minimal <= jabatan)."""
+    tingkat = _tingkat(jabatan)
+    kolam = []
+    for tugas_id in daftar_jenis():
+        minimal = ambil_jenis(tugas_id)["jabatan_minimal"]
+        if _tingkat(minimal) <= tingkat:
+            kolam.append(tugas_id)
+    return kolam
+
+
+def _tier_slot(tier):
+    """Tier tiap slot untuk tier pemain (1..3; di atas 3 dijepit ke 3)."""
+    if not isinstance(tier, int) or isinstance(tier, bool) or tier < 1:
+        raise GalatHarian("tier_tidak_sah", "Tier harus bilangan bulat >= 1.")
+    tier = min(tier, TIER_MAKS)
+    return {
+        "pemanasan": max(1, tier - 1),
+        "inti": tier,
+        "tantang": min(TIER_MAKS, tier + 1),
+    }
+
+
+def _acak_hari(garam, id_pemain, hari):
+    """RNG deterministik satu hari: HMAC garam atas 'pilih-<tanggal>-<id>'."""
+    tanda = hmac.new(
+        garam.encode("utf-8"),
+        f"pilih-{hari.isoformat()}-{id_pemain}".encode("utf-8"),
+        hashlib.sha256,
+    ).hexdigest()
+    return buat_rng_dari_seed(tanda)
+
+
+def _pilih_satu_hari(kolam, riwayat, rng):
+    """Pilih 3 jenis berbeda untuk satu hari.
+
+    ``riwayat``: himpunan jenis 6 hari sebelumnya (terurut, kemarin
+    terakhir). Jenis yang tidak muncul 6 hari wajib masuk hari ini
+    (supaya tiap jenis muncul minimal sekali dalam tujuh hari); sisanya
+    diisi dari jenis di luar kemarin, didahulukan yang paling lama tak
+    muncul, dengan urutan acak untuk seri.
+    """
+    kemarin = riwayat[-1] if riwayat else set()
+    terlihat = set().union(*riwayat) if riwayat else set()
+    wajib = [t for t in kolam if t not in terlihat]
+    calon = [t for t in kolam if t not in kemarin]
+    if len(calon) < 3:
+        calon = list(kolam)
+    acak = list(calon)
+    for i in range(len(acak) - 1, 0, -1):
+        j = int(rng() * (i + 1))
+        acak[i], acak[j] = acak[j], acak[i]
+
+    def terakhir_muncul(t):
+        for mundur, himpunan in enumerate(reversed(riwayat), start=1):
+            if t in himpunan:
+                return mundur
+        return 99  # belum pernah muncul dalam jendela
+
+    acak.sort(key=terakhir_muncul, reverse=True)  # stabil: seri tetap urutan acak
+    pilihan = [t for t in acak if t in wajib]
+    for t in acak:
+        if len(pilihan) >= 3:
+            break
+        if t not in pilihan:
+            pilihan.append(t)
+    return pilihan[:3]
+
+
+def pilih_tugas_harian(id_pemain, jabatan, tier, garam, tanggal=None, sekarang=None):
+    """Tiga tugas hari ini: {tanggal, tugas: [{slot, jenis, tier, benih}]}.
+
+    Deterministik: garam + id pemain + tanggal yang sama selalu memberi
+    hasil yang sama. ``tanggal`` boleh tanggal (date) atau teks
+    'YYYY-MM-DD'; kosong berarti hari ini (WIB, jam server).
+    """
+    if not id_pemain or not isinstance(id_pemain, str):
+        raise GalatHarian("id_pemain_tidak_sah", "ID pemain harus teks tak kosong.")
+    if tanggal is None:
+        sekarang = sekarang or datetime.now(timezone.utc)
+        tanggal = sekarang.astimezone(WIB).date()
+    elif isinstance(tanggal, str):
+        tanggal = date.fromisoformat(tanggal)
+    if tanggal < TANGGAL_AWAL:
+        raise GalatHarian(
+            "tanggal_terlalu_lama", f"Tanggal sebelum {TANGGAL_AWAL.isoformat()} tidak didukung."
+        )
+    kolam = _kolam(jabatan)
+    if len(kolam) < 3:
+        raise GalatHarian(
+            "kolam_terlalu_kecil", f"Hanya ada {len(kolam)} jenis terbuka, butuh minimal 3."
+        )
+    tier_slot = _tier_slot(tier)
+    riwayat = []
+    pilihan = None
+    hari = TANGGAL_AWAL
+    while hari <= tanggal:
+        rng = _acak_hari(garam, id_pemain, hari)
+        pilihan = _pilih_satu_hari(kolam, riwayat, rng)
+        riwayat.append(set(pilihan))
+        if len(riwayat) > 6:
+            riwayat.pop(0)
+        hari += timedelta(days=1)
+    tugas = []
+    for slot, jenis in zip(SLOT, pilihan):
+        tugas.append(
+            {
+                "slot": slot,
+                "jenis": jenis,
+                "tier": tier_slot[slot],
+                "benih": f"{benih_harian(id_pemain, tanggal.isoformat())}-{jenis}",
+            }
+        )
+    return {"tanggal": tanggal.isoformat(), "tugas": tugas}
+
+
+def terbitkan_harian(id_pemain, jabatan, tier, garam, sekarang=None):
+    """Tiga tugas hari ini beserta tiketnya: {tanggal, tugas: [{slot, jenis, tier, tiket}]}."""
+    sekarang = sekarang or datetime.now(timezone.utc)
+    tanggal = sekarang.astimezone(WIB).date()
+    pilihan = pilih_tugas_harian(id_pemain, jabatan, tier, garam, tanggal=tanggal)
+    tugas = []
+    for entri in pilihan["tugas"]:
+        tiket = terbitkan_tiket(
+            entri["jenis"], garam, tier=entri["tier"], benih_publik=entri["benih"], sekarang=sekarang
+        )
+        tugas.append(
+            {"slot": entri["slot"], "jenis": entri["jenis"], "tier": entri["tier"], "tiket": tiket}
+        )
+    return {"tanggal": pilihan["tanggal"], "tugas": tugas}
