@@ -7270,6 +7270,14 @@
         kostum: null,
         karakter: "beruang",
         meja: "set_meja_1",
+        // 8.1: ekonomi — inventori (id item yang dimiliki;
+        // pemain baru memiliki item bawaan: topi jerami +
+        // set meja pemula), energi (0–100; pulih seiring
+        // waktu, 8.7), dan cap waktu terakhir energi dihitung
+        // (ms; null = sekarang saat pertama dipakai).
+        inventori: ["topi_jerami", "set_meja_1"],
+        energi: 100,
+        energiDiperbarui: null,
         // 5.7: tingkat hasil wawancara ("pemula"/"menengah"/
         // "mahir", null bila belum wawancara/dilewati) — jatah
         // hint awal mengikuti tingkat ini; dipakai juga
@@ -7487,6 +7495,51 @@
       // Hadiah dasar tugas harian untuk jabatan itu (koin = XP).
       function hadiahTugas(jabatan) {
         return HADIAH_PER_TUGAS[jabatan] || HADIAH_PER_TUGAS.Magang;
+      }
+
+      // 8.1: item bawaan pemain baru (yang terpasang awal:
+      // topi jerami + set meja pemula) dan batas energi.
+      const INVENTORI_AWAL = ["topi_jerami", "set_meja_1"];
+      const ENERGI_MAKS = 100;
+
+      // Normalisasi inventori tersimpan: array string unik
+      // tanpa nilai kosong; simpanan lama (tanpa inventori)
+      // kembali ke inventori awal supaya item terpasang tetap
+      // dimiliki.
+      function normalisasiInventori(inventori) {
+        if (!Array.isArray(inventori)) return INVENTORI_AWAL.slice();
+        const hasil = [];
+        inventori.forEach(function (id) {
+          if (typeof id === "string" && id && hasil.indexOf(id) === -1) hasil.push(id);
+        });
+        return hasil;
+      }
+
+      // Normalisasi energi tersimpan: angka bulat 0–100;
+      // simpanan lama (tanpa energi) kembali penuh.
+      function normalisasiEnergi(energi) {
+        if (typeof energi !== "number" || !isFinite(energi)) return ENERGI_MAKS;
+        return Math.min(Math.max(Math.floor(energi), 0), ENERGI_MAKS);
+      }
+
+      // Normalisasi cap waktu energi: angka ms atau null.
+      function normalisasiEnergiDiperbarui(cap) {
+        return typeof cap === "number" && isFinite(cap) && cap > 0 ? cap : null;
+      }
+
+      // 8.1: pastikan tiap item terpasang ada di inventori
+      // (simpanan lama menyimpan inventori kosong sementara
+      // kostum/meja terpasang — tanpa ini item terpasang jadi
+      // tidak dimiliki). Dipanggil sesudah tiap muat (lokal
+      // dan server).
+      function pastikanTerpasangDimiliki() {
+        const terpasang = terpasangDariState();
+        Object.keys(terpasang).forEach(function (slot) {
+          const id = terpasang[slot];
+          if (typeof id === "string" && id && state.inventori.indexOf(id) === -1) {
+            state.inventori.push(id);
+          }
+        });
       }
 
       function hitungLevel(xp) {
@@ -7779,6 +7832,10 @@
               kostum: state.kostum,
               karakter: state.karakter,
               meja: state.meja,
+              // 8.1: ekonomi — inventori, energi, cap waktu energi.
+              inventori: state.inventori,
+              energi: state.energi,
+              energiDiperbarui: state.energiDiperbarui,
               // 5.7: tingkat wawancara (profil pemain).
               tingkatWawancara: state.tingkatWawancara,
               // 5.5b: cap pemilik simpanan lokal (nama akun, atau
@@ -8522,7 +8579,7 @@
             koin: state.koin,
             chat: ratakanChatUntukMigrasi(state.chat, state.belumDibaca),
             hint: state.hint,
-            inventori: [],
+            inventori: state.inventori,
             terpasang: terpasangDariState(),
           },
         });
@@ -8619,6 +8676,13 @@
           state.hint = jauh.hint;
         }
         terapkanTerpasang(jauh.terpasang);
+        // 8.1: inventori + energi dari server (server
+        // menyimpan energi 100 saat akun dibuat; energi belum
+        // dikirim balik ke server — 8.7). Item terpasang
+        // dipastikan dimiliki.
+        if (Array.isArray(jauh.inventori)) state.inventori = normalisasiInventori(jauh.inventori);
+        if (typeof jauh.energi === "number") state.energi = normalisasiEnergi(jauh.energi);
+        pastikanTerpasangDimiliki();
         // Progres dari server disimpan di kunci v2 (bukan v1),
         // supaya tawaran migrasi tidak muncul lagi.
         kunciSimpan = KUNCI_PENYIMPANAN_V2;
@@ -12370,6 +12434,14 @@
           // 5.7: tingkat wawancara tersimpan; nilai tak dikenal
           // kembali ke null (bawaan, jatah hint penuh).
           state.tingkatWawancara = normalisasiTingkat(progresTersimpan.tingkatWawancara);
+          // 8.1: inventori + energi tersimpan; simpanan lama
+          // (tanpa keduanya) kembali ke inventori awal +
+          // energi penuh, lalu item terpasang dipastikan
+          // dimiliki.
+          state.inventori = normalisasiInventori(progresTersimpan.inventori);
+          state.energi = normalisasiEnergi(progresTersimpan.energi);
+          state.energiDiperbarui = normalisasiEnergiDiperbarui(progresTersimpan.energiDiperbarui);
+          pastikanTerpasangDimiliki();
           // 6.2: tiket tugas tersimpan; bentuk rusak kembali ke {}.
           state.tiket = normalisasiTiket(progresTersimpan.tiket);
           // 7.4: set tugas harian tersimpan; bentuk rusak kembali ke null.

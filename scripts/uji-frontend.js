@@ -65,6 +65,13 @@ cek('ekonomi: HADIAH_PER_TUGAS cocok dengan ekonomi.json', Object.entries(ekonom
 cek('ekonomi: ambang lulus 70 + bonus 90 di ekonomi.json', ekonomi.ambang_lulus === 70 && ekonomi.ambang_bonus_xp === 90 && ekonomi.bonus_xp === 1.5);
 cek('ekonomi: panel Penilaian punya baris hadiah dinamis', html.includes('id="tugas-nilai-hadiah-lulus"') && html.includes('id="tugas-nilai-hadiah-bonus"') && html.includes('renderHadiahPenilaian()'));
 cek('ekonomi: teks statis panel = nilai Magang', html.includes('Lulus: +150 XP, +150 koin') && html.includes('Bonus (skor 90+): +225 XP, +150 koin'));
+// 8.1: state ekonomi v2 — inventori, energi, cap waktu energi.
+cek('ekonomi 8.1: state punya inventori/energi', html.includes('inventori: ["topi_jerami", "set_meja_1"]') && html.includes('energi: 100') && html.includes('energiDiperbarui: null'));
+cek('ekonomi 8.1: normalisasi inventori/energi', html.includes('function normalisasiInventori') && html.includes('function normalisasiEnergi') && html.includes('function normalisasiEnergiDiperbarui') && html.includes('INVENTORI_AWAL'));
+cek('ekonomi 8.1: simpan lokal menulis ketiganya', html.includes('inventori: state.inventori,') && html.includes('energi: state.energi,') && html.includes('energiDiperbarui: state.energiDiperbarui'));
+cek('ekonomi 8.1: server kirim inventori asli (bukan [])', html.includes('inventori: state.inventori,') && !html.includes('inventori: [],'));
+cek('ekonomi 8.1: muat server baca inventori/energi', html.includes('jauh.inventori') && html.includes('jauh.energi'));
+cek('ekonomi 8.1: terpasang dipastikan dimiliki', html.includes('function pastikanTerpasangDimiliki'));
 // 6.9: index.html tidak berisi pemeriksa/generator/aturan cek/#uji/SheetJS.
 ['GENERATOR_TEMPLATE', 'periksaFileXlsx', 'periksaWorkbook', 'buatDataTugas',
   'XLSX', 'xlsx.full.min.js', 'checks: {', 'data-layar="uji"'].forEach((s) => {
