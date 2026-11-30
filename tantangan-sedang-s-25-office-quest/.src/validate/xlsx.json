@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sedang-s-25-office-quest/tantangan-sedang-s-25-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Transaksi Bengkel",
+    "Tarif Mekanik"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 389,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 25,
+      "formulas": 0,
+      "rows": 23,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 351,
+      "formulas": 0,
+      "rows": 70,
+      "columns": 7,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 13,
+      "formulas": 0,
+      "rows": 8,
+      "columns": 2,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Transaksi Bengkel",
+      "Tarif Mekanik"
+    ]
+  }
+}

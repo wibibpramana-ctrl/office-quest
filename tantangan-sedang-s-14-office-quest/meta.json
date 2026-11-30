@@ -1,0 +1,42 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "kode_tantangan": "S-14",
+  "sheets": [
+    "Instruksi",
+    "Minggu 1",
+    "Minggu 2",
+    "Minggu 3",
+    "Minggu 4",
+    "Rekap Bulanan"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-14-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-14",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-14 Office Quest",
+  "total_bulanan_harapan": [
+    {
+      "cabang": "Bandung",
+      "total_bulanan": 7540000
+    },
+    {
+      "cabang": "Jakarta Pusat",
+      "total_bulanan": 10410000
+    },
+    {
+      "cabang": "Jakarta Selatan",
+      "total_bulanan": 8650000
+    },
+    {
+      "cabang": "Medan",
+      "total_bulanan": 5380000
+    },
+    {
+      "cabang": "Surabaya",
+      "total_bulanan": 12570000
+    }
+  ],
+  "total_bulanan_keseluruhan": 44550000,
+  "type": "spreadsheet"
+}

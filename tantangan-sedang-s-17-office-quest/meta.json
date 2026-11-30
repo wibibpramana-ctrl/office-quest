@@ -1,0 +1,55 @@
+{
+  "biaya_per_bahan_harapan": [
+    {
+      "bahan": "Biji Kopi",
+      "biaya": 3000
+    },
+    {
+      "bahan": "Susu",
+      "biaya": 2500
+    },
+    {
+      "bahan": "Gula",
+      "biaya": 150
+    },
+    {
+      "bahan": "Cup",
+      "biaya": 1500
+    },
+    {
+      "bahan": "Sedotan",
+      "biaya": 200
+    }
+  ],
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "hpp_per_cangkir": 7350,
+  "kode_tantangan": "S-17",
+  "margin_harapan": [
+    {
+      "harga_jual": 10500,
+      "margin": 3150,
+      "margin_persen": 0.3
+    },
+    {
+      "harga_jual": 12250,
+      "margin": 4900,
+      "margin_persen": 0.4
+    },
+    {
+      "harga_jual": 14700,
+      "margin": 7350,
+      "margin_persen": 0.5
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "HPP Kopi"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-17-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-17",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-17 Office Quest",
+  "type": "spreadsheet"
+}

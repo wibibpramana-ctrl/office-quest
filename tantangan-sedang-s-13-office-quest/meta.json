@@ -1,0 +1,123 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "kode_tantangan": "S-13",
+  "sales_harapan": [
+    {
+      "komisi": 0,
+      "nama": "Rina Wijaya",
+      "penjualan": 13000000,
+      "persen_pencapaian": 0.65,
+      "target": 20000000
+    },
+    {
+      "komisi": 600000,
+      "nama": "Dedi Kurniawan",
+      "penjualan": 20000000,
+      "persen_pencapaian": 0.8,
+      "target": 25000000
+    },
+    {
+      "komisi": 1104000,
+      "nama": "Sinta Maharani",
+      "penjualan": 36800000,
+      "persen_pencapaian": 0.92,
+      "target": 40000000
+    },
+    {
+      "komisi": 2310000,
+      "nama": "Agus Setiawan",
+      "penjualan": 33000000,
+      "persen_pencapaian": 1.1,
+      "target": 30000000
+    },
+    {
+      "komisi": 450000,
+      "nama": "Maya Kusuma",
+      "penjualan": 15000000,
+      "persen_pencapaian": 1.0,
+      "target": 15000000
+    },
+    {
+      "komisi": 0,
+      "nama": "Yoga Pratama",
+      "penjualan": 37500000,
+      "persen_pencapaian": 0.75,
+      "target": 50000000
+    },
+    {
+      "komisi": 875000,
+      "nama": "Lina Marlina",
+      "penjualan": 12500000,
+      "persen_pencapaian": 1.25,
+      "target": 10000000
+    },
+    {
+      "komisi": 924000,
+      "nama": "Rizal Ramadhan",
+      "penjualan": 30800000,
+      "persen_pencapaian": 0.88,
+      "target": 35000000
+    },
+    {
+      "komisi": 570000,
+      "nama": "Anisa Rahmawati",
+      "penjualan": 19000000,
+      "persen_pencapaian": 0.95,
+      "target": 20000000
+    },
+    {
+      "komisi": 0,
+      "nama": "Budi Santosa",
+      "penjualan": 27000000,
+      "persen_pencapaian": 0.6,
+      "target": 45000000
+    },
+    {
+      "komisi": 2205000,
+      "nama": "Ratna Dewi",
+      "penjualan": 31500000,
+      "persen_pencapaian": 1.05,
+      "target": 30000000
+    },
+    {
+      "komisi": 630000,
+      "nama": "Fajar Ramadhan",
+      "penjualan": 21000000,
+      "persen_pencapaian": 0.84,
+      "target": 25000000
+    },
+    {
+      "komisi": 0,
+      "nama": "Putri Ayu Lestari",
+      "penjualan": 8400000,
+      "persen_pencapaian": 0.7,
+      "target": 12000000
+    },
+    {
+      "komisi": 3304000,
+      "nama": "Andi Pratama",
+      "penjualan": 47200000,
+      "persen_pencapaian": 1.18,
+      "target": 40000000
+    },
+    {
+      "komisi": 486000,
+      "nama": "Dewi Lestari",
+      "penjualan": 16200000,
+      "persen_pencapaian": 0.9,
+      "target": 18000000
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Sales"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-13-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-13",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-13 Office Quest",
+  "total_komisi": 13458000,
+  "type": "spreadsheet"
+}

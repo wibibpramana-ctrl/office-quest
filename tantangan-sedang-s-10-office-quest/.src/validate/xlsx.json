@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sedang-s-10-office-quest/tantangan-sedang-s-10-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Transaksi Kas",
+    "Bon"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 360,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 25,
+      "formulas": 0,
+      "rows": 23,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 172,
+      "formulas": 0,
+      "rows": 49,
+      "columns": 5,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 163,
+      "formulas": 0,
+      "rows": 43,
+      "columns": 4,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Transaksi Kas",
+      "Bon"
+    ]
+  }
+}

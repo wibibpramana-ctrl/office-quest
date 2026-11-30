@@ -1,0 +1,138 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "kode_tantangan": "S-21",
+  "sheets": [
+    "Instruksi",
+    "THR"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-21-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-21",
+  "thr_harapan": [
+    {
+      "gaji_pokok": 3600000,
+      "masa_kerja_bulan": 4,
+      "nama": "Andi Pratama",
+      "thr": 1200000
+    },
+    {
+      "gaji_pokok": 5500000,
+      "masa_kerja_bulan": 12,
+      "nama": "Fajar Ramadhan",
+      "thr": 5500000
+    },
+    {
+      "gaji_pokok": 4800000,
+      "masa_kerja_bulan": 7,
+      "nama": "Sinta Maharani",
+      "thr": 2800000
+    },
+    {
+      "gaji_pokok": 10000000,
+      "masa_kerja_bulan": 24,
+      "nama": "Dewi Lestari",
+      "thr": 10000000
+    },
+    {
+      "gaji_pokok": 6000000,
+      "masa_kerja_bulan": 3,
+      "nama": "Rizal Ramadhan",
+      "thr": 1500000
+    },
+    {
+      "gaji_pokok": 7500000,
+      "masa_kerja_bulan": 18,
+      "nama": "Agus Setiawan",
+      "thr": 7500000
+    },
+    {
+      "gaji_pokok": 7200000,
+      "masa_kerja_bulan": 9,
+      "nama": "Maya Kusuma",
+      "thr": 5400000
+    },
+    {
+      "gaji_pokok": 4200000,
+      "masa_kerja_bulan": 15,
+      "nama": "Putri Ayu Lestari",
+      "thr": 4200000
+    },
+    {
+      "gaji_pokok": 8400000,
+      "masa_kerja_bulan": 2,
+      "nama": "Yoga Pratama",
+      "thr": 1400000
+    },
+    {
+      "gaji_pokok": 9000000,
+      "masa_kerja_bulan": 20,
+      "nama": "Eko Prasetyo",
+      "thr": 9000000
+    },
+    {
+      "gaji_pokok": 9600000,
+      "masa_kerja_bulan": 11,
+      "nama": "Lina Marlina",
+      "thr": 8800000
+    },
+    {
+      "gaji_pokok": 3300000,
+      "masa_kerja_bulan": 13,
+      "nama": "Fitri Handayani",
+      "thr": 3300000
+    },
+    {
+      "gaji_pokok": 4800000,
+      "masa_kerja_bulan": 6,
+      "nama": "Budi Santosa",
+      "thr": 2400000
+    },
+    {
+      "gaji_pokok": 6700000,
+      "masa_kerja_bulan": 22,
+      "nama": "Hendra Saputra",
+      "thr": 6700000
+    },
+    {
+      "gaji_pokok": 6000000,
+      "masa_kerja_bulan": 5,
+      "nama": "Ratna Dewi",
+      "thr": 2500000
+    },
+    {
+      "gaji_pokok": 8100000,
+      "masa_kerja_bulan": 16,
+      "nama": "Citra Lestari",
+      "thr": 8100000
+    },
+    {
+      "gaji_pokok": 7200000,
+      "masa_kerja_bulan": 8,
+      "nama": "Dedi Kurniawan",
+      "thr": 4800000
+    },
+    {
+      "gaji_pokok": 3800000,
+      "masa_kerja_bulan": 19,
+      "nama": "Bambang Sutrisno",
+      "thr": 3800000
+    },
+    {
+      "gaji_pokok": 9600000,
+      "masa_kerja_bulan": 1,
+      "nama": "Anisa Rahmawati",
+      "thr": 800000
+    },
+    {
+      "gaji_pokok": 6100000,
+      "masa_kerja_bulan": 14,
+      "nama": "Nadia Putri",
+      "thr": 6100000
+    }
+  ],
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-21 Office Quest",
+  "total_thr": 95800000,
+  "type": "spreadsheet"
+}

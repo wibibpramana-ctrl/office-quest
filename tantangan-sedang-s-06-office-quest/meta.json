@@ -1,0 +1,38 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "jumlah_gagal_harapan": [
+    {
+      "jumlah": 12,
+      "wilayah": "Jakarta"
+    },
+    {
+      "jumlah": 9,
+      "wilayah": "Bandung"
+    },
+    {
+      "jumlah": 7,
+      "wilayah": "Surabaya"
+    },
+    {
+      "jumlah": 5,
+      "wilayah": "Medan"
+    },
+    {
+      "jumlah": 3,
+      "wilayah": "Makassar"
+    }
+  ],
+  "kode_tantangan": "S-06",
+  "sheets": [
+    "Instruksi",
+    "Paket"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-06-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-06",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-06 Office Quest",
+  "type": "spreadsheet",
+  "wilayah_gagal_terbanyak": "Jakarta"
+}

@@ -1,0 +1,38 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sedang-s-07-office-quest/tantangan-sedang-s-07-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Transaksi"
+  ],
+  "sheet_count": 2,
+  "populated_cells": 91,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 24,
+      "formulas": 0,
+      "rows": 22,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 67,
+      "formulas": 0,
+      "rows": 34,
+      "columns": 4,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Transaksi"
+    ]
+  }
+}

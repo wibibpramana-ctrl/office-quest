@@ -1,0 +1,38 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sedang-s-02-office-quest/tantangan-sedang-s-02-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Absensi"
+  ],
+  "sheet_count": 2,
+  "populated_cells": 426,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 25,
+      "formulas": 0,
+      "rows": 23,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 401,
+      "formulas": 0,
+      "rows": 116,
+      "columns": 5,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Absensi"
+    ]
+  }
+}

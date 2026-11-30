@@ -1,0 +1,263 @@
+{
+  "format": "xlsx",
+  "gaji_harapan": [
+    {
+      "gaji": 200000,
+      "no": 1
+    },
+    {
+      "gaji": 300000,
+      "no": 2
+    },
+    {
+      "gaji": 0,
+      "no": 3
+    },
+    {
+      "gaji": 350000,
+      "no": 4
+    },
+    {
+      "gaji": 200000,
+      "no": 5
+    },
+    {
+      "gaji": 200000,
+      "no": 6
+    },
+    {
+      "gaji": 0,
+      "no": 7
+    },
+    {
+      "gaji": 350000,
+      "no": 8
+    },
+    {
+      "gaji": 0,
+      "no": 9
+    },
+    {
+      "gaji": 0,
+      "no": 10
+    },
+    {
+      "gaji": 250000,
+      "no": 11
+    },
+    {
+      "gaji": 350000,
+      "no": 12
+    },
+    {
+      "gaji": 0,
+      "no": 13
+    },
+    {
+      "gaji": 250000,
+      "no": 14
+    },
+    {
+      "gaji": 300000,
+      "no": 15
+    },
+    {
+      "gaji": 250000,
+      "no": 16
+    },
+    {
+      "gaji": 0,
+      "no": 17
+    },
+    {
+      "gaji": 350000,
+      "no": 18
+    },
+    {
+      "gaji": 300000,
+      "no": 19
+    },
+    {
+      "gaji": 0,
+      "no": 20
+    },
+    {
+      "gaji": 0,
+      "no": 21
+    },
+    {
+      "gaji": 250000,
+      "no": 22
+    },
+    {
+      "gaji": 250000,
+      "no": 23
+    },
+    {
+      "gaji": 0,
+      "no": 24
+    },
+    {
+      "gaji": 0,
+      "no": 25
+    },
+    {
+      "gaji": 0,
+      "no": 26
+    },
+    {
+      "gaji": 300000,
+      "no": 27
+    },
+    {
+      "gaji": 0,
+      "no": 28
+    },
+    {
+      "gaji": 0,
+      "no": 29
+    },
+    {
+      "gaji": 250000,
+      "no": 30
+    },
+    {
+      "gaji": 0,
+      "no": 31
+    },
+    {
+      "gaji": 200000,
+      "no": 32
+    },
+    {
+      "gaji": 0,
+      "no": 33
+    },
+    {
+      "gaji": 250000,
+      "no": 34
+    },
+    {
+      "gaji": 250000,
+      "no": 35
+    },
+    {
+      "gaji": 350000,
+      "no": 36
+    },
+    {
+      "gaji": 300000,
+      "no": 37
+    },
+    {
+      "gaji": 200000,
+      "no": 38
+    },
+    {
+      "gaji": 0,
+      "no": 39
+    },
+    {
+      "gaji": 0,
+      "no": 40
+    },
+    {
+      "gaji": 300000,
+      "no": 41
+    },
+    {
+      "gaji": 0,
+      "no": 42
+    },
+    {
+      "gaji": 200000,
+      "no": 43
+    },
+    {
+      "gaji": 300000,
+      "no": 44
+    },
+    {
+      "gaji": 0,
+      "no": 45
+    },
+    {
+      "gaji": 350000,
+      "no": 46
+    },
+    {
+      "gaji": 200000,
+      "no": 47
+    },
+    {
+      "gaji": 0,
+      "no": 48
+    },
+    {
+      "gaji": 200000,
+      "no": 49
+    },
+    {
+      "gaji": 350000,
+      "no": 50
+    },
+    {
+      "gaji": 0,
+      "no": 51
+    },
+    {
+      "gaji": 350000,
+      "no": 52
+    },
+    {
+      "gaji": 350000,
+      "no": 53
+    },
+    {
+      "gaji": 300000,
+      "no": 54
+    },
+    {
+      "gaji": 0,
+      "no": 55
+    },
+    {
+      "gaji": 300000,
+      "no": 56
+    },
+    {
+      "gaji": 0,
+      "no": 57
+    },
+    {
+      "gaji": 250000,
+      "no": 58
+    },
+    {
+      "gaji": 0,
+      "no": 59
+    },
+    {
+      "gaji": 200000,
+      "no": 60
+    }
+  ],
+  "hadiah_item_eksklusif": "EKS-07 Rompi Rajut Cream",
+  "hadiah_koin": 2500,
+  "kode_tantangan": "S-25",
+  "laba_bulanan": 49460000,
+  "sheets": [
+    "Instruksi",
+    "Transaksi Bengkel",
+    "Tarif Mekanik"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-25-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-25",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-25 Office Quest",
+  "total_gaji": 9900000,
+  "total_jasa": 37910000,
+  "total_sparepart": 21450000,
+  "type": "spreadsheet"
+}

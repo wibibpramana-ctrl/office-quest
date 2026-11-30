@@ -1,0 +1,78 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sedang-s-14-office-quest/tantangan-sedang-s-14-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Minggu 1",
+    "Minggu 2",
+    "Minggu 3",
+    "Minggu 4",
+    "Rekap Bulanan"
+  ],
+  "sheet_count": 6,
+  "populated_cells": 95,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 23,
+      "formulas": 0,
+      "rows": 21,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 15,
+      "formulas": 0,
+      "rows": 9,
+      "columns": 2,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 15,
+      "formulas": 0,
+      "rows": 9,
+      "columns": 2,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 15,
+      "formulas": 0,
+      "rows": 9,
+      "columns": 2,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 15,
+      "formulas": 0,
+      "rows": 9,
+      "columns": 2,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 12,
+      "formulas": 0,
+      "rows": 12,
+      "columns": 2,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Minggu 1",
+      "Minggu 2",
+      "Minggu 3",
+      "Minggu 4",
+      "Rekap Bulanan"
+    ]
+  }
+}

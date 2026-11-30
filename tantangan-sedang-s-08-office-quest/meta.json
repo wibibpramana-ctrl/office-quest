@@ -1,0 +1,67 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "kode_tantangan": "S-08",
+  "sheets": [
+    "Instruksi",
+    "Jadwal Shift"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-08-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-08",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-08 Office Quest",
+  "total_jam_harapan": [
+    {
+      "nama": "Dewi Lestari",
+      "total_jam": 152.0
+    },
+    {
+      "nama": "Andi Kurniawan",
+      "total_jam": 147
+    },
+    {
+      "nama": "Sari Handayani",
+      "total_jam": 145
+    },
+    {
+      "nama": "Budi Santosa",
+      "total_jam": 143
+    },
+    {
+      "nama": "Maya Putri",
+      "total_jam": 141
+    },
+    {
+      "nama": "Fajar Ramadhan",
+      "total_jam": 140
+    }
+  ],
+  "total_jam_malam_harapan": [
+    {
+      "nama": "Dewi Lestari",
+      "total_jam_malam": 96.0
+    },
+    {
+      "nama": "Andi Kurniawan",
+      "total_jam_malam": 56
+    },
+    {
+      "nama": "Sari Handayani",
+      "total_jam_malam": 40
+    },
+    {
+      "nama": "Budi Santosa",
+      "total_jam_malam": 24
+    },
+    {
+      "nama": "Maya Putri",
+      "total_jam_malam": 8
+    },
+    {
+      "nama": "Fajar Ramadhan",
+      "total_jam_malam": 0
+    }
+  ],
+  "type": "spreadsheet"
+}

@@ -1,0 +1,92 @@
+{
+  "alasan_retur_terbanyak": "Salah ukuran",
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "jumlah_alasan_harapan": [
+    {
+      "alasan": "Salah ukuran",
+      "jumlah": 6
+    },
+    {
+      "alasan": "Rusak",
+      "jumlah": 4
+    },
+    {
+      "alasan": "Tidak sesuai deskripsi",
+      "jumlah": 2
+    },
+    {
+      "alasan": "Terlambat",
+      "jumlah": 2
+    }
+  ],
+  "kode_tantangan": "S-19",
+  "retur_harapan": [
+    {
+      "jumlah_retur": 1,
+      "persen_retur": 0.05,
+      "produk": "Celana Jeans Slim",
+      "status": "Aman",
+      "total_penjualan": 20
+    },
+    {
+      "jumlah_retur": 4,
+      "persen_retur": 0.2,
+      "produk": "Hoodie Polos Abu",
+      "status": "Periksa",
+      "total_penjualan": 20
+    },
+    {
+      "jumlah_retur": 0,
+      "persen_retur": 0.0,
+      "produk": "Jam Tangan Kulit",
+      "status": "Aman",
+      "total_penjualan": 10
+    },
+    {
+      "jumlah_retur": 3,
+      "persen_retur": 0.15,
+      "produk": "Kaos Polos Hitam",
+      "status": "Periksa",
+      "total_penjualan": 20
+    },
+    {
+      "jumlah_retur": 3,
+      "persen_retur": 0.2,
+      "produk": "Kemeja Flanel Kotak",
+      "status": "Periksa",
+      "total_penjualan": 15
+    },
+    {
+      "jumlah_retur": 0,
+      "persen_retur": 0.0,
+      "produk": "Sepatu Sneakers Putih",
+      "status": "Aman",
+      "total_penjualan": 15
+    },
+    {
+      "jumlah_retur": 1,
+      "persen_retur": 0.1,
+      "produk": "Tas Selempang Kanvas",
+      "status": "Aman",
+      "total_penjualan": 10
+    },
+    {
+      "jumlah_retur": 2,
+      "persen_retur": 0.2,
+      "produk": "Topi Baseball Hitam",
+      "status": "Periksa",
+      "total_penjualan": 10
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Retur"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-19-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-19",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-19 Office Quest",
+  "type": "spreadsheet"
+}

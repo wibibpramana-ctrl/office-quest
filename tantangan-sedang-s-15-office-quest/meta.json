@@ -1,0 +1,419 @@
+{
+  "format": "xlsx",
+  "hadiah_item_eksklusif": "EKS-05 Syal Rajut Kantor",
+  "hadiah_koin": 2500,
+  "jumlah_barang_selisih": 15,
+  "kode_tantangan": "S-15",
+  "selisih_harapan": [
+    {
+      "kode": "BRG-01",
+      "nama": "Permen Mint",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 120,
+      "stok_sistem": 120
+    },
+    {
+      "kode": "BRG-02",
+      "nama": "Permen Jahe",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 80,
+      "stok_sistem": 80
+    },
+    {
+      "kode": "BRG-03",
+      "nama": "Kopi Tubruk",
+      "selisih": -12,
+      "status": "Selisih",
+      "stok_fisik": 108,
+      "stok_sistem": 120
+    },
+    {
+      "kode": "BRG-04",
+      "nama": "Kopi Susu",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 90,
+      "stok_sistem": 90
+    },
+    {
+      "kode": "BRG-05",
+      "nama": "Gula Pasir 1 kg",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 60,
+      "stok_sistem": 60
+    },
+    {
+      "kode": "BRG-06",
+      "nama": "Teh Melati",
+      "selisih": 8,
+      "status": "Selisih",
+      "stok_fisik": 83,
+      "stok_sistem": 75
+    },
+    {
+      "kode": "BRG-07",
+      "nama": "Biskuit Cokelat",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 50,
+      "stok_sistem": 50
+    },
+    {
+      "kode": "BRG-08",
+      "nama": "Permen Stroberi",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 110,
+      "stok_sistem": 110
+    },
+    {
+      "kode": "BRG-09",
+      "nama": "Kopi Hitam Sachet",
+      "selisih": -5,
+      "status": "Selisih",
+      "stok_fisik": 80,
+      "stok_sistem": 85
+    },
+    {
+      "kode": "BRG-10",
+      "nama": "Air Mineral",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 40,
+      "stok_sistem": 40
+    },
+    {
+      "kode": "BRG-11",
+      "nama": "Pensil 2B",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 45,
+      "stok_sistem": 45
+    },
+    {
+      "kode": "BRG-12",
+      "nama": "Pulpen Gel Biru",
+      "selisih": 15,
+      "status": "Selisih",
+      "stok_fisik": 47,
+      "stok_sistem": 32
+    },
+    {
+      "kode": "BRG-13",
+      "nama": "Penghapus Putih",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 15,
+      "stok_sistem": 15
+    },
+    {
+      "kode": "BRG-14",
+      "nama": "Penggaris 30 cm",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 22,
+      "stok_sistem": 22
+    },
+    {
+      "kode": "BRG-15",
+      "nama": "Buku Tulis A5",
+      "selisih": -2,
+      "status": "Selisih",
+      "stok_fisik": 16,
+      "stok_sistem": 18
+    },
+    {
+      "kode": "BRG-16",
+      "nama": "Spidol Papan Tulis",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 12,
+      "stok_sistem": 12
+    },
+    {
+      "kode": "BRG-17",
+      "nama": "Kertas HVS A4 (1 rim)",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 22,
+      "stok_sistem": 22
+    },
+    {
+      "kode": "BRG-18",
+      "nama": "Stapler Kecil",
+      "selisih": 4,
+      "status": "Selisih",
+      "stok_fisik": 18,
+      "stok_sistem": 14
+    },
+    {
+      "kode": "BRG-19",
+      "nama": "Isi Stapler No. 10",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 18,
+      "stok_sistem": 18
+    },
+    {
+      "kode": "BRG-20",
+      "nama": "Klip Kertas",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 10,
+      "stok_sistem": 10
+    },
+    {
+      "kode": "BRG-21",
+      "nama": "Map Plastik",
+      "selisih": -9,
+      "status": "Selisih",
+      "stok_fisik": 18,
+      "stok_sistem": 27
+    },
+    {
+      "kode": "BRG-22",
+      "nama": "Lakban Bening",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 3,
+      "stok_sistem": 3
+    },
+    {
+      "kode": "BRG-23",
+      "nama": "Gunting Kecil",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 14,
+      "stok_sistem": 14
+    },
+    {
+      "kode": "BRG-24",
+      "nama": "Lem Stik",
+      "selisih": 1,
+      "status": "Selisih",
+      "stok_fisik": 10,
+      "stok_sistem": 9
+    },
+    {
+      "kode": "BRG-25",
+      "nama": "Post-it Kuning",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 41,
+      "stok_sistem": 41
+    },
+    {
+      "kode": "BRG-26",
+      "nama": "Amplop Cokelat",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 25,
+      "stok_sistem": 25
+    },
+    {
+      "kode": "BRG-27",
+      "nama": "Tinta Printer Hitam",
+      "selisih": -7,
+      "status": "Selisih",
+      "stok_fisik": 12,
+      "stok_sistem": 19
+    },
+    {
+      "kode": "BRG-28",
+      "nama": "Binder Clip Sedang",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 19,
+      "stok_sistem": 19
+    },
+    {
+      "kode": "BRG-29",
+      "nama": "Kalkulator Saku",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 11,
+      "stok_sistem": 11
+    },
+    {
+      "kode": "BRG-30",
+      "nama": "Sticky Note Warna",
+      "selisih": 10,
+      "status": "Selisih",
+      "stok_fisik": 40,
+      "stok_sistem": 30
+    },
+    {
+      "kode": "BRG-31",
+      "nama": "Permen Kopi",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 95,
+      "stok_sistem": 95
+    },
+    {
+      "kode": "BRG-32",
+      "nama": "Permen Susu",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 64,
+      "stok_sistem": 64
+    },
+    {
+      "kode": "BRG-33",
+      "nama": "Cokelat Batang",
+      "selisih": -3,
+      "status": "Selisih",
+      "stok_fisik": 57,
+      "stok_sistem": 60
+    },
+    {
+      "kode": "BRG-34",
+      "nama": "Kerupuk Singkong",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 43,
+      "stok_sistem": 43
+    },
+    {
+      "kode": "BRG-35",
+      "nama": "Kacang Goreng",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 88,
+      "stok_sistem": 88
+    },
+    {
+      "kode": "BRG-36",
+      "nama": "Teh Hijau Sachet",
+      "selisih": 6,
+      "status": "Selisih",
+      "stok_fisik": 61,
+      "stok_sistem": 55
+    },
+    {
+      "kode": "BRG-37",
+      "nama": "Kopi Gula Aren",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 130,
+      "stok_sistem": 130
+    },
+    {
+      "kode": "BRG-38",
+      "nama": "Susu UHT Cokelat",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 65,
+      "stok_sistem": 65
+    },
+    {
+      "kode": "BRG-39",
+      "nama": "Jus Jeruk Kotak",
+      "selisih": -1,
+      "status": "Selisih",
+      "stok_fisik": 64,
+      "stok_sistem": 65
+    },
+    {
+      "kode": "BRG-40",
+      "nama": "Roti Sobek",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 150,
+      "stok_sistem": 150
+    },
+    {
+      "kode": "BRG-41",
+      "nama": "Buku Catatan Kecil",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 70,
+      "stok_sistem": 70
+    },
+    {
+      "kode": "BRG-42",
+      "nama": "Pulpen Gel Hitam",
+      "selisih": 13,
+      "status": "Selisih",
+      "stok_fisik": 83,
+      "stok_sistem": 70
+    },
+    {
+      "kode": "BRG-43",
+      "nama": "Pensil Warna 12",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 55,
+      "stok_sistem": 55
+    },
+    {
+      "kode": "BRG-44",
+      "nama": "Cutter Kecil",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 48,
+      "stok_sistem": 48
+    },
+    {
+      "kode": "BRG-45",
+      "nama": "Selotip Kecil",
+      "selisih": 2,
+      "status": "Selisih",
+      "stok_fisik": 42,
+      "stok_sistem": 40
+    },
+    {
+      "kode": "BRG-46",
+      "nama": "Map Kertas",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 33,
+      "stok_sistem": 33
+    },
+    {
+      "kode": "BRG-47",
+      "nama": "Amplop Putih",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 28,
+      "stok_sistem": 28
+    },
+    {
+      "kode": "BRG-48",
+      "nama": "Kertas Origami",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 36,
+      "stok_sistem": 36
+    },
+    {
+      "kode": "BRG-49",
+      "nama": "Penghapus Pensil",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 17,
+      "stok_sistem": 17
+    },
+    {
+      "kode": "BRG-50",
+      "nama": "Spidol Hitam",
+      "selisih": 0,
+      "status": "Cocok",
+      "stok_fisik": 26,
+      "stok_sistem": 26
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Opname"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sedang-s-15-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-15",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-15 Office Quest",
+  "type": "spreadsheet"
+}

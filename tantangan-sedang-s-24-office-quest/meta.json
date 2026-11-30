@@ -1,0 +1,83 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "kode_tantangan": "S-24",
+  "ongkir_per_kg_harapan": [
+    {
+      "ongkir_per_kg": 9000,
+      "wilayah": "Bandung"
+    },
+    {
+      "ongkir_per_kg": 12000,
+      "wilayah": "Jakarta"
+    },
+    {
+      "ongkir_per_kg": 7000,
+      "wilayah": "Makassar"
+    },
+    {
+      "ongkir_per_kg": 14000,
+      "wilayah": "Medan"
+    },
+    {
+      "ongkir_per_kg": 10000,
+      "wilayah": "Surabaya"
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Pengiriman"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-24-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-24",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-24 Office Quest",
+  "total_berat_harapan": [
+    {
+      "total": 202,
+      "wilayah": "Bandung"
+    },
+    {
+      "total": 230,
+      "wilayah": "Jakarta"
+    },
+    {
+      "total": 223,
+      "wilayah": "Makassar"
+    },
+    {
+      "total": 166,
+      "wilayah": "Medan"
+    },
+    {
+      "total": 204,
+      "wilayah": "Surabaya"
+    }
+  ],
+  "total_ongkir_harapan": [
+    {
+      "total": 1818000,
+      "wilayah": "Bandung"
+    },
+    {
+      "total": 2760000,
+      "wilayah": "Jakarta"
+    },
+    {
+      "total": 1561000,
+      "wilayah": "Makassar"
+    },
+    {
+      "total": 2324000,
+      "wilayah": "Medan"
+    },
+    {
+      "total": 2040000,
+      "wilayah": "Surabaya"
+    }
+  ],
+  "type": "spreadsheet",
+  "wilayah_termahal": "Medan",
+  "wilayah_termurah": "Makassar"
+}

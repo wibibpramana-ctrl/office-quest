@@ -1,0 +1,61 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "kode_tantangan": "S-23",
+  "outlet_laba_terendah": "Outlet Tebet",
+  "outlet_laba_tertinggi": "Outlet Sudirman",
+  "ringkasan_harapan": [
+    {
+      "laba_bersih": 6502400,
+      "outlet": "Outlet Gajah Mada",
+      "penjualan_kotor": 9690000,
+      "royalti": 387600,
+      "sewa": 2800000
+    },
+    {
+      "laba_bersih": 8820800,
+      "outlet": "Outlet Kuningan",
+      "penjualan_kotor": 12730000,
+      "royalti": 509200,
+      "sewa": 3400000
+    },
+    {
+      "laba_bersih": 12356800,
+      "outlet": "Outlet Senayan",
+      "penjualan_kotor": 16830000,
+      "royalti": 673200,
+      "sewa": 3800000
+    },
+    {
+      "laba_bersih": 19803200,
+      "outlet": "Outlet Sudirman",
+      "penjualan_kotor": 25420000,
+      "royalti": 1016800,
+      "sewa": 4600000
+    },
+    {
+      "laba_bersih": -132800,
+      "outlet": "Outlet Tebet",
+      "penjualan_kotor": 5070000,
+      "royalti": 202800,
+      "sewa": 5000000
+    },
+    {
+      "laba_bersih": 16142400,
+      "outlet": "Outlet Thamrin",
+      "penjualan_kotor": 21190000,
+      "royalti": 847600,
+      "sewa": 4200000
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Penjualan Outlet"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-23-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-23",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-23 Office Quest",
+  "type": "spreadsheet"
+}

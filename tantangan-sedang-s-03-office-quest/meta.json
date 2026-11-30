@@ -1,0 +1,298 @@
+{
+  "baris_harapan": [
+    {
+      "harga_satuan": 7500,
+      "jumlah": 10,
+      "kode_barang": "BRG-19",
+      "no": 1,
+      "total": 75000
+    },
+    {
+      "harga_satuan": 48000,
+      "jumlah": 10,
+      "kode_barang": "BRG-08",
+      "no": 2,
+      "total": 480000
+    },
+    {
+      "harga_satuan": 15000,
+      "jumlah": 10,
+      "kode_barang": "BRG-04",
+      "no": 3,
+      "total": 150000
+    },
+    {
+      "harga_satuan": 13500,
+      "jumlah": 10,
+      "kode_barang": "BRG-17",
+      "no": 4,
+      "total": 135000
+    },
+    {
+      "harga_satuan": 9000,
+      "jumlah": 10,
+      "kode_barang": "BRG-03",
+      "no": 5,
+      "total": 90000
+    },
+    {
+      "harga_satuan": 17500,
+      "jumlah": 10,
+      "kode_barang": "BRG-02",
+      "no": 6,
+      "total": 175000
+    },
+    {
+      "harga_satuan": 2500,
+      "jumlah": 10,
+      "kode_barang": "BRG-07",
+      "no": 7,
+      "total": 25000
+    },
+    {
+      "harga_satuan": 19000,
+      "jumlah": 10,
+      "kode_barang": "BRG-11",
+      "no": 8,
+      "total": 190000
+    },
+    {
+      "harga_satuan": 5000,
+      "jumlah": 10,
+      "kode_barang": "BRG-05",
+      "no": 9,
+      "total": 50000
+    },
+    {
+      "harga_satuan": 2500,
+      "jumlah": 10,
+      "kode_barang": "BRG-07",
+      "no": 10,
+      "total": 25000
+    },
+    {
+      "harga_satuan": 42000,
+      "jumlah": 10,
+      "kode_barang": "BRG-14",
+      "no": 11,
+      "total": 420000
+    },
+    {
+      "harga_satuan": 24500,
+      "jumlah": 10,
+      "kode_barang": "BRG-16",
+      "no": 12,
+      "total": 245000
+    },
+    {
+      "harga_satuan": 21000,
+      "jumlah": 10,
+      "kode_barang": "BRG-18",
+      "no": 13,
+      "total": 210000
+    },
+    {
+      "harga_satuan": 22000,
+      "jumlah": 10,
+      "kode_barang": "BRG-09",
+      "no": 14,
+      "total": 220000
+    },
+    {
+      "harga_satuan": 42000,
+      "jumlah": 10,
+      "kode_barang": "BRG-14",
+      "no": 15,
+      "total": 420000
+    },
+    {
+      "harga_satuan": 12500,
+      "jumlah": 10,
+      "kode_barang": "BRG-01",
+      "no": 16,
+      "total": 125000
+    },
+    {
+      "harga_satuan": 48000,
+      "jumlah": 10,
+      "kode_barang": "BRG-08",
+      "no": 17,
+      "total": 480000
+    },
+    {
+      "harga_satuan": 13500,
+      "jumlah": 10,
+      "kode_barang": "BRG-17",
+      "no": 18,
+      "total": 135000
+    },
+    {
+      "harga_satuan": 50000,
+      "jumlah": 10,
+      "kode_barang": "BRG-15",
+      "no": 19,
+      "total": 500000
+    },
+    {
+      "harga_satuan": 17500,
+      "jumlah": 10,
+      "kode_barang": "BRG-02",
+      "no": 20,
+      "total": 175000
+    },
+    {
+      "harga_satuan": 16000,
+      "jumlah": 10,
+      "kode_barang": "BRG-12",
+      "no": 21,
+      "total": 160000
+    },
+    {
+      "harga_satuan": 21000,
+      "jumlah": 10,
+      "kode_barang": "BRG-18",
+      "no": 22,
+      "total": 210000
+    },
+    {
+      "harga_satuan": 9000,
+      "jumlah": 10,
+      "kode_barang": "BRG-03",
+      "no": 23,
+      "total": 90000
+    },
+    {
+      "harga_satuan": 5000,
+      "jumlah": 10,
+      "kode_barang": "BRG-05",
+      "no": 24,
+      "total": 50000
+    },
+    {
+      "harga_satuan": 18500,
+      "jumlah": 10,
+      "kode_barang": "BRG-10",
+      "no": 25,
+      "total": 185000
+    },
+    {
+      "harga_satuan": 50000,
+      "jumlah": 10,
+      "kode_barang": "BRG-15",
+      "no": 26,
+      "total": 500000
+    },
+    {
+      "harga_satuan": 15000,
+      "jumlah": 10,
+      "kode_barang": "BRG-04",
+      "no": 27,
+      "total": 150000
+    },
+    {
+      "harga_satuan": 4000,
+      "jumlah": 10,
+      "kode_barang": "BRG-06",
+      "no": 28,
+      "total": 40000
+    },
+    {
+      "harga_satuan": 4000,
+      "jumlah": 10,
+      "kode_barang": "BRG-06",
+      "no": 29,
+      "total": 40000
+    },
+    {
+      "harga_satuan": 11000,
+      "jumlah": 10,
+      "kode_barang": "BRG-20",
+      "no": 30,
+      "total": 110000
+    },
+    {
+      "harga_satuan": 12500,
+      "jumlah": 10,
+      "kode_barang": "BRG-01",
+      "no": 31,
+      "total": 125000
+    },
+    {
+      "harga_satuan": 19000,
+      "jumlah": 10,
+      "kode_barang": "BRG-11",
+      "no": 32,
+      "total": 190000
+    },
+    {
+      "harga_satuan": 7500,
+      "jumlah": 10,
+      "kode_barang": "BRG-19",
+      "no": 33,
+      "total": 75000
+    },
+    {
+      "harga_satuan": 16000,
+      "jumlah": 10,
+      "kode_barang": "BRG-12",
+      "no": 34,
+      "total": 160000
+    },
+    {
+      "harga_satuan": 28000,
+      "jumlah": 10,
+      "kode_barang": "BRG-13",
+      "no": 35,
+      "total": 280000
+    },
+    {
+      "harga_satuan": 28000,
+      "jumlah": 10,
+      "kode_barang": "BRG-13",
+      "no": 36,
+      "total": 280000
+    },
+    {
+      "harga_satuan": 11000,
+      "jumlah": 10,
+      "kode_barang": "BRG-20",
+      "no": 37,
+      "total": 110000
+    },
+    {
+      "harga_satuan": 18500,
+      "jumlah": 10,
+      "kode_barang": "BRG-10",
+      "no": 38,
+      "total": 185000
+    },
+    {
+      "harga_satuan": 24500,
+      "jumlah": 10,
+      "kode_barang": "BRG-16",
+      "no": 39,
+      "total": 245000
+    },
+    {
+      "harga_satuan": 22000,
+      "jumlah": 10,
+      "kode_barang": "BRG-09",
+      "no": 40,
+      "total": 220000
+    }
+  ],
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "kode_tantangan": "S-03",
+  "sheets": [
+    "Instruksi",
+    "Nota Pembelian",
+    "Daftar Induk"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-03-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-03",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-03 Office Quest",
+  "type": "spreadsheet"
+}

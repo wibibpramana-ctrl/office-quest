@@ -1,0 +1,118 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "kode_tantangan": "S-22",
+  "sheets": [
+    "Instruksi",
+    "Mutasi Stok",
+    "Daftar SKU"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-22-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-22",
+  "stok_harapan": [
+    {
+      "barang_masuk": 18,
+      "batas_aman": 20,
+      "nama_barang": "Kopi Tubruk 250 g",
+      "penjualan_promo": 70,
+      "sisa_stok": 8,
+      "sku": "SKU-01",
+      "status": "Pesan Sekarang",
+      "stok_awal": 60
+    },
+    {
+      "barang_masuk": 10,
+      "batas_aman": 25,
+      "nama_barang": "Gula Pasir 1 kg",
+      "penjualan_promo": 65,
+      "sisa_stok": 25,
+      "sku": "SKU-02",
+      "status": "Aman",
+      "stok_awal": 80
+    },
+    {
+      "barang_masuk": 12,
+      "batas_aman": 15,
+      "nama_barang": "Teh Melati 100 g",
+      "penjualan_promo": 20,
+      "sisa_stok": 42,
+      "sku": "SKU-03",
+      "status": "Aman",
+      "stok_awal": 50
+    },
+    {
+      "barang_masuk": 17,
+      "batas_aman": 30,
+      "nama_barang": "Biskuit Cokelat 200 g",
+      "penjualan_promo": 95,
+      "sisa_stok": 12,
+      "sku": "SKU-04",
+      "status": "Pesan Sekarang",
+      "stok_awal": 90
+    },
+    {
+      "barang_masuk": 15,
+      "batas_aman": 40,
+      "nama_barang": "Permen Mint 1 pak",
+      "penjualan_promo": 60,
+      "sisa_stok": 55,
+      "sku": "SKU-05",
+      "status": "Aman",
+      "stok_awal": 100
+    },
+    {
+      "barang_masuk": 20,
+      "batas_aman": 50,
+      "nama_barang": "Air Mineral 600 ml",
+      "penjualan_promo": 85,
+      "sisa_stok": 30,
+      "sku": "SKU-06",
+      "status": "Pesan Sekarang",
+      "stok_awal": 95
+    },
+    {
+      "barang_masuk": 6,
+      "batas_aman": 10,
+      "nama_barang": "Kopi Susu Sachet",
+      "penjualan_promo": 18,
+      "sisa_stok": 18,
+      "sku": "SKU-07",
+      "status": "Aman",
+      "stok_awal": 30
+    },
+    {
+      "barang_masuk": 13,
+      "batas_aman": 20,
+      "nama_barang": "Mie Instan 1 dus",
+      "penjualan_promo": 78,
+      "sisa_stok": 5,
+      "sku": "SKU-08",
+      "status": "Pesan Sekarang",
+      "stok_awal": 70
+    },
+    {
+      "barang_masuk": 15,
+      "batas_aman": 15,
+      "nama_barang": "Sabun Cuci Piring 800 ml",
+      "penjualan_promo": 40,
+      "sisa_stok": 60,
+      "sku": "SKU-09",
+      "status": "Aman",
+      "stok_awal": 85
+    },
+    {
+      "barang_masuk": 15,
+      "batas_aman": 35,
+      "nama_barang": "Tisu Wajah 250 lembar",
+      "penjualan_promo": 68,
+      "sisa_stok": 22,
+      "sku": "SKU-10",
+      "status": "Pesan Sekarang",
+      "stok_awal": 75
+    }
+  ],
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-22 Office Quest",
+  "type": "spreadsheet"
+}

@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sedang-s-03-office-quest/tantangan-sedang-s-03-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Nota Pembelian",
+    "Daftar Induk"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 218,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 24,
+      "formulas": 0,
+      "rows": 22,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 128,
+      "formulas": 0,
+      "rows": 44,
+      "columns": 5,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 66,
+      "formulas": 0,
+      "rows": 24,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Nota Pembelian",
+      "Daftar Induk"
+    ]
+  }
+}

@@ -1,0 +1,559 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "jumlah_bolos_harapan": [
+    {
+      "jumlah": 0,
+      "nama": "Ratna Dewi"
+    },
+    {
+      "jumlah": 1,
+      "nama": "Rizal Ramadhan"
+    },
+    {
+      "jumlah": 2,
+      "nama": "Maya Kusuma"
+    },
+    {
+      "jumlah": 3,
+      "nama": "Yoga Pratama"
+    },
+    {
+      "jumlah": 4,
+      "nama": "Anisa Rahmawati"
+    },
+    {
+      "jumlah": 1,
+      "nama": "Lina Marlina"
+    },
+    {
+      "jumlah": 2,
+      "nama": "Sinta Maharani"
+    },
+    {
+      "jumlah": 0,
+      "nama": "Agus Setiawan"
+    },
+    {
+      "jumlah": 3,
+      "nama": "Dedi Kurniawan"
+    },
+    {
+      "jumlah": 2,
+      "nama": "Fitri Handayani"
+    }
+  ],
+  "kode_tantangan": "S-02",
+  "sheets": [
+    "Instruksi",
+    "Absensi"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sedang-s-02-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-02",
+  "tanda_harapan": [
+    {
+      "nama": "Ratna Dewi",
+      "tanda": "",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "nama": "Ratna Dewi",
+      "tanda": "",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "nama": "Ratna Dewi",
+      "tanda": "",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "nama": "Ratna Dewi",
+      "tanda": "",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "nama": "Ratna Dewi",
+      "tanda": "",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "nama": "Ratna Dewi",
+      "tanda": "",
+      "tanggal": "2026-11-09"
+    },
+    {
+      "nama": "Ratna Dewi",
+      "tanda": "",
+      "tanggal": "2026-11-10"
+    },
+    {
+      "nama": "Ratna Dewi",
+      "tanda": "",
+      "tanggal": "2026-11-11"
+    },
+    {
+      "nama": "Ratna Dewi",
+      "tanda": "",
+      "tanggal": "2026-11-12"
+    },
+    {
+      "nama": "Ratna Dewi",
+      "tanda": "",
+      "tanggal": "2026-11-13"
+    },
+    {
+      "nama": "Rizal Ramadhan",
+      "tanda": "",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "nama": "Rizal Ramadhan",
+      "tanda": "",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "nama": "Rizal Ramadhan",
+      "tanda": "",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "nama": "Rizal Ramadhan",
+      "tanda": "",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "nama": "Rizal Ramadhan",
+      "tanda": "",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "nama": "Rizal Ramadhan",
+      "tanda": "",
+      "tanggal": "2026-11-09"
+    },
+    {
+      "nama": "Rizal Ramadhan",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-10"
+    },
+    {
+      "nama": "Rizal Ramadhan",
+      "tanda": "",
+      "tanggal": "2026-11-11"
+    },
+    {
+      "nama": "Rizal Ramadhan",
+      "tanda": "",
+      "tanggal": "2026-11-12"
+    },
+    {
+      "nama": "Rizal Ramadhan",
+      "tanda": "",
+      "tanggal": "2026-11-13"
+    },
+    {
+      "nama": "Maya Kusuma",
+      "tanda": "",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "nama": "Maya Kusuma",
+      "tanda": "",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "nama": "Maya Kusuma",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "nama": "Maya Kusuma",
+      "tanda": "",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "nama": "Maya Kusuma",
+      "tanda": "",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "nama": "Maya Kusuma",
+      "tanda": "",
+      "tanggal": "2026-11-09"
+    },
+    {
+      "nama": "Maya Kusuma",
+      "tanda": "",
+      "tanggal": "2026-11-10"
+    },
+    {
+      "nama": "Maya Kusuma",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-11"
+    },
+    {
+      "nama": "Maya Kusuma",
+      "tanda": "",
+      "tanggal": "2026-11-12"
+    },
+    {
+      "nama": "Maya Kusuma",
+      "tanda": "",
+      "tanggal": "2026-11-13"
+    },
+    {
+      "nama": "Yoga Pratama",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "nama": "Yoga Pratama",
+      "tanda": "",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "nama": "Yoga Pratama",
+      "tanda": "",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "nama": "Yoga Pratama",
+      "tanda": "",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "nama": "Yoga Pratama",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "nama": "Yoga Pratama",
+      "tanda": "",
+      "tanggal": "2026-11-09"
+    },
+    {
+      "nama": "Yoga Pratama",
+      "tanda": "",
+      "tanggal": "2026-11-10"
+    },
+    {
+      "nama": "Yoga Pratama",
+      "tanda": "",
+      "tanggal": "2026-11-11"
+    },
+    {
+      "nama": "Yoga Pratama",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-12"
+    },
+    {
+      "nama": "Yoga Pratama",
+      "tanda": "",
+      "tanggal": "2026-11-13"
+    },
+    {
+      "nama": "Anisa Rahmawati",
+      "tanda": "",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "nama": "Anisa Rahmawati",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "nama": "Anisa Rahmawati",
+      "tanda": "",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "nama": "Anisa Rahmawati",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "nama": "Anisa Rahmawati",
+      "tanda": "",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "nama": "Anisa Rahmawati",
+      "tanda": "",
+      "tanggal": "2026-11-09"
+    },
+    {
+      "nama": "Anisa Rahmawati",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-10"
+    },
+    {
+      "nama": "Anisa Rahmawati",
+      "tanda": "",
+      "tanggal": "2026-11-11"
+    },
+    {
+      "nama": "Anisa Rahmawati",
+      "tanda": "",
+      "tanggal": "2026-11-12"
+    },
+    {
+      "nama": "Anisa Rahmawati",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-13"
+    },
+    {
+      "nama": "Lina Marlina",
+      "tanda": "",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "nama": "Lina Marlina",
+      "tanda": "",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "nama": "Lina Marlina",
+      "tanda": "",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "nama": "Lina Marlina",
+      "tanda": "",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "nama": "Lina Marlina",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "nama": "Lina Marlina",
+      "tanda": "",
+      "tanggal": "2026-11-09"
+    },
+    {
+      "nama": "Lina Marlina",
+      "tanda": "",
+      "tanggal": "2026-11-10"
+    },
+    {
+      "nama": "Lina Marlina",
+      "tanda": "",
+      "tanggal": "2026-11-11"
+    },
+    {
+      "nama": "Lina Marlina",
+      "tanda": "",
+      "tanggal": "2026-11-12"
+    },
+    {
+      "nama": "Lina Marlina",
+      "tanda": "",
+      "tanggal": "2026-11-13"
+    },
+    {
+      "nama": "Sinta Maharani",
+      "tanda": "",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "nama": "Sinta Maharani",
+      "tanda": "",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "nama": "Sinta Maharani",
+      "tanda": "",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "nama": "Sinta Maharani",
+      "tanda": "",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "nama": "Sinta Maharani",
+      "tanda": "",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "nama": "Sinta Maharani",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-09"
+    },
+    {
+      "nama": "Sinta Maharani",
+      "tanda": "",
+      "tanggal": "2026-11-10"
+    },
+    {
+      "nama": "Sinta Maharani",
+      "tanda": "",
+      "tanggal": "2026-11-11"
+    },
+    {
+      "nama": "Sinta Maharani",
+      "tanda": "",
+      "tanggal": "2026-11-12"
+    },
+    {
+      "nama": "Sinta Maharani",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-13"
+    },
+    {
+      "nama": "Agus Setiawan",
+      "tanda": "",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "nama": "Agus Setiawan",
+      "tanda": "",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "nama": "Agus Setiawan",
+      "tanda": "",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "nama": "Agus Setiawan",
+      "tanda": "",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "nama": "Agus Setiawan",
+      "tanda": "",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "nama": "Agus Setiawan",
+      "tanda": "",
+      "tanggal": "2026-11-09"
+    },
+    {
+      "nama": "Agus Setiawan",
+      "tanda": "",
+      "tanggal": "2026-11-10"
+    },
+    {
+      "nama": "Agus Setiawan",
+      "tanda": "",
+      "tanggal": "2026-11-11"
+    },
+    {
+      "nama": "Agus Setiawan",
+      "tanda": "",
+      "tanggal": "2026-11-12"
+    },
+    {
+      "nama": "Agus Setiawan",
+      "tanda": "",
+      "tanggal": "2026-11-13"
+    },
+    {
+      "nama": "Dedi Kurniawan",
+      "tanda": "",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "nama": "Dedi Kurniawan",
+      "tanda": "",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "nama": "Dedi Kurniawan",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "nama": "Dedi Kurniawan",
+      "tanda": "",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "nama": "Dedi Kurniawan",
+      "tanda": "",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "nama": "Dedi Kurniawan",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-09"
+    },
+    {
+      "nama": "Dedi Kurniawan",
+      "tanda": "",
+      "tanggal": "2026-11-10"
+    },
+    {
+      "nama": "Dedi Kurniawan",
+      "tanda": "",
+      "tanggal": "2026-11-11"
+    },
+    {
+      "nama": "Dedi Kurniawan",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-12"
+    },
+    {
+      "nama": "Dedi Kurniawan",
+      "tanda": "",
+      "tanggal": "2026-11-13"
+    },
+    {
+      "nama": "Fitri Handayani",
+      "tanda": "",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "nama": "Fitri Handayani",
+      "tanda": "",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "nama": "Fitri Handayani",
+      "tanda": "",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "nama": "Fitri Handayani",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "nama": "Fitri Handayani",
+      "tanda": "",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "nama": "Fitri Handayani",
+      "tanda": "",
+      "tanggal": "2026-11-09"
+    },
+    {
+      "nama": "Fitri Handayani",
+      "tanda": "Bolos tanpa keterangan",
+      "tanggal": "2026-11-10"
+    },
+    {
+      "nama": "Fitri Handayani",
+      "tanda": "",
+      "tanggal": "2026-11-11"
+    },
+    {
+      "nama": "Fitri Handayani",
+      "tanda": "",
+      "tanggal": "2026-11-12"
+    },
+    {
+      "nama": "Fitri Handayani",
+      "tanda": "",
+      "tanggal": "2026-11-13"
+    }
+  ],
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-02 Office Quest",
+  "type": "spreadsheet"
+}

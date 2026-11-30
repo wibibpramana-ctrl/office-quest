@@ -1,0 +1,661 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "kode_tantangan": "S-16",
+  "pesanan_harapan": [
+    {
+      "no_pesanan": "ORD-001",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-002",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-003",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-004",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-005",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-006",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-007",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-008",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-009",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-010",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-011",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-012",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-013",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-014",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-015",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-016",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-017",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-018",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-019",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-020",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-021",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-022",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-023",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-024",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-025",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-026",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-027",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-028",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-029",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-030",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-031",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-032",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-033",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-034",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-035",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-036",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-037",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-038",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-039",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-040",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-041",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-042",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-043",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-044",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-045",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-046",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-047",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-048",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-049",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-050",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-051",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-052",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-053",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-054",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-055",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-056",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-057",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-058",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-059",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-060",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-061",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-062",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-063",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-064",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-065",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-066",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-067",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-068",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-069",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-070",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-071",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-072",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-073",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-074",
+      "ongkir": 22000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 299100,
+      "wilayah": "Surabaya"
+    },
+    {
+      "no_pesanan": "ORD-075",
+      "ongkir": 28000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 293100,
+      "wilayah": "Makassar"
+    },
+    {
+      "no_pesanan": "ORD-076",
+      "ongkir": 35000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 286100,
+      "wilayah": "Medan"
+    },
+    {
+      "no_pesanan": "ORD-077",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-078",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    },
+    {
+      "no_pesanan": "ORD-079",
+      "ongkir": 12000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 309100,
+      "wilayah": "Jakarta"
+    },
+    {
+      "no_pesanan": "ORD-080",
+      "ongkir": 15000,
+      "potongan_platform": 16900,
+      "total_penjualan": 338000,
+      "uang_bersih": 306100,
+      "wilayah": "Bandung"
+    }
+  ],
+  "selisih_kotor_bersih": 3144000,
+  "sheets": [
+    "Instruksi",
+    "Pesanan",
+    "Tabel Ongkir"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-16-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-16",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-16 Office Quest",
+  "total_bersih": 23896000,
+  "total_kotor": 27040000,
+  "type": "spreadsheet"
+}

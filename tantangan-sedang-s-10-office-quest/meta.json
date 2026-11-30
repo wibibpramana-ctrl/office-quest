@@ -1,0 +1,187 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "kode_tantangan": "S-10",
+  "nilai_transaksi_hilang": 325000,
+  "sheets": [
+    "Instruksi",
+    "Transaksi Kas",
+    "Bon"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sedang-s-10-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-10",
+  "tanda_harapan": [
+    {
+      "no": 1,
+      "tanda": "Ada"
+    },
+    {
+      "no": 2,
+      "tanda": "Ada"
+    },
+    {
+      "no": 3,
+      "tanda": "Ada"
+    },
+    {
+      "no": 4,
+      "tanda": "Ada"
+    },
+    {
+      "no": 5,
+      "tanda": "Ada"
+    },
+    {
+      "no": 6,
+      "tanda": "Ada"
+    },
+    {
+      "no": 7,
+      "tanda": "Ada"
+    },
+    {
+      "no": 8,
+      "tanda": "Ada"
+    },
+    {
+      "no": 9,
+      "tanda": "Ada"
+    },
+    {
+      "no": 10,
+      "tanda": "Ada"
+    },
+    {
+      "no": 11,
+      "tanda": "Ada"
+    },
+    {
+      "no": 12,
+      "tanda": "Ada"
+    },
+    {
+      "no": 13,
+      "tanda": "Ada"
+    },
+    {
+      "no": 14,
+      "tanda": "Ada"
+    },
+    {
+      "no": 15,
+      "tanda": "Ada"
+    },
+    {
+      "no": 16,
+      "tanda": "Ada"
+    },
+    {
+      "no": 17,
+      "tanda": "Ada"
+    },
+    {
+      "no": 18,
+      "tanda": "Ada"
+    },
+    {
+      "no": 19,
+      "tanda": "Ada"
+    },
+    {
+      "no": 20,
+      "tanda": "Ada"
+    },
+    {
+      "no": 21,
+      "tanda": "Ada"
+    },
+    {
+      "no": 22,
+      "tanda": "Ada"
+    },
+    {
+      "no": 23,
+      "tanda": "Hilang"
+    },
+    {
+      "no": 24,
+      "tanda": "Ada"
+    },
+    {
+      "no": 25,
+      "tanda": "Ada"
+    },
+    {
+      "no": 26,
+      "tanda": "Ada"
+    },
+    {
+      "no": 27,
+      "tanda": "Ada"
+    },
+    {
+      "no": 28,
+      "tanda": "Ada"
+    },
+    {
+      "no": 29,
+      "tanda": "Ada"
+    },
+    {
+      "no": 30,
+      "tanda": "Ada"
+    },
+    {
+      "no": 31,
+      "tanda": "Ada"
+    },
+    {
+      "no": 32,
+      "tanda": "Ada"
+    },
+    {
+      "no": 33,
+      "tanda": "Ada"
+    },
+    {
+      "no": 34,
+      "tanda": "Ada"
+    },
+    {
+      "no": 35,
+      "tanda": "Ada"
+    },
+    {
+      "no": 36,
+      "tanda": "Ada"
+    },
+    {
+      "no": 37,
+      "tanda": "Ada"
+    },
+    {
+      "no": 38,
+      "tanda": "Ada"
+    },
+    {
+      "no": 39,
+      "tanda": "Ada"
+    },
+    {
+      "no": 40,
+      "tanda": "Ada"
+    }
+  ],
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-10 Office Quest",
+  "total_bon": 5273000,
+  "total_kas": 5598000,
+  "transaksi_hilang": {
+    "jumlah": 325000,
+    "keterangan": "Servis AC kantor",
+    "no": 23,
+    "tanggal": "2026-11-17"
+  },
+  "type": "spreadsheet"
+}

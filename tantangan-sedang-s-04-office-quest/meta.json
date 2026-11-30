@@ -1,0 +1,369 @@
+{
+  "baris_terurut_harapan": [
+    {
+      "kedisiplinan": 97,
+      "kerja_sama": 86,
+      "kualitas_kerja": 100,
+      "nama": "Maya Anggraini",
+      "nilai_akhir": 96
+    },
+    {
+      "kedisiplinan": 97,
+      "kerja_sama": 80,
+      "kualitas_kerja": 98,
+      "nama": "Dian Cahyono",
+      "nilai_akhir": 94
+    },
+    {
+      "kedisiplinan": 97,
+      "kerja_sama": 90,
+      "kualitas_kerja": 88,
+      "nama": "Rizky Ananda",
+      "nilai_akhir": 92
+    },
+    {
+      "kedisiplinan": 96,
+      "kerja_sama": 61,
+      "kualitas_kerja": 96,
+      "nama": "Dedi Supriadi",
+      "nilai_akhir": 89
+    },
+    {
+      "kedisiplinan": 72,
+      "kerja_sama": 98,
+      "kualitas_kerja": 99,
+      "nama": "Joko Santoso",
+      "nilai_akhir": 88
+    },
+    {
+      "kedisiplinan": 94,
+      "kerja_sama": 97,
+      "kualitas_kerja": 75,
+      "nama": "Sari Melati",
+      "nilai_akhir": 87
+    },
+    {
+      "kedisiplinan": 83,
+      "kerja_sama": 98,
+      "kualitas_kerja": 83,
+      "nama": "Ayu Lestari",
+      "nilai_akhir": 86
+    },
+    {
+      "kedisiplinan": 74,
+      "kerja_sama": 87,
+      "kualitas_kerja": 95,
+      "nama": "Hendra Gunawan",
+      "nilai_akhir": 85
+    },
+    {
+      "kedisiplinan": 79,
+      "kerja_sama": 66,
+      "kualitas_kerja": 98,
+      "nama": "Tono Wibowo",
+      "nilai_akhir": 84
+    },
+    {
+      "kedisiplinan": 84,
+      "kerja_sama": 71,
+      "kualitas_kerja": 88,
+      "nama": "Fitri Amelia",
+      "nilai_akhir": 83
+    },
+    {
+      "kedisiplinan": 65,
+      "kerja_sama": 82,
+      "kualitas_kerja": 99,
+      "nama": "Dewi Sartika",
+      "nilai_akhir": 82
+    },
+    {
+      "kedisiplinan": 74,
+      "kerja_sama": 97,
+      "kualitas_kerja": 80,
+      "nama": "Eko Saputra",
+      "nilai_akhir": 81
+    },
+    {
+      "kedisiplinan": 81,
+      "kerja_sama": 76,
+      "kualitas_kerja": 81,
+      "nama": "Putri Maharani",
+      "nilai_akhir": 80
+    },
+    {
+      "kedisiplinan": 85,
+      "kerja_sama": 85,
+      "kualitas_kerja": 70,
+      "nama": "Ratna Sari",
+      "nilai_akhir": 79
+    },
+    {
+      "kedisiplinan": 89,
+      "kerja_sama": 92,
+      "kualitas_kerja": 60,
+      "nama": "Siti Rahma",
+      "nilai_akhir": 78
+    },
+    {
+      "kedisiplinan": 59,
+      "kerja_sama": 64,
+      "kualitas_kerja": 99,
+      "nama": "Rina Kartika",
+      "nilai_akhir": 76
+    },
+    {
+      "kedisiplinan": 78,
+      "kerja_sama": 89,
+      "kualitas_kerja": 65,
+      "nama": "Nina Marlina",
+      "nilai_akhir": 75
+    },
+    {
+      "kedisiplinan": 95,
+      "kerja_sama": 56,
+      "kualitas_kerja": 62,
+      "nama": "Agus Wijaya",
+      "nilai_akhir": 74
+    },
+    {
+      "kedisiplinan": 76,
+      "kerja_sama": 64,
+      "kualitas_kerja": 72,
+      "nama": "Rudi Hartono",
+      "nilai_akhir": 72
+    },
+    {
+      "kedisiplinan": 71,
+      "kerja_sama": 83,
+      "kualitas_kerja": 65,
+      "nama": "Yusuf Maulana",
+      "nilai_akhir": 71
+    },
+    {
+      "kedisiplinan": 64,
+      "kerja_sama": 73,
+      "kualitas_kerja": 72,
+      "nama": "Intan Permata",
+      "nilai_akhir": 69
+    },
+    {
+      "kedisiplinan": 71,
+      "kerja_sama": 84,
+      "kualitas_kerja": 57,
+      "nama": "Lestari Ningsih",
+      "nilai_akhir": 68
+    },
+    {
+      "kedisiplinan": 64,
+      "kerja_sama": 73,
+      "kualitas_kerja": 67,
+      "nama": "Fajar Ramadhan",
+      "nilai_akhir": 67
+    },
+    {
+      "kedisiplinan": 60,
+      "kerja_sama": 69,
+      "kualitas_kerja": 68,
+      "nama": "Budi Prasetyo",
+      "nilai_akhir": 65
+    },
+    {
+      "kedisiplinan": 56,
+      "kerja_sama": 76,
+      "kualitas_kerja": 66,
+      "nama": "Andi Firmansyah",
+      "nilai_akhir": 64
+    }
+  ],
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "kode_tantangan": "S-04",
+  "nilai_akhir_harapan": [
+    {
+      "kedisiplinan": 78,
+      "kerja_sama": 89,
+      "kualitas_kerja": 65,
+      "nama": "Nina Marlina",
+      "nilai_akhir": 75
+    },
+    {
+      "kedisiplinan": 74,
+      "kerja_sama": 87,
+      "kualitas_kerja": 95,
+      "nama": "Hendra Gunawan",
+      "nilai_akhir": 85
+    },
+    {
+      "kedisiplinan": 97,
+      "kerja_sama": 80,
+      "kualitas_kerja": 98,
+      "nama": "Dian Cahyono",
+      "nilai_akhir": 94
+    },
+    {
+      "kedisiplinan": 85,
+      "kerja_sama": 85,
+      "kualitas_kerja": 70,
+      "nama": "Ratna Sari",
+      "nilai_akhir": 79
+    },
+    {
+      "kedisiplinan": 65,
+      "kerja_sama": 82,
+      "kualitas_kerja": 99,
+      "nama": "Dewi Sartika",
+      "nilai_akhir": 82
+    },
+    {
+      "kedisiplinan": 89,
+      "kerja_sama": 92,
+      "kualitas_kerja": 60,
+      "nama": "Siti Rahma",
+      "nilai_akhir": 78
+    },
+    {
+      "kedisiplinan": 97,
+      "kerja_sama": 90,
+      "kualitas_kerja": 88,
+      "nama": "Rizky Ananda",
+      "nilai_akhir": 92
+    },
+    {
+      "kedisiplinan": 97,
+      "kerja_sama": 86,
+      "kualitas_kerja": 100,
+      "nama": "Maya Anggraini",
+      "nilai_akhir": 96
+    },
+    {
+      "kedisiplinan": 83,
+      "kerja_sama": 98,
+      "kualitas_kerja": 83,
+      "nama": "Ayu Lestari",
+      "nilai_akhir": 86
+    },
+    {
+      "kedisiplinan": 71,
+      "kerja_sama": 83,
+      "kualitas_kerja": 65,
+      "nama": "Yusuf Maulana",
+      "nilai_akhir": 71
+    },
+    {
+      "kedisiplinan": 79,
+      "kerja_sama": 66,
+      "kualitas_kerja": 98,
+      "nama": "Tono Wibowo",
+      "nilai_akhir": 84
+    },
+    {
+      "kedisiplinan": 84,
+      "kerja_sama": 71,
+      "kualitas_kerja": 88,
+      "nama": "Fitri Amelia",
+      "nilai_akhir": 83
+    },
+    {
+      "kedisiplinan": 64,
+      "kerja_sama": 73,
+      "kualitas_kerja": 72,
+      "nama": "Intan Permata",
+      "nilai_akhir": 69
+    },
+    {
+      "kedisiplinan": 72,
+      "kerja_sama": 98,
+      "kualitas_kerja": 99,
+      "nama": "Joko Santoso",
+      "nilai_akhir": 88
+    },
+    {
+      "kedisiplinan": 74,
+      "kerja_sama": 97,
+      "kualitas_kerja": 80,
+      "nama": "Eko Saputra",
+      "nilai_akhir": 81
+    },
+    {
+      "kedisiplinan": 60,
+      "kerja_sama": 69,
+      "kualitas_kerja": 68,
+      "nama": "Budi Prasetyo",
+      "nilai_akhir": 65
+    },
+    {
+      "kedisiplinan": 56,
+      "kerja_sama": 76,
+      "kualitas_kerja": 66,
+      "nama": "Andi Firmansyah",
+      "nilai_akhir": 64
+    },
+    {
+      "kedisiplinan": 96,
+      "kerja_sama": 61,
+      "kualitas_kerja": 96,
+      "nama": "Dedi Supriadi",
+      "nilai_akhir": 89
+    },
+    {
+      "kedisiplinan": 95,
+      "kerja_sama": 56,
+      "kualitas_kerja": 62,
+      "nama": "Agus Wijaya",
+      "nilai_akhir": 74
+    },
+    {
+      "kedisiplinan": 59,
+      "kerja_sama": 64,
+      "kualitas_kerja": 99,
+      "nama": "Rina Kartika",
+      "nilai_akhir": 76
+    },
+    {
+      "kedisiplinan": 94,
+      "kerja_sama": 97,
+      "kualitas_kerja": 75,
+      "nama": "Sari Melati",
+      "nilai_akhir": 87
+    },
+    {
+      "kedisiplinan": 76,
+      "kerja_sama": 64,
+      "kualitas_kerja": 72,
+      "nama": "Rudi Hartono",
+      "nilai_akhir": 72
+    },
+    {
+      "kedisiplinan": 64,
+      "kerja_sama": 73,
+      "kualitas_kerja": 67,
+      "nama": "Fajar Ramadhan",
+      "nilai_akhir": 67
+    },
+    {
+      "kedisiplinan": 71,
+      "kerja_sama": 84,
+      "kualitas_kerja": 57,
+      "nama": "Lestari Ningsih",
+      "nilai_akhir": 68
+    },
+    {
+      "kedisiplinan": 81,
+      "kerja_sama": 76,
+      "kualitas_kerja": 81,
+      "nama": "Putri Maharani",
+      "nilai_akhir": 80
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Penilaian"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-04-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-04",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-04 Office Quest",
+  "type": "spreadsheet"
+}

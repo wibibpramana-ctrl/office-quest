@@ -1,0 +1,96 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "hari_libur": [
+    "2026-11-01",
+    "2026-11-08",
+    "2026-11-10",
+    "2026-11-15",
+    "2026-11-22",
+    "2026-11-29"
+  ],
+  "karyawan_shift_malam_terbanyak": {
+    "jumlah": 10,
+    "nama": "Rudi Hartono"
+  },
+  "karyawan_shift_malam_tersedikit": {
+    "jumlah": 1,
+    "nama": "Bambang Wijaya"
+  },
+  "kode_tantangan": "S-18",
+  "rekap_harapan": [
+    {
+      "nama": "Rudi Hartono",
+      "shift_libur": 6,
+      "shift_malam": 10,
+      "shift_pagi": 8,
+      "shift_siang": 8
+    },
+    {
+      "nama": "Sinta Wijaya",
+      "shift_libur": 6,
+      "shift_malam": 8,
+      "shift_pagi": 9,
+      "shift_siang": 9
+    },
+    {
+      "nama": "Agus Prasetyo",
+      "shift_libur": 5,
+      "shift_malam": 7,
+      "shift_pagi": 9,
+      "shift_siang": 10
+    },
+    {
+      "nama": "Lina Marlina",
+      "shift_libur": 4,
+      "shift_malam": 6,
+      "shift_pagi": 10,
+      "shift_siang": 10
+    },
+    {
+      "nama": "Dedi Saputra",
+      "shift_libur": 4,
+      "shift_malam": 5,
+      "shift_pagi": 10,
+      "shift_siang": 11
+    },
+    {
+      "nama": "Ratna Sari",
+      "shift_libur": 5,
+      "shift_malam": 4,
+      "shift_pagi": 11,
+      "shift_siang": 11
+    },
+    {
+      "nama": "Hana Wijayanti",
+      "shift_libur": 5,
+      "shift_malam": 3,
+      "shift_pagi": 11,
+      "shift_siang": 12
+    },
+    {
+      "nama": "Fitri Rahmawati",
+      "shift_libur": 4,
+      "shift_malam": 2,
+      "shift_pagi": 12,
+      "shift_siang": 12
+    },
+    {
+      "nama": "Bambang Wijaya",
+      "shift_libur": 6,
+      "shift_malam": 1,
+      "shift_pagi": 12,
+      "shift_siang": 13
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Jadwal Minimarket"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-18-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-18",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-18 Office Quest",
+  "type": "spreadsheet"
+}

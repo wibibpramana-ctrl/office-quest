@@ -1,0 +1,58 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "kode_tantangan": "S-09",
+  "produk_terlaris": "Biskuit Cokelat",
+  "sheets": [
+    "Instruksi",
+    "Transaksi"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sedang-s-09-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-09",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-09 Office Quest",
+  "total_penjualan_harapan": [
+    {
+      "produk": "Air Mineral",
+      "total": 1202000
+    },
+    {
+      "produk": "Biskuit Cokelat",
+      "total": 1955000
+    },
+    {
+      "produk": "Gula Pasir 1 kg",
+      "total": 1022000
+    },
+    {
+      "produk": "Kopi Hitam Sachet",
+      "total": 953000
+    },
+    {
+      "produk": "Kopi Susu",
+      "total": 1038000
+    },
+    {
+      "produk": "Kopi Tubruk",
+      "total": 1592000
+    },
+    {
+      "produk": "Permen Jahe",
+      "total": 1341000
+    },
+    {
+      "produk": "Permen Mint",
+      "total": 1580000
+    },
+    {
+      "produk": "Permen Stroberi",
+      "total": 1654000
+    },
+    {
+      "produk": "Teh Melati",
+      "total": 1424000
+    }
+  ],
+  "type": "spreadsheet"
+}

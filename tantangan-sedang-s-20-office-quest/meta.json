@@ -1,0 +1,620 @@
+{
+  "format": "xlsx",
+  "hadiah_item_eksklusif": "EKS-06 Lencana Auditor Muda",
+  "hadiah_koin": 2500,
+  "hari_selidiki": [
+    {
+      "kasir": "Ratna Dewi",
+      "selisih": 45000,
+      "sesi": "Siang",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "kasir": "Agus Setiawan",
+      "selisih": -38000,
+      "sesi": "Pagi",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "kasir": "Lina Marlina",
+      "selisih": 27000,
+      "sesi": "Malam",
+      "tanggal": "2026-11-07"
+    }
+  ],
+  "jumlah_selidiki": 3,
+  "kode_tantangan": "S-20",
+  "selisih_harapan": [
+    {
+      "kas_fisik": 1143000,
+      "kas_sistem": 1143000,
+      "kasir": "Ratna Dewi",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "kas_fisik": 3694000,
+      "kas_sistem": 3689000,
+      "kasir": "Ratna Dewi",
+      "selisih": 5000,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "kas_fisik": 1905000,
+      "kas_sistem": 1905000,
+      "kasir": "Ratna Dewi",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "kas_fisik": 1593000,
+      "kas_sistem": 1596000,
+      "kasir": "Ratna Dewi",
+      "selisih": -3000,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "kas_fisik": 4041000,
+      "kas_sistem": 3996000,
+      "kasir": "Ratna Dewi",
+      "selisih": 45000,
+      "sesi": "Siang",
+      "status": "Selidiki",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "kas_fisik": 966000,
+      "kas_sistem": 966000,
+      "kasir": "Ratna Dewi",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "kas_fisik": 2272000,
+      "kas_sistem": 2262000,
+      "kasir": "Ratna Dewi",
+      "selisih": 10000,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "kas_fisik": 3919000,
+      "kas_sistem": 3919000,
+      "kasir": "Ratna Dewi",
+      "selisih": 0,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "kas_fisik": 4818000,
+      "kas_sistem": 4826000,
+      "kasir": "Ratna Dewi",
+      "selisih": -8000,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "kas_fisik": 4424000,
+      "kas_sistem": 4424000,
+      "kasir": "Ratna Dewi",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "kas_fisik": 2199000,
+      "kas_sistem": 2179000,
+      "kasir": "Ratna Dewi",
+      "selisih": 20000,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "kas_fisik": 2125000,
+      "kas_sistem": 2125000,
+      "kasir": "Ratna Dewi",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "kas_fisik": 3937000,
+      "kas_sistem": 3937000,
+      "kasir": "Ratna Dewi",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "kas_fisik": 4209000,
+      "kas_sistem": 4224000,
+      "kasir": "Ratna Dewi",
+      "selisih": -15000,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "kas_fisik": 3253000,
+      "kas_sistem": 3253000,
+      "kasir": "Ratna Dewi",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "kas_fisik": 2232000,
+      "kas_sistem": 2232000,
+      "kasir": "Ratna Dewi",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-07"
+    },
+    {
+      "kas_fisik": 4706000,
+      "kas_sistem": 4704000,
+      "kasir": "Ratna Dewi",
+      "selisih": 2000,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-07"
+    },
+    {
+      "kas_fisik": 1052000,
+      "kas_sistem": 1052000,
+      "kasir": "Ratna Dewi",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-07"
+    },
+    {
+      "kas_fisik": 1307000,
+      "kas_sistem": 1307000,
+      "kasir": "Ratna Dewi",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-08"
+    },
+    {
+      "kas_fisik": 1444000,
+      "kas_sistem": 1445000,
+      "kasir": "Ratna Dewi",
+      "selisih": -1000,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-08"
+    },
+    {
+      "kas_fisik": 1203000,
+      "kas_sistem": 1203000,
+      "kasir": "Ratna Dewi",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-08"
+    },
+    {
+      "kas_fisik": 631000,
+      "kas_sistem": 631000,
+      "kasir": "Agus Setiawan",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "kas_fisik": 751000,
+      "kas_sistem": 763000,
+      "kasir": "Agus Setiawan",
+      "selisih": -12000,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "kas_fisik": 4336000,
+      "kas_sistem": 4336000,
+      "kasir": "Agus Setiawan",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "kas_fisik": 3543000,
+      "kas_sistem": 3543000,
+      "kasir": "Agus Setiawan",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "kas_fisik": 1178000,
+      "kas_sistem": 1171000,
+      "kasir": "Agus Setiawan",
+      "selisih": 7000,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "kas_fisik": 4120000,
+      "kas_sistem": 4120000,
+      "kasir": "Agus Setiawan",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "kas_fisik": 1578000,
+      "kas_sistem": 1578000,
+      "kasir": "Agus Setiawan",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "kas_fisik": 2448000,
+      "kas_sistem": 2430000,
+      "kasir": "Agus Setiawan",
+      "selisih": 18000,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "kas_fisik": 4715000,
+      "kas_sistem": 4715000,
+      "kasir": "Agus Setiawan",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "kas_fisik": 1373000,
+      "kas_sistem": 1411000,
+      "kasir": "Agus Setiawan",
+      "selisih": -38000,
+      "sesi": "Pagi",
+      "status": "Selidiki",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "kas_fisik": 3007000,
+      "kas_sistem": 3007000,
+      "kasir": "Agus Setiawan",
+      "selisih": 0,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "kas_fisik": 4873000,
+      "kas_sistem": 4873000,
+      "kasir": "Agus Setiawan",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "kas_fisik": 4154000,
+      "kas_sistem": 4174000,
+      "kasir": "Agus Setiawan",
+      "selisih": -20000,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "kas_fisik": 1618000,
+      "kas_sistem": 1618000,
+      "kasir": "Agus Setiawan",
+      "selisih": 0,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "kas_fisik": 2946000,
+      "kas_sistem": 2946000,
+      "kasir": "Agus Setiawan",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "kas_fisik": 1900000,
+      "kas_sistem": 1896000,
+      "kasir": "Agus Setiawan",
+      "selisih": 4000,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-07"
+    },
+    {
+      "kas_fisik": 2823000,
+      "kas_sistem": 2823000,
+      "kasir": "Agus Setiawan",
+      "selisih": 0,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-07"
+    },
+    {
+      "kas_fisik": 3239000,
+      "kas_sistem": 3239000,
+      "kasir": "Agus Setiawan",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-07"
+    },
+    {
+      "kas_fisik": 1571000,
+      "kas_sistem": 1577000,
+      "kasir": "Agus Setiawan",
+      "selisih": -6000,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-08"
+    },
+    {
+      "kas_fisik": 4521000,
+      "kas_sistem": 4521000,
+      "kasir": "Agus Setiawan",
+      "selisih": 0,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-08"
+    },
+    {
+      "kas_fisik": 788000,
+      "kas_sistem": 788000,
+      "kasir": "Agus Setiawan",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-08"
+    },
+    {
+      "kas_fisik": 4631000,
+      "kas_sistem": 4631000,
+      "kasir": "Lina Marlina",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "kas_fisik": 1942000,
+      "kas_sistem": 1933000,
+      "kasir": "Lina Marlina",
+      "selisih": 9000,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "kas_fisik": 3452000,
+      "kas_sistem": 3452000,
+      "kasir": "Lina Marlina",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-02"
+    },
+    {
+      "kas_fisik": 3408000,
+      "kas_sistem": 3408000,
+      "kasir": "Lina Marlina",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "kas_fisik": 4151000,
+      "kas_sistem": 4162000,
+      "kasir": "Lina Marlina",
+      "selisih": -11000,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "kas_fisik": 1724000,
+      "kas_sistem": 1724000,
+      "kasir": "Lina Marlina",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-03"
+    },
+    {
+      "kas_fisik": 3916000,
+      "kas_sistem": 3916000,
+      "kasir": "Lina Marlina",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "kas_fisik": 1329000,
+      "kas_sistem": 1315000,
+      "kasir": "Lina Marlina",
+      "selisih": 14000,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "kas_fisik": 2480000,
+      "kas_sistem": 2480000,
+      "kasir": "Lina Marlina",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-04"
+    },
+    {
+      "kas_fisik": 4219000,
+      "kas_sistem": 4219000,
+      "kasir": "Lina Marlina",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "kas_fisik": 4027000,
+      "kas_sistem": 4031000,
+      "kasir": "Lina Marlina",
+      "selisih": -4000,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "kas_fisik": 2834000,
+      "kas_sistem": 2834000,
+      "kasir": "Lina Marlina",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-05"
+    },
+    {
+      "kas_fisik": 2770000,
+      "kas_sistem": 2770000,
+      "kasir": "Lina Marlina",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "kas_fisik": 635000,
+      "kas_sistem": 629000,
+      "kasir": "Lina Marlina",
+      "selisih": 6000,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "kas_fisik": 2794000,
+      "kas_sistem": 2794000,
+      "kasir": "Lina Marlina",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-06"
+    },
+    {
+      "kas_fisik": 3062000,
+      "kas_sistem": 3062000,
+      "kasir": "Lina Marlina",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-07"
+    },
+    {
+      "kas_fisik": 1365000,
+      "kas_sistem": 1365000,
+      "kasir": "Lina Marlina",
+      "selisih": 0,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-07"
+    },
+    {
+      "kas_fisik": 1962000,
+      "kas_sistem": 1935000,
+      "kasir": "Lina Marlina",
+      "selisih": 27000,
+      "sesi": "Malam",
+      "status": "Selidiki",
+      "tanggal": "2026-11-07"
+    },
+    {
+      "kas_fisik": 2748000,
+      "kas_sistem": 2748000,
+      "kasir": "Lina Marlina",
+      "selisih": 0,
+      "sesi": "Pagi",
+      "status": "Cocok",
+      "tanggal": "2026-11-08"
+    },
+    {
+      "kas_fisik": 1807000,
+      "kas_sistem": 1809000,
+      "kasir": "Lina Marlina",
+      "selisih": -2000,
+      "sesi": "Siang",
+      "status": "Cocok",
+      "tanggal": "2026-11-08"
+    },
+    {
+      "kas_fisik": 2701000,
+      "kas_sistem": 2701000,
+      "kasir": "Lina Marlina",
+      "selisih": 0,
+      "sesi": "Malam",
+      "status": "Cocok",
+      "tanggal": "2026-11-08"
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Kas Kasir"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sedang-s-20-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-20",
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-20 Office Quest",
+  "total_selisih_per_kasir": [
+    {
+      "kasir": "Ratna Dewi",
+      "total_selisih": 55000
+    },
+    {
+      "kasir": "Agus Setiawan",
+      "total_selisih": -47000
+    },
+    {
+      "kasir": "Lina Marlina",
+      "total_selisih": 39000
+    }
+  ],
+  "type": "spreadsheet"
+}

@@ -1,0 +1,38 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sedang-s-19-office-quest/tantangan-sedang-s-19-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Retur"
+  ],
+  "sheet_count": 2,
+  "populated_cells": 421,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 25,
+      "formulas": 0,
+      "rows": 23,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 396,
+      "formulas": 0,
+      "rows": 136,
+      "columns": 6,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Retur"
+    ]
+  }
+}

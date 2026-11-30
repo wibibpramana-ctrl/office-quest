@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sedang-s-22-office-quest/tantangan-sedang-s-22-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Mutasi Stok",
+    "Daftar SKU"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 463,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 23,
+      "formulas": 0,
+      "rows": 21,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 399,
+      "formulas": 0,
+      "rows": 102,
+      "columns": 4,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 41,
+      "formulas": 0,
+      "rows": 14,
+      "columns": 8,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Mutasi Stok",
+      "Daftar SKU"
+    ]
+  }
+}

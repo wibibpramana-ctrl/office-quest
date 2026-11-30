@@ -1,0 +1,368 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 2500,
+  "jumlah_baris_bersih": 70,
+  "kode_tantangan": "S-12",
+  "sheets": [
+    "Instruksi",
+    "Pelanggan"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sedang-s-12-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri S-12",
+  "tabel_bersih_harapan": [
+    {
+      "kota": "Makassar",
+      "nama": "Citra Dewi Hakim",
+      "tanggal_lahir": "1986-09-19"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Cahya Permata",
+      "tanggal_lahir": "1975-05-25"
+    },
+    {
+      "kota": "Medan",
+      "nama": "Slamet Maharani",
+      "tanggal_lahir": "1996-06-05"
+    },
+    {
+      "kota": "Makassar",
+      "nama": "Gilang Cahya Wijaya",
+      "tanggal_lahir": "1987-04-11"
+    },
+    {
+      "kota": "Medan",
+      "nama": "Nanda Maharani",
+      "tanggal_lahir": "1982-09-17"
+    },
+    {
+      "kota": "Jakarta",
+      "nama": "Tania Susilo",
+      "tanggal_lahir": "1987-09-01"
+    },
+    {
+      "kota": "Makassar",
+      "nama": "Bagus Pratama",
+      "tanggal_lahir": "2003-02-14"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Eka Utama",
+      "tanggal_lahir": "1995-05-15"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Fitri Setiawan",
+      "tanggal_lahir": "1979-08-12"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Bagus Dewi Sari",
+      "tanggal_lahir": "1975-03-16"
+    },
+    {
+      "kota": "Makassar",
+      "nama": "Sinta Wijaya",
+      "tanggal_lahir": "1976-04-14"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Tono Nugroho",
+      "tanggal_lahir": "1991-01-21"
+    },
+    {
+      "kota": "Medan",
+      "nama": "Dedi Hakim",
+      "tanggal_lahir": "2001-11-20"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Indra Pangestu",
+      "tanggal_lahir": "2000-10-11"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Laras Nugroho",
+      "tanggal_lahir": "1984-04-17"
+    },
+    {
+      "kota": "Jakarta",
+      "nama": "Dedi Prasetyo",
+      "tanggal_lahir": "1983-06-14"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Jaka Dewi Hakim",
+      "tanggal_lahir": "1991-01-28"
+    },
+    {
+      "kota": "Jakarta",
+      "nama": "Dedi Firmansyah",
+      "tanggal_lahir": "1992-03-23"
+    },
+    {
+      "kota": "Medan",
+      "nama": "Fitri Santoso",
+      "tanggal_lahir": "1988-08-04"
+    },
+    {
+      "kota": "Medan",
+      "nama": "Bima Puspita",
+      "tanggal_lahir": "1977-07-20"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Dewi Sari Marlina",
+      "tanggal_lahir": "1994-03-22"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Lukman Putri Handayani",
+      "tanggal_lahir": "1977-09-22"
+    },
+    {
+      "kota": "Medan",
+      "nama": "Yoga Hidayat",
+      "tanggal_lahir": "1998-01-17"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Bagus Utama",
+      "tanggal_lahir": "1993-09-12"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Maya Pratama",
+      "tanggal_lahir": "1990-06-21"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Dian Kurniawan",
+      "tanggal_lahir": "2000-09-05"
+    },
+    {
+      "kota": "Medan",
+      "nama": "Agus Sari Nugroho",
+      "tanggal_lahir": "1988-12-11"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Endang Pangestu",
+      "tanggal_lahir": "1997-06-07"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Chandra Nugraha Permata",
+      "tanggal_lahir": "1983-01-14"
+    },
+    {
+      "kota": "Medan",
+      "nama": "Vina Gunawan",
+      "tanggal_lahir": "1996-07-18"
+    },
+    {
+      "kota": "Makassar",
+      "nama": "Eko Pratama",
+      "tanggal_lahir": "2002-07-02"
+    },
+    {
+      "kota": "Makassar",
+      "nama": "Citra Cahya Hartono",
+      "tanggal_lahir": "1979-10-20"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Endang Hakim",
+      "tanggal_lahir": "1986-12-13"
+    },
+    {
+      "kota": "Makassar",
+      "nama": "Hendra Hartono",
+      "tanggal_lahir": "1978-04-18"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Sinta Wibowo",
+      "tanggal_lahir": "1992-06-26"
+    },
+    {
+      "kota": "Medan",
+      "nama": "Dedi Maharani",
+      "tanggal_lahir": "1982-04-14"
+    },
+    {
+      "kota": "Makassar",
+      "nama": "Eko Wijayanti",
+      "tanggal_lahir": "1991-01-08"
+    },
+    {
+      "kota": "Makassar",
+      "nama": "Umar Utama",
+      "tanggal_lahir": "1977-01-02"
+    },
+    {
+      "kota": "Makassar",
+      "nama": "Agus Nugraha",
+      "tanggal_lahir": "1995-08-23"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Citra Nugraha",
+      "tanggal_lahir": "1991-03-01"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Indra Cahya Rahmawati",
+      "tanggal_lahir": "1995-12-15"
+    },
+    {
+      "kota": "Medan",
+      "nama": "Yoga Sari Hidayat",
+      "tanggal_lahir": "2003-12-06"
+    },
+    {
+      "kota": "Makassar",
+      "nama": "Nanda Dewi Nugraha",
+      "tanggal_lahir": "1987-05-20"
+    },
+    {
+      "kota": "Medan",
+      "nama": "Tono Pratama",
+      "tanggal_lahir": "1978-06-22"
+    },
+    {
+      "kota": "Makassar",
+      "nama": "Yoga Rahmawati",
+      "tanggal_lahir": "1986-05-14"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Budi Ayu Wibowo",
+      "tanggal_lahir": "1998-05-10"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Vina Utama",
+      "tanggal_lahir": "1977-07-12"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Ahmad Firmansyah",
+      "tanggal_lahir": "1987-08-11"
+    },
+    {
+      "kota": "Makassar",
+      "nama": "Hendra Pangestu",
+      "tanggal_lahir": "1986-06-11"
+    },
+    {
+      "kota": "Makassar",
+      "nama": "Ahmad Hasan",
+      "tanggal_lahir": "1975-04-16"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Lina Sari Wibowo",
+      "tanggal_lahir": "1987-10-17"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Sari Sutrisno",
+      "tanggal_lahir": "1992-10-22"
+    },
+    {
+      "kota": "Makassar",
+      "nama": "Andi Permata",
+      "tanggal_lahir": "1976-07-07"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Zaki Marlina",
+      "tanggal_lahir": "2002-05-27"
+    },
+    {
+      "kota": "Jakarta",
+      "nama": "Fitri Gunawan",
+      "tanggal_lahir": "2000-01-27"
+    },
+    {
+      "kota": "Medan",
+      "nama": "Rina Hasan",
+      "tanggal_lahir": "1983-06-14"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Sari Nugraha Hartono",
+      "tanggal_lahir": "1994-06-15"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Yoga Pangestu",
+      "tanggal_lahir": "2001-03-06"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Zaki Pratama",
+      "tanggal_lahir": "1976-01-26"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Farhan Permata",
+      "tanggal_lahir": "2000-08-21"
+    },
+    {
+      "kota": "Jakarta",
+      "nama": "Gilang Nugraha",
+      "tanggal_lahir": "2001-03-12"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Endang Dewi Puspita",
+      "tanggal_lahir": "2004-04-06"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Gita Puspita",
+      "tanggal_lahir": "1992-06-06"
+    },
+    {
+      "kota": "Jakarta",
+      "nama": "Sinta Nugraha Wijayanti",
+      "tanggal_lahir": "1996-10-20"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Ratna Santoso",
+      "tanggal_lahir": "1985-01-26"
+    },
+    {
+      "kota": "Jakarta",
+      "nama": "Yuni Ramadhan",
+      "tanggal_lahir": "1975-11-01"
+    },
+    {
+      "kota": "Jakarta",
+      "nama": "Bambang Hakim",
+      "tanggal_lahir": "1988-07-19"
+    },
+    {
+      "kota": "Bandung",
+      "nama": "Kirana Pangestu",
+      "tanggal_lahir": "1975-12-23"
+    },
+    {
+      "kota": "Medan",
+      "nama": "Nadia Handayani",
+      "tanggal_lahir": "1989-08-23"
+    },
+    {
+      "kota": "Surabaya",
+      "nama": "Nanda Putri Firmansyah",
+      "tanggal_lahir": "1975-06-12"
+    }
+  ],
+  "tingkat": "Sedang",
+  "title": "Tantangan Sedang S-12 Office Quest",
+  "type": "spreadsheet"
+}
