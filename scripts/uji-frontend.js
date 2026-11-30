@@ -93,6 +93,17 @@ cek('koleksi 8.4: pratinjau menolak item basi', html.includes('item coba pakai y
 cek('koleksi 8.4: pesan kosong arah ke Toko', html.includes('Belum ada item di kategori ini. Beli dulu di Toko.'));
 cek('koleksi 8.4: set meja ikut kepemilikan', html.includes('const terkunci = (state.inventori || []).indexOf(id) === -1;') && html.includes('set meja yang belum dimiliki tidak bisa dipilih'));
 cek('koleksi 8.4: daftar karakter utuh (data.terkunci)', html.includes('if (data.terkunci) kartu.setAttribute("aria-label"'));
+// 8.5: Pratinjau berlapis — badan dasar + 5 item (keputusan Wibi: 5 slot yang sudah ada).
+cek('koleksi 8.5: 5 lapisan di DATA_KARAKTER_KOLEKSI', ['topi_jerami', 'kacamata_hitam', 'kemeja_kotak', 'celana_putih', 'sepatu_cokelat'].every(function (id) { return html.includes(id + ': "data:image/webp;base64,'); }));
+cek('koleksi 8.5: wajah ikut ditumpuk sebagai lapisan', html.includes('["sepatu", "celana", "baju", "kepala", "wajah"].forEach(function (slot) {'));
+cek('koleksi 8.5: cabang ikon wajah hanya cadangan', html.includes('!(data.lapisan && data.lapisan[idWajah])'));
+cek('koleksi 8.5: tiap lapisan <= 40 KB', ['topi_jerami', 'kacamata_hitam', 'kemeja_kotak', 'celana_putih', 'sepatu_cokelat'].every(function (id) {
+  const awalan = id + ': "data:image/webp;base64,';
+  const mulai = html.indexOf(awalan);
+  if (mulai < 0) return false;
+  const akhir = html.indexOf('"', mulai + awalan.length);
+  return akhir > mulai && (akhir - (mulai + awalan.length)) * 3 / 4 <= 40 * 1024;
+}));
 cek('toko 8.2: toko.json ada di DAFTAR_KONTEN', html.includes('{ kunci: "toko", berkas: "content/toko.json" }'));
 cek('toko 8.2: kontenValid punya cabang toko', html.includes('if (kunci === "toko")') && html.includes('data.kategori[0].id !== "semua"'));
 cek('toko 8.2: muatKonten gabung toko (ikon dipertahankan)', html.includes('const tokoBaru = hasil.find(function (h) { return h.kunci === "toko"; })') && html.includes('barangBaru[id].ikon = DATA_TOKO[id].ikon'));
