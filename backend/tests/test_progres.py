@@ -225,3 +225,45 @@ def test_simpan_hint_kosong_dan_terpasang_null(klien):
     progres = jawaban.json()["progres"]
     assert progres["hint"] == {}
     assert progres["terpasang"] == {}
+
+
+# 8.7: energi ikut tersimpan di server (bukan selalu 100).
+def test_simpan_energi_dan_cap_dibaca_bulat(klien):
+    token = _daftar(klien).json()["token"]
+    cap = "2026-11-30T15:00:00+07:00"
+    jawaban = _simpan(klien, token, {"energi": 60, "energi_dihitung_pada": cap})
+    assert jawaban.status_code == 200
+    progres = jawaban.json()["progres"]
+    assert progres["energi"] == 60
+    assert progres["energi_dihitung_pada"] == cap
+    assert _baca(klien, token).json()["progres"]["energi"] == 60
+
+
+def test_simpan_tanpa_energi_tidak_mengubah_energi(klien):
+    token = _daftar(klien).json()["token"]
+    assert _simpan(klien, token, {"energi": 40}).status_code == 200
+    assert _simpan(klien, token, {"xp": 10}).status_code == 200
+    assert _baca(klien, token).json()["progres"]["energi"] == 40
+
+
+def test_simpan_energi_tidak_valid(klien):
+    token = _daftar(klien).json()["token"]
+    for badan in (
+        {"energi": 101},
+        {"energi": -1},
+        {"energi": 60, "energi_dihitung_pada": "bukan-tanggal"},
+        {"energi": 60, "energi_dihitung_pada": 123},
+    ):
+        jawaban = _simpan(klien, token, badan)
+        assert jawaban.status_code in (400, 422), badan
+    # Catatan: {"energi": "60"} (teks angka) DITERIMA FastAPI —
+    # Pydantic mengubah teks angka jadi int; bukan cacat.
+    assert _baca(klien, token).json()["progres"]["energi"] == 100
+
+
+def test_baca_progres_akun_baru_punya_cap_energi(klien):
+    token = _daftar(klien).json()["token"]
+    progres = _baca(klien, token).json()["progres"]
+    assert progres["energi"] == 100
+    # Cap diisi saat akun dibuat (bukan None) — jam mulai pemulihan.
+    assert isinstance(progres["energi_dihitung_pada"], str)

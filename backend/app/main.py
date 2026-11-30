@@ -381,6 +381,10 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
         hint: dict = {}
         inventori: list[str] = []
         terpasang: dict = {}
+        # 8.7: energi + cap waktunya (opsional — klien lama
+        # tidak mengirimnya, energi server dibiarkan).
+        energi: int | None = None
+        energi_dihitung_pada: str | None = None
 
     class WawancaraMinta(BaseModel):
         skor: dict | None = None
@@ -489,6 +493,8 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
                     data.hint,
                     data.inventori,
                     data.terpasang,
+                    energi=data.energi,
+                    energi_dihitung_pada=data.energi_dihitung_pada,
                 )
             except GalatAkun as e:
                 raise _galat_akun_http(e) from None

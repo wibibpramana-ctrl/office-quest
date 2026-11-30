@@ -55,6 +55,8 @@
         /* Bar XP: jalur gelap #0F2A24, isi emas #D8C28A (kedua mode sama) */
         --progress-track: #0f2a24;
         --progress-fill: #d8c28a;
+        /* Bar energi: isi kuning petir (kedua mode sama) */
+        --energi-fill: #f2b705;
         --badge-locked-bg: #d9d2bd;
 
         /* Warna hasil pemeriksaan dan status */
@@ -202,6 +204,7 @@
           /* Bar XP tetap: jalur gelap #0F2A24, isi emas #D8C28A */
           --progress-track: #0f2a24;
           --progress-fill: #d8c28a;
+          --energi-fill: #f2b705;
           --badge-locked-bg: #e7e0c9;
 
           --focus-ring: #0f2a24;
@@ -500,7 +503,8 @@
           margin-left: auto;
         }
 
-        .topbar .xp {
+        .topbar .xp,
+        .topbar .energi {
           order: 3;
           flex-basis: 100%;
           min-width: 0;
@@ -510,7 +514,8 @@
            display: none untuk angka XP dan track dihapus, jadi
            baris kedua menampilkan pil Level + angka XP dan bar
            emas di bawahnya. */
-        .topbar .xp .progress__track {
+        .topbar .xp .progress__track,
+        .topbar .energi .progress__track {
           margin-top: 4px;
         }
 
@@ -550,7 +555,8 @@
         margin-left: auto;
       }
 
-      .xp {
+      .xp,
+      .energi {
         min-width: 180px;
       }
 
@@ -558,7 +564,8 @@
          gelap, emas di mode terang) dengan teks gelap — seperti
          tangkapan layar Wibi. Berlaku di semua halaman dan
          kedua tema supaya header sama. */
-      .xp .progress__label {
+      .xp .progress__label,
+      .energi .progress__label {
         display: inline-flex;
         align-items: center;
         gap: 8px;
@@ -571,7 +578,8 @@
         margin-bottom: 4px;
       }
 
-      .xp .progress__track {
+      .xp .progress__track,
+      .energi .progress__track {
         height: 10px;
         background: var(--progress-track);
         border: 1px solid var(--border);
@@ -579,6 +587,11 @@
 
       .xp .progress__fill {
         background: var(--progress-fill);
+      }
+
+      /* 8.7: isi bar energi kuning petir (bukan emas XP). */
+      .energi .progress__fill {
+        background: var(--energi-fill);
       }
 
       .coin {
@@ -5600,6 +5613,26 @@
           </div>
         </div>
 
+        <!-- 8.7: bar energi di bar atas (di samping bar XP di
+             desktop; baris sendiri di HP, seperti bar XP). -->
+        <div class="energi">
+          <div class="progress__label">
+            <span aria-hidden="true">⚡</span>
+            <span class="progress__value" id="topbar-energi-teks">100 / 100</span>
+          </div>
+          <div
+            class="progress__track"
+            id="topbar-energi-track"
+            role="progressbar"
+            aria-label="Energi untuk Tantangan"
+            aria-valuenow="100"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div class="progress__fill" id="topbar-energi-fill" style="width: 100%"></div>
+          </div>
+        </div>
+
         <div class="topbar__stats">
           <div class="coin" id="topbar-koin" aria-label="Koin kamu: 0">
             <span class="coin__icon" aria-hidden="true">🪙</span>
@@ -7405,6 +7438,9 @@
         // 8.2: jumlah item habis pakai yang dimiliki, per id
         // (hanya kategori "kopi"; outfit sekali beli).
         jumlahItem: {},
+        // 8.7: tantangan yang sudah diambil (id-nya saja;
+        // lokal saja — server belum melacaknya).
+        tantanganDiambil: [],
         // 8.3: bonus jatah bantuan dari barang habis pakai untuk
         // tugas aktif saat ini (buku catatan -> +1 hint, permen
         // -> +1 trik); ikut reset bila tugas aktif berganti.
@@ -7661,6 +7697,84 @@
         return typeof cap === "number" && isFinite(cap) && cap > 0 ? cap : null;
       }
 
+      // 8.7: pemulihan energi — +1 tiap 5 menit (diputuskan
+      // Wibi 27 Nov 2026), dihitung dari cap waktu terakhir
+      // (bukan jam dinding saja) supaya benar sesudah muat
+      // ulang dan sesudah HP tidur.
+      const ENERGI_PULIH_MS = 5 * 60 * 1000;
+
+      // 8.7: biaya mulai Tantangan per tingkat (diputuskan
+      // Wibi 27 Nov 2026). Percobaan ulang tantangan yang
+      // sama gratis — tantangan yang sudah diambil tidak
+      // dipotong lagi.
+      const BIAYA_TANTANGAN = { mudah: 10, sedang: 20, sulit: 30, ekstra: 40 };
+
+      function biayaTantangan(kesulitan) {
+        return BIAYA_TANTANGAN[kesulitan] || 0;
+      }
+
+      // 8.7: pulihkan energi dari cap waktu. Mengembalikan
+      // jumlah yang pulih (0 bila penuh/belum waktunya). Sisa
+      // menit yang belum genap satu interval TIDAK hilang —
+      // cap hanya maju sebesar interval yang terpakai. Bila
+      // cap hilang/rusak/dari masa depan, jam mulai dari
+      // sekarang (tidak ada pulih retroaktif).
+      function pulihkanEnergi(sekarang) {
+        const kini =
+          typeof sekarang === "number" && isFinite(sekarang) ? sekarang : Date.now();
+        if (state.energi >= ENERGI_MAKS) {
+          state.energiDiperbarui = kini;
+          return 0;
+        }
+        if (
+          typeof state.energiDiperbarui !== "number" ||
+          !isFinite(state.energiDiperbarui) ||
+          state.energiDiperbarui > kini
+        ) {
+          state.energiDiperbarui = kini;
+          return 0;
+        }
+        const lewat = Math.floor((kini - state.energiDiperbarui) / ENERGI_PULIH_MS);
+        if (lewat <= 0) return 0;
+        const tambah = Math.min(ENERGI_MAKS - state.energi, lewat);
+        state.energi += tambah;
+        state.energiDiperbarui += tambah * ENERGI_PULIH_MS;
+        return tambah;
+      }
+
+      // 8.7: perbarui tampilan bar energi di bar atas.
+      function perbaruiBarEnergi() {
+        const teksEl = document.getElementById("topbar-energi-teks");
+        if (teksEl) teksEl.textContent = state.energi + " / " + ENERGI_MAKS;
+        const isiEl = document.getElementById("topbar-energi-fill");
+        if (isiEl) isiEl.style.width = (state.energi / ENERGI_MAKS) * 100 + "%";
+        const jalurEl = document.getElementById("topbar-energi-track");
+        if (jalurEl) jalurEl.setAttribute("aria-valuenow", String(state.energi));
+      }
+
+      // 8.7: segarkan energi — pulihkan, simpan bila berubah,
+      // lalu perbarui bar. Dipanggil tiap render bar atas dan
+      // saat tab kembali terlihat.
+      function segarkanEnergi(sekarang) {
+        const tambah = pulihkanEnergi(sekarang);
+        if (tambah > 0) simpanProgres();
+        perbaruiBarEnergi();
+        return tambah;
+      }
+
+      // 8.7: normalisasi tantangan yang sudah diambil — hanya
+      // id yang dikenal katalog (id asing dibuang).
+      function normalisasiTantanganDiambil(daftar) {
+        if (!Array.isArray(daftar)) return [];
+        const hasil = [];
+        daftar.forEach(function (id) {
+          if (typeof id === "string" && id && DATA_TANTANGAN[id] && hasil.indexOf(id) === -1) {
+            hasil.push(id);
+          }
+        });
+        return hasil;
+      }
+
       // 8.2: jumlah item habis pakai tersimpan — hanya entri
       // id dikenal dengan jumlah bulat > 0 yang dipertahankan.
       function normalisasiJumlahItem(jumlahTersimpan) {
@@ -7751,6 +7865,9 @@
       // tertinggi), serta jumlah koin. Dipanggil di init dan
       // setelah hadiah diberikan.
       function renderBarAtas() {
+        // 8.7: tiap render bar atas, energi disegarkan dulu
+        // (pulih dari cap waktu + bar diperbarui).
+        segarkanEnergi();
         const level = hitungLevel(state.xp);
         state.level = level;
         const jabatan = jabatanDariLevel(level);
@@ -8008,6 +8125,8 @@
               energi: state.energi,
               energiDiperbarui: state.energiDiperbarui,
               jumlahItem: state.jumlahItem,
+              // 8.7: tantangan yang sudah diambil (lokal saja).
+              tantanganDiambil: state.tantanganDiambil,
               // 8.3: bonus bantuan + hitungan bantuan hari ini.
               bonusBantuan: state.bonusBantuan,
               bantuanHariIni: state.bantuanHariIni,
@@ -8756,6 +8875,14 @@
             hint: state.hint,
             inventori: state.inventori,
             terpasang: terpasangDariState(),
+            // 8.7: energi + cap waktunya ikut ke server supaya
+            // tidak terisi penuh lagi saat masuk dari perangkat
+            // lain (cap dikirim sebagai teks ISO).
+            energi: state.energi,
+            energi_dihitung_pada:
+              state.energiDiperbarui !== null
+                ? new Date(state.energiDiperbarui).toISOString()
+                : null,
           },
         });
         sedangSimpanServer = false;
@@ -8852,11 +8979,19 @@
         }
         terapkanTerpasang(jauh.terpasang);
         // 8.1: inventori + energi dari server (server
-        // menyimpan energi 100 saat akun dibuat; energi belum
-        // dikirim balik ke server — 8.7). Item terpasang
-        // dipastikan dimiliki.
+        // menyimpan energi 100 saat akun dibuat). Sejak 8.7
+        // energi ikut dikirim ke server, jadi nilai server
+        // sudah mencerminkan pemakaian terakhir — bukan
+        // selalu 100. Item terpasang dipastikan dimiliki.
         if (Array.isArray(jauh.inventori)) state.inventori = normalisasiInventori(jauh.inventori);
         if (typeof jauh.energi === "number") state.energi = normalisasiEnergi(jauh.energi);
+        // 8.7: cap waktu energi dari server (bila ada) supaya
+        // pemulihan dihitung dari pemakaian terakhir, bukan
+        // dari cap lokal yang lebih lama.
+        if (typeof jauh.energi_dihitung_pada === "string" && jauh.energi_dihitung_pada) {
+          const capServer = Date.parse(jauh.energi_dihitung_pada);
+          if (isFinite(capServer)) state.energiDiperbarui = capServer;
+        }
         pastikanTerpasangDimiliki();
         // Progres dari server disimpan di kunci v2 (bukan v1),
         // supaya tawaran migrasi tidak muncul lagi.
@@ -9779,6 +9914,13 @@
           tag.textContent = LABEL_KESULITAN[t.kesulitan] || t.kesulitan;
           atas.appendChild(judul);
           atas.appendChild(tag);
+          // 8.7: tantangan yang sudah diambil bertanda.
+          if (state.tantanganDiambil.indexOf(id) !== -1) {
+            const diambil = document.createElement("span");
+            diambil.className = "badge badge--selesai";
+            diambil.textContent = "Diambil";
+            atas.appendChild(diambil);
+          }
           const brief = document.createElement("p");
           brief.className = "tantangan-kartu__brief";
           brief.textContent = t.brief;
@@ -9862,12 +10004,45 @@
         const hadiah = t.hadiah || {};
         const baris = ["+" + (hadiah.xp || 0) + " XP", "+" + (hadiah.koin || 0) + " Koin"];
         if (hadiah.lencana) baris.push("Lencana: " + hadiah.lencana);
+        // 8.7: biaya energi terlihat sebelum diambil.
+        const biaya = biayaTantangan(t.kesulitan);
+        if (biaya > 0) baris.push("Biaya: ⚡ " + biaya + " energi");
         baris.forEach(function (teks) {
           const li = document.createElement("li");
           li.className = "tantangan-hadiah__baris";
           li.textContent = teks;
           daftarEl.appendChild(li);
         });
+        // 8.7: tombol menyesuaikan status ambil — tantangan
+        // yang sudah diambil tidak bisa diambil lagi.
+        const btnAmbil = document.getElementById("btn-ambil-tantangan");
+        if (btnAmbil) {
+          const sudah = state.tantanganDiambil.indexOf(id) !== -1;
+          btnAmbil.disabled = sudah;
+          btnAmbil.textContent = sudah ? "Sudah diambil" : "Ambil Tantangan";
+        }
+      }
+
+      // 8.7: mengambil Tantangan memotong energi sesuai
+      // tingkat. Mengembalikan {ok, alasan, biaya, energi} —
+      // penyimpanan dan render dilakukan pemanggil, kecuali
+      // pemulihan (segarkanEnergi) yang jalan di sini supaya
+      // biaya dihitung dari energi yang sudah pulih.
+      function ambilTantangan(id) {
+        const t = DATA_TANTANGAN[id];
+        if (!t) return { ok: false, alasan: "tidak_dikenal" };
+        if (state.tantanganDiambil.indexOf(id) !== -1) {
+          return { ok: false, alasan: "sudah_diambil" };
+        }
+        segarkanEnergi();
+        const biaya = biayaTantangan(t.kesulitan);
+        if (state.energi < biaya) {
+          return { ok: false, alasan: "energi_kurang", biaya: biaya, energi: state.energi };
+        }
+        state.energi -= biaya;
+        state.tantanganDiambil.push(id);
+        simpanProgres();
+        return { ok: true, biaya: biaya };
       }
 
       // ============================================================
@@ -10233,6 +10408,9 @@
         if ((state.jumlahItem[id] || 0) <= 0) return { ok: false, alasan: "tidak_dimiliki" };
         let kata = null;
         if (typeof efek.energi === "number") {
+          // 8.7: segarkan dulu — energi mungkin sudah pulih
+          // sebagian sejak bar terakhir diperbarui.
+          segarkanEnergi();
           if (state.energi >= ENERGI_MAKS) return { ok: false, alasan: "energi_penuh" };
           state.energi = Math.min(ENERGI_MAKS, state.energi + efek.energi);
         }
@@ -12853,6 +13031,8 @@
           state.energiDiperbarui = normalisasiEnergiDiperbarui(progresTersimpan.energiDiperbarui);
           // 8.2: jumlah item habis pakai tersimpan.
           state.jumlahItem = normalisasiJumlahItem(progresTersimpan.jumlahItem);
+          // 8.7: tantangan yang sudah diambil.
+          state.tantanganDiambil = normalisasiTantanganDiambil(progresTersimpan.tantanganDiambil);
           // 8.3: bonus bantuan + hitungan bantuan hari ini.
           state.bonusBantuan = normalisasiBonusBantuan(progresTersimpan.bonusBantuan);
           state.bantuanHariIni = normalisasiBantuanHariIni(progresTersimpan.bantuanHariIni);
@@ -12949,13 +13129,31 @@
           });
         }
 
-        // Tombol "Ambil Tantangan": placeholder (Q1) — hanya
-        // menampilkan pesan "Segera hadir", tanpa mengubah
-        // koin atau state apa pun.
+        // 8.7: tombol "Ambil Tantangan" — mengambil memotong
+        // energi sesuai tingkat (Mudah 10 / Sedang 20 / Sulit
+        // 30 / Ekstra Sulit 40); energi kurang ditolak tanpa
+        // memotong apa pun. Mengerjakan tantangannya sampai
+        // selesai belum ada — itu bagian 8.8+.
         const btnAmbilTantangan = document.getElementById("btn-ambil-tantangan");
         if (btnAmbilTantangan) {
           btnAmbilTantangan.addEventListener("click", function () {
-            tampilkanToast("Tantangan segera hadir.");
+            const id = tantanganDipilihId();
+            if (!id) return;
+            const hasil = ambilTantangan(id);
+            if (hasil.ok) {
+              renderBarAtas();
+              renderDaftarTantangan();
+              renderHadiahTantangan();
+              tampilkanToast("Tantangan diambil! Energi -" + hasil.biaya + ".");
+            } else if (hasil.alasan === "energi_kurang") {
+              tampilkanToast(
+                "Energi kurang — butuh ⚡ " + hasil.biaya + " (sekarang " + hasil.energi + ").",
+              );
+            } else if (hasil.alasan === "sudah_diambil") {
+              tampilkanToast("Tantangan ini sudah kamu ambil.");
+            } else {
+              tampilkanToast("Tantangan tidak dikenal.");
+            }
           });
         }
 
@@ -13206,6 +13404,11 @@
           if (lapisanFx) lapisanFx.classList.toggle("scene-fx--jeda", document.hidden);
         }
         document.addEventListener("visibilitychange", sesuaikanJedaFx);
+        // 8.7: tab kembali terlihat — energi mungkin sudah
+        // pulih selama HP tidur; segarkan bar-nya.
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) segarkanEnergi();
+        });
         sesuaikanJedaFx();
 
         // Pop-up karakter: tombol "Tutup", tombol utama ("Lanjut

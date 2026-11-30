@@ -248,6 +248,40 @@ def _validasi_nilai_migrasi(nama, nilai, kode="migrasi_tidak_valid", label="migr
         )
 
 
+def _validasi_energi(energi):
+    """Energi harus bilangan bulat 0–100 (8.7)."""
+    if isinstance(energi, bool) or not isinstance(energi, int) or not 0 <= energi <= 100:
+        raise GalatAkun(
+            "progres_tidak_valid",
+            "Energi progres harus bilangan bulat 0–100.",
+            400,
+        )
+
+
+def _validasi_cap_energi(cap):
+    """Cap waktu energi (ISO) harus bisa dibaca; None = jam mulai sekarang.
+
+    Mengembalikan string ISO yang dinormalisasi, atau None.
+    """
+    if cap is None:
+        return None
+    if not isinstance(cap, str) or not cap:
+        raise GalatAkun(
+            "progres_tidak_valid",
+            "Cap waktu energi harus teks tanggal ISO.",
+            400,
+        )
+    try:
+        dt = datetime.fromisoformat(cap.replace("Z", "+00:00"))
+    except ValueError:
+        raise GalatAkun(
+            "progres_tidak_valid",
+            "Cap waktu energi harus teks tanggal ISO.",
+            400,
+        ) from None
+    return _iso(dt)
+
+
 def _validasi_nilai_progres(nama, nilai):
     _validasi_nilai_migrasi(nama, nilai, "progres_tidak_valid", "progres")
 
@@ -488,7 +522,8 @@ def _baca_preferensi(conn, akun_id):
 def baca_progres(conn, akun_id):
     """Baca seluruh progres akun untuk dimuat frontend (5.5)."""
     baris = conn.execute(
-        "SELECT xp, koin, level, energi, diperbarui_pada FROM progres"
+        "SELECT xp, koin, level, energi, energi_dihitung_pada,"
+        " diperbarui_pada FROM progres"
         " WHERE akun_id = ?",
         (akun_id,),
     ).fetchone()
@@ -498,6 +533,7 @@ def baca_progres(conn, akun_id):
             "koin": 0,
             "level": 1,
             "energi": 100,
+            "energi_dihitung_pada": None,
             "diperbarui_pada": None,
             "chat": [],
             "hint": {},
@@ -540,6 +576,7 @@ def baca_progres(conn, akun_id):
         "koin": baris["koin"],
         "level": baris["level"],
         "energi": baris["energi"],
+        "energi_dihitung_pada": baris["energi_dihitung_pada"],
         "diperbarui_pada": baris["diperbarui_pada"],
         "chat": chat,
         "hint": hint if isinstance(hint, dict) else {},
@@ -548,7 +585,10 @@ def baca_progres(conn, akun_id):
     }
 
 
-def simpan_progres(conn, akun_id, xp, koin, chat, hint, inventori, terpasang):
+def simpan_progres(
+    conn, akun_id, xp, koin, chat, hint, inventori, terpasang,
+    energi=None, energi_dihitung_pada=None,
+):
     """Simpan seluruh progres akun — tulis-terakhir-menang (5.5).
 
     Satu transaksi: progres + pesan_chat + hint (pengaturan) +
@@ -557,9 +597,14 @@ def simpan_progres(conn, akun_id, xp, koin, chat, hint, inventori, terpasang):
     Terpasang tidak dicek ke inventori di sini — daftar kepemilikan
     belum dilacak frontend (semua item Toko dimiliki bawaan);
     dicek saat pembelian ada (Fase 8).
+    Energi (8.7): bila dikirim, disimpan bersama cap waktunya;
+    bila tidak dikirim, energi server dibiarkan (klien lama).
     """
     _validasi_nilai_progres("XP", xp)
     _validasi_nilai_progres("Koin", koin)
+    if energi is not None:
+        _validasi_energi(energi)
+    cap_bersih = _validasi_cap_energi(energi_dihitung_pada)
     if not isinstance(chat, list) or len(chat) > 500:
         raise GalatAkun(
             "progres_tidak_valid", "Chat progres maksimal 500 butir.", 400
@@ -583,11 +628,29 @@ def simpan_progres(conn, akun_id, xp, koin, chat, hint, inventori, terpasang):
                 (akun_id, xp, koin, level, sekarang, sekarang),
             )
         else:
-            conn.execute(
-                "UPDATE progres SET xp = ?, koin = ?, level = ?,"
-                " diperbarui_pada = ? WHERE akun_id = ?",
-                (xp, koin, level, sekarang, akun_id),
-            )
+            # 8.7: energi hanya ditulis bila dikirim (klien lama
+            # tidak mengirimnya — energi server dibiarkan).
+            if energi is None:
+                conn.execute(
+                    "UPDATE progres SET xp = ?, koin = ?, level = ?,"
+                    " diperbarui_pada = ? WHERE akun_id = ?",
+                    (xp, koin, level, sekarang, akun_id),
+                )
+            else:
+                conn.execute(
+                    "UPDATE progres SET xp = ?, koin = ?, level = ?,"
+                    " energi = ?, energi_dihitung_pada = ?,"
+                    " diperbarui_pada = ? WHERE akun_id = ?",
+                    (
+                        xp,
+                        koin,
+                        level,
+                        energi,
+                        cap_bersih if cap_bersih is not None else sekarang,
+                        sekarang,
+                        akun_id,
+                    ),
+                )
         conn.execute("DELETE FROM pesan_chat WHERE akun_id = ?", (akun_id,))
         for b in butir_chat:
             conn.execute(

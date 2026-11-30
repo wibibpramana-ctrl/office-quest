@@ -111,6 +111,13 @@ cek('avatar 8.6: pop-up kamu memakai avatar berlapis', html.includes('tampilkanA
 cek('avatar 8.6: bar atas disegarkan sesudah Simpan', html.includes('perbaruiAvatarBarAtas();') && html.includes('function perbaruiAvatarBarAtas()'));
 cek('avatar 8.6: pesan pemain beravatar di chat', html.includes('chat__avatar-pesan--pemain') && html.includes('tampilkanAvatarPemain(avatarPemain)'));
 cek('avatar 8.6: CSS potong avatar ke wajah', html.includes('.avatar-lapis .avatar-lapis__gambar') && html.includes('width: 141%'));
+// 8.7: Energi — pulih dari cap waktu, bar energi, biaya mulai Tantangan.
+cek('energi 8.7: pulih +1/5 mnt dari cap waktu', html.includes('const ENERGI_PULIH_MS = 5 * 60 * 1000;') && html.includes('function pulihkanEnergi(sekarang)') && html.includes('Math.floor((kini - state.energiDiperbarui) / ENERGI_PULIH_MS)'));
+cek('energi 8.7: bar energi di bar atas', html.includes('id="topbar-energi-teks"') && html.includes('id="topbar-energi-fill"') && html.includes('id="topbar-energi-track"') && html.includes('.energi .progress__fill') && html.includes('--energi-fill: #f2b705;'));
+cek('energi 8.7: bar disegarkan tiap renderBarAtas', html.includes('function renderBarAtas() {') && html.includes('segarkanEnergi();') && html.includes('function segarkanEnergi(sekarang)') && html.includes('function perbaruiBarEnergi()'));
+cek('energi 8.7: biaya Tantangan 10/20/30/40 + ambil memotong', html.includes('const BIAYA_TANTANGAN = { mudah: 10, sedang: 20, sulit: 30, ekstra: 40 };') && html.includes('function ambilTantangan(id)') && html.includes('state.energi -= biaya;'));
+cek('energi 8.7: ambil ditolak bila kurang, gratis bila sudah diambil', html.includes('alasan: "energi_kurang"') && html.includes('alasan: "sudah_diambil"') && html.includes('tantanganDiambil: state.tantanganDiambil,') && html.includes('state.tantanganDiambil = normalisasiTantanganDiambil(progresTersimpan.tantanganDiambil);'));
+cek('energi 8.7: energi + cap dikirim ke server', html.includes('energi: state.energi,') && html.includes('energi_dihitung_pada:') && html.includes('new Date(state.energiDiperbarui).toISOString()'));
 cek('toko 8.2: toko.json ada di DAFTAR_KONTEN', html.includes('{ kunci: "toko", berkas: "content/toko.json" }'));
 cek('toko 8.2: kontenValid punya cabang toko', html.includes('if (kunci === "toko")') && html.includes('data.kategori[0].id !== "semua"'));
 cek('toko 8.2: muatKonten gabung toko (ikon dipertahankan)', html.includes('const tokoBaru = hasil.find(function (h) { return h.kunci === "toko"; })') && html.includes('barangBaru[id].ikon = DATA_TOKO[id].ikon'));
