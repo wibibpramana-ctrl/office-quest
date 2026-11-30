@@ -1,0 +1,60 @@
+{
+  "anggaran": 300000,
+  "format": "xlsx",
+  "hadiah_koin": 500,
+  "kode_tantangan": "M-19",
+  "sheets": [
+    "Instruksi",
+    "Belanja Acara"
+  ],
+  "sisa_anggaran": 38000,
+  "skor_minimum": 70,
+  "slug": "tantangan-mudah-m-19-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri M-19",
+  "subtotal_harapan": [
+    {
+      "barang": "Kue kering 1 kg",
+      "subtotal": 45000
+    },
+    {
+      "barang": "Air mineral gelas (1 dus)",
+      "subtotal": 40000
+    },
+    {
+      "barang": "Kopi bubuk 250 g",
+      "subtotal": 24000
+    },
+    {
+      "barang": "Gula pasir 1 kg",
+      "subtotal": 15000
+    },
+    {
+      "barang": "Teh celup (1 kotak)",
+      "subtotal": 20000
+    },
+    {
+      "barang": "Snack bungkus",
+      "subtotal": 25000
+    },
+    {
+      "barang": "Piring kertas (1 pak)",
+      "subtotal": 32000
+    },
+    {
+      "barang": "Gelas plastik (1 pak)",
+      "subtotal": 18000
+    },
+    {
+      "barang": "Tisu gulung",
+      "subtotal": 18000
+    },
+    {
+      "barang": "Balon dekorasi (1 pak)",
+      "subtotal": 25000
+    }
+  ],
+  "tingkat": "Mudah",
+  "title": "Tantangan Mudah M-19 Office Quest",
+  "total_belanja": 262000,
+  "type": "spreadsheet"
+}

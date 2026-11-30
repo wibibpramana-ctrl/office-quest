@@ -1,0 +1,93 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 500,
+  "kode_tantangan": "M-16",
+  "nomor_harapan": [
+    {
+      "jabatan": "Staff Administrasi",
+      "nama": "Agus Setiawan",
+      "nomor": "0812-3456-7890"
+    },
+    {
+      "jabatan": "Staff HR",
+      "nama": "Rina Wijaya",
+      "nomor": "0813-9876-5432"
+    },
+    {
+      "jabatan": "Staff Gudang",
+      "nama": "Budi Hartono",
+      "nomor": "0852-1234-5678"
+    },
+    {
+      "jabatan": "Supervisor",
+      "nama": "Dewi Anggraini",
+      "nomor": "0815-6789-0123"
+    },
+    {
+      "jabatan": "Staff IT",
+      "nama": "Fajar Nugroho",
+      "nomor": "0821-2345-6789"
+    },
+    {
+      "jabatan": "Staff Marketing",
+      "nama": "Maya Kusuma",
+      "nomor": "0819-8765-4321"
+    },
+    {
+      "jabatan": "Staff Produksi",
+      "nama": "Eko Prasetyo",
+      "nomor": "0857-3456-7890"
+    },
+    {
+      "jabatan": "Staff Keuangan",
+      "nama": "Sinta Maharani",
+      "nomor": "0812-5678-9012"
+    },
+    {
+      "jabatan": "Manager",
+      "nama": "Hendra Saputra",
+      "nomor": "0822-4567-8901"
+    },
+    {
+      "jabatan": "Staff Administrasi",
+      "nama": "Lina Marlina",
+      "nomor": "0813-2345-6789"
+    },
+    {
+      "jabatan": "Magang",
+      "nama": "Yoga Pratama",
+      "nomor": "0856-7890-1234"
+    },
+    {
+      "jabatan": "Staff HR",
+      "nama": "Putri Ayu Lestari",
+      "nomor": "0818-3456-7890"
+    },
+    {
+      "jabatan": "Supervisor",
+      "nama": "Bambang Sutrisno",
+      "nomor": "0811-2345-6789"
+    },
+    {
+      "jabatan": "Staff IT",
+      "nama": "Rizal Ramadhan",
+      "nomor": "0853-6789-0123"
+    },
+    {
+      "jabatan": "Manager",
+      "nama": "Ratna Dewi",
+      "nomor": "0821-9876-5432"
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Kontak Darurat",
+    "Daftar Sumber"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-mudah-m-16-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri M-16",
+  "tingkat": "Mudah",
+  "title": "Tantangan Mudah M-16 Office Quest",
+  "type": "spreadsheet"
+}

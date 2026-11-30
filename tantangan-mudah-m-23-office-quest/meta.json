@@ -1,0 +1,167 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 500,
+  "kode_tantangan": "M-23",
+  "sheets": [
+    "Instruksi",
+    "Transaksi"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-mudah-m-23-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri M-23",
+  "tingkat": "Mudah",
+  "title": "Tantangan Mudah M-23 Office Quest",
+  "transaksi_harapan": [
+    {
+      "diskon": 14000,
+      "no": 1,
+      "total_bayar": 126000,
+      "total_belanja": 140000
+    },
+    {
+      "diskon": 0,
+      "no": 2,
+      "total_bayar": 55000,
+      "total_belanja": 55000
+    },
+    {
+      "diskon": 21000,
+      "no": 3,
+      "total_bayar": 189000,
+      "total_belanja": 210000
+    },
+    {
+      "diskon": 0,
+      "no": 4,
+      "total_bayar": 99000,
+      "total_belanja": 99000
+    },
+    {
+      "diskon": 10000,
+      "no": 5,
+      "total_bayar": 90000,
+      "total_belanja": 100000
+    },
+    {
+      "diskon": 0,
+      "no": 6,
+      "total_bayar": 75000,
+      "total_belanja": 75000
+    },
+    {
+      "diskon": 17500,
+      "no": 7,
+      "total_bayar": 157500,
+      "total_belanja": 175000
+    },
+    {
+      "diskon": 0,
+      "no": 8,
+      "total_bayar": 30000,
+      "total_belanja": 30000
+    },
+    {
+      "diskon": 10100,
+      "no": 9,
+      "total_bayar": 90900,
+      "total_belanja": 101000
+    },
+    {
+      "diskon": 25000,
+      "no": 10,
+      "total_bayar": 225000,
+      "total_belanja": 250000
+    },
+    {
+      "diskon": 0,
+      "no": 11,
+      "total_bayar": 48000,
+      "total_belanja": 48000
+    },
+    {
+      "diskon": 12500,
+      "no": 12,
+      "total_bayar": 112500,
+      "total_belanja": 125000
+    },
+    {
+      "diskon": 0,
+      "no": 13,
+      "total_bayar": 87000,
+      "total_belanja": 87000
+    },
+    {
+      "diskon": 19000,
+      "no": 14,
+      "total_bayar": 171000,
+      "total_belanja": 190000
+    },
+    {
+      "diskon": 0,
+      "no": 15,
+      "total_bayar": 63000,
+      "total_belanja": 63000
+    },
+    {
+      "diskon": 15500,
+      "no": 16,
+      "total_bayar": 139500,
+      "total_belanja": 155000
+    },
+    {
+      "diskon": 0,
+      "no": 17,
+      "total_bayar": 25000,
+      "total_belanja": 25000
+    },
+    {
+      "diskon": 13000,
+      "no": 18,
+      "total_bayar": 117000,
+      "total_belanja": 130000
+    },
+    {
+      "diskon": 0,
+      "no": 19,
+      "total_bayar": 90000,
+      "total_belanja": 90000
+    },
+    {
+      "diskon": 23500,
+      "no": 20,
+      "total_bayar": 211500,
+      "total_belanja": 235000
+    },
+    {
+      "diskon": 0,
+      "no": 21,
+      "total_bayar": 40000,
+      "total_belanja": 40000
+    },
+    {
+      "diskon": 11000,
+      "no": 22,
+      "total_bayar": 99000,
+      "total_belanja": 110000
+    },
+    {
+      "diskon": 0,
+      "no": 23,
+      "total_bayar": 68000,
+      "total_belanja": 68000
+    },
+    {
+      "diskon": 16500,
+      "no": 24,
+      "total_bayar": 148500,
+      "total_belanja": 165000
+    },
+    {
+      "diskon": 0,
+      "no": 25,
+      "total_bayar": 82000,
+      "total_belanja": 82000
+    }
+  ],
+  "type": "spreadsheet"
+}

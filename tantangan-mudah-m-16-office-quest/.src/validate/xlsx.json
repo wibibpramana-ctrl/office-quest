@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-mudah-m-16-office-quest/tantangan-mudah-m-16-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Kontak Darurat",
+    "Daftar Sumber"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 102,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 24,
+      "formulas": 0,
+      "rows": 22,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 43,
+      "formulas": 0,
+      "rows": 19,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 35,
+      "formulas": 0,
+      "rows": 19,
+      "columns": 2,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Kontak Darurat",
+      "Daftar Sumber"
+    ]
+  }
+}

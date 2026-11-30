@@ -1,0 +1,38 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-mudah-m-21-office-quest/tantangan-mudah-m-21-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Uang Makan"
+  ],
+  "sheet_count": 2,
+  "populated_cells": 110,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 24,
+      "formulas": 0,
+      "rows": 22,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 86,
+      "formulas": 0,
+      "rows": 27,
+      "columns": 6,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Uang Makan"
+    ]
+  }
+}

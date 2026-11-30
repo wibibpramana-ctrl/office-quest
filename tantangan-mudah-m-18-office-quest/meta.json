@@ -1,0 +1,117 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 500,
+  "keterangan_harapan": [
+    {
+      "keterangan": "Lulus",
+      "nama": "Agus Setiawan",
+      "nilai": 85
+    },
+    {
+      "keterangan": "Lulus",
+      "nama": "Rina Wijaya",
+      "nilai": 92
+    },
+    {
+      "keterangan": "Belum Lulus",
+      "nama": "Budi Santoso",
+      "nilai": 65
+    },
+    {
+      "keterangan": "Lulus",
+      "nama": "Siti Rahmawati",
+      "nilai": 78
+    },
+    {
+      "keterangan": "Lulus",
+      "nama": "Andi Pratama",
+      "nilai": 70
+    },
+    {
+      "keterangan": "Belum Lulus",
+      "nama": "Dewi Lestari",
+      "nilai": 55
+    },
+    {
+      "keterangan": "Lulus",
+      "nama": "Joko Susilo",
+      "nilai": 88
+    },
+    {
+      "keterangan": "Belum Lulus",
+      "nama": "Maya Putri",
+      "nilai": 47
+    },
+    {
+      "keterangan": "Lulus",
+      "nama": "Rizky Ramadhan",
+      "nilai": 95
+    },
+    {
+      "keterangan": "Belum Lulus",
+      "nama": "Nur Halimah",
+      "nilai": 60
+    },
+    {
+      "keterangan": "Lulus",
+      "nama": "Hendra Gunawan",
+      "nilai": 73
+    },
+    {
+      "keterangan": "Lulus",
+      "nama": "Fitri Handayani",
+      "nilai": 81
+    },
+    {
+      "keterangan": "Belum Lulus",
+      "nama": "Eko Prasetyo",
+      "nilai": 52
+    },
+    {
+      "keterangan": "Lulus",
+      "nama": "Lina Marlina",
+      "nilai": 90
+    },
+    {
+      "keterangan": "Belum Lulus",
+      "nama": "Dedi Kurniawan",
+      "nilai": 68
+    },
+    {
+      "keterangan": "Lulus",
+      "nama": "Sari Puspita",
+      "nilai": 77
+    },
+    {
+      "keterangan": "Lulus",
+      "nama": "Bambang Wijaya",
+      "nilai": 100
+    },
+    {
+      "keterangan": "Belum Lulus",
+      "nama": "Yuni Astuti",
+      "nilai": 44
+    },
+    {
+      "keterangan": "Lulus",
+      "nama": "Fajar Nugroho",
+      "nilai": 83
+    },
+    {
+      "keterangan": "Belum Lulus",
+      "nama": "Ratna Sari",
+      "nilai": 58
+    }
+  ],
+  "kode_tantangan": "M-18",
+  "sheets": [
+    "Instruksi",
+    "Hasil Kuis"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-mudah-m-18-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri M-18",
+  "tingkat": "Mudah",
+  "title": "Tantangan Mudah M-18 Office Quest",
+  "type": "spreadsheet"
+}

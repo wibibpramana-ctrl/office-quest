@@ -1,0 +1,18 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 500,
+  "jumlah_dalam_perjalanan_harapan": 6,
+  "jumlah_gagal_harapan": 5,
+  "jumlah_terkirim_harapan": 19,
+  "kode_tantangan": "M-09",
+  "sheets": [
+    "Instruksi",
+    "Data Paket"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-mudah-m-09-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri M-09",
+  "tingkat": "Mudah",
+  "title": "Tantangan Mudah M-09 Office Quest",
+  "type": "spreadsheet"
+}

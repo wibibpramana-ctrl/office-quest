@@ -1,0 +1,117 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 500,
+  "kode_tantangan": "M-11",
+  "nama_rapi_harapan": [
+    {
+      "nama": "RINA WIJAYA",
+      "nama_rapi": "Rina Wijaya",
+      "perusahaan": "PT Cahaya Timur"
+    },
+    {
+      "nama": "agus setiawan",
+      "nama_rapi": "Agus Setiawan",
+      "perusahaan": "PT Maju Bersama"
+    },
+    {
+      "nama": "HENDRA SAPUTRA",
+      "nama_rapi": "Hendra Saputra",
+      "perusahaan": "CV Berkah Jaya"
+    },
+    {
+      "nama": "putri ayu lestari",
+      "nama_rapi": "Putri Ayu Lestari",
+      "perusahaan": "PT Nusantara Food"
+    },
+    {
+      "nama": "EKO PRASETYO",
+      "nama_rapi": "Eko Prasetyo",
+      "perusahaan": "Toko Kelontong Jaya"
+    },
+    {
+      "nama": "siti rahmawati",
+      "nama_rapi": "Siti Rahmawati",
+      "perusahaan": "CV Sinar Abadi"
+    },
+    {
+      "nama": "BAMBANG SUTRISNO",
+      "nama_rapi": "Bambang Sutrisno",
+      "perusahaan": "PT Digital Kreasi"
+    },
+    {
+      "nama": "maya kusuma",
+      "nama_rapi": "Maya Kusuma",
+      "perusahaan": "Koperasi Sejahtera"
+    },
+    {
+      "nama": "FAJAR NUGROHO",
+      "nama_rapi": "Fajar Nugroho",
+      "perusahaan": "PT Samudra Biru"
+    },
+    {
+      "nama": "citra lestari",
+      "nama_rapi": "Citra Lestari",
+      "perusahaan": "Toko Buku Pelita"
+    },
+    {
+      "nama": "SLAMET RIYADI",
+      "nama_rapi": "Slamet Riyadi",
+      "perusahaan": "PT Griya Asri"
+    },
+    {
+      "nama": "ratna dewi",
+      "nama_rapi": "Ratna Dewi",
+      "perusahaan": "CV Purnama Indah"
+    },
+    {
+      "nama": "JOKO SUSILO",
+      "nama_rapi": "Joko Susilo",
+      "perusahaan": "PT Langit Ceria"
+    },
+    {
+      "nama": "dian puspita",
+      "nama_rapi": "Dian Puspita",
+      "perusahaan": "CV Tunas Harapan"
+    },
+    {
+      "nama": "LUKMAN HAKIM",
+      "nama_rapi": "Lukman Hakim",
+      "perusahaan": "PT Bintang Timur"
+    },
+    {
+      "nama": "anisa rahmawati",
+      "nama_rapi": "Anisa Rahmawati",
+      "perusahaan": "Toko Elektronik Sinar"
+    },
+    {
+      "nama": "DEWI ANGGRAINI",
+      "nama_rapi": "Dewi Anggraini",
+      "perusahaan": "PT Padi Makmur"
+    },
+    {
+      "nama": "hana wijayanti",
+      "nama_rapi": "Hana Wijayanti",
+      "perusahaan": "CV Citra Mandiri"
+    },
+    {
+      "nama": "ANDI PRATAMA",
+      "nama_rapi": "Andi Pratama",
+      "perusahaan": "PT Air Bersih"
+    },
+    {
+      "nama": "budi santoso",
+      "nama_rapi": "Budi Santoso",
+      "perusahaan": "Warung Kopi Senja"
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Buku Tamu"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-mudah-m-11-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri M-11",
+  "tingkat": "Mudah",
+  "title": "Tantangan Mudah M-11 Office Quest",
+  "type": "spreadsheet"
+}

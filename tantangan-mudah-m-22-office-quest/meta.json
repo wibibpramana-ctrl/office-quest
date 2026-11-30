@@ -1,0 +1,47 @@
+{
+  "bulan_termahal": "November 2026",
+  "format": "xlsx",
+  "hadiah_koin": 500,
+  "kode_tantangan": "M-22",
+  "rata_rata_internet": 375000,
+  "rata_rata_listrik": 480000,
+  "selisih_internet_bulan_ini": 45000,
+  "selisih_listrik_bulan_ini": 90000,
+  "sheets": [
+    "Instruksi",
+    "Tagihan 6 Bulan"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-mudah-m-22-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri M-22",
+  "tagihan_tertinggi": 990000,
+  "tingkat": "Mudah",
+  "title": "Tantangan Mudah M-22 Office Quest",
+  "total_per_bulan": [
+    {
+      "bulan": "Juni 2026",
+      "total": 770000
+    },
+    {
+      "bulan": "Juli 2026",
+      "total": 800000
+    },
+    {
+      "bulan": "Agustus 2026",
+      "total": 860000
+    },
+    {
+      "bulan": "September 2026",
+      "total": 820000
+    },
+    {
+      "bulan": "Oktober 2026",
+      "total": 890000
+    },
+    {
+      "bulan": "November 2026",
+      "total": 990000
+    }
+  ],
+  "type": "spreadsheet"
+}

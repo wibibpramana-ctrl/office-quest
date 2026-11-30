@@ -1,0 +1,72 @@
+{
+  "format": "xlsx",
+  "hadiah_item_eksklusif": "EKS-03 Dasi Kupu Sage",
+  "hadiah_koin": 500,
+  "item_harapan": [
+    {
+      "akun": "Sudah",
+      "meja": "Sudah",
+      "nama": "Dewi Lestari",
+      "perlengkapan": "Sudah"
+    },
+    {
+      "akun": "Sudah",
+      "meja": "Belum",
+      "nama": "Andi Kurniawan",
+      "perlengkapan": "Sudah"
+    },
+    {
+      "akun": "Sudah",
+      "meja": "Sudah",
+      "nama": "Sari Handayani",
+      "perlengkapan": "Belum"
+    },
+    {
+      "akun": "Sudah",
+      "meja": "Sudah",
+      "nama": "Budi Santosa",
+      "perlengkapan": "Sudah"
+    },
+    {
+      "akun": "Belum",
+      "meja": "Sudah",
+      "nama": "Maya Putri",
+      "perlengkapan": "Sudah"
+    }
+  ],
+  "jumlah_siap": 2,
+  "kode_tantangan": "M-25",
+  "sheets": [
+    "Instruksi",
+    "Checklist Onboarding",
+    "Daftar Sumber"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-mudah-m-25-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri M-25",
+  "status_harapan": [
+    {
+      "nama": "Dewi Lestari",
+      "status": "Siap"
+    },
+    {
+      "nama": "Andi Kurniawan",
+      "status": "Belum"
+    },
+    {
+      "nama": "Sari Handayani",
+      "status": "Belum"
+    },
+    {
+      "nama": "Budi Santosa",
+      "status": "Siap"
+    },
+    {
+      "nama": "Maya Putri",
+      "status": "Belum"
+    }
+  ],
+  "tingkat": "Mudah",
+  "title": "Tantangan Mudah M-25 Office Quest",
+  "type": "spreadsheet"
+}

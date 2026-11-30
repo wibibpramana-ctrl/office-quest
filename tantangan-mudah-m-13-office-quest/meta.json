@@ -1,0 +1,118 @@
+{
+  "format": "xlsx",
+  "hadiah_item_eksklusif": "EKS-02 Lencana Inventaris Rapi",
+  "hadiah_koin": 500,
+  "kode_tantangan": "M-13",
+  "sheets": [
+    "Instruksi",
+    "Data Stok"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-mudah-m-13-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri M-13",
+  "status_harapan": [
+    {
+      "barang": "Pensil 2B",
+      "status": "Aman",
+      "stok": 45
+    },
+    {
+      "barang": "Pulpen Gel Biru",
+      "status": "Aman",
+      "stok": 32
+    },
+    {
+      "barang": "Penghapus Putih",
+      "status": "Pesan lagi",
+      "stok": 8
+    },
+    {
+      "barang": "Penggaris 30 cm",
+      "status": "Aman",
+      "stok": 15
+    },
+    {
+      "barang": "Buku Tulis A5",
+      "status": "Pesan lagi",
+      "stok": 0
+    },
+    {
+      "barang": "Spidol Papan Tulis",
+      "status": "Aman",
+      "stok": 12
+    },
+    {
+      "barang": "Kertas HVS A4 (1 rim)",
+      "status": "Aman",
+      "stok": 22
+    },
+    {
+      "barang": "Stapler Kecil",
+      "status": "Pesan lagi",
+      "stok": 5
+    },
+    {
+      "barang": "Isi Stapler No. 10",
+      "status": "Aman",
+      "stok": 18
+    },
+    {
+      "barang": "Klip Kertas",
+      "status": "Aman",
+      "stok": 10
+    },
+    {
+      "barang": "Map Plastik",
+      "status": "Aman",
+      "stok": 27
+    },
+    {
+      "barang": "Lakban Bening",
+      "status": "Pesan lagi",
+      "stok": 3
+    },
+    {
+      "barang": "Gunting Kecil",
+      "status": "Aman",
+      "stok": 14
+    },
+    {
+      "barang": "Lem Stik",
+      "status": "Pesan lagi",
+      "stok": 9
+    },
+    {
+      "barang": "Post-it Kuning",
+      "status": "Aman",
+      "stok": 41
+    },
+    {
+      "barang": "Amplop Cokelat",
+      "status": "Aman",
+      "stok": 25
+    },
+    {
+      "barang": "Tinta Printer Hitam",
+      "status": "Pesan lagi",
+      "stok": 7
+    },
+    {
+      "barang": "Binder Clip Sedang",
+      "status": "Aman",
+      "stok": 19
+    },
+    {
+      "barang": "Kalkulator Saku",
+      "status": "Aman",
+      "stok": 11
+    },
+    {
+      "barang": "Sticky Note Warna",
+      "status": "Aman",
+      "stok": 30
+    }
+  ],
+  "tingkat": "Mudah",
+  "title": "Tantangan Mudah M-13 Office Quest",
+  "type": "spreadsheet"
+}

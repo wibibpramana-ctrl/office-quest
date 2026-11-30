@@ -1,0 +1,38 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-mudah-m-05-office-quest/tantangan-mudah-m-05-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Daftar Harga"
+  ],
+  "sheet_count": 2,
+  "populated_cells": 59,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 24,
+      "formulas": 0,
+      "rows": 22,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 35,
+      "formulas": 0,
+      "rows": 19,
+      "columns": 2,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Daftar Harga"
+    ]
+  }
+}
