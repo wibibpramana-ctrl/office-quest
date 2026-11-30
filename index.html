@@ -2559,6 +2559,12 @@
         color: var(--ok-text);
       }
 
+      /* 8.8: lencana Tantangan di kartu Jobdesk — kuning energi. */
+      .badge--tantangan {
+        background: var(--energi-fill);
+        color: #3a2a00;
+      }
+
       .task__selesai {
         margin-top: 8px;
         font-weight: 800;
@@ -3343,6 +3349,36 @@
         font-weight: 700;
         line-height: 1.45;
         margin: 0;
+      }
+
+      /* 8.8: panel Tantangan di kartu tugas aktif (grid 1) —
+         kotak bergaris kuning energi, di bawah brief. */
+      .tantangan-panel {
+        margin-top: 12px;
+        border: 2px dashed var(--energi-fill);
+        border-radius: var(--radius-card);
+        padding: 12px 14px;
+        background: var(--card-bg);
+      }
+      .tantangan-panel__teks {
+        margin: 0 0 10px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+      .tantangan-panel__tombol {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .tantangan-panel__tolak {
+        background: none;
+        border: none;
+        color: var(--card-text);
+        text-decoration: underline;
+        cursor: pointer;
+        font: inherit;
+        padding: 8px 4px;
       }
 
       /* Kartu di dalam panel Tugas pekat (bukan kaca),
@@ -6143,6 +6179,15 @@
                   <p class="tugas-berkas__meta" id="tugas-aktif-meta"></p>
                   <p class="tugas-berkas__brief" id="tugas-aktif-brief"></p>
                 </div>
+                <!-- 8.8: panel Tantangan batas waktu (tawaran /
+                     hitung mundur) untuk tugas yang ditampilkan. -->
+                <div class="tantangan-panel" id="tugas-tantangan" hidden>
+                  <p class="tantangan-panel__teks" id="tugas-tantangan-teks"></p>
+                  <div class="tantangan-panel__tombol">
+                    <button type="button" class="btn-primary" id="btn-terima-tantangan">Terima Tantangan</button>
+                    <button type="button" class="tantangan-panel__tolak" id="btn-tolak-tantangan">Tolak</button>
+                  </div>
+                </div>
                 <div class="tugas-template" id="tugas-template">
                   <div class="tugas-template__berkas">
                     <svg class="tugas-template__ikon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
@@ -7417,6 +7462,13 @@
         // tiket); server menghitung ulang set yang sama dari
         // garam + pemain + tanggal, jadi tidak perlu disinkronkan.
         tugasHarian: null,
+        // 8.8: Tantangan batas waktu yang sedang berjalan
+        // {tiket, tenggat (ms), tanggal, tugasId, batas_menit}
+        // atau {status: "ditolak", tanggal, tugasId} — hanya
+        // lokal di kunci office-quest-tantangan (BUKAN simpanan
+        // v2/server, karena tenggatnya harian dan tiketnya
+        // diterbitkan server).
+        tantanganAktif: null,
         hint: {},
         chat: {},
         chatAktif: null,
@@ -7996,6 +8048,21 @@
           const penanda = kartu.querySelector("[data-penanda-selesai]");
           if (penanda) penanda.hidden = status !== "selesai";
 
+          // 8.8: lencana Tantangan di kartu yang mendapat
+          // tawaran hari ini (dibuat sekali per kartu, lalu
+          // dipakai ulang; tampil + teks disegarkan tiap kali).
+          let lencanaTantangan = kartu.querySelector("[data-jobdesk-tantangan]");
+          if (!lencanaTantangan) {
+            lencanaTantangan = document.createElement("span");
+            lencanaTantangan.className = "badge badge--tantangan";
+            lencanaTantangan.setAttribute("data-jobdesk-tantangan", id);
+            const kepala = kartu.querySelector(".task__head");
+            if (kepala) kepala.appendChild(lencanaTantangan);
+            else kartu.appendChild(lencanaTantangan);
+          }
+          lencanaTantangan.hidden = !tugasPunyaTantangan(id);
+          lencanaTantangan.textContent = "⚡ Tantangan";
+
           const tombol = kartu.querySelector("[data-jobdesk-tombol]");
           if (tombol) {
             if (status === "terkunci") {
@@ -8056,8 +8123,12 @@
       // "selesai". Gagal -> tanpa hadiah, status jadi
       // "dikerjakan" bila belum "selesai". Bila status sudah
       // "selesai", tidak ada hadiah dan tidak ada perubahan.
-      // Mengembalikan info hadiah {xp, koin, bonus} atau null.
-      function terapkanHadiah(tugasId, hasil) {
+      // 8.8: pengali (1,5 bila Tantangan batas waktu lulus dalam
+      // batas) mengalikan koin dan XP; bonus skor 90+ mengalikan
+      // XP lagi sesudahnya (jadi XP bisa 2,25× bila keduanya).
+      // Mengembalikan info hadiah {xp, koin, bonus, tantangan}
+      // atau null.
+      function terapkanHadiah(tugasId, hasil, pengali) {
         if (!tugasId || !hasil) return null;
         if (statusTugas(tugasId) === "selesai") return null;
         if (!state.tugas[tugasId] || typeof state.tugas[tugasId] !== "object") {
@@ -8067,10 +8138,12 @@
           state.tugas[tugasId].status = "selesai";
           const dasar = hadiahTugas(jabatanSaatIni());
           const bonus = hasil.skor >= 90;
+          const kali = typeof pengali === "number" && pengali > 1 ? pengali : 1;
           const hadiah = {
-            xp: bonus ? Math.round(dasar * 1.5) : dasar,
-            koin: dasar,
+            xp: bonus ? Math.round(dasar * 1.5 * kali) : Math.round(dasar * kali),
+            koin: Math.round(dasar * kali),
             bonus: bonus,
+            tantangan: kali > 1,
           };
           state.xp += hadiah.xp;
           state.koin += hadiah.koin;
@@ -9464,7 +9537,8 @@
         if (hadiahEl) {
           if (hadiah) {
             hadiahEl.textContent =
-              (hadiah.bonus ? "Bonus: +" : "Hadiah: +") + hadiah.xp + " XP, +" + hadiah.koin + " koin";
+              (hadiah.bonus ? "Bonus: +" : "Hadiah: +") + hadiah.xp + " XP, +" + hadiah.koin + " koin" +
+              (hadiah.tantangan ? " (Tantangan ×1,5)" : "");
             hadiahEl.hidden = false;
           } else {
             hadiahEl.textContent = "";
@@ -9566,7 +9640,13 @@
       // halaman Tugas beserta baris hadiah bila ada.
       function prosesHasilPemeriksaan(hasil) {
         const tugasId = tugasAktifId();
-        const hadiah = terapkanHadiah(tugasId, hasil);
+        // 8.8: pengali Tantangan hanya bila lulus DALAM batas
+        // (server yang menilai); gagal/telat -> hadiah normal.
+        const pengali =
+          hasil.tantangan && hasil.tantangan.dalam_batas && hasil.lulus
+            ? hasil.tantangan.pengali
+            : 1;
+        const hadiah = terapkanHadiah(tugasId, hasil, pengali);
         // Simpan salinan hasil terakhir tugas ini untuk tombol
         // "Lihat hasil" (bukan referensi yang bisa berubah).
         if (tugasId && state.tugas[tugasId] && typeof state.tugas[tugasId] === "object") {
@@ -9575,7 +9655,15 @@
             lulus: hasil.lulus,
             centang: hasil.centang,
             kode: hasil.kode,
+            tantangan: hasil.tantangan || null,
           };
+        }
+        // 8.8: Tantangan selesai bila tugasnya lulus (tiket
+        // tidak bisa dipakai lagi); gagal -> tiket tetap hidup
+        // sampai tenggat, supaya percobaan ulang masih bisa
+        // memakai pengali bila masih dalam batas.
+        if (hasil.lulus && tugasId && state.tantanganAktif && state.tantanganAktif.tugasId === tugasId) {
+          hapusTantanganTersimpan();
         }
         // Lulus membuka tugas berikutnya dan memindahkan tugas
         // aktif ke sana; brief tugas baru dikirim di akhir
@@ -9665,6 +9753,11 @@
         }
         const data = new FormData();
         data.append("tiket", tiket.tiket);
+        // 8.8: sertakan tiket Tantangan bila masih aktif untuk
+        // tugas ini (yang kedaluwarsa sudah dibersihkan di
+        // tiketTantanganUntuk, jadi unggahan jalan normal).
+        const tiketTantangan = tiketTantanganUntuk(tugasId);
+        if (tiketTantangan) data.append("tiket_tantangan", tiketTantangan);
         data.append("file", file, file.name);
         mulaiPesanLambat();
         try {
@@ -11270,6 +11363,8 @@
         renderKartuTugas(tugasAktifId(), false);
         renderDaftarTugas();
         renderPenilaian(tugasDipilihId());
+        // 8.8: panel Tantangan mengikuti tugas yang ditampilkan.
+        renderTantanganTugas();
       }
 
       // 3. LOGIKA
@@ -11558,7 +11653,291 @@
         tugas.sort(function (a, b) {
           return URUTAN_SLOT.indexOf(a.slot) - URUTAN_SLOT.indexOf(b.slot);
         });
-        return { tanggal: nilai.tanggal, tugas: tugas };
+        // 8.8: tawaran Tantangan ikut set (bila ada); tawaran
+        // rusak tidak merusak set — cukup diabaikan.
+        return { tanggal: nilai.tanggal, tugas: tugas, tantangan: normalisasiTantangan(nilai.tantangan) };
+      }
+
+      // ============================================================
+      // TANTANGAN BATAS WAKTU (8.8, D8 diputuskan Wibi 30 Nov
+      // 2026): Tantangan = syarat tambahan pada satu tugas harian
+      // (bukan tugas baru). Satu tawaran per hari dari server
+      // (/tugas/harian: {slot, jenis, batas_menit, biaya_energi});
+      // pemain boleh menolak. Terima = bayar 20 energi, server
+      // menerbitkan tiket Tantangan (POST /tugas/tantangan) yang
+      // tenggatnya dihitung server dari waktu terbit — jam
+      // perangkat tidak bisa dicurangi. Lulus dalam batas ->
+      // hadiah dikali 1,5 (lihat terapkanHadiah). Lewat tenggat
+      // -> penilaian tetap jalan, hadiah normal.
+      //
+      // Hitung mundur hanya dihitung saat render (tanpa
+      // setInterval — harness 8.7: timer yang menjadwalkan
+      // ulang diri sendiri menggantung tes); tenggat yang
+      // mengikat adalah yang diperiksa server saat /periksa.
+      // ============================================================
+      const BIAYA_TANTANGAN_HARIAN = 20;
+      const PENGALI_TANTANGAN = 1.5;
+      const KUNCI_TANTANGAN = "office-quest-tantangan";
+
+      // Validasi tawaran Tantangan dari server (null bila
+      // tidak ada / rusak): slot dikenal, jenis batas_waktu,
+      // batas 1–60 menit, biaya bilangan >= 0.
+      function normalisasiTantangan(nilai) {
+        if (!nilai || typeof nilai !== "object" || Array.isArray(nilai)) return null;
+        if (URUTAN_SLOT.indexOf(nilai.slot) === -1) return null;
+        if (nilai.jenis !== "batas_waktu") return null;
+        if (typeof nilai.batas_menit !== "number" || nilai.batas_menit < 1 || nilai.batas_menit > 60) return null;
+        if (typeof nilai.biaya_energi !== "number" || nilai.biaya_energi < 0) return null;
+        return {
+          slot: nilai.slot,
+          jenis: "batas_waktu",
+          batas_menit: nilai.batas_menit,
+          biaya_energi: nilai.biaya_energi,
+        };
+      }
+
+      // Tawaran Tantangan hari ini (null bila tidak ada).
+      function tawaranTantangan() {
+        const set = state.tugasHarian;
+        if (!set) return null;
+        return normalisasiTantangan(set.tantangan);
+      }
+
+      // Jenis tugas yang mendapat tawaran hari ini (null bila
+      // tidak ada tawaran).
+      function tugasTantanganHariIni() {
+        const tawaran = tawaranTantangan();
+        if (!tawaran) return null;
+        const set = state.tugasHarian;
+        for (let i = 0; i < set.tugas.length; i++) {
+          if (set.tugas[i] && set.tugas[i].slot === tawaran.slot) return set.tugas[i].jenis;
+        }
+        return null;
+      }
+
+      // True bila tugas ini mendapat tawaran hari ini dan
+      // tawarannya masih bisa diterima/dijalankan (belum
+      // ditolak, belum selesai, belum kedaluwarsa) — dipakai
+      // lencana Tantangan di kartu Jobdesk.
+      function tugasPunyaTantangan(tugasId) {
+        if (!tugasId || tugasId !== tugasTantanganHariIni()) return false;
+        if (statusTugas(tugasId) === "selesai") return false;
+        const status = statusTantanganHariIni();
+        return status === "ditawarkan" || status === "aktif";
+      }
+
+      // Muat Tantangan tersimpan (kunci terpisah): hanya berlaku
+      // bila tanggalnya hari ini dan (untuk yang aktif) tenggat
+      // belum lewat. Nilai lama/rusak dibuang.
+      function muatTantanganTersimpan() {
+        state.tantanganAktif = null;
+        let nilai = null;
+        try {
+          nilai = JSON.parse(localStorage.getItem(KUNCI_TANTANGAN) || "null");
+        } catch (e) {
+          nilai = null;
+        }
+        if (!nilai || typeof nilai !== "object" || Array.isArray(nilai)) return null;
+        if (nilai.tanggal !== tanggalHariIniWIB()) return null;
+        if (nilai.status === "ditolak") {
+          state.tantanganAktif = { status: "ditolak", tanggal: nilai.tanggal, tugasId: nilai.tugasId || null };
+          return state.tantanganAktif;
+        }
+        if (nilai.status !== "aktif") return null;
+        if (typeof nilai.tiket !== "string" || !nilai.tiket) return null;
+        if (typeof nilai.tenggat !== "number" || nilai.tenggat <= Date.now()) return null;
+        if (typeof nilai.tugasId !== "string" || !DATA_TUGAS[nilai.tugasId]) return null;
+        state.tantanganAktif = {
+          status: "aktif",
+          tiket: nilai.tiket,
+          tenggat: nilai.tenggat,
+          tanggal: nilai.tanggal,
+          tugasId: nilai.tugasId,
+          batas_menit: typeof nilai.batas_menit === "number" ? nilai.batas_menit : 0,
+        };
+        return state.tantanganAktif;
+      }
+
+      // Simpan Tantangan ke kunci terpisah (atau hapus bila null).
+      function simpanTantangan() {
+        try {
+          if (!state.tantanganAktif) localStorage.removeItem(KUNCI_TANTANGAN);
+          else localStorage.setItem(KUNCI_TANTANGAN, JSON.stringify(state.tantanganAktif));
+        } catch (e) {
+          /* simpanan rusak: Tantangan lanjut di memori */
+        }
+      }
+
+      function hapusTantanganTersimpan() {
+        state.tantanganAktif = null;
+        simpanTantangan();
+      }
+
+      // Status tawaran hari ini: "tidak_ada" (tanpa tawaran),
+      // "ditawarkan" (bisa diterima), "aktif" (diterima dan
+      // tenggat belum lewat), "ditolak" (ditolak hari ini),
+      // "kedaluwarsa" (diterima tapi tenggat lewat), "selesai"
+      // (tugas tawarannya sudah lulus).
+      function statusTantanganHariIni() {
+        const tawaran = tawaranTantangan();
+        if (!tawaran) return "tidak_ada";
+        const tugasId = tugasTantanganHariIni();
+        if (tugasId && statusTugas(tugasId) === "selesai") return "selesai";
+        const aktif = state.tantanganAktif;
+        if (aktif && aktif.tanggal === tanggalHariIniWIB()) {
+          if (aktif.status === "ditolak") return "ditolak";
+          if (aktif.status === "aktif") {
+            return Date.now() < aktif.tenggat ? "aktif" : "kedaluwarsa";
+          }
+        }
+        return "ditawarkan";
+      }
+
+      // Sisa waktu Tantangan aktif (ms, 0 bila tidak aktif /
+      // sudah lewat).
+      function sisaTantanganMs() {
+        const aktif = state.tantanganAktif;
+        if (!aktif || aktif.status !== "aktif") return 0;
+        return Math.max(0, aktif.tenggat - Date.now());
+      }
+
+      // Teks hitung mundur "M:SS" dari sisa waktu.
+      function teksSisaTantangan() {
+        const sisa = Math.floor(sisaTantanganMs() / 1000);
+        const menit = Math.floor(sisa / 60);
+        const detik = sisa % 60;
+        return menit + ":" + (detik < 10 ? "0" : "") + detik;
+      }
+
+      // Bila Tantangan aktif sudah lewat tenggat, bersihkan
+      // (tugas tetap bisa dikerjakan dengan hadiah normal).
+      // Mengembalikan true bila ada yang dibersihkan.
+      function bersihkanTantanganKedaluwarsa() {
+        const aktif = state.tantanganAktif;
+        if (aktif && aktif.status === "aktif" && Date.now() >= aktif.tenggat) {
+          hapusTantanganTersimpan();
+          return true;
+        }
+        return false;
+      }
+
+      // Tiket Tantangan untuk tugas ini, bila aktif dan belum
+      // kedaluwarsa (null bila tidak ada / sudah lewat — dan
+      // yang lewat langsung dibersihkan).
+      function tiketTantanganUntuk(tugasId) {
+        if (!tugasId) return null;
+        bersihkanTantanganKedaluwarsa();
+        const aktif = state.tantanganAktif;
+        if (!aktif || aktif.status !== "aktif" || aktif.tugasId !== tugasId) return null;
+        return aktif.tiket;
+      }
+
+      // Terima tawaran hari ini: segarkan energi, cek cukup
+      // (20), minta tiket Tantangan ke server, baru potong
+      // energi dan simpan Tantangan aktif. Tiket gagal ->
+      // energi tidak terpotong. Mengembalikan {ok, alasan}.
+      async function terimaTantanganHarian() {
+        const tawaran = tawaranTantangan();
+        const tugasId = tugasTantanganHariIni();
+        if (!tawaran || !tugasId) return { ok: false, alasan: "tidak_ada_tawaran" };
+        if (statusTugas(tugasId) === "selesai") return { ok: false, alasan: "tugas_selesai" };
+        if (state.tantanganAktif && state.tantanganAktif.status === "aktif" && state.tantanganAktif.tugasId === tugasId) {
+          return { ok: false, alasan: "sudah_diterima" };
+        }
+        segarkanEnergi();
+        const biaya = tawaran.biaya_energi;
+        if (state.energi < biaya) {
+          return { ok: false, alasan: "energi_kurang", biaya: biaya, energi: state.energi };
+        }
+        const tiketTugas = await mintaTiketTugas(tugasId);
+        if (!tiketTugas) return { ok: false, alasan: "tiket_gagal" };
+        const respons = await panggilApi("/tugas/tantangan", {
+          metode: "POST",
+          badan: { tiket: tiketTugas.tiket },
+        });
+        if (!respons.ok || !respons.data || !respons.data.tiket_tantangan || !respons.data.tenggat) {
+          return { ok: false, alasan: "server" };
+        }
+        const tenggat = Date.parse(respons.data.tenggat);
+        if (isNaN(tenggat)) return { ok: false, alasan: "server" };
+        state.energi -= biaya;
+        state.tantanganAktif = {
+          status: "aktif",
+          tiket: respons.data.tiket_tantangan,
+          tenggat: tenggat,
+          tanggal: tanggalHariIniWIB(),
+          tugasId: tugasId,
+          batas_menit: tawaran.batas_menit,
+        };
+        simpanTantangan();
+        simpanProgres();
+        renderBarAtas();
+        renderTantanganTugas();
+        perbaruiJobdesk();
+        return { ok: true, biaya: biaya, batas_menit: tawaran.batas_menit };
+      }
+
+      // Tolak tawaran hari ini (tanpa biaya); tawaran tidak
+      // muncul lagi sampai besok.
+      function tolakTantanganHarian() {
+        const tugasId = tugasTantanganHariIni();
+        if (!tugasId) return false;
+        state.tantanganAktif = { status: "ditolak", tanggal: tanggalHariIniWIB(), tugasId: tugasId };
+        simpanTantangan();
+        renderTantanganTugas();
+        perbaruiJobdesk();
+        return true;
+      }
+
+      // Render panel Tantangan di kartu tugas aktif (grid 1):
+      // tawaran (dengan biaya + hadiah ×1,5), hitung mundur
+      // saat aktif, atau pesan habis saat kedaluwarsa. Panel
+      // tersembunyi bila tugas ini bukan tawaran hari ini,
+      // tugas sudah selesai, atau tawaran ditolak/selesai.
+      function renderTantanganTugas() {
+        const panel = document.getElementById("tugas-tantangan");
+        if (!panel) return;
+        const teksEl = document.getElementById("tugas-tantangan-teks");
+        const btnTerima = document.getElementById("btn-terima-tantangan");
+        const btnTolak = document.getElementById("btn-tolak-tantangan");
+        const id = tugasAktifId();
+        const status = statusTantanganHariIni();
+        const tugasId = tugasTantanganHariIni();
+        if (!id || id !== tugasId || status === "tidak_ada" || status === "ditolak" || status === "selesai") {
+          panel.hidden = true;
+          return;
+        }
+        panel.hidden = false;
+        if (status === "ditawarkan") {
+          const tawaran = tawaranTantangan();
+          if (teksEl) {
+            teksEl.textContent =
+              "⚡ Tantangan: selesaikan tugas ini dalam " +
+              tawaran.batas_menit +
+              " menit dan hadiahnya dikali 1,5! Biaya: ⚡ " +
+              tawaran.biaya_energi +
+              " energi.";
+          }
+          if (btnTerima) btnTerima.hidden = false;
+          if (btnTolak) btnTolak.hidden = false;
+        } else if (status === "aktif") {
+          if (teksEl) {
+            teksEl.textContent =
+              "⏱ Tantangan berjalan — sisa " +
+              teksSisaTantangan() +
+              ". Selesaikan sebelum waktu habis untuk hadiah ×1,5!";
+          }
+          if (btnTerima) btnTerima.hidden = true;
+          if (btnTolak) btnTolak.hidden = true;
+        } else {
+          // kedaluwarsa
+          if (teksEl) {
+            teksEl.textContent =
+              "Waktu Tantangan habis — tugas ini tetap bisa dikerjakan dengan hadiah normal.";
+          }
+          if (btnTerima) btnTerima.hidden = true;
+          if (btnTolak) btnTolak.hidden = true;
+        }
       }
 
       // True bila belum ada tugas di set hari ini yang mulai
@@ -11616,6 +11995,11 @@
         setBaru.tugas.forEach(function (entri) {
           state.tiket[entri.jenis] = { tiket: entri.tiket, kedaluwarsa: entri.kedaluwarsa || "" };
         });
+        // 8.8: set baru (hari berganti) membuang Tantangan
+        // hari lama; set hari yang sama mempertahankannya.
+        if (state.tantanganAktif && state.tantanganAktif.tanggal !== setBaru.tanggal) {
+          hapusTantanganTersimpan();
+        }
         // Status mengikuti set baru: pertama "baru", sisanya
         // "terkunci"; hasil terakhir dihapus (tugas baru).
         state.tugas = {};
@@ -12877,6 +13261,8 @@
         state.tiket = {};
         // 7.4: set tugas harian ikut kembali ke awal.
         state.tugasHarian = null;
+        // 8.8: Tantangan ikut kembali ke awal.
+        hapusTantanganTersimpan();
         state.chat = {};
         state.belumDibaca = {};
         state.chatAktif = null;
@@ -13041,6 +13427,9 @@
           state.tiket = normalisasiTiket(progresTersimpan.tiket);
           // 7.4: set tugas harian tersimpan; bentuk rusak kembali ke null.
           state.tugasHarian = normalisasiTugasHarian(progresTersimpan.tugasHarian);
+          // 8.8: Tantangan tersimpan (kunci terpisah); yang
+          // kemarin / kedaluwarsa dibuang di sini.
+          muatTantanganTersimpan();
           // Simpan kembali bentuk baru hasil normalisasi, supaya
           // simpanan lama (string status) ikut diperbarui.
           simpanProgres();
@@ -13099,6 +13488,33 @@
             inputUnggah.click();
           });
           inputUnggah.addEventListener("change", tanganiUnggahLaporan);
+        }
+
+        // 8.8: tombol panel Tantangan di kartu tugas aktif.
+        const btnTerimaTantangan = document.getElementById("btn-terima-tantangan");
+        if (btnTerimaTantangan) {
+          btnTerimaTantangan.addEventListener("click", function () {
+            terimaTantanganHarian().then(function (hasil) {
+              if (hasil.ok) {
+                tampilkanToast(
+                  "Tantangan diterima! Selesaikan dalam " + hasil.batas_menit + " menit untuk hadiah ×1,5.",
+                );
+              } else if (hasil.alasan === "energi_kurang") {
+                tampilkanToast(
+                  "Energi kurang — butuh ⚡ " + hasil.biaya + " (sekarang " + hasil.energi + ").",
+                );
+              } else if (hasil.alasan === "tiket_gagal" || hasil.alasan === "server") {
+                tampilkanToast("Tidak bisa terhubung ke server. Coba lagi sebentar lagi.");
+              }
+            });
+          });
+        }
+        const btnTolakTantangan = document.getElementById("btn-tolak-tantangan");
+        if (btnTolakTantangan) {
+          btnTolakTantangan.addEventListener("click", function () {
+            tolakTantanganHarian();
+            tampilkanToast("Tantangan ditolak — tawaran baru besok.");
+          });
         }
 
         // Tombol di bagian hasil pemeriksaan: buka layar Chat
@@ -13407,7 +13823,12 @@
         // 8.7: tab kembali terlihat — energi mungkin sudah
         // pulih selama HP tidur; segarkan bar-nya.
         document.addEventListener("visibilitychange", function () {
-          if (!document.hidden) segarkanEnergi();
+          if (!document.hidden) {
+            segarkanEnergi();
+            // 8.8: hitung mundur Tantangan ikut disegarkan
+            // saat kembali ke layar Tugas.
+            if (state.layar === "tugas") renderTantanganTugas();
+          }
         });
         sesuaikanJedaFx();
 

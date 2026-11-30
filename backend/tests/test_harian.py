@@ -188,3 +188,39 @@ def test_tier_pemain_mengambil_yang_terbesar():
     assert harian.tier_pemain("mahir", "Staff") == 2
     assert harian.tier_pemain("pemula", "Senior") == 3
     assert harian.tier_pemain("mahir", "Direktur") == 3
+
+
+# --- 8.8: tawaran Tantangan batas waktu (satu per hari) ---
+
+
+def test_tawaran_tantangan_deterministik(kolam_delapan):
+    a = harian.tawaran_tantangan(GARAM_TES, "pemain-a", "2026-11-15", {"pemanasan": 1, "inti": 1, "tantang": 2})
+    b = harian.tawaran_tantangan(GARAM_TES, "pemain-a", "2026-11-15", {"pemanasan": 1, "inti": 1, "tantang": 2})
+    assert a == b
+    assert a["slot"] in harian.SLOT
+    assert a["jenis"] == "batas_waktu"
+    assert a["biaya_energi"] == 20
+    assert a["batas_menit"] == harian.BATAS_WAKTU_MENIT[{"pemanasan": 1, "inti": 1, "tantang": 2}[a["slot"]]]
+
+
+def test_tawaran_tantangan_batas_menurut_tier(kolam_delapan):
+    assert harian.tawaran_tantangan(GARAM_TES, "pemain-a", "2026-11-15", {"pemanasan": 1, "inti": 1, "tantang": 1})["batas_menit"] == 30
+    assert harian.tawaran_tantangan(GARAM_TES, "pemain-a", "2026-11-15", {"pemanasan": 3, "inti": 3, "tantang": 3})["batas_menit"] == 10
+    campur = harian.tawaran_tantangan(GARAM_TES, "pemain-a", "2026-11-15", {"pemanasan": 1, "inti": 2, "tantang": 3})
+    assert campur["batas_menit"] in (30, 20, 10)
+
+
+def test_harian_memuat_tantangan(kolam_delapan):
+    hari = pilih_tugas_harian("pemain-a", "Magang", 1, GARAM_TES, tanggal="2026-11-15")
+    tawaran = hari["tantangan"]
+    assert tawaran["slot"] in harian.SLOT
+    slot_tier = {t["slot"]: t["tier"] for t in hari["tugas"]}
+    assert tawaran["batas_menit"] == harian.BATAS_WAKTU_MENIT[slot_tier[tawaran["slot"]]]
+    assert tawaran["jenis"] == "batas_waktu"
+    assert tawaran["biaya_energi"] == 20
+
+
+def test_terbitkan_harian_memuat_tantangan():
+    terbit = terbitkan_harian("pemain-a", "Magang", 1, GARAM_TES)
+    assert terbit["tantangan"]["jenis"] == "batas_waktu"
+    assert terbit["tantangan"]["slot"] in harian.SLOT

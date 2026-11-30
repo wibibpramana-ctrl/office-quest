@@ -53,7 +53,7 @@ from app import akun as layanan_akun
 from app.akun import GalatAkun
 from app.checker import muat_aturan, periksa_bytes
 from app.db import buka_db
-from app.harian import GalatHarian, terbitkan_harian
+from app.harian import BATAS_WAKTU_MENIT, GalatHarian, terbitkan_harian
 from app.template import nama_file_template, template_ke_bytes
 from app.tiket import (
     WIB,
@@ -63,7 +63,9 @@ from app.tiket import (
     data_untuk_tiket,
     garam_dari_lingkungan,
     periksa_tiket,
+    periksa_tiket_tantangan,
     terbitkan_tiket,
+    terbitkan_tiket_tantangan,
     turunkan_seed,
 )
 from app.validasi import BATAS_WAKTU_DETIK, BatasWaktu, GalatValidasi, validasi_unggahan
@@ -182,6 +184,10 @@ class HarianMinta(BaseModel):
     tier: int = 1
 
 
+class TantanganMinta(BaseModel):
+    tiket: str
+
+
 def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
     app = FastAPI(title="Office Quest Backend")
 
@@ -259,6 +265,34 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
         catat("harian", jabatan=data.jabatan, tier=data.tier, ip=_ip_klien(request))
         return hasil
 
+    @app.post("/tugas/tantangan")
+    def buat_tiket_tantangan(data: TantanganMinta, request: Request):
+        """Terbitkan tiket Tantangan batas waktu untuk satu tiket tugas (8.8).
+
+        Batas menit dihitung server dari tier tiket tugas (T1 30,
+        T2 20, T3 10); tenggat = sekarang + batas. Tiket tugas yang
+        rusak/tidak sah/kedaluwarsa -> galat tiket seperti biasa.
+        """
+        garam = _dapatkan_garam(request)
+        try:
+            muatan_tugas = periksa_tiket(data.tiket, garam)
+        except GalatTiket as e:
+            raise _galat_tiket_http(e) from None
+        batas_menit = BATAS_WAKTU_MENIT.get(muatan_tugas.get("tier", 1), 20)
+        try:
+            tiket = terbitkan_tiket_tantangan(data.tiket, garam, batas_menit)
+            muatan = periksa_tiket(tiket, garam)
+        except GalatTiket as e:
+            raise HTTPException(400, detail={"kode": e.kode, "pesan": e.pesan}) from None
+        catat("tantangan", jenis=muatan_tugas["jenis"], tier=muatan_tugas["tier"], ip=_ip_klien(request))
+        return {
+            "tiket_tantangan": tiket,
+            "jenis": muatan["jenis"],
+            "tier": muatan["tier"],
+            "batas_menit": batas_menit,
+            "tenggat": muatan["tenggat"],
+        }
+
     @app.get("/tugas/template")
     def unduh_template(tiket: str, request: Request):
         garam = _dapatkan_garam(request)
@@ -277,12 +311,32 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
         )
 
     @app.post("/periksa")
-    async def periksa_jawaban(request: Request, tiket: str = Form(...), file: UploadFile = File(...)):
+    async def periksa_jawaban(
+        request: Request,
+        tiket: str = Form(...),
+        file: UploadFile = File(...),
+        tiket_tantangan: str = Form(None),
+    ):
         garam = _dapatkan_garam(request)
         try:
             muatan = periksa_tiket(tiket, garam)
         except GalatTiket as e:
             raise _galat_tiket_http(e) from None
+        # 8.8: tiket Tantangan (opsional) diperiksa duluan — palsu
+        # atau tidak cocok dengan tugas -> 403; lewat tenggat
+        # bukan galat, penilaian tetap jalan dengan hadiah normal.
+        tantangan = None
+        if tiket_tantangan:
+            try:
+                _muatan_tantangan, dalam_batas = periksa_tiket_tantangan(
+                    tiket_tantangan, garam, muatan
+                )
+            except GalatTiket as e:
+                raise HTTPException(403, detail={"kode": e.kode, "pesan": e.pesan}) from None
+            tantangan = {
+                "dalam_batas": dalam_batas,
+                "pengali": 1.5 if dalam_batas else 1.0,
+            }
         data = await file.read()
         batas = BatasWaktu(BATAS_WAKTU_DETIK)
         try:
@@ -309,13 +363,18 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
             kode=",".join(hasil["kode"]) or "-",
             ukuran=len(data),
         )
-        return {
+        jawaban = {
             "skor": hasil["skor"],
             "lulus": hasil["lulus"],
             "centang": hasil["centang"],
             "kode": hasil["kode"],
             "batas_waktu": "ok",
         }
+        # 8.8: kunci "tantangan" hanya bila tiket Tantangan
+        # dikirim (tanggapan lama tanpa tantangan tetap sama).
+        if tantangan is not None:
+            jawaban["tantangan"] = tantangan
+        return jawaban
 
     # --- Akun & sesi (Fase 5.2) ---
 

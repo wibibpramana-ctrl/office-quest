@@ -219,3 +219,74 @@ def test_garam_belum_diatur_503(monkeypatch):
     resp = klien.post("/tugas/tiket", json={"jenis": "absensi"})
     assert resp.status_code == 503
     assert resp.json()["detail"]["kode"] == "garam_belum_diatur"
+
+
+# --- 8.8: endpoint Tantangan + /periksa dengan tiket Tantangan ---
+
+
+def _minta_tiket_tantangan(klien, tiket_tugas):
+    resp = klien.post("/tugas/tantangan", json={"tiket": tiket_tugas})
+    assert resp.status_code == 200, resp.text
+    return resp.json()
+
+
+def test_tugas_tantangan_200_dan_batas_dari_tier():
+    klien = _klien()
+    hasil = _minta_tiket(klien, "rekap_penjualan", tier=1)
+    tantangan = _minta_tiket_tantangan(klien, hasil["tiket"])
+    assert tantangan["batas_menit"] == 30
+    assert tantangan["jenis"] == "rekap_penjualan"
+    assert tantangan["tenggat"].endswith("Z")
+    hasil3 = _minta_tiket(klien, "rekap_penjualan", tier=3)
+    assert _minta_tiket_tantangan(klien, hasil3["tiket"])["batas_menit"] == 10
+
+
+def test_tugas_tantangan_tiket_palsu_403():
+    klien = _klien()
+    hasil = _minta_tiket(klien, "rekap_penjualan")
+    palsu = hasil["tiket"][:-1] + ("A" if hasil["tiket"][-1] != "A" else "B")
+    assert klien.post("/tugas/tantangan", json={"tiket": palsu}).status_code == 403
+
+
+def test_periksa_dengan_tantangan_dalam_batas():
+    klien = _klien()
+    hasil = _minta_tiket(klien, "rekap_penjualan", benih="benih-88-api")
+    muatan = periksa_tiket(hasil["tiket"], GARAM_TES)
+    data = _bangun_jawaban_manual("rekap_penjualan", data_untuk_tiket(muatan, GARAM_TES))
+    tantangan = _minta_tiket_tantangan(klien, hasil["tiket"])
+    resp = klien.post(
+        "/periksa",
+        data={"tiket": hasil["tiket"], "tiket_tantangan": tantangan["tiket_tantangan"]},
+        files={"file": ("jawaban.xlsx", data)},
+    )
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["skor"] == 70
+    assert body["tantangan"] == {"dalam_batas": True, "pengali": 1.5}
+
+
+def test_periksa_tantangan_palsu_403():
+    klien = _klien()
+    hasil = _minta_tiket(klien, "rekap_penjualan", benih="benih-88-palsu")
+    muatan = periksa_tiket(hasil["tiket"], GARAM_TES)
+    data = _bangun_jawaban_manual("rekap_penjualan", data_untuk_tiket(muatan, GARAM_TES))
+    tantangan = _minta_tiket_tantangan(klien, hasil["tiket"])
+    palsu = tantangan["tiket_tantangan"][:-1] + (
+        "A" if tantangan["tiket_tantangan"][-1] != "A" else "B"
+    )
+    resp = klien.post(
+        "/periksa",
+        data={"tiket": hasil["tiket"], "tiket_tantangan": palsu},
+        files={"file": ("jawaban.xlsx", data)},
+    )
+    assert resp.status_code == 403
+    assert resp.json()["detail"]["kode"] == "tiket_tantangan_tidak_sah"
+
+
+def test_periksa_tanpa_tantangan_tanpa_kunci():
+    klien = _klien()
+    hasil = _minta_tiket(klien, "rekap_penjualan", benih="benih-88-tanpa")
+    muatan = periksa_tiket(hasil["tiket"], GARAM_TES)
+    data = _bangun_jawaban_manual("rekap_penjualan", data_untuk_tiket(muatan, GARAM_TES))
+    body = _periksa(klien, hasil["tiket"], data).json()
+    assert "tantangan" not in body

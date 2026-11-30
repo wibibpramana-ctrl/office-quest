@@ -165,3 +165,74 @@ def data_untuk_tiket(muatan, garam):
     return buat_data_tugas(
         muatan["jenis"], turunkan_seed(muatan["benih"], garam), muatan.get("tier", 1)
     )
+
+
+# --- Tiket Tantangan batas waktu (8.8) ---
+#
+# Tantangan adalah syarat tambahan pada satu tugas harian (D8):
+# pemain menerima tawaran hari itu, server menerbitkan tiket
+# Tantangan yang menyalin jenis/tier/benih tiket tugasnya, dengan
+# modifier "batas_waktu" dan tenggat = waktu terbit + batas menit.
+# Tenggat dihitung server (jam terbit tiket), bukan jam perangkat,
+# supaya tidak bisa dicurangi dengan memundurkan jam HP.
+
+
+def terbitkan_tiket_tantangan(tiket_tugas, garam, batas_menit, sekarang=None):
+    """Terbitkan tiket Tantangan untuk satu tiket tugas yang sah.
+
+    ``batas_menit`` bilangan bulat >= 1 (diambil dari tier tugas
+    oleh pemanggil). Kedaluwarsa tiket mengikuti tiket tugas
+    (02.00 WIB besok). Gagal -> GalatTiket (tiket tugas rusak/
+    tidak sah/kedaluwarsa, atau batas tidak sah).
+    """
+    muatan_tugas = periksa_tiket(tiket_tugas, garam, sekarang=sekarang)
+    if not isinstance(batas_menit, int) or isinstance(batas_menit, bool) or batas_menit < 1:
+        raise GalatTiket("tiket_tidak_sah", "Batas waktu harus bilangan bulat >= 1.")
+    sekarang = sekarang or datetime.now(timezone.utc)
+    tenggat = sekarang + timedelta(minutes=batas_menit)
+    muatan = {
+        "jenis": muatan_tugas["jenis"],
+        "tier": muatan_tugas["tier"],
+        "benih": muatan_tugas["benih"],
+        "modifier": "batas_waktu",
+        "diterbitkan": _ke_teks_iso(sekarang),
+        "kedaluwarsa": muatan_tugas["kedaluwarsa"],
+        "tenggat": _ke_teks_iso(tenggat),
+    }
+    amplop = {"muatan": muatan, "tanda": _tanda(muatan, garam)}
+    return base64.urlsafe_b64encode(_kanonis(amplop).encode("utf-8")).decode("ascii").rstrip("=")
+
+
+def periksa_tiket_tantangan(teks_tiket, garam, muatan_tugas, sekarang=None):
+    """Periksa tiket Tantangan terhadap muatan tiket tugasnya.
+
+    Mengembalikan (muatan_tantangan, dalam_batas). Gagal ->
+    GalatTiket 'tiket_tantangan_tidak_sah' (tanda tidak cocok,
+    modifier bukan batas_waktu, tanpa tenggat, kedaluwarsa, atau
+    jenis/tier/benih tidak sama dengan tiket tugas). Lewat tenggat
+    BUKAN galat — dalam_batas False, penilaian tetap jalan normal
+    (hadiah normal, tanpa pengali).
+    """
+    sekarang = sekarang or datetime.now(timezone.utc)
+    try:
+        muatan = periksa_tiket(teks_tiket, garam, sekarang=sekarang)
+    except GalatTiket as e:
+        raise GalatTiket("tiket_tantangan_tidak_sah", e.pesan) from None
+    if muatan.get("modifier") != "batas_waktu":
+        raise GalatTiket(
+            "tiket_tantangan_tidak_sah", "Tiket ini bukan tiket Tantangan batas waktu."
+        )
+    if not isinstance(muatan.get("tenggat"), str):
+        raise GalatTiket("tiket_tantangan_tidak_sah", "Tiket Tantangan tanpa tenggat.")
+    for kunci in ("jenis", "tier", "benih"):
+        if muatan.get(kunci) != muatan_tugas.get(kunci):
+            raise GalatTiket(
+                "tiket_tantangan_tidak_sah", "Tiket Tantangan tidak cocok dengan tugasnya."
+            )
+    try:
+        tenggat = _dari_teks_iso(muatan["tenggat"])
+    except ValueError:
+        raise GalatTiket(
+            "tiket_tantangan_tidak_sah", "Tenggat tiket Tantangan tidak bisa dibaca."
+        ) from None
+    return muatan, sekarang <= tenggat

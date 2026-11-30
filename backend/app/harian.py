@@ -41,6 +41,18 @@ TIER_AWAL_WAWANCARA = {"pemula": 1, "menengah": 1, "mahir": 2}
 # Tier dari jabatan (7.3): Magang 1, Staff 2, Senior ke atas 3.
 TIER_JABATAN = {"Magang": 1, "Staff": 2, "Senior": 3, "Supervisor": 3, "Manager": 3, "Direktur": 3}
 
+# 8.8 (D8 diputuskan Wibi 30 Nov 2026): Tantangan = syarat tambahan
+# pada satu tugas harian (bukan tugas baru). Satu tawaran per hari,
+# slot dipilih seed harian; batas waktu menurut tier tugas itu
+# (rencana §12: 10–30 menit — makin tinggi tier makin ketat,
+# supaya tantangan tetap menantang bagi pemain berpengalaman);
+# biaya terima 20 energi (rencana §12); lulus dalam batas ->
+# hadiah dikali 1,5 (rencana §12).
+JENIS_TANTANGAN = "batas_waktu"
+BIAYA_TANTANGAN_HARIAN = 20
+PENGALI_TANTANGAN = 1.5
+BATAS_WAKTU_MENIT = {1: 30, 2: 20, 3: 10}
+
 
 def tier_awal(tingkat_wawancara):
     """Tier awal pemain dari hasil wawancara (None/asing -> 1)."""
@@ -107,6 +119,31 @@ def _acak_hari(garam, id_pemain, hari):
         hashlib.sha256,
     ).hexdigest()
     return buat_rng_dari_seed(tanda)
+
+
+def tawaran_tantangan(garam, id_pemain, tanggal, tier_slot):
+    """Tawaran Tantangan hari itu: {slot, jenis, batas_menit, biaya_energi}.
+
+    Deterministik dari garam + id + tanggal (seed
+    'tantangan-<tanggal>-<id>' terpisah dari seed pilih tugas,
+    supaya tawaran stabil apa pun urutan pemanggilan). Slot acak
+    0..2; batas waktu menurut tier slot itu (8.8).
+    """
+    if isinstance(tanggal, str):
+        tanggal = date.fromisoformat(tanggal)
+    tanda = hmac.new(
+        garam.encode("utf-8"),
+        f"tantangan-{tanggal.isoformat()}-{id_pemain}".encode("utf-8"),
+        hashlib.sha256,
+    ).hexdigest()
+    rng = buat_rng_dari_seed(tanda)
+    slot = SLOT[int(rng() * len(SLOT))]
+    return {
+        "slot": slot,
+        "jenis": JENIS_TANTANGAN,
+        "batas_menit": BATAS_WAKTU_MENIT[tier_slot[slot]],
+        "biaya_energi": BIAYA_TANTANGAN_HARIAN,
+    }
 
 
 def _pilih_satu_hari(kolam, riwayat, rng):
@@ -189,7 +226,11 @@ def pilih_tugas_harian(id_pemain, jabatan, tier, garam, tanggal=None, sekarang=N
                 "benih": f"{benih_harian(id_pemain, tanggal.isoformat())}-{jenis}",
             }
         )
-    return {"tanggal": tanggal.isoformat(), "tugas": tugas}
+    return {
+        "tanggal": tanggal.isoformat(),
+        "tugas": tugas,
+        "tantangan": tawaran_tantangan(garam, id_pemain, tanggal, tier_slot),
+    }
 
 
 def terbitkan_harian(id_pemain, jabatan, tier, garam, sekarang=None):
@@ -205,4 +246,4 @@ def terbitkan_harian(id_pemain, jabatan, tier, garam, sekarang=None):
         tugas.append(
             {"slot": entri["slot"], "jenis": entri["jenis"], "tier": entri["tier"], "tiket": tiket}
         )
-    return {"tanggal": pilihan["tanggal"], "tugas": tugas}
+    return {"tanggal": pilihan["tanggal"], "tugas": tugas, "tantangan": pilihan["tantangan"]}
