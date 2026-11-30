@@ -278,12 +278,90 @@ def hari_kerja(awal, akhir):
     return hitung
 
 
+def urai_angka_teks(teks):
+    """Angka dari teks berformat tampilan (30 Nov 2026 — kasus Wibi):
+    Google Sheets mengekspor hasil rumus sebagai TEKS berformat
+    ("Rp2,810,000", "50.18%") yang float() biasa tidak bisa baca,
+    sehingga 7 cek nilai Anggaran Acara gagal "tidak bisa dibaca".
+
+    Aturan (lokal Indonesia dulu, sesuai format game):
+    - "%" di akhir -> persen: bagi 100 sesudah diurai.
+    - "Rp" di depan (boleh pakai spasi, boleh sesudah "-") dibuang;
+      "-" di depan dipertahankan.
+    - Bila "." dan "," sama-sama ada, yang TERAKHIR pemisah desimal,
+      yang lain ribuan ("1.234,56" / "1,234.56" -> 1234.56).
+    - Bila hanya satu macam pemisah dan muncul >1 kali -> semuanya
+      ribuan ("2.810.000" / "2,810,000" -> 2810000).
+    - Bila hanya satu pemisah sekali: 1–2 digit sesudahnya ->
+      desimal ("50.18" -> 50.18); tepat 3 digit -> ribuan, KECUALI
+      bagian depannya "0" ("0.282" -> 0.282; "2.810" -> 2810).
+    - Selain itu None (teks bukan angka).
+    """
+    if not isinstance(teks, str):
+        return None
+    s = teks.strip()
+    if not s:
+        return None
+    persen = False
+    if s.endswith("%"):
+        persen = True
+        s = s[:-1].strip()
+        if not s:
+            return None
+    negatif = False
+    if s.startswith("-"):
+        negatif = True
+        s = s[1:].strip()
+    elif s.startswith("+"):
+        s = s[1:].strip()
+    if s[:2].lower() == "rp":
+        s = s[2:].strip()
+        if s.startswith("-"):
+            negatif = True
+            s = s[1:].strip()
+    if not s:
+        return None
+    if not re.fullmatch(r"[0-9][0-9.,]*", s):
+        return None
+    titik = s.count(".")
+    koma = s.count(",")
+    if titik and koma:
+        if s.rfind(".") > s.rfind(","):
+            s = s.replace(",", "")
+        else:
+            s = s.replace(".", "").replace(",", ".")
+    elif titik > 1 or koma > 1:
+        s = s.replace(".", "").replace(",", "")
+    elif titik == 1 or koma == 1:
+        pemisah = "." if titik == 1 else ","
+        depan, belakang = s.split(pemisah)
+        if len(belakang) == 3 and depan != "0":
+            s = depan + belakang  # ribuan
+        else:
+            s = depan + "." + belakang  # desimal
+    try:
+        n = float(s)
+    except ValueError:
+        return None
+    if not math.isfinite(n):
+        return None
+    if negatif:
+        n = -n
+    if persen:
+        n = n / 100.0
+    return n
+
+
 def nilai_cache_angka(sel):
     """Nilai cache sel sebagai angka; None bila kosong/bukan angka/error.
 
     Sel tanggal dibaca openpyxl (data_only) sebagai datetime bila selnya
     berformat tanggal (7.13) — ubah jadi nomor seri Excel supaya bisa
     dibandingkan dengan harapan tanggal.
+
+    Teks berformat tampilan ("Rp2.810.000", "50,18%") diurai lewat
+    urai_angka_teks (30 Nov 2026); teks angka polos yang lolos dari
+    pengurai (mis. "1e5") tetap dicoba float() biasa.
     """
     if sel is None or sel.error or sel.nilai is None or sel.nilai == "":
         return None
@@ -297,6 +375,9 @@ def nilai_cache_angka(sel):
         n = float(sel.nilai)
         return n if math.isfinite(n) else None
     if isinstance(sel.nilai, str):
+        n = urai_angka_teks(sel.nilai)
+        if n is not None:
+            return n
         try:
             n = float(sel.nilai)
         except ValueError:
@@ -309,16 +390,19 @@ def sel_berisi_angka(sel):
     """Sel 'berisi angka': nilai cache berupa angka (bukan error/kosong).
 
     Tanggal (datetime dari openpyxl) dihitung berisi angka juga — di
-    baliknya nomor seri (7.13).
+    baliknya nomor seri (7.13). Teks berformat tampilan yang bisa
+    diurai jadi angka ("Rp2.810.000") juga dihitung berisi angka
+    (30 Nov 2026) — sebelumnya lolos dari deteksi hard-code.
     """
-    return (
-        sel is not None
-        and not sel.error
-        and (
-            (isinstance(sel.nilai, (int, float)) and not isinstance(sel.nilai, bool) and math.isfinite(sel.nilai))
-            or isinstance(sel.nilai, (datetime.datetime, datetime.date))
-        )
-    )
+    if sel is None or sel.error:
+        return False
+    if isinstance(sel.nilai, (int, float)) and not isinstance(sel.nilai, bool) and math.isfinite(sel.nilai):
+        return True
+    if isinstance(sel.nilai, (datetime.datetime, datetime.date)):
+        return True
+    if isinstance(sel.nilai, str):
+        return urai_angka_teks(sel.nilai) is not None
+    return False
 
 
 def sel_punya_rumus(sel):

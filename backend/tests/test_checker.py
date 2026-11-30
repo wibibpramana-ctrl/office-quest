@@ -783,3 +783,114 @@ def test_template_jual_kosong():
     hasil = periksa_bytes(data, "fixture-tahap2", aturan)
     assert hasil["skor"] == 5
     assert hasil["kode"] == ["format"]
+
+
+# --- 30 Nov 2026: nilai cache berupa teks berformat (kasus Wibi) ---
+
+
+def test_urai_angka_teks_format_tampilan():
+    from app.checker import urai_angka_teks
+
+    kasus = {
+        # Kasus Wibi (Google Sheets, lokal AS): ribuan koma, persen titik.
+        "Rp2,810,000": 2810000,
+        "50.18%": 0.5018,
+        # Lokal Indonesia: ribuan titik, persen koma.
+        "Rp2.810.000": 2810000,
+        "50,18%": 0.5018,
+        "Rp 1.410.000": 1410000,
+        "28,20%": 0.282,
+        # Campuran pemisah: yang terakhir desimal.
+        "1.234,56": 1234.56,
+        "1,234.56": 1234.56,
+        "Rp2.810.000,50": 2810000.5,
+        # Polos dan desimal biasa.
+        "2810000": 2810000,
+        "50.18": 50.18,
+        "0.282": 0.282,
+        "2.810": 2810,
+        "-Rp1.000": -1000,
+        "Rp-1.000": -1000,
+    }
+    for teks, harapan in kasus.items():
+        assert urai_angka_teks(teks) == pytest.approx(harapan), teks
+    for bukan in ("", "Rp", "%", "halo", "12a", "Rp12a", "Rp  "):
+        assert urai_angka_teks(bukan) is None, bukan
+
+
+def test_nilai_cache_angka_teks_berformat():
+    from app.checker import Sel, nilai_cache_angka, sel_berisi_angka
+
+    assert nilai_cache_angka(Sel(nilai="Rp2,810,000")) == 2810000
+    assert nilai_cache_angka(Sel(nilai="50.18%")) == pytest.approx(0.5018)
+    assert nilai_cache_angka(Sel(nilai="Rp2.810.000")) == 2810000
+    assert nilai_cache_angka(Sel(nilai="28,20%")) == pytest.approx(0.282)
+    assert nilai_cache_angka(Sel(nilai="halo")) is None
+    assert nilai_cache_angka(Sel(nilai=2810000)) == 2810000  # angka biasa tetap jalan
+    assert sel_berisi_angka(Sel(nilai="Rp2.810.000")) is True
+    assert sel_berisi_angka(Sel(nilai="halo")) is False
+
+
+def _lembar_anggaran_berformat(nilai_c12_salah=False):
+    """Lembar Anggaran Acara seperti file Google Sheets Wibi: nilai
+    cache berupa teks berformat ("Rp2,810,000", "50.18%"), rumus
+    tetap ada. Harapan dihitung dari seed yang sama."""
+    from app.checker import Lembar, Sel, alamat_sasaran, nilai_harapan
+    from app.generator import buat_data_tugas
+
+    seed = "benih-uji-format"
+    aoa = buat_data_tugas("anggaran_acara", seed, 1)
+    aturan = muat_aturan("anggaran_acara", 1)
+    sel = {}
+    for r, baris in enumerate(aoa, start=1):
+        for c, nilai in enumerate(baris):
+            sel[(c, r)] = Sel(nilai=nilai)
+    kategori = []
+    for baris in aoa[1:]:
+        if baris[1] not in kategori:
+            kategori.append(baris[1])
+    for cek in aturan["checks"]:
+        if cek.get("type") != "value":
+            continue
+        a = alamat_sasaran(cek)[0]
+        harapan = nilai_harapan(cek, aoa, a["kolom"], a["baris"], aturan["checks"])
+        if a["baris"] <= 15:
+            teks = "Rp" + f"{int(harapan):,}"
+            rumus = "=SUM(C2:C11)" if a["baris"] == 12 else (
+                f"=SUMIF($B$2:$B$11,\"{kategori[a['baris'] - 13]}\",$C$2:$C$11)"
+            )
+            sel[(a["kolom"], a["baris"])] = Sel(rumus=rumus, nilai=teks, format='"Rp"#,##0')
+        else:
+            teks = f"{harapan * 100:.2f}%"
+            rumus = f"=C{a['baris'] - 3}/$G$1"
+            sel[(a["kolom"], a["baris"])] = Sel(rumus=rumus, nilai=teks, format="0.00%")
+    if nilai_c12_salah:
+        sel[(2, 12)] = Sel(rumus="=SUM(C2:C11)", nilai="Rp9.999.999", format='"Rp"#,##0')
+    for r in range(2, 12):
+        if (2, r) in sel:
+            sel[(2, r)].format = '"Rp"#,##0'
+    return Lembar(nama="Data", sel=sel), seed, aturan
+
+
+def test_nilai_teks_berformat_lolos_anggaran():
+    """Kasus Wibi ujung ke ujung: 7 cek nilai Anggaran Acara lulus
+    walau nilai cache-nya teks berformat — skor 100."""
+    from app.checker import periksa_lembar
+
+    lembar, seed, aturan = _lembar_anggaran_berformat()
+    hasil = periksa_lembar(lembar, seed, aturan)
+    assert hasil["skor"] == 100, hasil
+    assert hasil["lulus"] is True
+    assert hasil["kode"] == []
+
+
+def test_nilai_teks_berformat_salah_tetap_gagal():
+    """Pengurai tidak mengesahkan segalanya: nilai salah tetap gagal
+    (skor 90 — hanya cek C12 yang jatuh; lulus tetap karena 90 >= 70)."""
+    from app.checker import periksa_lembar
+
+    lembar, seed, aturan = _lembar_anggaran_berformat(nilai_c12_salah=True)
+    hasil = periksa_lembar(lembar, seed, aturan)
+    assert hasil["skor"] == 90
+    cek_c12 = next(c for c in hasil["centang"] if "C12" in c["label"])
+    assert cek_c12["lulus"] is False
