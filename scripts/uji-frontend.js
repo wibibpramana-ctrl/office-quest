@@ -128,9 +128,15 @@ cek('tantangan 8.8: hadiah x1,5 + lencana Jobdesk', html.includes('function tera
 // 8.8b: lencana + info Tantangan di kartu daftar Tugas (daftar dibuat ulang dari nol).
 cek('tantangan 8.8b: lencana + info di kartu daftar Tugas', html.includes('data-tugas-tantangan') && html.includes('tugas-kartu__tantangan') && html.includes('terbuka sesudah tugas sebelumnya selesai.'));
 // 8.9: Tantangan tanpa hint — pengali 1,4, tombol hint/trik nonaktif, terima ditolak bila hint sudah dipakai.
-cek('tantangan 8.9: dua jenis + pengali 1,4', html.includes('const JENIS_TANTANGAN = ["batas_waktu", "tanpa_hint"];') && html.includes('tanpa_hint: 1.4') && html.includes('function teksPengali(pengali)'));
+cek('tantangan 8.9: dua jenis + pengali 1,4', html.includes('const JENIS_TANTANGAN = ["batas_waktu", "tanpa_hint", "data_besar"];') && html.includes('tanpa_hint: 1.4') && html.includes('function teksPengali(pengali)'));
 cek('tantangan 8.9: hint/trik nonaktif selama tanpa_hint', html.includes('function tantanganTanpaHintAktif(tugasId)') && html.includes('Hint nonaktif (Tantangan)') && html.includes('alasan: "tantangan_tanpa_hint"'));
 cek('tantangan 8.9: terima ditolak bila hint sudah dipakai', html.includes('alasan: "hint_sudah_dipakai"') && html.includes('function jumlahBantuanDipakai(tugasId)') && html.includes('jenis: tawaran.jenis }'));
+// 8.10: Tantangan data besar — pengali 1,3, template tier+1, panel + info + toast.
+cek('tantangan 8.10: tiga jenis + pengali 1,3', html.includes('data_besar: 1.3') && html.includes('function tantanganDataBesarAktif(tugasId)'));
+cek('tantangan 8.10: template bawa tiket tantangan bila data_besar', html.includes('function alamatTemplate(tiketTugas, tiketTantangan)') && html.includes('"&tantangan="') && html.includes('tantanganDataBesarAktif(tugasId) ? tiketTantanganUntuk(tugasId) : null'));
+cek('tantangan 8.10: panel + info + toast data_besar', html.includes('data tugas ini satu tier lebih tinggi, hadiah dikali') && html.includes('data 1 tier lebih tinggi') && html.includes('Unduh ulang templatenya.'));
+// 8.9d: Ulang ("Mulai dari awal") mereset energi ke 100 + cap null.
+cek('ulang 8.9d: ulangDariAwal reset energi + cap', html.includes('state.energi = ENERGI_MAKS;') && html.includes('state.energiDiperbarui = null;'));
 cek('toko 8.2: toko.json ada di DAFTAR_KONTEN', html.includes('{ kunci: "toko", berkas: "content/toko.json" }'));
 cek('toko 8.2: kontenValid punya cabang toko', html.includes('if (kunci === "toko")') && html.includes('data.kategori[0].id !== "semua"'));
 cek('toko 8.2: muatKonten gabung toko (ikon dipertahankan)', html.includes('const tokoBaru = hasil.find(function (h) { return h.kunci === "toko"; })') && html.includes('barangBaru[id].ikon = DATA_TOKO[id].ikon'));

@@ -285,9 +285,10 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
         """Terbitkan tiket Tantangan untuk satu tiket tugas (8.8 + 8.9).
 
         Jenisnya: bila benih tiket tugas adalah benih harian,
-        dihitung ulang server dari tanggal + id pemain (klien tidak
-        memilih jenisnya); bila bukan benih harian, dipakai jenis
-        yang diminta (kosong -> batas_waktu). batas_waktu: batas
+        dihitung ulang server dari tanggal + id pemain + tier
+        tugas (klien tidak memilih jenisnya; data_besar hanya
+        bila tier tugas < 3); bila bukan benih harian, dipakai
+        jenis yang diminta (kosong -> batas_waktu). batas_waktu: batas
         menit dari tier (T1 30, T2 20, T3 10), tenggat = sekarang +
         batas. tanpa_hint: tanpa batas menit, tenggat = kedaluwarsa
         tiket tugas. Tiket tugas yang rusak/tidak sah/kedaluwarsa
@@ -305,7 +306,7 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
             )
         try:
             id_pemain, tanggal = urai_benih_harian(muatan_tugas.get("benih", ""))
-            jenis = jenis_tantangan_hari_ini(garam, id_pemain, tanggal)
+            jenis = jenis_tantangan_hari_ini(garam, id_pemain, tanggal, muatan_tugas.get("tier", 1))
         except ValueError:
             jenis = jenis_diminta
         batas_menit = BATAS_WAKTU_MENIT.get(muatan_tugas.get("tier", 1), 20) if jenis == "batas_waktu" else None
@@ -326,14 +327,27 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
         }
 
     @app.get("/tugas/template")
-    def unduh_template(tiket: str, request: Request):
+    def unduh_template(tiket: str, request: Request, tantangan: str = None):
         garam = _dapatkan_garam(request)
         try:
             muatan = periksa_tiket(tiket, garam)
         except GalatTiket as e:
             raise _galat_tiket_http(e) from None
+        # 8.10: bila tiket Tantangan data_besar yang sah dikirim,
+        # template berisi data satu tier lebih tinggi (tier+1).
+        # Tiket palsu/tidak cocok -> 403 seperti /periksa.
+        tier = muatan.get("tier", 1)
+        if tantangan:
+            try:
+                muatan_tantangan, dalam_batas = periksa_tiket_tantangan(
+                    tantangan, garam, muatan
+                )
+            except GalatTiket as e:
+                raise HTTPException(403, detail={"kode": e.kode, "pesan": e.pesan}) from None
+            if muatan_tantangan.get("modifier") == "data_besar" and dalam_batas:
+                tier = min(tier + 1, 3)
         isi = template_ke_bytes(
-            muatan["jenis"], turunkan_seed(muatan["benih"], garam), muatan.get("tier", 1)
+            muatan["jenis"], turunkan_seed(muatan["benih"], garam), tier
         )
         catat("template", jenis=muatan["jenis"], ukuran=len(isi), ip=_ip_klien(request))
         return Response(
@@ -359,6 +373,7 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
         # (batas_waktu) bukan galat, penilaian tetap jalan dengan
         # hadiah normal. Pengali mengikuti modifier tiketnya.
         tantangan = None
+        modifier_tantangan = None
         if tiket_tantangan:
             try:
                 _muatan_tantangan, dalam_batas = periksa_tiket_tantangan(
@@ -366,21 +381,27 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
                 )
             except GalatTiket as e:
                 raise HTTPException(403, detail={"kode": e.kode, "pesan": e.pesan}) from None
+            modifier_tantangan = _muatan_tantangan["modifier"]
             tantangan = {
                 "dalam_batas": dalam_batas,
-                "pengali": PENGALI_TANTANGAN[_muatan_tantangan["modifier"]] if dalam_batas else 1.0,
+                "pengali": PENGALI_TANTANGAN[modifier_tantangan] if dalam_batas else 1.0,
             }
+        # 8.10: data_besar dinilai pada data + aturan satu tier
+        # lebih tinggi (template yang diunduh juga tier+1).
+        tier_efektif = muatan.get("tier", 1)
+        if modifier_tantangan == "data_besar" and tantangan["dalam_batas"]:
+            tier_efektif = min(tier_efektif + 1, 3)
         data = await file.read()
         batas = BatasWaktu(BATAS_WAKTU_DETIK)
         try:
             validasi_unggahan(data, file.filename, batas_waktu=batas)
-            aturan = muat_aturan(muatan["jenis"], muatan.get("tier", 1))
+            aturan = muat_aturan(muatan["jenis"], tier_efektif)
             hasil = periksa_bytes(
                 data,
                 turunkan_seed(muatan["benih"], garam),
                 aturan,
                 batas_waktu=batas,
-                tier=muatan.get("tier", 1),
+                tier=tier_efektif,
             )
         except GalatValidasi as e:
             catat("periksa_gagal", jenis=muatan["jenis"], kode=e.kode, ukuran=len(data))

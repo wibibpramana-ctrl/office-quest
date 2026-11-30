@@ -12,7 +12,8 @@ from fastapi.testclient import TestClient
 from openpyxl import Workbook, load_workbook
 
 from app.main import buat_app
-from app.tiket import data_untuk_tiket, periksa_tiket, terbitkan_tiket
+from app.template import template_ke_bytes
+from app.tiket import data_untuk_tiket, periksa_tiket, terbitkan_tiket, turunkan_seed
 
 GARAM_TES = "garam-tes-3-7"
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -311,7 +312,7 @@ def test_tugas_tantangan_tanpa_hint():
 def test_tugas_tantangan_jenis_tidak_dikenal_400():
     klien = _klien()
     hasil = _minta_tiket(klien, "rekap_penjualan", benih="benih-89-buruk")
-    resp = klien.post("/tugas/tantangan", json={"tiket": hasil["tiket"], "jenis": "data_besar"})
+    resp = klien.post("/tugas/tantangan", json={"tiket": hasil["tiket"], "jenis": "tidak_ada"})
     assert resp.status_code == 400
     assert resp.json()["detail"]["kode"] == "jenis_tantangan_tidak_sah"
 
@@ -353,3 +354,113 @@ def test_tugas_tantangan_tiket_harian_jenis_dihitung_ulang_server():
     assert body["modifier"] == tawaran["jenis"]
     assert body["pengali"] == tawaran["pengali"]
     assert body["batas_menit"] == tawaran["batas_menit"]
+
+
+# --- 8.10: Tantangan data besar (data satu tier lebih tinggi, x1,3) ---
+
+
+def _tiket_tantangan_data_besar(klien, tiket_tugas):
+    resp = klien.post("/tugas/tantangan", json={"tiket": tiket_tugas, "jenis": "data_besar"})
+    assert resp.status_code == 200, resp.text
+    assert resp.json()["modifier"] == "data_besar"
+    assert resp.json()["pengali"] == 1.3
+    assert resp.json()["batas_menit"] is None
+    return resp.json()["tiket_tantangan"]
+
+
+def test_tugas_tantangan_tiket_harian_data_besar():
+    """8.10: tiket harian pemain-api-89 -> tawaran hari itu data_besar;
+    endpoint mengembalikan jenis tawaran walau diminta jenis lain."""
+    klien = _klien()
+    harian = klien.post(
+        "/tugas/harian", json={"id_pemain": "pemain-api-89", "jabatan": "Magang", "tier": 1}
+    )
+    assert harian.status_code == 200, harian.text
+    tawaran = harian.json()["tantangan"]
+    assert tawaran["jenis"] == "data_besar"
+    slot = tawaran["slot"]
+    tiket = [t for t in harian.json()["tugas"] if t["slot"] == slot][0]["tiket"]
+    resp = klien.post("/tugas/tantangan", json={"tiket": tiket, "jenis": "batas_waktu"})
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["modifier"] == "data_besar"
+    assert body["pengali"] == 1.3
+    assert body["batas_menit"] is None
+
+
+def test_template_data_besar_tier_lebih_tinggi():
+    """8.10: template + tiket Tantangan data_besar -> data tier+1;
+    tanpa tiket -> tier tugas; tiket palsu -> 403."""
+    klien = _klien()
+    hasil = _minta_tiket(klien, "rekap_penjualan", tier=1, benih="benih-810-template")
+    muatan = periksa_tiket(hasil["tiket"], GARAM_TES)
+    seed = turunkan_seed(muatan["benih"], GARAM_TES)
+    tantangan = _tiket_tantangan_data_besar(klien, hasil["tiket"])
+    biasa = klien.get("/tugas/template", params={"tiket": hasil["tiket"]})
+    assert biasa.status_code == 200, biasa.text
+    assert biasa.content == template_ke_bytes("rekap_penjualan", seed, 1)
+    besar = klien.get("/tugas/template", params={"tiket": hasil["tiket"], "tantangan": tantangan})
+    assert besar.status_code == 200, besar.text
+    assert besar.content == template_ke_bytes("rekap_penjualan", seed, 2)
+    assert besar.content != biasa.content
+    palsu = tantangan[:-1] + ("A" if tantangan[-1] != "A" else "B")
+    assert klien.get("/tugas/template", params={"tiket": hasil["tiket"], "tantangan": palsu}).status_code == 403
+
+
+def _bangun_jawaban_manual_t2_rekap(aoa):
+    """Jawaban rekap tier 2 berisi nilai saja: 15 produk (D2:D16),
+    Total Setelah Diskon (F2:F16 = D*(1-E/100)), total di D17/F17,
+    rata-rata di D18/F18. Rumus tidak ada -> cek rumus gagal."""
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Data"
+    for r, baris in enumerate(aoa, start=1):
+        for c, nilai in enumerate(baris, start=1):
+            if nilai is not None:
+                ws.cell(row=r, column=c, value=nilai)
+    total_d = []
+    total_f = []
+    for r in range(2, 17):
+        nilai_d = aoa[r - 1][1] * aoa[r - 1][2]
+        nilai_f = nilai_d * (1 - aoa[r - 1][4] / 100)
+        ws.cell(row=r, column=4, value=nilai_d)
+        ws.cell(row=r, column=6, value=nilai_f)
+        total_d.append(nilai_d)
+        total_f.append(nilai_f)
+    ws.cell(row=17, column=4, value=sum(total_d))
+    ws.cell(row=17, column=6, value=sum(total_f))
+    ws.cell(row=18, column=4, value=sum(total_d) / len(total_d))
+    ws.cell(row=18, column=6, value=sum(total_f) / len(total_f))
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+def test_periksa_data_besar_dinilai_tier_lebih_tinggi():
+    """8.10: jawaban benar tier+1 + tiket data_besar -> skor 60
+    (nilai saja, tanpa rumus — nilai penuh tier 2); jawaban yang
+    sama TANPA tiket (dinilai tier 1) hanya 35 — bukti tier-nya
+    pindah (10 produk pertama sama di semua tier, jadi D2:D11
+    tetap benar, tapi total D12/D13 tier 1 tidak terisi)."""
+    klien = _klien()
+    hasil = _minta_tiket(klien, "rekap_penjualan", tier=1, benih="benih-810-periksa")
+    muatan = periksa_tiket(hasil["tiket"], GARAM_TES)
+    muatan_t2 = dict(muatan, tier=2)
+    data = _bangun_jawaban_manual_t2_rekap(data_untuk_tiket(muatan_t2, GARAM_TES))
+    tantangan = _tiket_tantangan_data_besar(klien, hasil["tiket"])
+    resp = klien.post(
+        "/periksa",
+        data={"tiket": hasil["tiket"], "tiket_tantangan": tantangan},
+        files={"file": ("jawaban.xlsx", data)},
+    )
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["skor"] == 60
+    assert body["tantangan"] == {"dalam_batas": True, "pengali": 1.3}
+    tanpa = klien.post(
+        "/periksa",
+        data={"tiket": hasil["tiket"]},
+        files={"file": ("jawaban.xlsx", data)},
+    )
+    assert tanpa.status_code == 200, tanpa.text
+    assert tanpa.json()["skor"] == 35

@@ -49,10 +49,25 @@ def test_terbit_tanpa_hint_tenggat_mengikuti_tiket_tugas():
     assert dalam is True
 
 
+def test_terbit_data_besar_tenggat_mengikuti_tiket_tugas():
+    tugas = _tiket_tugas()
+    muatan_tugas = periksa_tiket(tugas, GARAM_TES, sekarang=KINI)
+    tiket = terbitkan_tiket_tantangan(tugas, GARAM_TES, "data_besar", sekarang=KINI)
+    muatan = periksa_tiket(tiket, GARAM_TES, sekarang=KINI)
+    assert muatan["modifier"] == "data_besar"
+    assert muatan["tenggat"] == muatan_tugas["kedaluwarsa"]
+    # Data besar: dalam_batas selalu True bila tiket sah (tidak
+    # ada batas waktu — tantangannya datanya sendiri).
+    _m, dalam = periksa_tiket_tantangan(tiket, GARAM_TES, muatan_tugas, sekarang=KINI + timedelta(hours=8))
+    assert dalam is True
+
+
 def test_jenis_tidak_dikenal_ditolak():
     tugas = _tiket_tugas()
     with pytest.raises(GalatTiket):
-        terbitkan_tiket_tantangan(tugas, GARAM_TES, "data_besar", sekarang=KINI)
+        # 8.10: data_besar kini jenis yang sah — yang ditolak
+        # adalah jenis yang tidak ada.
+        terbitkan_tiket_tantangan(tugas, GARAM_TES, "tidak_ada", sekarang=KINI)
     with pytest.raises(GalatTiket):
         terbitkan_tiket_tantangan(tugas, GARAM_TES, "batas_waktu", sekarang=KINI)
 

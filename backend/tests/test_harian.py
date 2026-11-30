@@ -202,21 +202,39 @@ def test_tawaran_tantangan_deterministik(kolam_delapan):
     assert a["biaya_energi"] == 20
     assert a["pengali"] == harian.PENGALI_TANTANGAN[a["jenis"]]
     # 8.9: pemain-a hari itu mendapat tanpa_hint — batas null.
+    # 8.10: undian jenis kini dari 3 jenis, pemain-a tetap
+    # tanpa_hint; hitung-ulang kini butuh tier slotnya (tantang=2).
     assert a["jenis"] == "tanpa_hint"
     assert a["batas_menit"] is None
-    assert harian.jenis_tantangan_hari_ini(GARAM_TES, "pemain-a", "2026-11-15") == a["jenis"]
+    assert harian.jenis_tantangan_hari_ini(GARAM_TES, "pemain-a", "2026-11-15", 2) == a["jenis"]
 
 
 def test_tawaran_tantangan_batas_waktu(kolam_delapan):
-    # 8.9: pemain-c hari itu mendapat batas_waktu — batas menurut
-    # tier slotnya (pemain-a kini tanpa_hint, jadi tidak dipakai
-    # lagi untuk tes batas).
-    assert harian.tawaran_tantangan(GARAM_TES, "pemain-c", "2026-11-15", {"pemanasan": 1, "inti": 1, "tantang": 1})["batas_menit"] == 30
-    assert harian.tawaran_tantangan(GARAM_TES, "pemain-c", "2026-11-15", {"pemanasan": 3, "inti": 3, "tantang": 3})["batas_menit"] == 10
-    campur = harian.tawaran_tantangan(GARAM_TES, "pemain-c", "2026-11-15", {"pemanasan": 1, "inti": 2, "tantang": 3})
+    # 8.10: pemain-c kini tanpa_hint (undian dari 3 jenis), jadi
+    # tes batas memakai pemain-f — batas_waktu di ketiga susunan
+    # tier (slot inti), batas menurut tier slotnya.
+    assert harian.tawaran_tantangan(GARAM_TES, "pemain-f", "2026-11-15", {"pemanasan": 1, "inti": 1, "tantang": 1})["batas_menit"] == 30
+    assert harian.tawaran_tantangan(GARAM_TES, "pemain-f", "2026-11-15", {"pemanasan": 3, "inti": 3, "tantang": 3})["batas_menit"] == 10
+    campur = harian.tawaran_tantangan(GARAM_TES, "pemain-f", "2026-11-15", {"pemanasan": 1, "inti": 2, "tantang": 3})
     assert campur["jenis"] == "batas_waktu"
     assert campur["pengali"] == 1.5
     assert campur["batas_menit"] in (30, 20, 10)
+
+
+def test_tawaran_tantangan_data_besar(kolam_delapan):
+    # 8.10: pemain-g mendapat data_besar — batas null, pengali 1,3;
+    # hitung-ulang dengan tier slotnya cocok.
+    tawaran = harian.tawaran_tantangan(GARAM_TES, "pemain-g", "2026-11-15", {"pemanasan": 1, "inti": 1, "tantang": 2})
+    assert tawaran["jenis"] == "data_besar"
+    assert tawaran["slot"] == "pemanasan"
+    assert tawaran["batas_menit"] is None
+    assert tawaran["pengali"] == 1.3
+    assert harian.jenis_tantangan_hari_ini(GARAM_TES, "pemain-g", "2026-11-15", 1) == "data_besar"
+    # Tugas tier 3 tidak pernah ditawari data_besar (tidak ada
+    # tier di atasnya) — berapa pun pemainnya.
+    for pid in ["pemain-a", "pemain-c", "pemain-f", "pemain-g", "pemain-api-89", "uji_89c"]:
+        jenis_t3 = harian.tawaran_tantangan(GARAM_TES, pid, "2026-11-15", {"pemanasan": 3, "inti": 3, "tantang": 3})["jenis"]
+        assert jenis_t3 in ("batas_waktu", "tanpa_hint")
 
 
 def test_harian_memuat_tantangan(kolam_delapan):

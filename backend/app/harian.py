@@ -51,9 +51,9 @@ TIER_JABATAN = {"Magang": 1, "Staff": 2, "Senior": 3, "Supervisor": 3, "Manager"
 # nonaktif (rencana §12). Biaya terima 20 energi (rencana §12);
 # lulus dengan syarat terpenuhi -> hadiah dikali pengali jenisnya
 # (batas_waktu 1,5; tanpa_hint 1,4 — rencana §12).
-JENIS_TANTANGAN = ("batas_waktu", "tanpa_hint")
+JENIS_TANTANGAN = ("batas_waktu", "tanpa_hint", "data_besar")
 BIAYA_TANTANGAN_HARIAN = 20
-PENGALI_TANTANGAN = {"batas_waktu": 1.5, "tanpa_hint": 1.4}
+PENGALI_TANTANGAN = {"batas_waktu": 1.5, "tanpa_hint": 1.4, "data_besar": 1.3}
 BATAS_WAKTU_MENIT = {1: 30, 2: 20, 3: 10}
 
 
@@ -136,17 +136,28 @@ def _rng_tantangan(garam, id_pemain, tanggal):
     return buat_rng_dari_seed(tanda)
 
 
+def _jenis_tantangan_mungkin(tier):
+    """Jenis yang bisa ditawarkan untuk satu tier: data_besar butuh
+    tier di atasnya (datanya satu tier lebih tinggi), jadi tugas
+    tier 3 hanya punya dua jenis."""
+    if tier >= 3:
+        return ("batas_waktu", "tanpa_hint")
+    return JENIS_TANTANGAN
+
+
 def tawaran_tantangan(garam, id_pemain, tanggal, tier_slot):
     """Tawaran Tantangan hari itu: {slot, jenis, batas_menit, biaya_energi, pengali}.
 
     Deterministik dari garam + id + tanggal. Slot acak 0..2
-    (undian ke-1, sama seperti 8.8); jenis acak dari
-    JENIS_TANTANGAN (undian ke-2); batas waktu menurut tier slot
-    itu bila jenisnya batas_waktu, null bila tanpa_hint.
+    (undian ke-1, sama seperti 8.8); jenis acak dari jenis yang
+    mungkin untuk tier slot itu (undian ke-2); batas waktu menurut
+    tier slot itu bila jenisnya batas_waktu, null bila tanpa_hint
+    atau data_besar.
     """
     rng = _rng_tantangan(garam, id_pemain, tanggal)
     slot = SLOT[int(rng() * len(SLOT))]
-    jenis = JENIS_TANTANGAN[int(rng() * len(JENIS_TANTANGAN))]
+    mungkin = _jenis_tantangan_mungkin(tier_slot[slot])
+    jenis = mungkin[int(rng() * len(mungkin))]
     return {
         "slot": slot,
         "jenis": jenis,
@@ -156,11 +167,13 @@ def tawaran_tantangan(garam, id_pemain, tanggal, tier_slot):
     }
 
 
-def jenis_tantangan_hari_ini(garam, id_pemain, tanggal):
-    """Jenis Tantangan hari itu saja (mengulang urutan undian yang sama seperti tawaran_tantangan: slot dulu, lalu jenis)."""
+def jenis_tantangan_hari_ini(garam, id_pemain, tanggal, tier):
+    """Jenis Tantangan hari itu saja (mengulang urutan undian yang sama seperti tawaran_tantangan: slot dulu, lalu jenis — jenis
+    yang mungkin mengikuti tier tugas yang ditantang)."""
     rng = _rng_tantangan(garam, id_pemain, tanggal)
     _slot = SLOT[int(rng() * len(SLOT))]
-    return JENIS_TANTANGAN[int(rng() * len(JENIS_TANTANGAN))]
+    mungkin = _jenis_tantangan_mungkin(tier)
+    return mungkin[int(rng() * len(mungkin))]
 
 
 def _pilih_satu_hari(kolam, riwayat, rng):
