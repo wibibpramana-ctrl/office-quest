@@ -62,6 +62,20 @@ def test_terbit_data_besar_tenggat_mengikuti_tiket_tugas():
     assert dalam is True
 
 
+def test_terbit_perbaiki_file_rusak_tenggat_mengikuti_tiket_tugas():
+    # 8.11: perbaiki_file_rusak seperti tanpa_hint/data_besar —
+    # tenggat = kedaluwarsa tiket tugas, dalam_batas selalu True
+    # bila tiket sah (tantangannya membersihkan file, bukan waktu).
+    tugas = _tiket_tugas()
+    muatan_tugas = periksa_tiket(tugas, GARAM_TES, sekarang=KINI)
+    tiket = terbitkan_tiket_tantangan(tugas, GARAM_TES, "perbaiki_file_rusak", sekarang=KINI)
+    muatan = periksa_tiket(tiket, GARAM_TES, sekarang=KINI)
+    assert muatan["modifier"] == "perbaiki_file_rusak"
+    assert muatan["tenggat"] == muatan_tugas["kedaluwarsa"]
+    _m, dalam = periksa_tiket_tantangan(tiket, GARAM_TES, muatan_tugas, sekarang=KINI + timedelta(hours=8))
+    assert dalam is True
+
+
 def test_jenis_tidak_dikenal_ditolak():
     tugas = _tiket_tugas()
     with pytest.raises(GalatTiket):

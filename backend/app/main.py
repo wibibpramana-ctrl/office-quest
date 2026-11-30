@@ -61,7 +61,7 @@ from app.harian import (
     jenis_tantangan_hari_ini,
     terbitkan_harian,
 )
-from app.template import nama_file_template, template_ke_bytes
+from app.template import nama_file_template, template_ke_bytes, template_ke_bytes_rusak
 from app.tiket import (
     WIB,
     GalatGaram,
@@ -282,17 +282,19 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
 
     @app.post("/tugas/tantangan")
     def buat_tiket_tantangan(data: TantanganMinta, request: Request):
-        """Terbitkan tiket Tantangan untuk satu tiket tugas (8.8 + 8.9).
+        """Terbitkan tiket Tantangan untuk satu tiket tugas (8.8 + 8.9 + 8.11).
 
         Jenisnya: bila benih tiket tugas adalah benih harian,
-        dihitung ulang server dari tanggal + id pemain + tier
-        tugas (klien tidak memilih jenisnya; data_besar hanya
-        bila tier tugas < 3); bila bukan benih harian, dipakai
-        jenis yang diminta (kosong -> batas_waktu). batas_waktu: batas
+        dihitung ulang server dari tanggal + id pemain + tier +
+        jenis tugas (klien tidak memilih jenisnya; data_besar hanya
+        bila tier tugas < 3, perbaiki_file_rusak hanya bila jenis
+        tugasnya cocok); bila bukan benih harian, dipakai jenis
+        yang diminta (kosong -> batas_waktu). batas_waktu: batas
         menit dari tier (T1 30, T2 20, T3 10), tenggat = sekarang +
-        batas. tanpa_hint: tanpa batas menit, tenggat = kedaluwarsa
-        tiket tugas. Tiket tugas yang rusak/tidak sah/kedaluwarsa
-        -> galat tiket seperti biasa; jenis tidak dikenal -> 400.
+        batas. tanpa_hint, data_besar, perbaiki_file_rusak: tanpa
+        batas menit, tenggat = kedaluwarsa tiket tugas. Tiket tugas
+        yang rusak/tidak sah/kedaluwarsa -> galat tiket seperti
+        biasa; jenis tidak dikenal -> 400.
         """
         garam = _dapatkan_garam(request)
         try:
@@ -306,7 +308,9 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
             )
         try:
             id_pemain, tanggal = urai_benih_harian(muatan_tugas.get("benih", ""))
-            jenis = jenis_tantangan_hari_ini(garam, id_pemain, tanggal, muatan_tugas.get("tier", 1))
+            jenis = jenis_tantangan_hari_ini(
+                garam, id_pemain, tanggal, muatan_tugas.get("tier", 1), muatan_tugas.get("jenis")
+            )
         except ValueError:
             jenis = jenis_diminta
         batas_menit = BATAS_WAKTU_MENIT.get(muatan_tugas.get("tier", 1), 20) if jenis == "batas_waktu" else None
@@ -335,8 +339,13 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
             raise _galat_tiket_http(e) from None
         # 8.10: bila tiket Tantangan data_besar yang sah dikirim,
         # template berisi data satu tier lebih tinggi (tier+1).
-        # Tiket palsu/tidak cocok -> 403 seperti /periksa.
+        # 8.11: bila tiket Tantangan perbaiki_file_rusak yang sah
+        # dikirim, template berisi cacat yang harus dibersihkan
+        # (tier sama). Tiket palsu/tidak cocok -> 403 seperti
+        # /periksa.
         tier = muatan.get("tier", 1)
+        seed = turunkan_seed(muatan["benih"], garam)
+        isi = None
         if tantangan:
             try:
                 muatan_tantangan, dalam_batas = periksa_tiket_tantangan(
@@ -346,9 +355,11 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
                 raise HTTPException(403, detail={"kode": e.kode, "pesan": e.pesan}) from None
             if muatan_tantangan.get("modifier") == "data_besar" and dalam_batas:
                 tier = min(tier + 1, 3)
-        isi = template_ke_bytes(
-            muatan["jenis"], turunkan_seed(muatan["benih"], garam), tier
-        )
+                isi = template_ke_bytes(muatan["jenis"], seed, tier)
+            elif muatan_tantangan.get("modifier") == "perbaiki_file_rusak" and dalam_batas:
+                isi = template_ke_bytes_rusak(muatan["jenis"], seed, tier)
+        if isi is None:
+            isi = template_ke_bytes(muatan["jenis"], seed, tier)
         catat("template", jenis=muatan["jenis"], ukuran=len(isi), ip=_ip_klien(request))
         return Response(
             content=isi,

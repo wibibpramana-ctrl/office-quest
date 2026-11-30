@@ -9449,7 +9449,9 @@
           mulaiPesanLambat();
           // 8.10: Tantangan data_besar aktif ikut sebagai
           // parameter supaya server memberi data tier+1.
-          const tiketTantangan = tantanganDataBesarAktif(tugasId) ? tiketTantanganUntuk(tugasId) : null;
+          // 8.11: perbaiki_file_rusak juga — server memberi
+          // template berisi cacat yang harus dibersihkan.
+          const tiketTantangan = tantanganPerluTemplateKhusus(tugasId) ? tiketTantanganUntuk(tugasId) : null;
           const respons = await fetch(alamatTemplate(tiket.tiket, tiketTantangan));
           if (!respons.ok) {
             // 6.5: bedakan galat unduhan — terlalu sering dan
@@ -9912,12 +9914,15 @@
             // 8.9: info menurut jenis tawaran (batas_waktu pakai
             // menit, tanpa_hint pakai syaratnya), pengali dinamis.
             // 8.10: data_besar pakai keterangan datanya.
+            // 8.11: perbaiki_file_rusak pakai keterangan cacatnya.
             const rincianTantangan =
               tawaran.jenis === "tanpa_hint"
                 ? "tanpa hint & trik"
                 : tawaran.jenis === "data_besar"
                   ? "data 1 tier lebih tinggi"
-                  : tawaran.batas_menit + " menit";
+                  : tawaran.jenis === "perbaiki_file_rusak"
+                    ? "perbaiki file rusak"
+                    : tawaran.batas_menit + " menit";
             infoTantangan.textContent =
               "⚡ Tantangan: " + rincianTantangan + " · hadiah ×" + teksPengali(tawaran.pengali) + " · biaya ⚡ " + tawaran.biaya_energi + " energi" +
               (status === "terkunci" ? " — terbuka sesudah tugas sebelumnya selesai." : "");
@@ -11732,8 +11737,8 @@
       // mengikat adalah yang diperiksa server saat /periksa.
       // ============================================================
       const BIAYA_TANTANGAN_HARIAN = 20;
-      const JENIS_TANTANGAN = ["batas_waktu", "tanpa_hint", "data_besar"];
-      const PENGALI_TANTANGAN = { batas_waktu: 1.5, tanpa_hint: 1.4, data_besar: 1.3 };
+      const JENIS_TANTANGAN = ["batas_waktu", "tanpa_hint", "data_besar", "perbaiki_file_rusak"];
+      const PENGALI_TANTANGAN = { batas_waktu: 1.5, tanpa_hint: 1.4, data_besar: 1.3, perbaiki_file_rusak: 1.6 };
       const KUNCI_TANTANGAN = "office-quest-tantangan";
 
       // Pengali sebagai teks Indonesia ("1,5" / "1,4").
@@ -11743,8 +11748,8 @@
 
       // Validasi tawaran Tantangan dari server (null bila
       // tidak ada / rusak): slot dikenal, jenis dikenal,
-      // batas 1–60 menit (batas_waktu saja; tanpa_hint dan
-      // data_besar null),
+      // batas 1–60 menit (batas_waktu saja; tanpa_hint,
+      // data_besar, dan perbaiki_file_rusak null),
       // biaya bilangan >= 0, pengali > 1 (bila tidak ada /
       // rusak, pakai pengali jenisnya).
       function normalisasiTantangan(nilai) {
@@ -11820,6 +11825,19 @@
         if (!aktif || aktif.tugasId !== tugasId) return false;
         const jenis = aktif.jenis || (tawaranTantangan() && tawaranTantangan().jenis);
         return jenis === "data_besar";
+      }
+
+      // 8.11: True bila tugas ini sedang menjalani Tantangan yang
+      // template-nya khusus (data_besar: data tier+1;
+      // perbaiki_file_rusak: template berisi cacat) — tiket
+      // Tantangan ikut dikirim saat mengunduh template.
+      function tantanganPerluTemplateKhusus(tugasId) {
+        if (!tugasId) return false;
+        if (statusTantanganHariIni() !== "aktif") return false;
+        const aktif = state.tantanganAktif;
+        if (!aktif || aktif.tugasId !== tugasId) return false;
+        const jenis = aktif.jenis || (tawaranTantangan() && tawaranTantangan().jenis);
+        return jenis === "data_besar" || jenis === "perbaiki_file_rusak";
       }
 
       // 8.9: jumlah hint + trik yang sudah dipakai pada satu
@@ -12040,6 +12058,14 @@
                 "! Biaya: ⚡ " +
                 tawaran.biaya_energi +
                 " energi.";
+            } else if (tawaran.jenis === "perbaiki_file_rusak") {
+              // 8.11: template berisi cacat, tanpa batas waktu.
+              teksEl.textContent =
+                "⚡ Tantangan: template tugas ini rusak — bersihkan dulu (angka teks, baris ganda, spasi liar, sel error), hadiah dikali " +
+                teksPengali(tawaran.pengali) +
+                "! Biaya: ⚡ " +
+                tawaran.biaya_energi +
+                " energi.";
             } else {
               teksEl.textContent =
                 "⚡ Tantangan: selesaikan tugas ini dalam " +
@@ -12072,6 +12098,12 @@
               // 8.10: data satu tier lebih tinggi, tanpa hitung mundur.
               teksEl.textContent =
                 "⏱ Tantangan berjalan — data satu tier lebih tinggi. Selesaikan untuk hadiah ×" +
+                teksPengali(pengaliAktif) +
+                "!";
+            } else if (jenisAktif === "perbaiki_file_rusak") {
+              // 8.11: file rusak, tanpa hitung mundur.
+              teksEl.textContent =
+                "⏱ Tantangan berjalan — bersihkan file yang rusak. Selesaikan untuk hadiah ×" +
                 teksPengali(pengaliAktif) +
                 "!";
             } else {
@@ -13677,12 +13709,15 @@
               if (hasil.ok) {
                 // 8.9: toast menurut jenis (tanpa_hint tanpa menit).
                 // 8.10: data_besar — template berubah, unduh ulang.
+                // 8.11: perbaiki_file_rusak — template rusak, unduh ulang.
                 tampilkanToast(
                   hasil.jenis === "tanpa_hint"
                     ? "Tantangan diterima! Kerjakan tanpa hint dan trik untuk hadiah ×" + teksPengali(hasil.pengali || 1.4) + "."
                     : hasil.jenis === "data_besar"
                       ? "Tantangan diterima! Data tugas ini satu tier lebih tinggi, hadiah ×" + teksPengali(hasil.pengali || 1.3) + ". Unduh ulang templatenya."
-                      : "Tantangan diterima! Selesaikan dalam " + hasil.batas_menit + " menit untuk hadiah ×" + teksPengali(hasil.pengali || 1.5) + ".",
+                      : hasil.jenis === "perbaiki_file_rusak"
+                        ? "Tantangan diterima! Template tugas ini rusak — bersihkan dulu, hadiah ×" + teksPengali(hasil.pengali || 1.6) + ". Unduh ulang templatenya."
+                        : "Tantangan diterima! Selesaikan dalam " + hasil.batas_menit + " menit untuk hadiah ×" + teksPengali(hasil.pengali || 1.5) + ".",
                 );
               } else if (hasil.alasan === "energi_kurang") {
                 tampilkanToast(

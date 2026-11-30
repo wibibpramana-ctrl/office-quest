@@ -5,6 +5,7 @@ dan log tanpa isi file.
 
 import io
 import logging
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -12,7 +13,7 @@ from fastapi.testclient import TestClient
 from openpyxl import Workbook, load_workbook
 
 from app.main import buat_app
-from app.template import template_ke_bytes
+from app.template import template_ke_bytes, template_ke_bytes_rusak
 from app.tiket import data_untuk_tiket, periksa_tiket, terbitkan_tiket, turunkan_seed
 
 GARAM_TES = "garam-tes-3-7"
@@ -464,3 +465,216 @@ def test_periksa_data_besar_dinilai_tier_lebih_tinggi():
     )
     assert tanpa.status_code == 200, tanpa.text
     assert tanpa.json()["skor"] == 35
+
+
+# --- 8.11: Tantangan perbaiki file rusak (template cacat, x1,6) ---
+
+
+def _tiket_tantangan_perbaiki(klien, tiket_tugas):
+    resp = klien.post("/tugas/tantangan", json={"tiket": tiket_tugas, "jenis": "perbaiki_file_rusak"})
+    assert resp.status_code == 200, resp.text
+    assert resp.json()["modifier"] == "perbaiki_file_rusak"
+    assert resp.json()["pengali"] == 1.6
+    assert resp.json()["batas_menit"] is None
+    return resp.json()["tiket_tantangan"]
+
+
+def test_tugas_tantangan_tiket_harian_perbaiki_file_rusak():
+    """8.11: tawaran harian yang jenisnya perbaiki_file_rusak ->
+    endpoint mengembalikan jenis tawaran walau diminta jenis lain
+    (pola 8.9b; pemain dicari lewat tawaran, bukan di-pin — jenis
+    tawaran bergantung tanggal, jadi dicari di antara kandidat)."""
+    klien = _klien()
+    tawaran = None
+    tiket = None
+    for i in range(40):
+        pid = f"pemain-811-{i}"
+        harian = klien.post(
+            "/tugas/harian", json={"id_pemain": pid, "jabatan": "Magang", "tier": 1}
+        )
+        assert harian.status_code == 200, harian.text
+        t = harian.json()["tantangan"]
+        if t["jenis"] == "perbaiki_file_rusak":
+            tawaran = t
+            slot = t["slot"]
+            tiket = [x for x in harian.json()["tugas"] if x["slot"] == slot][0]["tiket"]
+            break
+    assert tawaran is not None, "tidak ada kandidat yang ditawari perbaiki_file_rusak"
+    assert tawaran["pengali"] == 1.6
+    assert tawaran["batas_menit"] is None
+    lawan = "batas_waktu" if tawaran["jenis"] != "batas_waktu" else "tanpa_hint"
+    resp = klien.post("/tugas/tantangan", json={"tiket": tiket, "jenis": lawan})
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["modifier"] == "perbaiki_file_rusak"
+    assert body["pengali"] == 1.6
+    assert body["batas_menit"] is None
+
+
+def test_template_perbaiki_file_rusak():
+    """8.11: template + tiket perbaiki -> template rusak (bytes sama
+    dengan template_ke_bytes_rusak, cacatnya terlihat); tanpa tiket
+    -> template biasa; tiket palsu -> 403; unduh ulang sama."""
+    klien = _klien()
+    hasil = _minta_tiket(klien, "rekap_penjualan", tier=1, benih="benih-811-template")
+    muatan = periksa_tiket(hasil["tiket"], GARAM_TES)
+    seed = turunkan_seed(muatan["benih"], GARAM_TES)
+    tantangan = _tiket_tantangan_perbaiki(klien, hasil["tiket"])
+    rusak = klien.get("/tugas/template", params={"tiket": hasil["tiket"], "tantangan": tantangan})
+    assert rusak.status_code == 200, rusak.text
+    assert rusak.content == template_ke_bytes_rusak("rekap_penjualan", seed, 1)
+    assert rusak.content != template_ke_bytes("rekap_penjualan", seed, 1)
+    wb = load_workbook(io.BytesIO(rusak.content))
+    ws = wb["Data"]
+    assert ws.max_row == 14  # 13 baris + 1 baris ganda
+    angka_teks = [
+        c.value
+        for row in ws.iter_rows()
+        for c in row
+        if isinstance(c.value, str) and re.fullmatch(r"(?:Rp)?[0-9.]+", c.value)
+    ]
+    spasi = [
+        c.value
+        for row in ws.iter_rows()
+        for c in row
+        if isinstance(c.value, str) and c.value.endswith(" ")
+    ]
+    assert len(angka_teks) == 2  # 2 angka bertipe teks
+    assert len(spasi) == 2  # 2 label berspasi liar
+    assert any(c.data_type == "e" for row in ws.iter_rows() for c in row)
+    ulang = klien.get("/tugas/template", params={"tiket": hasil["tiket"], "tantangan": tantangan})
+    assert ulang.content == rusak.content
+    palsu = tantangan[:-1] + ("A" if tantangan[-1] != "A" else "B")
+    assert klien.get("/tugas/template", params={"tiket": hasil["tiket"], "tantangan": palsu}).status_code == 403
+
+
+def test_template_rusak_semua_tipe_tidak_galat():
+    """8.11: perusak template tidak pernah galat untuk 12 jenis;
+    untuk 8 jenis yang cocok, hasilnya beda dari template biasa."""
+    from app.harian import JENIS_COCOK_PERBAIKI_FILE_RUSAK
+
+    for tid in (
+        "rekap_penjualan", "absensi", "penilaian_magang", "stok_gudang",
+        "anggaran_acara", "bonus_sales", "hitung_lembur", "harga_jual",
+        "cari_harga", "laporan_wilayah", "rapikan_teks", "jatuh_tempo",
+    ):
+        seed = "uji-811-semua-" + tid
+        biasa = template_ke_bytes(tid, seed, 1)
+        rusak = template_ke_bytes_rusak(tid, seed, 1)
+        if tid in JENIS_COCOK_PERBAIKI_FILE_RUSAK:
+            assert rusak != biasa, tid
+
+
+def _bersihkan_template_rusak(data_bytes):
+    """Bersihkan template rusak seperti pemain: hapus baris ganda,
+    ubah angka teks jadi angka, rapikan spasi label, hapus sel error."""
+    wb = load_workbook(io.BytesIO(data_bytes))
+    ws = wb["Data"]
+    for r in range(2, ws.max_row):
+        a = [ws.cell(row=r, column=c).value for c in range(1, ws.max_column + 1)]
+        b = [ws.cell(row=r + 1, column=c).value for c in range(1, ws.max_column + 1)]
+        if a == b and any(v is not None for v in a):
+            ws.delete_rows(r + 1)
+            break
+    for row in ws.iter_rows():
+        for sel in row:
+            if sel.data_type == "e":
+                sel.value = None
+            elif isinstance(sel.value, str):
+                v = sel.value.strip()
+                if v.startswith("Rp"):
+                    v = v[2:]
+                if re.fullmatch(r"[0-9.]+", v or ""):
+                    sel.value = int(v.replace(".", ""))
+                elif sel.value != v:
+                    sel.value = v
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+def _isi_jawaban_manual_rekap(data_bytes, aoa):
+    """Isi jawaban rekap T1 (nilai saja, pola _bangun_jawaban_manual)
+    ke workbook yang diberikan (template biasa / sudah dibersihkan)."""
+    wb = load_workbook(io.BytesIO(data_bytes))
+    ws = wb["Data"]
+    total = []
+    for r in range(2, 12):
+        nilai = aoa[r - 1][1] * aoa[r - 1][2]
+        ws.cell(row=r, column=4, value=nilai)
+        total.append(nilai)
+    ws.cell(row=12, column=4, value=sum(total))
+    ws.cell(row=13, column=4, value=sum(total) / len(total))
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+def _isi_jawaban_naif_rusak(data_bytes):
+    """Isi jawaban ke template rusak TANPA membersihkan: per-row D
+    untuk semua baris data yang terlihat, total di baris berlabel
+    'Total Penjualan', rata-rata di 'Rata-rata'."""
+    wb = load_workbook(io.BytesIO(data_bytes))
+    ws = wb["Data"]
+    for r in range(2, ws.max_row + 1):
+        label = ws.cell(row=r, column=1).value
+        if not isinstance(label, str):
+            continue
+        b = ws.cell(row=r, column=2).value
+        c = ws.cell(row=r, column=3).value
+        if isinstance(b, str):
+            b = int(b.replace("Rp", "").replace(".", ""))
+        if isinstance(c, str):
+            c = int(c.replace("Rp", "").replace(".", ""))
+        if isinstance(b, (int, float)) and isinstance(c, (int, float)):
+            ws.cell(row=r, column=4, value=b * c)
+        elif label.startswith("Total"):
+            total = sum(
+                ws.cell(row=x, column=4).value or 0
+                for x in range(2, r)
+                if isinstance(ws.cell(row=x, column=4).value, (int, float))
+            )
+            ws.cell(row=r, column=4, value=total)
+        elif label.startswith("Rata-rata"):
+            nilai = [
+                ws.cell(row=x, column=4).value
+                for x in range(2, r)
+                if isinstance(ws.cell(row=x, column=4).value, (int, float))
+            ]
+            ws.cell(row=r, column=4, value=sum(nilai) / len(nilai))
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+def test_periksa_perbaiki_file_rusak():
+    """8.11: jawaban benar di template yang DIBERSIHKAN + tiket
+    perbaiki -> skor 70 (manual, nilai saja — sama seperti tanpa
+    tantangan) + pengali 1,6; jawaban yang sama di template yang
+    TIDAK dibersihkan -> skor jauh lebih rendah + kode 'altered'."""
+    klien = _klien()
+    hasil = _minta_tiket(klien, "rekap_penjualan", tier=1, benih="benih-811-periksa")
+    muatan = periksa_tiket(hasil["tiket"], GARAM_TES)
+    aoa = data_untuk_tiket(muatan, GARAM_TES)
+    tantangan = _tiket_tantangan_perbaiki(klien, hasil["tiket"])
+    rusak = klien.get("/tugas/template", params={"tiket": hasil["tiket"], "tantangan": tantangan}).content
+    bersih = _isi_jawaban_manual_rekap(_bersihkan_template_rusak(rusak), aoa)
+    resp = klien.post(
+        "/periksa",
+        data={"tiket": hasil["tiket"], "tiket_tantangan": tantangan},
+        files={"file": ("jawaban.xlsx", bersih)},
+    )
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["skor"] == 70, body
+    assert body["tantangan"] == {"dalam_batas": True, "pengali": 1.6}
+    kotor = _isi_jawaban_naif_rusak(rusak)
+    resp2 = klien.post(
+        "/periksa",
+        data={"tiket": hasil["tiket"], "tiket_tantangan": tantangan},
+        files={"file": ("jawaban.xlsx", kotor)},
+    )
+    assert resp2.status_code == 200, resp2.text
+    body2 = resp2.json()
+    assert body2["skor"] < 70, body2
+    assert "altered" in body2["kode"], body2

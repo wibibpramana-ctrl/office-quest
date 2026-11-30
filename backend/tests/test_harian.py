@@ -237,6 +237,47 @@ def test_tawaran_tantangan_data_besar(kolam_delapan):
         assert jenis_t3 in ("batas_waktu", "tanpa_hint")
 
 
+def test_jenis_tantangan_mungkin_perbaiki_file_rusak():
+    # 8.11: perbaiki_file_rusak hanya untuk jenis yang cocok
+    # (tabel data) — dan tidak butuh tier di atasnya, jadi tier 3
+    # pun bisa; jenis tidak dikenal / None -> tidak ditawari.
+    assert "perbaiki_file_rusak" in harian._jenis_tantangan_mungkin(1, "rekap_penjualan")
+    assert "perbaiki_file_rusak" in harian._jenis_tantangan_mungkin(3, "stok_gudang")
+    assert "data_besar" not in harian._jenis_tantangan_mungkin(3, "stok_gudang")
+    assert "perbaiki_file_rusak" not in harian._jenis_tantangan_mungkin(1, "absensi")
+    assert "perbaiki_file_rusak" not in harian._jenis_tantangan_mungkin(1, "penilaian_magang")
+    assert "perbaiki_file_rusak" not in harian._jenis_tantangan_mungkin(1, "rapikan_teks")
+    assert "perbaiki_file_rusak" not in harian._jenis_tantangan_mungkin(1, "jatuh_tempo")
+    assert "perbaiki_file_rusak" not in harian._jenis_tantangan_mungkin(1, None)
+    assert len(harian._jenis_tantangan_mungkin(1, "anggaran_acara")) == 4
+    assert len(harian._jenis_tantangan_mungkin(3, "absensi")) == 2
+
+
+def test_tawaran_tantangan_perbaiki_file_rusak():
+    # 8.11: pemain-b mendapat perbaiki_file_rusak (slot pemanasan,
+    # bonus_sales) — batas null, pengali 1,6; tawaran dan
+    # hitung-ulang dengan tier + jenis tugasnya cocok. (Tanpa
+    # kolam buatan: jenis buatan tidak ada yang cocok, jadi
+    # perbaiki tidak pernah muncul di sana.)
+    hari = pilih_tugas_harian("pemain-b", "Magang", 1, GARAM_TES, tanggal="2026-11-15")
+    tawaran = hari["tantangan"]
+    assert tawaran["jenis"] == "perbaiki_file_rusak"
+    assert tawaran["batas_menit"] is None
+    assert tawaran["pengali"] == 1.6
+    assert tawaran["biaya_energi"] == 20
+    tugas_tawar = [t for t in hari["tugas"] if t["slot"] == tawaran["slot"]][0]
+    assert harian.jenis_tantangan_hari_ini(
+        GARAM_TES, "pemain-b", "2026-11-15", tugas_tawar["tier"], tugas_tawar["jenis"]
+    ) == "perbaiki_file_rusak"
+    # pemain-g juga perbaiki (pemanasan, rekap_penjualan).
+    hari_g = pilih_tugas_harian("pemain-g", "Magang", 1, GARAM_TES, tanggal="2026-11-15")
+    assert hari_g["tantangan"]["jenis"] == "perbaiki_file_rusak"
+    # Tugas yang tidak cocok tidak pernah dapat perbaiki —
+    # pemain-a ditawari penilaian_magang (tantang) hari itu.
+    hari_a = pilih_tugas_harian("pemain-a", "Magang", 1, GARAM_TES, tanggal="2026-11-15")
+    assert hari_a["tantangan"]["jenis"] != "perbaiki_file_rusak"
+
+
 def test_harian_memuat_tantangan(kolam_delapan):
     hari = pilih_tugas_harian("pemain-a", "Magang", 1, GARAM_TES, tanggal="2026-11-15")
     tawaran = hari["tantangan"]

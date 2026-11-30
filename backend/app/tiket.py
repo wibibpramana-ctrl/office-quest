@@ -202,13 +202,13 @@ def terbitkan_tiket_tantangan(tiket_tugas, garam, jenis, batas_menit=None, sekar
 
     ``jenis`` salah satu JENIS_TANTANGAN. batas_waktu: ``batas_menit``
     bilangan bulat >= 1 (diambil dari tier tugas oleh pemanggil).
-    tanpa_hint dan data_besar: ``batas_menit`` diabaikan, tenggat
-    mengikuti kedaluwarsa tiket tugas. Gagal -> GalatTiket (tiket
-    tugas rusak/tidak sah/kedaluwarsa, jenis tidak dikenal, atau
-    batas tidak sah).
+    tanpa_hint, data_besar, dan perbaiki_file_rusak: ``batas_menit``
+    diabaikan, tenggat mengikuti kedaluwarsa tiket tugas. Gagal ->
+    GalatTiket (tiket tugas rusak/tidak sah/kedaluwarsa, jenis
+    tidak dikenal, atau batas tidak sah).
     """
     muatan_tugas = periksa_tiket(tiket_tugas, garam, sekarang=sekarang)
-    if jenis not in ("batas_waktu", "tanpa_hint", "data_besar"):
+    if jenis not in ("batas_waktu", "tanpa_hint", "data_besar", "perbaiki_file_rusak"):
         raise GalatTiket("tiket_tidak_sah", "Jenis Tantangan tidak dikenal.")
     sekarang = sekarang or datetime.now(timezone.utc)
     if jenis == "batas_waktu":
@@ -238,17 +238,19 @@ def periksa_tiket_tantangan(teks_tiket, garam, muatan_tugas, sekarang=None):
     modifier bukan jenis Tantangan, tanpa tenggat, kedaluwarsa, atau
     jenis/tier/benih tidak sama dengan tiket tugas). batas_waktu:
     lewat tenggat BUKAN galat — dalam_batas False, penilaian tetap
-    jalan normal (hadiah normal, tanpa pengali). tanpa_hint dan
-    data_besar: dalam_batas selalu True bila tiket sah (syarat
-    tanpa-hint ditegakkan di frontend; data_besar dinilai pada
-    tier+1 di /periksa).
+    jalan normal (hadiah normal, tanpa pengali). tanpa_hint,
+    data_besar, dan perbaiki_file_rusak: dalam_batas selalu True
+    bila tiket sah (syarat tanpa-hint ditegakkan di frontend;
+    data_besar dinilai pada tier+1 di /periksa; file rusak
+    dibersihkan pemain — cek yang ada menghukum cacat yang
+    tertinggal, server hanya memastikan tiket sah + pengali).
     """
     sekarang = sekarang or datetime.now(timezone.utc)
     try:
         muatan = periksa_tiket(teks_tiket, garam, sekarang=sekarang)
     except GalatTiket as e:
         raise GalatTiket("tiket_tantangan_tidak_sah", e.pesan) from None
-    if muatan.get("modifier") not in ("batas_waktu", "tanpa_hint", "data_besar"):
+    if muatan.get("modifier") not in ("batas_waktu", "tanpa_hint", "data_besar", "perbaiki_file_rusak"):
         raise GalatTiket(
             "tiket_tantangan_tidak_sah", "Tiket ini bukan tiket Tantangan."
         )

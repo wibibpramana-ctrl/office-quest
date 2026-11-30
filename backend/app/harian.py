@@ -51,10 +51,27 @@ TIER_JABATAN = {"Magang": 1, "Staff": 2, "Senior": 3, "Supervisor": 3, "Manager"
 # nonaktif (rencana §12). Biaya terima 20 energi (rencana §12);
 # lulus dengan syarat terpenuhi -> hadiah dikali pengali jenisnya
 # (batas_waktu 1,5; tanpa_hint 1,4 — rencana §12).
-JENIS_TANTANGAN = ("batas_waktu", "tanpa_hint", "data_besar")
+# 8.10: data_besar (data + penilaian satu tier lebih tinggi, x1,3;
+# tugas tier 3 tidak pernah ditawari — tidak ada tier di atasnya).
+# 8.11: perbaiki_file_rusak (rencana §12, x1,6 — template berisi
+# cacat yang harus dibersihkan: angka bertipe teks, baris ganda,
+# spasi liar, sel error; HANYA untuk jenis yang cocok — tabel data
+# dengan kolom angka; absensi/penilaian/rapikan_teks/jatuh_tempo
+# dikecualikan).
+JENIS_TANTANGAN = ("batas_waktu", "tanpa_hint", "data_besar", "perbaiki_file_rusak")
 BIAYA_TANTANGAN_HARIAN = 20
-PENGALI_TANTANGAN = {"batas_waktu": 1.5, "tanpa_hint": 1.4, "data_besar": 1.3}
+PENGALI_TANTANGAN = {"batas_waktu": 1.5, "tanpa_hint": 1.4, "data_besar": 1.3, "perbaiki_file_rusak": 1.6}
 BATAS_WAKTU_MENIT = {1: 30, 2: 20, 3: 10}
+JENIS_COCOK_PERBAIKI_FILE_RUSAK = (
+    "rekap_penjualan",
+    "stok_gudang",
+    "anggaran_acara",
+    "bonus_sales",
+    "hitung_lembur",
+    "harga_jual",
+    "cari_harga",
+    "laporan_wilayah",
+)
 
 
 def tier_awal(tingkat_wawancara):
@@ -136,27 +153,35 @@ def _rng_tantangan(garam, id_pemain, tanggal):
     return buat_rng_dari_seed(tanda)
 
 
-def _jenis_tantangan_mungkin(tier):
-    """Jenis yang bisa ditawarkan untuk satu tier: data_besar butuh
+def _jenis_tantangan_mungkin(tier, jenis_tugas=None):
+    """Jenis yang bisa ditawarkan untuk satu tugas: data_besar butuh
     tier di atasnya (datanya satu tier lebih tinggi), jadi tugas
-    tier 3 hanya punya dua jenis."""
+    tier 3 hanya punya jenis lain; perbaiki_file_rusak hanya untuk
+    jenis yang cocok (tabel data — lihat JENIS_COCOK_...; jenis
+    tidak dikenal / None -> tidak ditawari, supaya aman)."""
+    mungkin = list(JENIS_TANTANGAN)
     if tier >= 3:
-        return ("batas_waktu", "tanpa_hint")
-    return JENIS_TANTANGAN
+        mungkin.remove("data_besar")
+    if jenis_tugas not in JENIS_COCOK_PERBAIKI_FILE_RUSAK:
+        mungkin.remove("perbaiki_file_rusak")
+    return tuple(mungkin)
 
 
-def tawaran_tantangan(garam, id_pemain, tanggal, tier_slot):
+def tawaran_tantangan(garam, id_pemain, tanggal, tier_slot, jenis_slot=None):
     """Tawaran Tantangan hari itu: {slot, jenis, batas_menit, biaya_energi, pengali}.
 
     Deterministik dari garam + id + tanggal. Slot acak 0..2
     (undian ke-1, sama seperti 8.8); jenis acak dari jenis yang
-    mungkin untuk tier slot itu (undian ke-2); batas waktu menurut
-    tier slot itu bila jenisnya batas_waktu, null bila tanpa_hint
-    atau data_besar.
+    mungkin untuk tier DAN jenis tugas slot itu (undian ke-2);
+    batas waktu menurut tier slot itu bila jenisnya batas_waktu,
+    null bila tanpa_hint, data_besar, atau perbaiki_file_rusak.
+    jenis_slot None -> perbaiki_file_rusak tidak ditawari (aman;
+    pemanggil lama tanpa jenis tetap memberi hasil 8.10).
     """
     rng = _rng_tantangan(garam, id_pemain, tanggal)
     slot = SLOT[int(rng() * len(SLOT))]
-    mungkin = _jenis_tantangan_mungkin(tier_slot[slot])
+    jenis_tugas = jenis_slot.get(slot) if jenis_slot else None
+    mungkin = _jenis_tantangan_mungkin(tier_slot[slot], jenis_tugas)
     jenis = mungkin[int(rng() * len(mungkin))]
     return {
         "slot": slot,
@@ -167,12 +192,12 @@ def tawaran_tantangan(garam, id_pemain, tanggal, tier_slot):
     }
 
 
-def jenis_tantangan_hari_ini(garam, id_pemain, tanggal, tier):
+def jenis_tantangan_hari_ini(garam, id_pemain, tanggal, tier, jenis_tugas=None):
     """Jenis Tantangan hari itu saja (mengulang urutan undian yang sama seperti tawaran_tantangan: slot dulu, lalu jenis — jenis
-    yang mungkin mengikuti tier tugas yang ditantang)."""
+    yang mungkin mengikuti tier DAN jenis tugas yang ditantang)."""
     rng = _rng_tantangan(garam, id_pemain, tanggal)
     _slot = SLOT[int(rng() * len(SLOT))]
-    mungkin = _jenis_tantangan_mungkin(tier)
+    mungkin = _jenis_tantangan_mungkin(tier, jenis_tugas)
     return mungkin[int(rng() * len(mungkin))]
 
 
@@ -259,7 +284,12 @@ def pilih_tugas_harian(id_pemain, jabatan, tier, garam, tanggal=None, sekarang=N
     return {
         "tanggal": tanggal.isoformat(),
         "tugas": tugas,
-        "tantangan": tawaran_tantangan(garam, id_pemain, tanggal, tier_slot),
+        # 8.11: undian jenis sadar jenis tugas slotnya — jenis
+        # tugas per slot diteruskan supaya perbaiki_file_rusak
+        # hanya ditawarkan untuk jenis yang cocok.
+        "tantangan": tawaran_tantangan(
+            garam, id_pemain, tanggal, tier_slot, {t["slot"]: t["jenis"] for t in tugas}
+        ),
     }
 
 
