@@ -124,9 +124,13 @@ cek('tantangan 8.8: panel + tombol terima/tolak di kartu tugas', html.includes('
 cek('tantangan 8.8: terima minta tiket server lalu potong 20 energi', html.includes('async function terimaTantanganHarian()') && html.includes('"/tugas/tantangan"') && html.includes('state.energi -= biaya;') && html.includes('alasan: "energi_kurang"'));
 cek('tantangan 8.8: hitung mundur dihitung saat render (tanpa interval)', html.includes('function teksSisaTantangan()') && html.includes('function sisaTantanganMs()') && !html.includes('setInterval('));
 cek('tantangan 8.8: unggah sertakan tiket tantangan', html.includes('tiketTantanganUntuk(tugasId)') && html.includes('data.append("tiket_tantangan", tiketTantangan);'));
-cek('tantangan 8.8: hadiah x1,5 + lencana Jobdesk', html.includes('function terapkanHadiah(tugasId, hasil, pengali)') && html.includes('(Tantangan ×1,5)') && html.includes('badge--tantangan') && html.includes('data-jobdesk-tantangan'));
+cek('tantangan 8.8: hadiah x1,5 + lencana Jobdesk', html.includes('function terapkanHadiah(tugasId, hasil, pengali)') && html.includes('(Tantangan ×" + teksPengali(') && html.includes('badge--tantangan') && html.includes('data-jobdesk-tantangan'));
 // 8.8b: lencana + info Tantangan di kartu daftar Tugas (daftar dibuat ulang dari nol).
 cek('tantangan 8.8b: lencana + info di kartu daftar Tugas', html.includes('data-tugas-tantangan') && html.includes('tugas-kartu__tantangan') && html.includes('terbuka sesudah tugas sebelumnya selesai.'));
+// 8.9: Tantangan tanpa hint — pengali 1,4, tombol hint/trik nonaktif, terima ditolak bila hint sudah dipakai.
+cek('tantangan 8.9: dua jenis + pengali 1,4', html.includes('const JENIS_TANTANGAN = ["batas_waktu", "tanpa_hint"];') && html.includes('tanpa_hint: 1.4') && html.includes('function teksPengali(pengali)'));
+cek('tantangan 8.9: hint/trik nonaktif selama tanpa_hint', html.includes('function tantanganTanpaHintAktif(tugasId)') && html.includes('Hint nonaktif (Tantangan)') && html.includes('alasan: "tantangan_tanpa_hint"'));
+cek('tantangan 8.9: terima ditolak bila hint sudah dipakai', html.includes('alasan: "hint_sudah_dipakai"') && html.includes('function jumlahBantuanDipakai(tugasId)') && html.includes('jenis: tawaran.jenis }'));
 cek('toko 8.2: toko.json ada di DAFTAR_KONTEN', html.includes('{ kunci: "toko", berkas: "content/toko.json" }'));
 cek('toko 8.2: kontenValid punya cabang toko', html.includes('if (kunci === "toko")') && html.includes('data.kategori[0].id !== "semua"'));
 cek('toko 8.2: muatKonten gabung toko (ikon dipertahankan)', html.includes('const tokoBaru = hasil.find(function (h) { return h.kunci === "toko"; })') && html.includes('barangBaru[id].ikon = DATA_TOKO[id].ikon'));

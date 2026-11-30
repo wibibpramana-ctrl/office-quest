@@ -290,3 +290,46 @@ def test_periksa_tanpa_tantangan_tanpa_kunci():
     data = _bangun_jawaban_manual("rekap_penjualan", data_untuk_tiket(muatan, GARAM_TES))
     body = _periksa(klien, hasil["tiket"], data).json()
     assert "tantangan" not in body
+
+
+# --- 8.9: Tantangan tanpa hint (modifier ke-2) ---
+
+
+def test_tugas_tantangan_tanpa_hint():
+    klien = _klien()
+    hasil = _minta_tiket(klien, "rekap_penjualan", benih="benih-89-api")
+    resp = klien.post("/tugas/tantangan", json={"tiket": hasil["tiket"], "jenis": "tanpa_hint"})
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["modifier"] == "tanpa_hint"
+    assert body["pengali"] == 1.4
+    assert body["batas_menit"] is None
+    # Tenggat tanpa_hint mengikuti kedaluwarsa tiket tugas.
+    assert body["tenggat"] == hasil["kedaluwarsa"]
+
+
+def test_tugas_tantangan_jenis_tidak_dikenal_400():
+    klien = _klien()
+    hasil = _minta_tiket(klien, "rekap_penjualan", benih="benih-89-buruk")
+    resp = klien.post("/tugas/tantangan", json={"tiket": hasil["tiket"], "jenis": "data_besar"})
+    assert resp.status_code == 400
+    assert resp.json()["detail"]["kode"] == "jenis_tantangan_tidak_sah"
+
+
+def test_periksa_dengan_tantangan_tanpa_hint():
+    klien = _klien()
+    hasil = _minta_tiket(klien, "rekap_penjualan", benih="benih-89-periksa")
+    muatan = periksa_tiket(hasil["tiket"], GARAM_TES)
+    data = _bangun_jawaban_manual("rekap_penjualan", data_untuk_tiket(muatan, GARAM_TES))
+    tantangan = klien.post(
+        "/tugas/tantangan", json={"tiket": hasil["tiket"], "jenis": "tanpa_hint"}
+    ).json()
+    resp = klien.post(
+        "/periksa",
+        data={"tiket": hasil["tiket"], "tiket_tantangan": tantangan["tiket_tantangan"]},
+        files={"file": ("jawaban.xlsx", data)},
+    )
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["skor"] == 70
+    assert body["tantangan"] == {"dalam_batas": True, "pengali": 1.4}

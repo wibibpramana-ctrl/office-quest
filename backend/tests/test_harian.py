@@ -198,15 +198,24 @@ def test_tawaran_tantangan_deterministik(kolam_delapan):
     b = harian.tawaran_tantangan(GARAM_TES, "pemain-a", "2026-11-15", {"pemanasan": 1, "inti": 1, "tantang": 2})
     assert a == b
     assert a["slot"] in harian.SLOT
-    assert a["jenis"] == "batas_waktu"
+    assert a["jenis"] in harian.JENIS_TANTANGAN
     assert a["biaya_energi"] == 20
-    assert a["batas_menit"] == harian.BATAS_WAKTU_MENIT[{"pemanasan": 1, "inti": 1, "tantang": 2}[a["slot"]]]
+    assert a["pengali"] == harian.PENGALI_TANTANGAN[a["jenis"]]
+    # 8.9: pemain-a hari itu mendapat tanpa_hint — batas null.
+    assert a["jenis"] == "tanpa_hint"
+    assert a["batas_menit"] is None
+    assert harian.jenis_tantangan_hari_ini(GARAM_TES, "pemain-a", "2026-11-15") == a["jenis"]
 
 
-def test_tawaran_tantangan_batas_menurut_tier(kolam_delapan):
-    assert harian.tawaran_tantangan(GARAM_TES, "pemain-a", "2026-11-15", {"pemanasan": 1, "inti": 1, "tantang": 1})["batas_menit"] == 30
-    assert harian.tawaran_tantangan(GARAM_TES, "pemain-a", "2026-11-15", {"pemanasan": 3, "inti": 3, "tantang": 3})["batas_menit"] == 10
-    campur = harian.tawaran_tantangan(GARAM_TES, "pemain-a", "2026-11-15", {"pemanasan": 1, "inti": 2, "tantang": 3})
+def test_tawaran_tantangan_batas_waktu(kolam_delapan):
+    # 8.9: pemain-c hari itu mendapat batas_waktu — batas menurut
+    # tier slotnya (pemain-a kini tanpa_hint, jadi tidak dipakai
+    # lagi untuk tes batas).
+    assert harian.tawaran_tantangan(GARAM_TES, "pemain-c", "2026-11-15", {"pemanasan": 1, "inti": 1, "tantang": 1})["batas_menit"] == 30
+    assert harian.tawaran_tantangan(GARAM_TES, "pemain-c", "2026-11-15", {"pemanasan": 3, "inti": 3, "tantang": 3})["batas_menit"] == 10
+    campur = harian.tawaran_tantangan(GARAM_TES, "pemain-c", "2026-11-15", {"pemanasan": 1, "inti": 2, "tantang": 3})
+    assert campur["jenis"] == "batas_waktu"
+    assert campur["pengali"] == 1.5
     assert campur["batas_menit"] in (30, 20, 10)
 
 
@@ -215,12 +224,17 @@ def test_harian_memuat_tantangan(kolam_delapan):
     tawaran = hari["tantangan"]
     assert tawaran["slot"] in harian.SLOT
     slot_tier = {t["slot"]: t["tier"] for t in hari["tugas"]}
-    assert tawaran["batas_menit"] == harian.BATAS_WAKTU_MENIT[slot_tier[tawaran["slot"]]]
-    assert tawaran["jenis"] == "batas_waktu"
+    if tawaran["jenis"] == "batas_waktu":
+        assert tawaran["batas_menit"] == harian.BATAS_WAKTU_MENIT[slot_tier[tawaran["slot"]]]
+    else:
+        assert tawaran["batas_menit"] is None
+    assert tawaran["jenis"] in harian.JENIS_TANTANGAN
+    assert tawaran["pengali"] == harian.PENGALI_TANTANGAN[tawaran["jenis"]]
     assert tawaran["biaya_energi"] == 20
 
 
 def test_terbitkan_harian_memuat_tantangan():
     terbit = terbitkan_harian("pemain-a", "Magang", 1, GARAM_TES)
-    assert terbit["tantangan"]["jenis"] == "batas_waktu"
+    assert terbit["tantangan"]["jenis"] in harian.JENIS_TANTANGAN
+    assert terbit["tantangan"]["pengali"] == harian.PENGALI_TANTANGAN[terbit["tantangan"]["jenis"]]
     assert terbit["tantangan"]["slot"] in harian.SLOT

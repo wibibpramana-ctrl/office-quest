@@ -43,14 +43,17 @@ TIER_JABATAN = {"Magang": 1, "Staff": 2, "Senior": 3, "Supervisor": 3, "Manager"
 
 # 8.8 (D8 diputuskan Wibi 30 Nov 2026): Tantangan = syarat tambahan
 # pada satu tugas harian (bukan tugas baru). Satu tawaran per hari,
-# slot dipilih seed harian; batas waktu menurut tier tugas itu
-# (rencana §12: 10–30 menit — makin tinggi tier makin ketat,
-# supaya tantangan tetap menantang bagi pemain berpengalaman);
-# biaya terima 20 energi (rencana §12); lulus dalam batas ->
-# hadiah dikali 1,5 (rencana §12).
-JENIS_TANTANGAN = "batas_waktu"
+# slot dipilih seed harian; jenis Tantangan juga dipilih seed harian
+# (undian ke-2 sesudah slot, jadi slot tidak berubah dari 8.8).
+# batas_waktu: batas menurut tier tugas itu (rencana §12: 10–30
+# menit — makin tinggi tier makin ketat, supaya tantangan tetap
+# menantang bagi pemain berpengalaman); tanpa_hint: hint dan trik
+# nonaktif (rencana §12). Biaya terima 20 energi (rencana §12);
+# lulus dengan syarat terpenuhi -> hadiah dikali pengali jenisnya
+# (batas_waktu 1,5; tanpa_hint 1,4 — rencana §12).
+JENIS_TANTANGAN = ("batas_waktu", "tanpa_hint")
 BIAYA_TANTANGAN_HARIAN = 20
-PENGALI_TANTANGAN = 1.5
+PENGALI_TANTANGAN = {"batas_waktu": 1.5, "tanpa_hint": 1.4}
 BATAS_WAKTU_MENIT = {1: 30, 2: 20, 3: 10}
 
 
@@ -121,14 +124,8 @@ def _acak_hari(garam, id_pemain, hari):
     return buat_rng_dari_seed(tanda)
 
 
-def tawaran_tantangan(garam, id_pemain, tanggal, tier_slot):
-    """Tawaran Tantangan hari itu: {slot, jenis, batas_menit, biaya_energi}.
-
-    Deterministik dari garam + id + tanggal (seed
-    'tantangan-<tanggal>-<id>' terpisah dari seed pilih tugas,
-    supaya tawaran stabil apa pun urutan pemanggilan). Slot acak
-    0..2; batas waktu menurut tier slot itu (8.8).
-    """
+def _rng_tantangan(garam, id_pemain, tanggal):
+    """RNG tawaran Tantangan hari itu (seed 'tantangan-<tanggal>-<id>' terpisah dari seed pilih tugas, supaya tawaran stabil apa pun urutan pemanggilan). Undian ke-1 = slot, ke-2 = jenis."""
     if isinstance(tanggal, str):
         tanggal = date.fromisoformat(tanggal)
     tanda = hmac.new(
@@ -136,14 +133,34 @@ def tawaran_tantangan(garam, id_pemain, tanggal, tier_slot):
         f"tantangan-{tanggal.isoformat()}-{id_pemain}".encode("utf-8"),
         hashlib.sha256,
     ).hexdigest()
-    rng = buat_rng_dari_seed(tanda)
+    return buat_rng_dari_seed(tanda)
+
+
+def tawaran_tantangan(garam, id_pemain, tanggal, tier_slot):
+    """Tawaran Tantangan hari itu: {slot, jenis, batas_menit, biaya_energi, pengali}.
+
+    Deterministik dari garam + id + tanggal. Slot acak 0..2
+    (undian ke-1, sama seperti 8.8); jenis acak dari
+    JENIS_TANTANGAN (undian ke-2); batas waktu menurut tier slot
+    itu bila jenisnya batas_waktu, null bila tanpa_hint.
+    """
+    rng = _rng_tantangan(garam, id_pemain, tanggal)
     slot = SLOT[int(rng() * len(SLOT))]
+    jenis = JENIS_TANTANGAN[int(rng() * len(JENIS_TANTANGAN))]
     return {
         "slot": slot,
-        "jenis": JENIS_TANTANGAN,
-        "batas_menit": BATAS_WAKTU_MENIT[tier_slot[slot]],
+        "jenis": jenis,
+        "batas_menit": BATAS_WAKTU_MENIT[tier_slot[slot]] if jenis == "batas_waktu" else None,
         "biaya_energi": BIAYA_TANTANGAN_HARIAN,
+        "pengali": PENGALI_TANTANGAN[jenis],
     }
+
+
+def jenis_tantangan_hari_ini(garam, id_pemain, tanggal):
+    """Jenis Tantangan hari itu saja (mengulang urutan undian yang sama seperti tawaran_tantangan: slot dulu, lalu jenis)."""
+    rng = _rng_tantangan(garam, id_pemain, tanggal)
+    _slot = SLOT[int(rng() * len(SLOT))]
+    return JENIS_TANTANGAN[int(rng() * len(JENIS_TANTANGAN))]
 
 
 def _pilih_satu_hari(kolam, riwayat, rng):

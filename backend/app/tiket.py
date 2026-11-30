@@ -94,6 +94,18 @@ def kedaluwarsa_berikutnya(sekarang):
     return datetime.combine(tanggal_wib, JAM_KEDALUWARSA, tzinfo=WIB)
 
 
+def urai_benih_harian(benih):
+    """Urai benih publik 'harian-YYYY-MM-DD-<id>-<jenis>' menjadi (id_pemain, tanggal). Gagal -> ValueError (benih bukan benih harian)."""
+    if not isinstance(benih, str) or not benih.startswith("harian-"):
+        raise ValueError("Benih bukan benih harian.")
+    tanggal = date.fromisoformat(benih[7:17])
+    sisa = benih[18:]
+    pisah = sisa.rfind("-")
+    if pisah <= 0:
+        raise ValueError("Benih harian tidak lengkap.")
+    return sisa[:pisah], tanggal
+
+
 def benih_harian(id_pemain, tanggal):
     """Benih publik tugas harian: pemain yang sama di hari yang sama
     selalu mendapat benih yang sama, di hari berbeda benih berbeda.
@@ -167,34 +179,49 @@ def data_untuk_tiket(muatan, garam):
     )
 
 
-# --- Tiket Tantangan batas waktu (8.8) ---
+# --- Tiket Tantangan (8.8 batas waktu + 8.9 tanpa hint) ---
 #
 # Tantangan adalah syarat tambahan pada satu tugas harian (D8):
 # pemain menerima tawaran hari itu, server menerbitkan tiket
 # Tantangan yang menyalin jenis/tier/benih tiket tugasnya, dengan
-# modifier "batas_waktu" dan tenggat = waktu terbit + batas menit.
-# Tenggat dihitung server (jam terbit tiket), bukan jam perangkat,
-# supaya tidak bisa dicurangi dengan memundurkan jam HP.
+# modifier jenis tawarannya. batas_waktu: tenggat = waktu terbit +
+# batas menit (dihitung server dari waktu terbit tiket, bukan jam
+# perangkat, supaya tidak bisa dicurangi dengan memundurkan jam
+# HP). tanpa_hint: tanpa batas menit, tenggat = kedaluwarsa tiket
+# tugas (02.00 WIB besok) — syarat tanpa-hint-nya ditegakkan di
+# frontend (tombol hint/trik nonaktif); server memastikan tiket
+# sah + cocok dengan tugasnya dan memberi pengali jenisnya.
+#
+# Catatan jujur: pemain yang mengutak-atik simpanan lokal bisa
+# melewati penegakan frontend — sama seperti semua state lokal
+# game; tidak merugikan pemain lain (tanpa papan peringkat).
 
 
-def terbitkan_tiket_tantangan(tiket_tugas, garam, batas_menit, sekarang=None):
+def terbitkan_tiket_tantangan(tiket_tugas, garam, jenis, batas_menit=None, sekarang=None):
     """Terbitkan tiket Tantangan untuk satu tiket tugas yang sah.
 
-    ``batas_menit`` bilangan bulat >= 1 (diambil dari tier tugas
-    oleh pemanggil). Kedaluwarsa tiket mengikuti tiket tugas
-    (02.00 WIB besok). Gagal -> GalatTiket (tiket tugas rusak/
-    tidak sah/kedaluwarsa, atau batas tidak sah).
+    ``jenis`` salah satu JENIS_TANTANGAN. batas_waktu: ``batas_menit``
+    bilangan bulat >= 1 (diambil dari tier tugas oleh pemanggil).
+    tanpa_hint: ``batas_menit`` diabaikan, tenggat mengikuti
+    kedaluwarsa tiket tugas. Gagal -> GalatTiket (tiket tugas
+    rusak/tidak sah/kedaluwarsa, jenis tidak dikenal, atau batas
+    tidak sah).
     """
     muatan_tugas = periksa_tiket(tiket_tugas, garam, sekarang=sekarang)
-    if not isinstance(batas_menit, int) or isinstance(batas_menit, bool) or batas_menit < 1:
-        raise GalatTiket("tiket_tidak_sah", "Batas waktu harus bilangan bulat >= 1.")
+    if jenis not in ("batas_waktu", "tanpa_hint"):
+        raise GalatTiket("tiket_tidak_sah", "Jenis Tantangan tidak dikenal.")
     sekarang = sekarang or datetime.now(timezone.utc)
-    tenggat = sekarang + timedelta(minutes=batas_menit)
+    if jenis == "batas_waktu":
+        if not isinstance(batas_menit, int) or isinstance(batas_menit, bool) or batas_menit < 1:
+            raise GalatTiket("tiket_tidak_sah", "Batas waktu harus bilangan bulat >= 1.")
+        tenggat = sekarang + timedelta(minutes=batas_menit)
+    else:
+        tenggat = _dari_teks_iso(muatan_tugas["kedaluwarsa"])
     muatan = {
         "jenis": muatan_tugas["jenis"],
         "tier": muatan_tugas["tier"],
         "benih": muatan_tugas["benih"],
-        "modifier": "batas_waktu",
+        "modifier": jenis,
         "diterbitkan": _ke_teks_iso(sekarang),
         "kedaluwarsa": muatan_tugas["kedaluwarsa"],
         "tenggat": _ke_teks_iso(tenggat),
@@ -208,19 +235,21 @@ def periksa_tiket_tantangan(teks_tiket, garam, muatan_tugas, sekarang=None):
 
     Mengembalikan (muatan_tantangan, dalam_batas). Gagal ->
     GalatTiket 'tiket_tantangan_tidak_sah' (tanda tidak cocok,
-    modifier bukan batas_waktu, tanpa tenggat, kedaluwarsa, atau
-    jenis/tier/benih tidak sama dengan tiket tugas). Lewat tenggat
-    BUKAN galat — dalam_batas False, penilaian tetap jalan normal
-    (hadiah normal, tanpa pengali).
+    modifier bukan jenis Tantangan, tanpa tenggat, kedaluwarsa, atau
+    jenis/tier/benih tidak sama dengan tiket tugas). batas_waktu:
+    lewat tenggat BUKAN galat — dalam_batas False, penilaian tetap
+    jalan normal (hadiah normal, tanpa pengali). tanpa_hint:
+    dalam_batas selalu True bila tiket sah (syarat tanpa-hint
+    ditegakkan di frontend).
     """
     sekarang = sekarang or datetime.now(timezone.utc)
     try:
         muatan = periksa_tiket(teks_tiket, garam, sekarang=sekarang)
     except GalatTiket as e:
         raise GalatTiket("tiket_tantangan_tidak_sah", e.pesan) from None
-    if muatan.get("modifier") != "batas_waktu":
+    if muatan.get("modifier") not in ("batas_waktu", "tanpa_hint"):
         raise GalatTiket(
-            "tiket_tantangan_tidak_sah", "Tiket ini bukan tiket Tantangan batas waktu."
+            "tiket_tantangan_tidak_sah", "Tiket ini bukan tiket Tantangan."
         )
     if not isinstance(muatan.get("tenggat"), str):
         raise GalatTiket("tiket_tantangan_tidak_sah", "Tiket Tantangan tanpa tenggat.")
@@ -229,6 +258,8 @@ def periksa_tiket_tantangan(teks_tiket, garam, muatan_tugas, sekarang=None):
             raise GalatTiket(
                 "tiket_tantangan_tidak_sah", "Tiket Tantangan tidak cocok dengan tugasnya."
             )
+    if muatan.get("modifier") == "tanpa_hint":
+        return muatan, True
     try:
         tenggat = _dari_teks_iso(muatan["tenggat"])
     except ValueError:

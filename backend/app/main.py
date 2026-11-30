@@ -53,7 +53,14 @@ from app import akun as layanan_akun
 from app.akun import GalatAkun
 from app.checker import muat_aturan, periksa_bytes
 from app.db import buka_db
-from app.harian import BATAS_WAKTU_MENIT, GalatHarian, terbitkan_harian
+from app.harian import (
+    BATAS_WAKTU_MENIT,
+    JENIS_TANTANGAN,
+    PENGALI_TANTANGAN,
+    GalatHarian,
+    jenis_tantangan_hari_ini,
+    terbitkan_harian,
+)
 from app.template import nama_file_template, template_ke_bytes
 from app.tiket import (
     WIB,
@@ -67,6 +74,7 @@ from app.tiket import (
     terbitkan_tiket,
     terbitkan_tiket_tantangan,
     turunkan_seed,
+    urai_benih_harian,
 )
 from app.validasi import BATAS_WAKTU_DETIK, BatasWaktu, GalatValidasi, validasi_unggahan
 
@@ -186,6 +194,13 @@ class HarianMinta(BaseModel):
 
 class TantanganMinta(BaseModel):
     tiket: str
+    # Jenis yang diminta (dari tawaran harian di frontend). Bila
+    # benih tiket tugas adalah benih harian, server menghitung
+    # ulang jenis hari itu dan yang dipakai adalah hasil hitungan
+    # server — klien tidak memilih jenisnya. Bila benih bukan
+    # benih harian (mis. tiket /tugas/tiket langsung), dipakai
+    # yang diminta; kosong -> batas_waktu (kompatibel 8.8).
+    jenis: str = "batas_waktu"
 
 
 def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
@@ -267,20 +282,35 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
 
     @app.post("/tugas/tantangan")
     def buat_tiket_tantangan(data: TantanganMinta, request: Request):
-        """Terbitkan tiket Tantangan batas waktu untuk satu tiket tugas (8.8).
+        """Terbitkan tiket Tantangan untuk satu tiket tugas (8.8 + 8.9).
 
-        Batas menit dihitung server dari tier tiket tugas (T1 30,
-        T2 20, T3 10); tenggat = sekarang + batas. Tiket tugas yang
-        rusak/tidak sah/kedaluwarsa -> galat tiket seperti biasa.
+        Jenisnya: bila benih tiket tugas adalah benih harian,
+        dihitung ulang server dari tanggal + id pemain (klien tidak
+        memilih jenisnya); bila bukan benih harian, dipakai jenis
+        yang diminta (kosong -> batas_waktu). batas_waktu: batas
+        menit dari tier (T1 30, T2 20, T3 10), tenggat = sekarang +
+        batas. tanpa_hint: tanpa batas menit, tenggat = kedaluwarsa
+        tiket tugas. Tiket tugas yang rusak/tidak sah/kedaluwarsa
+        -> galat tiket seperti biasa; jenis tidak dikenal -> 400.
         """
         garam = _dapatkan_garam(request)
         try:
             muatan_tugas = periksa_tiket(data.tiket, garam)
         except GalatTiket as e:
             raise _galat_tiket_http(e) from None
-        batas_menit = BATAS_WAKTU_MENIT.get(muatan_tugas.get("tier", 1), 20)
+        jenis_diminta = data.jenis or "batas_waktu"
+        if jenis_diminta not in JENIS_TANTANGAN:
+            raise HTTPException(
+                400, detail={"kode": "jenis_tantangan_tidak_sah", "pesan": "Jenis Tantangan tidak dikenal."}
+            )
         try:
-            tiket = terbitkan_tiket_tantangan(data.tiket, garam, batas_menit)
+            id_pemain, tanggal = urai_benih_harian(muatan_tugas.get("benih", ""))
+            jenis = jenis_tantangan_hari_ini(garam, id_pemain, tanggal)
+        except ValueError:
+            jenis = jenis_diminta
+        batas_menit = BATAS_WAKTU_MENIT.get(muatan_tugas.get("tier", 1), 20) if jenis == "batas_waktu" else None
+        try:
+            tiket = terbitkan_tiket_tantangan(data.tiket, garam, jenis, batas_menit)
             muatan = periksa_tiket(tiket, garam)
         except GalatTiket as e:
             raise HTTPException(400, detail={"kode": e.kode, "pesan": e.pesan}) from None
@@ -289,6 +319,8 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
             "tiket_tantangan": tiket,
             "jenis": muatan["jenis"],
             "tier": muatan["tier"],
+            "modifier": jenis,
+            "pengali": PENGALI_TANTANGAN[jenis],
             "batas_menit": batas_menit,
             "tenggat": muatan["tenggat"],
         }
@@ -322,9 +354,10 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
             muatan = periksa_tiket(tiket, garam)
         except GalatTiket as e:
             raise _galat_tiket_http(e) from None
-        # 8.8: tiket Tantangan (opsional) diperiksa duluan — palsu
-        # atau tidak cocok dengan tugas -> 403; lewat tenggat
-        # bukan galat, penilaian tetap jalan dengan hadiah normal.
+        # 8.8 + 8.9: tiket Tantangan (opsional) diperiksa duluan —
+        # palsu atau tidak cocok dengan tugas -> 403; lewat tenggat
+        # (batas_waktu) bukan galat, penilaian tetap jalan dengan
+        # hadiah normal. Pengali mengikuti modifier tiketnya.
         tantangan = None
         if tiket_tantangan:
             try:
@@ -335,7 +368,7 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
                 raise HTTPException(403, detail={"kode": e.kode, "pesan": e.pesan}) from None
             tantangan = {
                 "dalam_batas": dalam_batas,
-                "pengali": 1.5 if dalam_batas else 1.0,
+                "pengali": PENGALI_TANTANGAN[_muatan_tantangan["modifier"]] if dalam_batas else 1.0,
             }
         data = await file.read()
         batas = BatasWaktu(BATAS_WAKTU_DETIK)

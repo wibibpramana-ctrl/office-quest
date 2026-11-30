@@ -1,6 +1,7 @@
-"""Tes tiket Tantangan batas waktu (8.8): terbit dari tiket tugas,
-tenggat = terbit + batas menit, dalam/lewat batas, palsu ditolak,
-tidak cocok dengan tugas ditolak."""
+"""Tes tiket Tantangan (8.8 batas waktu + 8.9 tanpa hint): terbit
+dari tiket tugas, tenggat = terbit + batas menit (batas_waktu) atau
+kedaluwarsa tiket tugas (tanpa_hint), dalam/lewat batas, palsu
+ditolak, tidak cocok dengan tugas ditolak."""
 
 from datetime import datetime, timedelta, timezone
 
@@ -23,7 +24,7 @@ def _tiket_tugas(sekarang=KINI):
 
 
 def test_terbit_menyalin_tugas_dan_tenggat():
-    tiket = terbitkan_tiket_tantangan(_tiket_tugas(), GARAM_TES, 20, sekarang=KINI)
+    tiket = terbitkan_tiket_tantangan(_tiket_tugas(), GARAM_TES, "batas_waktu", 20, sekarang=KINI)
     muatan = periksa_tiket(tiket, GARAM_TES, sekarang=KINI)
     assert muatan["jenis"] == "rekap_penjualan"
     assert muatan["tier"] == 2
@@ -33,9 +34,31 @@ def test_terbit_menyalin_tugas_dan_tenggat():
     assert muatan["diterbitkan"] == "2026-11-30T10:00:00Z"
 
 
+def test_terbit_tanpa_hint_tenggat_mengikuti_tiket_tugas():
+    tugas = _tiket_tugas()
+    muatan_tugas = periksa_tiket(tugas, GARAM_TES, sekarang=KINI)
+    tiket = terbitkan_tiket_tantangan(tugas, GARAM_TES, "tanpa_hint", sekarang=KINI)
+    muatan = periksa_tiket(tiket, GARAM_TES, sekarang=KINI)
+    assert muatan["modifier"] == "tanpa_hint"
+    assert muatan["tenggat"] == muatan_tugas["kedaluwarsa"]
+    # Tanpa hint: dalam_batas selalu True bila tiket sah — bahkan
+    # 8 jam sesudah terbit (tiket tugasnya kedaluwarsa 02.00 WIB
+    # besok, jadi +8 jam masih sah).
+    _m, dalam = periksa_tiket_tantangan(tiket, GARAM_TES, muatan_tugas, sekarang=KINI + timedelta(hours=8))
+    assert dalam is True
+
+
+def test_jenis_tidak_dikenal_ditolak():
+    tugas = _tiket_tugas()
+    with pytest.raises(GalatTiket):
+        terbitkan_tiket_tantangan(tugas, GARAM_TES, "data_besar", sekarang=KINI)
+    with pytest.raises(GalatTiket):
+        terbitkan_tiket_tantangan(tugas, GARAM_TES, "batas_waktu", sekarang=KINI)
+
+
 def test_dalam_batas_dan_lewat_batas():
     tugas = _tiket_tugas()
-    tiket = terbitkan_tiket_tantangan(tugas, GARAM_TES, 20, sekarang=KINI)
+    tiket = terbitkan_tiket_tantangan(tugas, GARAM_TES, "batas_waktu", 20, sekarang=KINI)
     muatan_tugas = periksa_tiket(tugas, GARAM_TES, sekarang=KINI)
     _m, dalam = periksa_tiket_tantangan(tiket, GARAM_TES, muatan_tugas, sekarang=KINI + timedelta(minutes=19))
     assert dalam is True
@@ -47,7 +70,7 @@ def test_dalam_batas_dan_lewat_batas():
 
 def test_palsu_dan_tidak_cocok_ditolak():
     tugas = _tiket_tugas()
-    tiket = terbitkan_tiket_tantangan(tugas, GARAM_TES, 20, sekarang=KINI)
+    tiket = terbitkan_tiket_tantangan(tugas, GARAM_TES, "batas_waktu", 20, sekarang=KINI)
     muatan_tugas = periksa_tiket(tugas, GARAM_TES, sekarang=KINI)
     palsu = tiket[:-1] + ("A" if tiket[-1] != "A" else "B")
     with pytest.raises(GalatTiket):
@@ -64,8 +87,8 @@ def test_palsu_dan_tidak_cocok_ditolak():
 def test_batas_tidak_sah_dan_tiket_tugas_kedaluwarsa_ditolak():
     tugas = _tiket_tugas()
     with pytest.raises(GalatTiket):
-        terbitkan_tiket_tantangan(tugas, GARAM_TES, 0, sekarang=KINI)
+        terbitkan_tiket_tantangan(tugas, GARAM_TES, "batas_waktu", 0, sekarang=KINI)
     kemarin = datetime(2026, 11, 25, 3, 0, 0, tzinfo=timezone.utc)
     lama = terbitkan_tiket("rekap_penjualan", GARAM_TES, sekarang=kemarin)
     with pytest.raises(GalatTiket):
-        terbitkan_tiket_tantangan(lama, GARAM_TES, 20, sekarang=KINI)
+        terbitkan_tiket_tantangan(lama, GARAM_TES, "batas_waktu", 20, sekarang=KINI)
