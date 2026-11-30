@@ -1,11 +1,11 @@
-"""Tes mesin pemeriksa (3.4 + 7.3 + 7.5 + 7.6 + 7.7): 90 fixtures cocok (skor dan kode)
+"""Tes mesin pemeriksa (3.4 + 7.3 + 7.5 + 7.6 + 7.7 + 7.8): 105 fixtures cocok (skor dan kode)
 dengan manifest, plus kasus sheet hilang, tugas tidak dikenal, dan
 file bukan .xlsx.
 
 Fixture berasal dari Langkah 2.3 (backend/tests/fixtures/; 15 tier 1),
-7.3 (30 tier 2-3), 7.5 (15 stok_gudang), 7.6 (15 anggaran_acara) dan
-7.7 (15 bonus_sales); manifes mencatat skor/lulus/kode
-yang diharapkan dari pemeriksa.
+7.3 (30 tier 2-3), 7.5 (15 stok_gudang), 7.6 (15 anggaran_acara),
+7.7 (15 bonus_sales) dan 7.8 (15 hitung_lembur); manifes mencatat
+skor/lulus/kode yang diharapkan dari pemeriksa.
 """
 
 import io
@@ -26,9 +26,9 @@ def _muat_manifes():
         return json.load(f)
 
 
-def test_90_fixtures_cocok():
+def test_105_fixtures_cocok():
     manifes = _muat_manifes()
-    assert len(manifes["fixtures"]) == 90
+    assert len(manifes["fixtures"]) == 105
     cache_aturan = {}
     gagal = []
     for entri in manifes["fixtures"]:
@@ -53,7 +53,7 @@ def test_90_fixtures_cocok():
 
 def test_centang_lengkap_dan_poin_total_100():
     manifes = _muat_manifes()
-    for tugas in ["rekap_penjualan", "absensi", "penilaian_magang", "stok_gudang", "anggaran_acara", "bonus_sales"]:
+    for tugas in ["rekap_penjualan", "absensi", "penilaian_magang", "stok_gudang", "anggaran_acara", "bonus_sales", "hitung_lembur"]:
         for tier in (1, 2, 3):
             aturan = muat_aturan(tugas, tier)
             assert sum(c.get("points") or 0 for c in aturan["checks"]) == 100
@@ -541,6 +541,118 @@ def test_template_bonus_kosong():
 
     aturan = muat_aturan("bonus_sales", 1)
     data = template_ke_bytes("bonus_sales", "fixture-tahap2")
+    hasil = periksa_bytes(data, "fixture-tahap2", aturan)
+    assert hasil["skor"] == 5
+    assert hasil["kode"] == ["format"]
+
+
+# --- 7.8: hitung_lembur — evaluator lembur, _agregat pakai rujukan ---
+
+def _bangun_lembur(tier, pakai_format=True, format_salah=False):
+    """Workbook Hitung Lembur untuk tes format: semua sel jawaban sebagai
+    angka literal (tanpa rumus — jadi cek rumus gagal dengan kode
+    "hard"), format Rupiah pada C dan D bila `pakai_format` (atau format
+    '#,##0' tanpa Rp bila `format_salah`). Kembalikan bytes .xlsx."""
+    import io
+
+    from openpyxl import Workbook
+
+    from app.checker import alamat_sasaran, nilai_harapan
+    from app.generator import buat_data_tugas
+
+    aoa = buat_data_tugas("hitung_lembur", "fixture-tahap2", tier)
+    aturan = muat_aturan("hitung_lembur", tier)
+    n = 10 if tier == 1 else 15 if tier == 2 else 20
+    akhir = 1 + n
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Data"
+    for baris in aoa:
+        ws.append(list(baris))
+    for cek in aturan["checks"]:
+        if cek.get("type") not in ("value", "value_each"):
+            continue
+        for a in alamat_sasaran(cek):
+            harapan = nilai_harapan(cek, aoa, a["kolom"], a["baris"], aturan["checks"])
+            ws.cell(row=a["baris"], column=a["kolom"] + 1, value=harapan)
+    if pakai_format:
+        for r in range(2, akhir + 1):
+            ws.cell(row=r, column=3).number_format = '"Rp"#,##0'
+            ws.cell(row=r, column=4).number_format = '"Rp"#,##0'
+    elif format_salah:
+        # Angka ribuan tanpa "Rp".
+        for r in range(2, akhir + 1):
+            ws.cell(row=r, column=3).number_format = "#,##0"
+            ws.cell(row=r, column=4).number_format = "#,##0"
+    buf = io.BytesIO()
+    wb.save(buf)
+    return buf.getvalue()
+
+
+def test_evaluator_lembur_dan_agregat():
+    """T1 lembur: Upah Lembur dari evaluator lembur (jam pertama 1,5x,
+    sisanya 2x); total, rata-rata, dan hitung >4 jam cocok dengan hitungan
+    tangan dari data seed. Total/Rata-rata Upah membuktikan perbaikan
+    _agregat (rujukan didahulukan, bukan B*C mentah)."""
+    from app.checker import alamat_sasaran, nilai_harapan
+    from app.generator import buat_data_tugas, upah_lembur
+
+    aoa = buat_data_tugas("hitung_lembur", "fixture-tahap2", 1)
+    aturan = muat_aturan("hitung_lembur", 1)
+    harapan = {}
+    for cek in aturan["checks"]:
+        if cek.get("type") not in ("value", "value_each"):
+            continue
+        for a in alamat_sasaran(cek):
+            harapan[(a["kolom"], a["baris"])] = nilai_harapan(
+                cek, aoa, a["kolom"], a["baris"], aturan["checks"]
+            )
+    for r in range(2, 12):
+        assert harapan[(3, r)] == pytest.approx(upah_lembur(aoa[r - 1][1], aoa[r - 1][2]))
+    jam = [b[1] for b in aoa[1:11]]
+    upah = [upah_lembur(b[1], b[2]) for b in aoa[1:11]]
+    assert harapan[(1, 12)] == sum(jam)
+    assert harapan[(3, 13)] == pytest.approx(sum(upah))
+    assert harapan[(3, 14)] == pytest.approx(sum(upah) / 10)
+    assert harapan[(1, 15)] == sum(1 for j in jam if j > 4)
+    # Empat baris pertama dipaksa: 0 jam -> 0; 1 jam -> 1,5x; 2 jam ->
+    # 1,5x+2x; 6 jam -> masuk hitungan >4 jam.
+    assert (aoa[1][1], aoa[2][1], aoa[3][1], aoa[4][1]) == (0, 1, 2, 6)
+    assert harapan[(3, 2)] == 0
+    assert harapan[(3, 3)] == pytest.approx(aoa[2][2] * 1.5)
+    assert harapan[(3, 4)] == pytest.approx(aoa[3][2] * 1.5 + aoa[3][2] * 2)
+    # Tanpa perbaikan _agregat, Total Upah akan jadi jumlah B*C mentah.
+    assert harapan[(3, 13)] != pytest.approx(sum(j * t for j, t in zip(jam, [b[2] for b in aoa[1:11]])))
+
+
+def test_format_angka_lembur_lolos_bila_format_benar():
+    """T1 berformat Rupiah (C dan D): semua centang nilai lulus, hanya
+    cek rumus yang gagal (angka literal) -> 90, kode hard."""
+    aturan = muat_aturan("hitung_lembur", 1)
+    data = _bangun_lembur(1, pakai_format=True)
+    hasil = periksa_bytes(data, "fixture-tahap2", aturan, tier=1)
+    assert hasil["skor"] == 90
+    assert hasil["kode"] == ["hard"]
+    centang = {c["label"]: c for c in hasil["centang"]}
+    assert centang["Upah per Jam berformat Rupiah (C2:C11)"]["lulus"]
+    assert centang["Upah Lembur berformat Rupiah (D2:D11)"]["lulus"]
+
+
+def test_format_angka_lembur_gagal_tanpa_format():
+    """T1 tanpa format: -10 (dua cek format) dari 90 -> 80, kode format + hard."""
+    aturan = muat_aturan("hitung_lembur", 1)
+    data = _bangun_lembur(1, pakai_format=False)
+    hasil = periksa_bytes(data, "fixture-tahap2", aturan, tier=1)
+    assert hasil["skor"] == 80
+    assert hasil["kode"] == ["format", "hard"]
+
+
+def test_template_lembur_kosong():
+    """Template kosong: hanya no_errors lulus (5); format gagal."""
+    from app.template import template_ke_bytes
+
+    aturan = muat_aturan("hitung_lembur", 1)
+    data = template_ke_bytes("hitung_lembur", "fixture-tahap2")
     hasil = periksa_bytes(data, "fixture-tahap2", aturan)
     assert hasil["skor"] == 5
     assert hasil["kode"] == ["format"]

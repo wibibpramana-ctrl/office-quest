@@ -609,6 +609,97 @@ def buat_data_bonus_sales(seed, tier=1):
     return aoa
 
 
+DAFTAR_NAMA_KARYAWAN = [
+    "Agus",
+    "Bambang",
+    "Candra",
+    "Dedi",
+    "Endang",
+    "Fajar",
+    "Galih",
+    "Heru",
+    "Irfan",
+    "Johan",
+    "Kartika",
+    "Lina",
+    "Maya",
+    "Nugroho",
+    "Ratna",
+    "Slamet",
+    "Tania",
+    "Usman",
+    "Vera",
+    "Wahyu",
+]
+
+# Aturan upah lembur (7.8): jam pertama 1,5x upah per jam; jam berikutnya
+# 2x upah per jam. Jam 0 -> upah 0.
+JAM_AWAL_LEMBUR = 1
+KALI_AWAL_LEMBUR = 1.5
+KALI_LANJUT_LEMBUR = 2
+
+
+def upah_lembur(jam, tarif):
+    """Upah lembur dari jam lembur dan upah per jam (dipakai tes paritas)."""
+    if jam <= JAM_AWAL_LEMBUR:
+        return jam * tarif * KALI_AWAL_LEMBUR
+    return (
+        tarif * KALI_AWAL_LEMBUR * JAM_AWAL_LEMBUR
+        + (jam - JAM_AWAL_LEMBUR) * tarif * KALI_LANJUT_LEMBUR
+    )
+
+
+def buat_data_hitung_lembur(seed, tier=1):
+    """Data Hitung Lembur sebagai array of arrays.
+
+    Baris 1: header Nama Karyawan | Jam Lembur | Upah per Jam |
+    Upah Lembur. Baris 2..(1+n) karyawan (Jam Lembur bilangan bulat
+    0-8 jam; Upah per Jam kelipatan Rp5.000, Rp10.000-Rp50.000).
+    Empat baris pertama dipaksa mewakili semua cabang rumus: 0 jam
+    (tanpa lembur), 1 jam (batas jam pertama), 2 jam (masuk tarif
+    lanjut), 6 jam (di atas 4 jam, masuk hitungan ringkasan).
+    Di bawah tabel: "Total Jam Lembur" (kolom B), "Total Upah Lembur"
+    (kolom D), "Rata-rata Upah Lembur" (kolom D),
+    "Karyawan Lembur di Atas 4 Jam" (kolom B, hitung). Seed sama ->
+    10 karyawan pertama dan Jam/Tarifnya sama di semua tier.
+    """
+    rng = buat_rng_dari_seed(seed)
+    if tier == 1:
+        n = 10
+    elif tier == 2:
+        n = 15
+    elif tier == 3:
+        n = 20
+    else:
+        raise ValueError(f"Tier tidak dikenal: {tier}")
+    jam = []
+    tarif = []
+    for i in range(n):
+        # Jam dan Tarif diundi per baris dalam satu putaran, supaya 10
+        # baris pertama sama di semua tier (bila diundi sebagai dua
+        # daftar terpisah, daftar kedua bergeser menurut n).
+        if i == 0:
+            j = 0
+        elif i == 1:
+            j = 1
+        elif i == 2:
+            j = 2
+        elif i == 3:
+            j = 6
+        else:
+            j = math.floor(rng() * 9)
+        jam.append(j)
+        tarif.append((2 + math.floor(rng() * 9)) * 5000)
+    aoa = [["Nama Karyawan", "Jam Lembur", "Upah per Jam", "Upah Lembur"]]
+    for i in range(n):
+        aoa.append([DAFTAR_NAMA_KARYAWAN[i], jam[i], tarif[i], None])
+    aoa.append(["Total Jam Lembur", None, None, None])
+    aoa.append(["Total Upah Lembur", None, None, None])
+    aoa.append(["Rata-rata Upah Lembur", None, None, None])
+    aoa.append(["Karyawan Lembur di Atas 4 Jam", None, None, None])
+    return aoa
+
+
 def buat_data_tugas(tugas_id, seed, tier=1):
     """Data tugas sebagai array of arrays untuk sheet "Data".
 

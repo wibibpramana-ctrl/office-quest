@@ -5849,6 +5849,22 @@
               <p class="task__selesai" data-penanda-selesai="bonus_sales" hidden>✓ Selesai</p>
               <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="bonus_sales" disabled>Terkunci</button>
             </li>
+            <li class="task task--locked" data-jobdesk-tugas="hitung_lembur">
+              <div class="task__head">
+                <div>
+                  <h3 class="task__title">Hitung Lembur</h3>
+                  <p class="task__from">
+                    <span class="task__from-line">Dari Pak Bima</span>
+                    <span class="task__from-line">Hitung upah lembur</span>
+                  </p>
+                </div>
+                <span class="badge badge--locked" data-jobdesk-lencana="hitung_lembur">🔒 Terkunci</span>
+              </div>
+              <p class="task__skill">Skill: Perkalian, IF, SUM</p>
+              <p class="task__slot" data-jobdesk-slot="hitung_lembur"></p>
+              <p class="task__selesai" data-penanda-selesai="hitung_lembur" hidden>✓ Selesai</p>
+              <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="hitung_lembur" disabled>Terkunci</button>
+            </li>
           </ul>
         </aside>
 
@@ -6547,6 +6563,32 @@
             "Format persen ada di toolbar angka — atau tekan Ctrl+1 untuk membuka Format Sel.",
           ],
         },
+        hitung_lembur: {
+          id: "hitung_lembur",
+          judul: "Hitung Lembur",
+          dari: "Pak Bima",
+          deadline: "Kirim sebelum jam 5",
+          skill: ["Perkalian", "IF", "SUM"],
+          brief:
+            "Pagi! Tolong hitung upah lembur bulan ini ya. Jam pertama 1,5x upah per jam, jam berikutnya 2x. Pakai IF untuk Upah Lembur, lalu total jam, total upah, rata-rata upah, dan jumlah karyawan yang lemburnya di atas 4 jam. Kirim balik sebelum jam 5.",
+          ringkas: "Hitung upah lembur dengan IF (jam pertama 1,5x, sisanya 2x) dan ringkasannya.",
+          lampiran: { nama: "Template Hitung Lembur.xlsx" },
+          // Hint Rina: arah jawaban dalam tiga tingkat (konsep,
+          // nama fungsi, rumus ringkasan).
+          hint: [
+            "Upah Lembur itu IF: jam pertama 1,5x, sisanya 2x — =IF(B2<=1,B2*C2*1.5,C2*1.5+(B2-1)*C2*2).",
+            "Total Jam Lembur pakai SUM kolom B, Total Upah Lembur pakai SUM kolom D.",
+            "Jumlah karyawan yang lemburnya di atas 4 jam pakai COUNTIF dengan \">4\".",
+          ],
+          // Trik Dito: trik alat dan pengecekan, tidak
+          // membocorkan jawaban (cara menulis rumus, jam 0,
+          // cara membuka Format Sel).
+          trik: [
+            "Perhatikan tanda kurung di bagian kedua IF: C2*1.5+(B2-1)*C2*2 — (B2-1) itu jam di luar jam pertama.",
+            "Jam 0 berarti tidak lembur — upahnya 0, bukan 1,5x.",
+            "Format Rupiah ada di toolbar angka — atau tekan Ctrl+1 untuk membuka Format Sel.",
+          ],
+        },
       };
 
       // Data Tantangan (rekonstruksi 4.1). Daftar placeholder
@@ -6849,6 +6891,7 @@
         { kunci: "tugas", berkas: "content/tugas/stok_gudang.json" },
         { kunci: "tugas", berkas: "content/tugas/anggaran_acara.json" },
         { kunci: "tugas", berkas: "content/tugas/bonus_sales.json" },
+        { kunci: "tugas", berkas: "content/tugas/hitung_lembur.json" },
         { kunci: "wawancara", berkas: "content/wawancara.json" },
       ];
 

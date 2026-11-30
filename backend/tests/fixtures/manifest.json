@@ -1,6 +1,6 @@
 {
   "seed": "fixture-tahap2",
-  "dibuat": "Langkah 2.3 Tahap 2 + 7.3 (30 fixture tier 2-3) + 7.5 (15 fixture stok_gudang) + 7.6 (15 fixture anggaran_acara) + 7.7 (15 fixture bonus_sales)",
+  "dibuat": "Langkah 2.3 Tahap 2 + 7.3 (30 fixture tier 2-3) + 7.5 (15 fixture stok_gudang) + 7.6 (15 fixture anggaran_acara) + 7.7 (15 fixture bonus_sales) + 7.8 (15 fixture hitung_lembur)",
   "keterangan": "15 kasus #uji dari halaman uji pemeriksa rekonstruksi (docs/baseline.md). skor/lulus/kode adalah hasil yang diharapkan pemeriksa JS; mesin Python (3.4) harus memberi hasil yang sama.",
   "fixtures": [
     {
@@ -940,6 +940,168 @@
     {
       "file": "uji-bonus_sales-t3-data-diubah.xlsx",
       "tugas": "bonus_sales",
+      "tier": 3,
+      "varian": "data-diubah",
+      "skor": 100,
+      "lulus": true,
+      "kode": [
+        "altered"
+      ]
+    },
+    {
+      "file": "uji-hitung_lembur-benar.xlsx",
+      "tugas": "hitung_lembur",
+      "tier": 1,
+      "varian": "benar",
+      "skor": 100,
+      "lulus": true,
+      "kode": []
+    },
+    {
+      "file": "uji-hitung_lembur-nilai-salah.xlsx",
+      "tugas": "hitung_lembur",
+      "tier": 1,
+      "varian": "nilai-salah",
+      "skor": 70,
+      "lulus": true,
+      "kode": [
+        "rowval"
+      ]
+    },
+    {
+      "file": "uji-hitung_lembur-manual.xlsx",
+      "tugas": "hitung_lembur",
+      "tier": 1,
+      "varian": "manual",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "format",
+        "hard"
+      ]
+    },
+    {
+      "file": "uji-hitung_lembur-error.xlsx",
+      "tugas": "hitung_lembur",
+      "tier": 1,
+      "varian": "error",
+      "skor": 55,
+      "lulus": false,
+      "kode": [
+        "err"
+      ]
+    },
+    {
+      "file": "uji-hitung_lembur-data-diubah.xlsx",
+      "tugas": "hitung_lembur",
+      "tier": 1,
+      "varian": "data-diubah",
+      "skor": 100,
+      "lulus": true,
+      "kode": [
+        "altered"
+      ]
+    },
+    {
+      "file": "uji-hitung_lembur-t2-benar.xlsx",
+      "tugas": "hitung_lembur",
+      "tier": 2,
+      "varian": "benar",
+      "skor": 100,
+      "lulus": true,
+      "kode": []
+    },
+    {
+      "file": "uji-hitung_lembur-t2-nilai-salah.xlsx",
+      "tugas": "hitung_lembur",
+      "tier": 2,
+      "varian": "nilai-salah",
+      "skor": 70,
+      "lulus": true,
+      "kode": [
+        "rowval"
+      ]
+    },
+    {
+      "file": "uji-hitung_lembur-t2-manual.xlsx",
+      "tugas": "hitung_lembur",
+      "tier": 2,
+      "varian": "manual",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "format",
+        "hard"
+      ]
+    },
+    {
+      "file": "uji-hitung_lembur-t2-error.xlsx",
+      "tugas": "hitung_lembur",
+      "tier": 2,
+      "varian": "error",
+      "skor": 55,
+      "lulus": false,
+      "kode": [
+        "err"
+      ]
+    },
+    {
+      "file": "uji-hitung_lembur-t2-data-diubah.xlsx",
+      "tugas": "hitung_lembur",
+      "tier": 2,
+      "varian": "data-diubah",
+      "skor": 100,
+      "lulus": true,
+      "kode": [
+        "altered"
+      ]
+    },
+    {
+      "file": "uji-hitung_lembur-t3-benar.xlsx",
+      "tugas": "hitung_lembur",
+      "tier": 3,
+      "varian": "benar",
+      "skor": 100,
+      "lulus": true,
+      "kode": []
+    },
+    {
+      "file": "uji-hitung_lembur-t3-nilai-salah.xlsx",
+      "tugas": "hitung_lembur",
+      "tier": 3,
+      "varian": "nilai-salah",
+      "skor": 70,
+      "lulus": true,
+      "kode": [
+        "rowval"
+      ]
+    },
+    {
+      "file": "uji-hitung_lembur-t3-manual.xlsx",
+      "tugas": "hitung_lembur",
+      "tier": 3,
+      "varian": "manual",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "format",
+        "hard"
+      ]
+    },
+    {
+      "file": "uji-hitung_lembur-t3-error.xlsx",
+      "tugas": "hitung_lembur",
+      "tier": 3,
+      "varian": "error",
+      "skor": 55,
+      "lulus": false,
+      "kode": [
+        "err"
+      ]
+    },
+    {
+      "file": "uji-hitung_lembur-t3-data-diubah.xlsx",
+      "tugas": "hitung_lembur",
       "tier": 3,
       "varian": "data-diubah",
       "skor": 100,

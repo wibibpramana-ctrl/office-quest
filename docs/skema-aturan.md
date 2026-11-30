@@ -96,10 +96,18 @@ tugas itu). `evaluator` selalu objek `{ "jenis": ..., ...parameter }`.
 | `hitung_bersyarat` (7.5) | `range`, `operator` (`=`, `<`, `<=`, `>`, `>=`, `<>`), `kriteria` (angka/teks) | COUNTIF satu kriteria | Hitung sel di range yang memenuhi kriteria (7.7: bila selnya jawaban dari cek `value_each` lain — mis. Bonus % dari IF bertingkat — nilainya diambil dari cek itu, bukan dari data seed) |
 | `kurang` (7.5) | `a` (evaluator), `b` (evaluator) | — | Selisih dua nilai harapan (evaluator boleh bersarang) |
 | `if_bertingkat` (7.7) | `kolom`, `tingkat` (daftar `{batas, nilai}` urut dari batas terbesar), `lainnya` | IF bertingkat | Bandingkan nilai harapan kolom rujukan dengan daftar batas; batas pertama yang terpenuhi (`>= batas`) menentukan nilai; bila tidak ada yang terpenuhi, pakai `lainnya` |
+| `lembur` (7.8) | `jam`, `tarif`, `jam_awal` (1), `kali_awal` (1.5), `kali_lanjut` (2) | `IF(jam<=jam_awal, jam*tarif*kali_awal, tarif*kali_awal*jam_awal+(jam-jam_awal)*tarif*kali_lanjut)` | Upah lembur: jam pertama (`<= jam_awal`) dikali `kali_awal`, jam berikutnya dikali `kali_lanjut`; jam dan tarif dibaca dari kolom seed pada baris yang sama |
 
 Evaluator `kali` (7.7): bila salah satu kolomnya bukan data seed (mis.
 Bonus % hasil IF bertingkat), nilainya diambil dari cek `value_each`
 lain yang mencakup sel itu — sama seperti `_agregat`.
+
+`_agregat` (7.8): nilai rujukan didahulukan — sel jawaban yang tercakup
+cek `value_each` lain (mis. Upah Lembur dari evaluator `lembur`)
+nilainya diambil dari cek itu, bukan dari nilai seed mentah (mis. B*C
+untuk kolom D). Bila tidak ada cek yang mencakup sel itu, rujukan jatuh
+kembali ke nilai seed, jadi hasilnya sama seperti dulu untuk semua jenis
+lama.
 
 Evaluator `direncanakan` belum dipakai tugas Tahap 1; dipakai saat jenis tugas
 baru dibuat (Fase 7) dan mesinnya dibuat di Fase 3/7. Parameter evaluator boleh

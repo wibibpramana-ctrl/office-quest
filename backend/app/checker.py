@@ -349,11 +349,18 @@ def _agregat(fungsi, aoa, range_teks, cek=None, daftar_cek=None):
     total = 0
     hitung = 0
     for a in daftar:
-        n = nilai_harapan_sel(aoa, a["kolom"], a["baris"])
-        if n is None and cek is not None:
-            # Sel jawaban (mis. Total Setelah Diskon, Kehadiran %):
-            # nilainya dari cek value_each lain yang mencakup sel itu.
+        if cek is not None:
+            # Rujukan didahulukan: sel jawaban yang tercakup cek
+            # value_each lain (mis. Upah Lembur dari evaluator lembur,
+            # Total Setelah Diskon, Kehadiran %) nilainya dari cek itu.
+            # Bila tidak ada cek yang mencakup sel itu, rujukan jatuh
+            # kembali ke nilai seed — jadi hasilnya sama seperti dulu
+            # untuk semua jenis lama. Tanpa ini, agregat atas kolom
+            # jawaban memakai nilai seed mentah (mis. B*C untuk kolom D)
+            # padahal nilai jawabannya dihitung evaluator lain.
             n = nilai_harapan_kolom_rujukan(cek, aoa, a["kolom"], a["baris"], daftar_cek)
+        else:
+            n = nilai_harapan_sel(aoa, a["kolom"], a["baris"])
         if isinstance(n, (int, float)) and not isinstance(n, bool) and math.isfinite(n):
             total += n
             hitung += 1
@@ -662,6 +669,36 @@ def nilai_harapan(cek, aoa, kolom, baris, daftar_cek):
             if isinstance(batas, (int, float)) and not isinstance(batas, bool) and nilai_rujukan >= batas:
                 return tingkat.get("nilai")
         return ev.get("lainnya")
+
+    if jenis == "lembur":
+        # Upah lembur (7.8): jam pertama (<= jam_awal) dikali kali_awal,
+        # jam berikutnya dikali kali_lanjut. Jam dan tarif dibaca dari
+        # kolom seed pada baris yang sama.
+        jam = nilai_harapan_sel(aoa, kolom_ke_indeks(ev.get("jam", "")), baris)
+        if jam is None:
+            jam = nilai_harapan_kolom_rujukan(
+                cek, aoa, kolom_ke_indeks(ev.get("jam", "")), baris, daftar_cek
+            )
+        tarif = nilai_harapan_sel(aoa, kolom_ke_indeks(ev.get("tarif", "")), baris)
+        if tarif is None:
+            tarif = nilai_harapan_kolom_rujukan(
+                cek, aoa, kolom_ke_indeks(ev.get("tarif", "")), baris, daftar_cek
+            )
+        jam_awal = ev.get("jam_awal", 1)
+        kali_awal = ev.get("kali_awal", 1.5)
+        kali_lanjut = ev.get("kali_lanjut", 2)
+        if (
+            not isinstance(jam, (int, float))
+            or isinstance(jam, bool)
+            or not math.isfinite(jam)
+            or not isinstance(tarif, (int, float))
+            or isinstance(tarif, bool)
+            or not math.isfinite(tarif)
+        ):
+            return None
+        if jam <= jam_awal:
+            return jam * tarif * kali_awal
+        return tarif * kali_awal * jam_awal + (jam - jam_awal) * tarif * kali_lanjut
 
     return None
 

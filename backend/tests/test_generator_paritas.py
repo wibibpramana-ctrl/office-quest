@@ -195,3 +195,43 @@ def test_bonus_paritas_tier():
     assert t1[1:11] == t2[1:11] == t3[1:11]
     assert t2[11:16] == t3[11:16]
     assert t1 != t2 != t3
+
+
+# --- 7.8: hitung_lembur ---
+
+def test_bentuk_hitung_lembur():
+    """Tiap tier: header (4 kolom) + data + 4 baris ringkasan;
+    Jam Lembur bilangan bulat 0-8; Upah per Jam kelipatan Rp5.000,
+    Rp10.000-Rp50.000; empat baris pertama dipaksa (0, 1, 2, 6 jam)."""
+    from app.generator import upah_lembur
+
+    for tier, n in ((1, 10), (2, 15), (3, 20)):
+        aoa = buat_data_tugas("hitung_lembur", "fixture-tahap2", tier)
+        assert len(aoa) == 1 + n + 4
+        assert aoa[0] == ["Nama Karyawan", "Jam Lembur", "Upah per Jam", "Upah Lembur"]
+        assert [b[0] for b in aoa[1 + n:]] == [
+            "Total Jam Lembur",
+            "Total Upah Lembur",
+            "Rata-rata Upah Lembur",
+            "Karyawan Lembur di Atas 4 Jam",
+        ]
+        jam = [b[1] for b in aoa[1:1 + n]]
+        tarif = [b[2] for b in aoa[1:1 + n]]
+        assert all(isinstance(v, int) and 0 <= v <= 8 for v in jam)
+        assert all(isinstance(v, int) and 10000 <= v <= 50000 and v % 5000 == 0 for v in tarif)
+        assert len({b[0] for b in aoa[1:1 + n]}) == n  # nama unik
+        assert jam[:4] == [0, 1, 2, 6]
+        assert upah_lembur(0, 20000) == 0
+        assert upah_lembur(1, 20000) == 30000
+        assert upah_lembur(2, 20000) == 70000
+        assert upah_lembur(6, 20000) == 230000
+
+
+def test_lembur_paritas_tier():
+    """Seed sama -> 10 karyawan pertama dan Jam/Tarifnya sama di semua tier."""
+    t1 = buat_data_tugas("hitung_lembur", "fixture-tahap2", 1)
+    t2 = buat_data_tugas("hitung_lembur", "fixture-tahap2", 2)
+    t3 = buat_data_tugas("hitung_lembur", "fixture-tahap2", 3)
+    assert t1[1:11] == t2[1:11] == t3[1:11]
+    assert t2[11:16] == t3[11:16]
+    assert t1 != t2 != t3
