@@ -192,7 +192,7 @@ Skema satu barang:
       "id": "topi_jerami",
       "nama": "Topi Jerami",
       "kategori": "kepala",
-      "harga": 150,
+      "harga": 1000,
       "emoji": "👒"
     }
   }

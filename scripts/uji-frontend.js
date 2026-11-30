@@ -72,6 +72,24 @@ cek('ekonomi 8.1: simpan lokal menulis ketiganya', html.includes('inventori: sta
 cek('ekonomi 8.1: server kirim inventori asli (bukan [])', html.includes('inventori: state.inventori,') && !html.includes('inventori: [],'));
 cek('ekonomi 8.1: muat server baca inventori/energi', html.includes('jauh.inventori') && html.includes('jauh.energi'));
 cek('ekonomi 8.1: terpasang dipastikan dimiliki', html.includes('function pastikanTerpasangDimiliki'));
+
+// 8.2: Toko — katalog di content/toko.json, pembelian sungguhan.
+cek('toko 8.2: toko.json ada di DAFTAR_KONTEN', html.includes('{ kunci: "toko", berkas: "content/toko.json" }'));
+cek('toko 8.2: kontenValid punya cabang toko', html.includes('if (kunci === "toko")') && html.includes('data.kategori[0].id !== "semua"'));
+cek('toko 8.2: muatKonten gabung toko (ikon dipertahankan)', html.includes('const tokoBaru = hasil.find(function (h) { return h.kunci === "toko"; })') && html.includes('barangBaru[id].ikon = DATA_TOKO[id].ikon'));
+cek('toko 8.2: katalog bisa diganti (let)', html.includes('let DATA_TOKO = {') && html.includes('let KATEGORI_TOKO = [') && html.includes('let URUTAN_TOKO = ['));
+cek('toko 8.2: beliItem + normalisasiJumlahItem', html.includes('function beliItem(id, jumlah)') && html.includes('function normalisasiJumlahItem(jumlahTersimpan)'));
+cek('toko 8.2: jumlahItem ikut disimpan', html.includes('jumlahItem: state.jumlahItem,') && html.includes('state.jumlahItem = normalisasiJumlahItem(progresTersimpan.jumlahItem);'));
+cek('toko 8.2: tombol Beli bukan placeholder lagi', !html.includes('tampilkanToast("Toko segera hadir.")') && html.includes('const hasil = beliItem(id, jumlahBeli);'));
+cek('toko 8.2: panel punya baris status', html.includes('id="toko-beli-status"') && html.includes('Sudah dimiliki.') && html.includes('Koin kurang'));
+cek('toko 8.2: harga bawaan buku_catatan = 200', html.includes('buku_catatan: { id: "buku_catatan", nama: "Buku Catatan", kategori: "kopi", harga: 200'));
+cek('toko 8.2: harga bawaan celana_putih = 750', html.includes('celana_putih: { id: "celana_putih", nama: "Celana Putih", kategori: "celana", harga: 750'));
+cek('toko 8.2: harga bawaan kacamata_hitam = 500', html.includes('kacamata_hitam: { id: "kacamata_hitam", nama: "Kacamata Hitam", kategori: "wajah", harga: 500'));
+cek('toko 8.2: harga bawaan kemeja_kotak = 1500', html.includes('kemeja_kotak: { id: "kemeja_kotak", nama: "Kemeja Kotak", kategori: "baju", harga: 1500'));
+cek('toko 8.2: harga bawaan kopi = 500', html.includes('kopi: { id: "kopi", nama: "Kopi", kategori: "kopi", harga: 500'));
+cek('toko 8.2: harga bawaan permen = 150', html.includes('permen: { id: "permen", nama: "Permen", kategori: "kopi", harga: 150'));
+cek('toko 8.2: harga bawaan sepatu_cokelat = 750', html.includes('sepatu_cokelat: { id: "sepatu_cokelat", nama: "Sepatu Cokelat", kategori: "sepatu", harga: 750'));
+cek('toko 8.2: harga bawaan topi_jerami = 1000', html.includes('topi_jerami: { id: "topi_jerami", nama: "Topi Jerami", kategori: "kepala", harga: 1000'));
 // 6.9: index.html tidak berisi pemeriksa/generator/aturan cek/#uji/SheetJS.
 ['GENERATOR_TEMPLATE', 'periksaFileXlsx', 'periksaWorkbook', 'buatDataTugas',
   'XLSX', 'xlsx.full.min.js', 'checks: {', 'data-layar="uji"'].forEach((s) => {

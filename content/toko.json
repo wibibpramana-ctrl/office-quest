@@ -1,0 +1,91 @@
+{
+  "barang": {
+    "topi_jerami": {
+      "emoji": "👒",
+      "harga": 1000,
+      "id": "topi_jerami",
+      "kategori": "kepala",
+      "nama": "Topi Jerami"
+    },
+    "kacamata_hitam": {
+      "emoji": "🕶️",
+      "harga": 500,
+      "id": "kacamata_hitam",
+      "kategori": "wajah",
+      "nama": "Kacamata Hitam"
+    },
+    "kemeja_kotak": {
+      "emoji": "👕",
+      "harga": 1500,
+      "id": "kemeja_kotak",
+      "kategori": "baju",
+      "nama": "Kemeja Kotak"
+    },
+    "celana_putih": {
+      "emoji": "👖",
+      "harga": 750,
+      "id": "celana_putih",
+      "kategori": "celana",
+      "nama": "Celana Putih"
+    },
+    "sepatu_cokelat": {
+      "emoji": "👞",
+      "harga": 750,
+      "id": "sepatu_cokelat",
+      "kategori": "sepatu",
+      "nama": "Sepatu Cokelat"
+    },
+    "kopi": {
+      "deskripsi": "Pulihkan 20 energi.",
+      "emoji": "☕",
+      "harga": 500,
+      "id": "kopi",
+      "kategori": "kopi",
+      "nama": "Kopi"
+    },
+    "buku_catatan": {
+      "emoji": "📓",
+      "harga": 200,
+      "id": "buku_catatan",
+      "kategori": "kopi",
+      "nama": "Buku Catatan"
+    },
+    "permen": {
+      "emoji": "🍬",
+      "harga": 150,
+      "id": "permen",
+      "kategori": "kopi",
+      "nama": "Permen"
+    }
+  },
+  "kategori": [
+    {
+      "id": "semua",
+      "nama": "Semua"
+    },
+    {
+      "id": "kepala",
+      "nama": "Kepala"
+    },
+    {
+      "id": "wajah",
+      "nama": "Wajah"
+    },
+    {
+      "id": "baju",
+      "nama": "Baju"
+    },
+    {
+      "id": "celana",
+      "nama": "Celana"
+    },
+    {
+      "id": "sepatu",
+      "nama": "Sepatu"
+    },
+    {
+      "id": "kopi",
+      "nama": "Kopi"
+    }
+  ]
+}
