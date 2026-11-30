@@ -5,9 +5,9 @@ Dokumen ini merancang format file JSON di `content/` — tempat semua teks game
 `index.html`. Tujuannya: teks bisa diubah tanpa menyentuh kode, dan backend bisa
 membaca brief tanpa kunci jawaban.
 
-- **Format:** JSON, UTF-8, tanpa komentar. Teks memakai tanda baca tipografis (’ “ ”).
+- **Format:** JSON, UTF-8, tanpa komentar. Teks memakai tanda baca tipografis (’ “ ”) — kecuali kutip lurus yang membungkus kriteria Excel (mis. ">=0,1" di COUNTIF): itu sintaks Excel dan harus tetap lurus (30 Nov 2026).
 - **Aturan umum:** semua id huruf kecil dengan garis bawah (`rekap_penjualan`).
-  Tidak ada rumus jawaban lengkap di file konten mana pun.
+  Tidak ada rumus jawaban lengkap di file konten mana pun — kecuali di `hint`/`trik` tugas dan soal wawancara, yang memang mengajari pola rumusnya (30 Nov 2026).
 - **Validasi:** skrip validasi dibuat di Langkah 1.6; skema di sini adalah acuannya.
   Satu contoh tiap jenis di bawah ini lolos validasi.
 
@@ -16,7 +16,7 @@ membaca brief tanpa kunci jawaban.
 | File | Isi |
 |---|---|
 | `content/karakter.json` | Semua karakter: nama, peran, avatar, foto, sapaan, ucapan |
-| `content/feedback.json` | Balasan Pak Bima per kode masalah (9 kode × 3 variasi) |
+| `content/feedback.json` | Balasan Pak Bima per kode masalah (12 kode × 3 variasi) |
 | `content/tugas/<id>.json` | Satu file per jenis tugas: brief, hint, trik (tanpa aturan cek) |
 | `content/toko.json` | Kategori dan katalog barang Toko |
 | `content/wawancara.json` | Soal wawancara awal (dipakai Fase 5) |
@@ -112,7 +112,9 @@ Satu objek per jenis tugas. Nama file = `<id>.json` (mis. `rekap_penjualan.json`
 
 **Aturan validasi:** `id` cocok dengan nama file; `hint` dan `trik` masing-masing
 tepat 3 entri dan tidak kosong; tidak ada field `checks` (aturan cek dilarang di sini);
-tidak ada rumus jawaban lengkap di `brief`, `hint`, atau `trik`.
+tidak ada rumus jawaban lengkap di `brief`. `hint` dan `trik` BOLEH berisi rumus
+karena memang mengajari pola rumusnya (30 Nov 2026; nilai yang dinilai dihitung
+pemeriksa dari seed, bukan dari teks hint).
 
 \* `deadline` hanya wajib bila tugas itu memang punya deadline di data asli.
 Di Tahap 1 hanya `rekap_penjualan` yang punya deadline (“Kirim sebelum jam 5”);
@@ -130,6 +132,9 @@ Satu objek; kunci = kode masalah atau kode skor. Tiap kode berisi tepat 3 varias
 | `nocache` | Rumus ada tapi hasil belum tersimpan |
 | `err` | Ada sel error (#VALUE!, #REF!, dsb.) |
 | `rowval` | Ada baris yang nilainya salah |
+| `urutan` | Tabel belum urut (7.5) |
+| `filter` | Filter otomatis belum menyala (7.5) |
+| `format` | Format angka belum benar — Rupiah/persen (7.6) |
 | `sum` | Total/rata-rata bawah salah |
 | `hard` | Ada angka diketik manual (bukan rumus) |
 | `ok90` | Lulus skor ≥90 |
@@ -148,9 +153,9 @@ Satu objek; kunci = kode masalah atau kode skor. Tiap kode berisi tepat 3 varias
 }
 ```
 
-File lengkap berisi kesembilan kode di atas, masing-masing tepat 3 variasi.
+File lengkap berisi kedua belas kode di atas, masing-masing tepat 3 variasi.
 
-**Aturan validasi:** kesembilan kode ada; tiap kode tepat 3 variasi dan tidak kosong;
+**Aturan validasi:** kedua belas kode ada; tiap kode tepat 3 variasi dan tidak kosong;
 tidak ada kode lain.
 
 ## 5. Skema toko (`toko.json`)

@@ -12,11 +12,16 @@
 //
 // Yang diperiksa:
 //   - Umum: JSON bisa di-parse; semua id huruf kecil + garis bawah;
-//     teks memakai tanda baca tipografis (’ “ ”, bukan ' ");
-//     tidak ada rumus jawaban lengkap (mis. =SUM(D2:D11)).
+//     teks memakai tanda baca tipografis (’ “ ”, bukan ' ") — kecuali
+//     kutip lurus yang membungkus kriteria Excel (mis. ">=0,1" di COUNTIF):
+//     itu sintaks Excel dan harus tetap lurus (30 Nov 2026);
+//     tidak ada rumus jawaban lengkap (mis. =SUM(D2:D11)) — kecuali di
+//     hint/trik tugas dan soal wawancara, yang memang mengajari pola
+//     rumusnya (30 Nov 2026; nilai yang dinilai dihitung pemeriksa dari
+//     seed, bukan dari teks hint).
 //   - karakter.json: nama/peran/avatar tidak kosong; foto/sapaan/ucapan
 //     (baru/dikerjakan/selesai) wajib kecuali placeholder:true dan kamu.
-//   - feedback.json: tepat 9 kode, masing-masing 3 variasi, tanpa kode lain.
+//   - feedback.json: tepat 12 kode, masing-masing 3 variasi, tanpa kode lain.
 //   - tugas/<id>.json: id cocok nama file; hint/trik masing-masing tepat 3;
 //     tanpa checks; placeholder brief hanya {{nama}} {{jumlah}} {{deadline}}.
 //   - toko.json (bila ada; dibuat Fase 8.2): kategori pertama "semua";
@@ -31,7 +36,10 @@ const root = process.argv[2] ? path.resolve(process.argv[2]) : process.cwd();
 const dirKonten = path.join(root, "content");
 
 const PLACEHOLDER_DIIZINKAN = ["nama", "jumlah", "deadline"];
-const KODE_FEEDBACK = ["altered", "nocache", "err", "rowval", "sum", "hard", "ok90", "ok70", "fail"];
+// 30 Nov 2026: tambah "urutan", "filter", "format" — kode cek baru sejak
+// 7.5/7.6 (lihat URUTAN_KODE di backend/app/checker.py); feedback.json
+// sudah berisi ketiganya sejak 7.5, validatornya yang ketinggalan.
+const KODE_FEEDBACK = ["altered", "nocache", "err", "rowval", "urutan", "filter", "format", "sum", "hard", "ok90", "ok70", "fail"];
 const FUNGSI_CEK = ["SUM", "AVERAGE", "COUNTIF", "IF", "SUMIF", "COUNT", "MAX", "MIN"];
 
 let jumlahLolos = 0;
@@ -68,25 +76,33 @@ function idValid(id) {
   return typeof id === "string" && /^[a-z][a-z0-9_]*$/.test(id);
 }
 
+// Kutip lurus yang membungkus kriteria Excel (mis. ">=0,1" di COUNTIF)
+// adalah sintaks Excel — harus tetap lurus, bukan “ ”. Pola ini
+// dikeluarkan dulu sebelum cek kutip (30 Nov 2026).
+const KRITERIA_EXCEL = /"(>=|<=|>|<|=)[^"]*"/g;
+
 // Cek umum: tanda baca tipografis + rumus jawaban lengkap + placeholder.
+// lewatiRumus: true = lewati cek rumus untuk semua jalur; fungsi =
+// lewati hanya jalur yang dikembalikannya (mis. hint/trik tugas).
 function cekUmum(file, data, lewatiRumus) {
   const teks = [];
   kumpulkanTeks(data, file, teks);
   for (const [jalur, s] of teks) {
-    if (s.includes("'")) gagal(file, jalur + " memakai apostrof lurus (') — pakai ’");
-    if (s.includes('"')) gagal(file, jalur + ' memakai kutip lurus (") — pakai “ ”');
+    const tanpaKriteria = s.replace(KRITERIA_EXCEL, "");
+    if (tanpaKriteria.includes("'")) gagal(file, jalur + " memakai apostrof lurus (') — pakai ’");
+    if (tanpaKriteria.includes('"')) gagal(file, jalur + ' memakai kutip lurus (") — pakai “ ”');
   }
-  if (!lewatiRumus) {
-    for (const [jalur, s] of teks) {
-      if (s.startsWith("data:")) continue; // data URI foto: '=' di dalamnya bukan rumus
-      if (/=\s*[A-Za-z]+\s*\(/.test(s)) gagal(file, jalur + " mengandung rumus jawaban (fungsi setelah '='): " + JSON.stringify(s.slice(0, 80)));
-      else if (/=\s*[A-Z]{1,3}\d{1,7}\b/.test(s)) gagal(file, jalur + " mengandung rumus jawaban (sel setelah '='): " + JSON.stringify(s.slice(0, 80)));
-      else {
-        for (const fn of FUNGSI_CEK) {
-          if (new RegExp("\\b" + fn + "\\s*\\([^)]*[A-Z]{1,3}\\d{1,7}").test(s)) {
-            gagal(file, jalur + " mengandung rumus jawaban (" + fn + " dengan sel): " + JSON.stringify(s.slice(0, 80)));
-            break;
-          }
+  const lewati = typeof lewatiRumus === "function" ? lewatiRumus : () => lewatiRumus;
+  for (const [jalur, s] of teks) {
+    if (lewati(jalur)) continue;
+    if (s.startsWith("data:")) continue; // data URI foto: '=' di dalamnya bukan rumus
+    if (/=\s*[A-Za-z]+\s*\(/.test(s)) gagal(file, jalur + " mengandung rumus jawaban (fungsi setelah '='): " + JSON.stringify(s.slice(0, 80)));
+    else if (/=\s*[A-Z]{1,3}\d{1,7}\b/.test(s)) gagal(file, jalur + " mengandung rumus jawaban (sel setelah '='): " + JSON.stringify(s.slice(0, 80)));
+    else {
+      for (const fn of FUNGSI_CEK) {
+        if (new RegExp("\\b" + fn + "\\s*\\([^)]*[A-Z]{1,3}\\d{1,7}").test(s)) {
+          gagal(file, jalur + " mengandung rumus jawaban (" + fn + " dengan sel): " + JSON.stringify(s.slice(0, 80)));
+          break;
         }
       }
     }
@@ -207,7 +223,12 @@ function cekTugas() {
       }
     }
     if ("checks" in data) { gagal(file, "field checks dilarang di content/ (pindah ke backend/rules/)"); }
-    cekUmum(file, data, false);
+    // 30 Nov 2026: hint dan trik memang berisi rumus — itu isi pengajarannya
+    // (mis. hint cari_harga memberi =VLOOKUP(...)), bukan kebocoran jawaban:
+    // nilai yang dinilai dihitung pemeriksa dari seed, bukan dari teks hint.
+    // Sama alasannya dengan soal wawancara (lihat cekWawancara). Cek rumus
+    // tetap jalan untuk brief/ringkas/judul.
+    cekUmum(file, data, (jalur) => jalur.includes(".hint[") || jalur.includes(".trik["));
     if (jumlahGagal === gagalSebelum) lolos(file);
   }
 }
