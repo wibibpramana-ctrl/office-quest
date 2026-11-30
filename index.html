@@ -6084,8 +6084,8 @@
                   <p class="tugas-nilai__total" id="tugas-nilai-total"></p>
                   <div class="tugas-nilai__hadiah">
                     <p class="tugas-nilai__hadiah-judul">Hadiah</p>
-                    <p class="tugas-nilai__hadiah-baris">Lulus: +100 XP, +100 koin</p>
-                    <p class="tugas-nilai__hadiah-baris">Bonus (skor 90+): +150 XP, +150 koin</p>
+                    <p class="tugas-nilai__hadiah-baris" id="tugas-nilai-hadiah-lulus">Lulus: +150 XP, +150 koin</p>
+                    <p class="tugas-nilai__hadiah-baris" id="tugas-nilai-hadiah-bonus">Bonus (skor 90+): +225 XP, +150 koin</p>
                   </div>
                 </div>
                 <!-- Hasil pemeriksaan laporan: tersembunyi sampai ada
@@ -7470,6 +7470,24 @@
       const DAFTAR_JABATAN = ["Magang", "Staff", "Senior", "Supervisor", "Manager", "Direktur"];
       // Ambang XP untuk MENCAPAI tiap level (indeks = level - 1).
       const AMBANG_LEVEL = [0, 1000, 7000, 27000, 87000, 287000];
+      // Hadiah per tugas harian yang lulus, per jabatan (7.14 —
+      // model ekonomi 26 Nov 2026; sumber kanonis
+      // backend/rules/ekonomi.json — ubah di sana dulu, lalu
+      // samakan tabel ini; uji-frontend memeriksa keduanya cocok).
+      // Koin dan XP sama dengan hadiah jabatan pemain saat itu.
+      const HADIAH_PER_TUGAS = {
+        Magang: 150,
+        Staff: 300,
+        Senior: 500,
+        Supervisor: 1000,
+        Manager: 2000,
+        Direktur: 5000,
+      };
+
+      // Hadiah dasar tugas harian untuk jabatan itu (koin = XP).
+      function hadiahTugas(jabatan) {
+        return HADIAH_PER_TUGAS[jabatan] || HADIAH_PER_TUGAS.Magang;
+      }
 
       function hitungLevel(xp) {
         const n = typeof xp === "number" && isFinite(xp) && xp > 0 ? xp : 0;
@@ -7690,10 +7708,12 @@
 
       // Logika hadiah murni (tanpa DOM): hanya mengubah state.
       // Hanya bila hasil.lulus dan status tugas belum "selesai":
-      // skor >= 90 -> +150 XP dan +150 koin (bonus, menggantikan
-      // hadiah biasa); skor 70-89 -> +100 XP dan +100 koin.
-      // Lulus -> status "selesai". Gagal -> tanpa hadiah, status
-      // jadi "dikerjakan" bila belum "selesai". Bila status sudah
+      // hadiah dasar mengikuti jabatan pemain saat itu (7.14 —
+      // Magang 150, Staff 300, Senior 500, Supervisor 1000,
+      // Manager 2000, Direktur 5000; koin = XP); skor >= 90 ->
+      // XP dikali 1,5 (bonus), koin tetap. Lulus -> status
+      // "selesai". Gagal -> tanpa hadiah, status jadi
+      // "dikerjakan" bila belum "selesai". Bila status sudah
       // "selesai", tidak ada hadiah dan tidak ada perubahan.
       // Mengembalikan info hadiah {xp, koin, bonus} atau null.
       function terapkanHadiah(tugasId, hasil) {
@@ -7704,12 +7724,13 @@
         }
         if (hasil.lulus) {
           state.tugas[tugasId].status = "selesai";
-          let hadiah;
-          if (hasil.skor >= 90) {
-            hadiah = { xp: 150, koin: 150, bonus: true };
-          } else {
-            hadiah = { xp: 100, koin: 100, bonus: false };
-          }
+          const dasar = hadiahTugas(jabatanSaatIni());
+          const bonus = hasil.skor >= 90;
+          const hadiah = {
+            xp: bonus ? Math.round(dasar * 1.5) : dasar,
+            koin: dasar,
+            bonus: bonus,
+          };
           state.xp += hadiah.xp;
           state.koin += hadiah.koin;
           state.level = hitungLevel(state.xp);
@@ -10544,6 +10565,21 @@
         if (totalEl) {
           totalEl.textContent = "Lulus bila skor 70 ke atas.";
         }
+        // 7.14: baris hadiah mengikuti jabatan pemain saat ini
+        // (teks statis di HTML adalah nilai Magang, untuk
+        // sebelum JS berjalan).
+        renderHadiahPenilaian();
+      }
+
+      // Isi dua baris hadiah di panel Penilaian dari jabatan
+      // pemain saat ini: lulus = hadiah dasar (koin = XP),
+      // bonus skor 90+ = XP dikali 1,5, koin tetap.
+      function renderHadiahPenilaian() {
+        const dasar = hadiahTugas(jabatanSaatIni());
+        const lulusEl = document.getElementById("tugas-nilai-hadiah-lulus");
+        if (lulusEl) lulusEl.textContent = "Lulus: +" + dasar + " XP, +" + dasar + " koin";
+        const bonusEl = document.getElementById("tugas-nilai-hadiah-bonus");
+        if (bonusEl) bonusEl.textContent = "Bonus (skor 90+): +" + Math.round(dasar * 1.5) + " XP, +" + dasar + " koin";
       }
 
       // Grid 3 berganti antara panel Penilaian dan kartu

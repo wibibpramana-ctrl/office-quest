@@ -56,6 +56,15 @@ cek('manifest punya 180 entri', Array.isArray(manifes.fixtures) && manifes.fixtu
 const TUGAS = ['rekap_penjualan', 'absensi', 'penilaian_magang', 'stok_gudang', 'anggaran_acara', 'bonus_sales', 'hitung_lembur', 'harga_jual', 'cari_harga', 'laporan_wilayah', 'rapikan_teks', 'jatuh_tempo'];
 const VARIAN = ['benar', 'nilai-salah', 'manual', 'error', 'data-diubah'];
 cek('semua kombinasi tugas x varian ada', TUGAS.every((t) => VARIAN.every((v) => manifes.fixtures.some((f) => f.tugas === t && f.varian === v))));
+// 7.14: tabel hadiah frontend (HADIAH_PER_TUGAS) cocok dengan
+// backend/rules/ekonomi.json, dan panel Penilaian menampilkan
+// hadiah mengikuti jabatan (bukan angka rata).
+const ekonomi = JSON.parse(fs.readFileSync(path.join(ROOT, 'backend', 'rules', 'ekonomi.json'), 'utf8'));
+const blokHadiah = (html.match(/const HADIAH_PER_TUGAS = \{[^}]*\};/) || [''])[0];
+cek('ekonomi: HADIAH_PER_TUGAS cocok dengan ekonomi.json', Object.entries(ekonomi.hadiah_per_tugas).every(([j, v]) => blokHadiah.includes(j + ': ' + v)));
+cek('ekonomi: ambang lulus 70 + bonus 90 di ekonomi.json', ekonomi.ambang_lulus === 70 && ekonomi.ambang_bonus_xp === 90 && ekonomi.bonus_xp === 1.5);
+cek('ekonomi: panel Penilaian punya baris hadiah dinamis', html.includes('id="tugas-nilai-hadiah-lulus"') && html.includes('id="tugas-nilai-hadiah-bonus"') && html.includes('renderHadiahPenilaian()'));
+cek('ekonomi: teks statis panel = nilai Magang', html.includes('Lulus: +150 XP, +150 koin') && html.includes('Bonus (skor 90+): +225 XP, +150 koin'));
 // 6.9: index.html tidak berisi pemeriksa/generator/aturan cek/#uji/SheetJS.
 ['GENERATOR_TEMPLATE', 'periksaFileXlsx', 'periksaWorkbook', 'buatDataTugas',
   'XLSX', 'xlsx.full.min.js', 'checks: {', 'data-layar="uji"'].forEach((s) => {
