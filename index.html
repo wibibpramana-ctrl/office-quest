@@ -13426,6 +13426,12 @@
         // baru mulai 86, bukan 100).
         state.energi = ENERGI_MAKS;
         state.energiDiperbarui = null;
+        // 8.9e: Tantangan mandiri yang sudah diambil ikut kembali
+        // ke awal (daftar kosong). Sebelumnya daftar warisan
+        // simpanan lama ikut ke akun baru lewat "Mulai dari awal"
+        // (temuan live 8.10: akun baru melihat "Rapihin Data
+        // Berantakan" sudah "Diambil").
+        state.tantanganDiambil = [];
         inisialisasiStatusTugas();
         state.hint = {};
         // 5.7: tingkat wawancara ikut kembali ke awal.

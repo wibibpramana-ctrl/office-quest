@@ -137,6 +137,8 @@ cek('tantangan 8.10: template bawa tiket tantangan bila data_besar', html.includ
 cek('tantangan 8.10: panel + info + toast data_besar', html.includes('data tugas ini satu tier lebih tinggi, hadiah dikali') && html.includes('data 1 tier lebih tinggi') && html.includes('Unduh ulang templatenya.'));
 // 8.9d: Ulang ("Mulai dari awal") mereset energi ke 100 + cap null.
 cek('ulang 8.9d: ulangDariAwal reset energi + cap', html.includes('state.energi = ENERGI_MAKS;') && html.includes('state.energiDiperbarui = null;'));
+// 8.9e: Ulang juga mereset daftar Tantangan mandiri yang sudah diambil.
+cek('ulang 8.9e: ulangDariAwal reset tantanganDiambil', html.includes('state.tantanganDiambil = [];'));
 cek('toko 8.2: toko.json ada di DAFTAR_KONTEN', html.includes('{ kunci: "toko", berkas: "content/toko.json" }'));
 cek('toko 8.2: kontenValid punya cabang toko', html.includes('if (kunci === "toko")') && html.includes('data.kategori[0].id !== "semua"'));
 cek('toko 8.2: muatKonten gabung toko (ikon dipertahankan)', html.includes('const tokoBaru = hasil.find(function (h) { return h.kunci === "toko"; })') && html.includes('barangBaru[id].ikon = DATA_TOKO[id].ikon'));
