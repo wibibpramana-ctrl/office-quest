@@ -1,6 +1,6 @@
 {
   "seed": "fixture-tahap2",
-  "dibuat": "Langkah 2.3 Tahap 2 + 7.3 (30 fixture tier 2-3) + 7.5 (15 fixture stok_gudang) + 7.6 (15 fixture anggaran_acara) + 7.7 (15 fixture bonus_sales) + 7.8 (15 fixture hitung_lembur) + 7.9 (15 fixture harga_jual)",
+  "dibuat": "Langkah 2.3 Tahap 2 + 7.3 (30 fixture tier 2-3) + 7.5 (15 fixture stok_gudang) + 7.6 (15 fixture anggaran_acara) + 7.7 (15 fixture bonus_sales) + 7.8 (15 fixture hitung_lembur) + 7.9 (15 fixture harga_jual) + 7.10 (15 fixture cari_harga)",
   "keterangan": "15 kasus #uji dari halaman uji pemeriksa rekonstruksi (docs/baseline.md). skor/lulus/kode adalah hasil yang diharapkan pemeriksa JS; mesin Python (3.4) harus memberi hasil yang sama.",
   "fixtures": [
     {
@@ -1264,6 +1264,168 @@
     {
       "file": "uji-harga_jual-t3-data-diubah.xlsx",
       "tugas": "harga_jual",
+      "tier": 3,
+      "varian": "data-diubah",
+      "skor": 100,
+      "lulus": true,
+      "kode": [
+        "altered"
+      ]
+    },
+    {
+      "file": "uji-cari_harga-benar.xlsx",
+      "tugas": "cari_harga",
+      "tier": 1,
+      "varian": "benar",
+      "skor": 100,
+      "lulus": true,
+      "kode": []
+    },
+    {
+      "file": "uji-cari_harga-nilai-salah.xlsx",
+      "tugas": "cari_harga",
+      "tier": 1,
+      "varian": "nilai-salah",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "rowval"
+      ]
+    },
+    {
+      "file": "uji-cari_harga-manual.xlsx",
+      "tugas": "cari_harga",
+      "tier": 1,
+      "varian": "manual",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "format",
+        "hard"
+      ]
+    },
+    {
+      "file": "uji-cari_harga-error.xlsx",
+      "tugas": "cari_harga",
+      "tier": 1,
+      "varian": "error",
+      "skor": 65,
+      "lulus": false,
+      "kode": [
+        "err"
+      ]
+    },
+    {
+      "file": "uji-cari_harga-data-diubah.xlsx",
+      "tugas": "cari_harga",
+      "tier": 1,
+      "varian": "data-diubah",
+      "skor": 100,
+      "lulus": true,
+      "kode": [
+        "altered"
+      ]
+    },
+    {
+      "file": "uji-cari_harga-t2-benar.xlsx",
+      "tugas": "cari_harga",
+      "tier": 2,
+      "varian": "benar",
+      "skor": 100,
+      "lulus": true,
+      "kode": []
+    },
+    {
+      "file": "uji-cari_harga-t2-nilai-salah.xlsx",
+      "tugas": "cari_harga",
+      "tier": 2,
+      "varian": "nilai-salah",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "rowval"
+      ]
+    },
+    {
+      "file": "uji-cari_harga-t2-manual.xlsx",
+      "tugas": "cari_harga",
+      "tier": 2,
+      "varian": "manual",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "format",
+        "hard"
+      ]
+    },
+    {
+      "file": "uji-cari_harga-t2-error.xlsx",
+      "tugas": "cari_harga",
+      "tier": 2,
+      "varian": "error",
+      "skor": 65,
+      "lulus": false,
+      "kode": [
+        "err"
+      ]
+    },
+    {
+      "file": "uji-cari_harga-t2-data-diubah.xlsx",
+      "tugas": "cari_harga",
+      "tier": 2,
+      "varian": "data-diubah",
+      "skor": 100,
+      "lulus": true,
+      "kode": [
+        "altered"
+      ]
+    },
+    {
+      "file": "uji-cari_harga-t3-benar.xlsx",
+      "tugas": "cari_harga",
+      "tier": 3,
+      "varian": "benar",
+      "skor": 100,
+      "lulus": true,
+      "kode": []
+    },
+    {
+      "file": "uji-cari_harga-t3-nilai-salah.xlsx",
+      "tugas": "cari_harga",
+      "tier": 3,
+      "varian": "nilai-salah",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "rowval"
+      ]
+    },
+    {
+      "file": "uji-cari_harga-t3-manual.xlsx",
+      "tugas": "cari_harga",
+      "tier": 3,
+      "varian": "manual",
+      "skor": 80,
+      "lulus": true,
+      "kode": [
+        "format",
+        "hard"
+      ]
+    },
+    {
+      "file": "uji-cari_harga-t3-error.xlsx",
+      "tugas": "cari_harga",
+      "tier": 3,
+      "varian": "error",
+      "skor": 65,
+      "lulus": false,
+      "kode": [
+        "err"
+      ]
+    },
+    {
+      "file": "uji-cari_harga-t3-data-diubah.xlsx",
+      "tugas": "cari_harga",
       "tier": 3,
       "varian": "data-diubah",
       "skor": 100,

@@ -793,6 +793,99 @@ def buat_data_harga_jual(seed, tier=1):
     return aoa
 
 
+# Tabel harga acuan Cari Harga (7.10): 20 barang, kode BRG-01..BRG-20.
+# Nama dipakai ulang dari DAFTAR_PRODUK_HARGA_JUAL; harga TETAP per
+# barang (kelipatan Rp5.000, Rp15.000-Rp295.000) supaya tabel acuan sama
+# di semua tier dan seed. 10 dari 20 harga di atas Rp100.000 — batas
+# hitungan ringkasan.
+DAFTAR_HARGA_CARI = [
+    ("BRG-01", "Buku Catatan A5", 45000),
+    ("BRG-02", "Pulpen Gel", 25000),
+    ("BRG-03", "Stapler", 75000),
+    ("BRG-04", "Kertas A4", 35000),
+    ("BRG-05", "Tas Ransel", 185000),
+    ("BRG-06", "Botol Minum", 65000),
+    ("BRG-07", "Mug Keramik", 55000),
+    ("BRG-08", "Kaos Polos", 95000),
+    ("BRG-09", "Topi", 45000),
+    ("BRG-10", "Payung Lipat", 125000),
+    ("BRG-11", "Jam Dinding", 225000),
+    ("BRG-12", "Lampu Meja", 145000),
+    ("BRG-13", "Mouse", 175000),
+    ("BRG-14", "Keyboard", 235000),
+    ("BRG-15", "Flashdisk 32GB", 85000),
+    ("BRG-16", "Powerbank", 295000),
+    ("BRG-17", "Earphone", 135000),
+    ("BRG-18", "Tas Selempang", 165000),
+    ("BRG-19", "Dompet Kulit", 275000),
+    ("BRG-20", "Gantungan Kunci", 15000),
+]
+KODE_PAKSA_CARI_HARGA = ["BRG-05", "BRG-01", "BRG-11", "BRG-20"]
+
+
+def cari_harga(kode):
+    """Harga satuan dari kode barang (dipakai tes paritas)."""
+    for k, _nama, harga in DAFTAR_HARGA_CARI:
+        if k == kode:
+            return harga
+    return None
+
+
+def buat_data_cari_harga(seed, tier=1):
+    """Data Cari Harga sebagai array of arrays.
+
+    Baris 1: header Kode Barang | Nama Barang | Jumlah | Harga Satuan |
+    Total Harga | Kode | Harga. Kolom F-G baris 2-21 adalah tabel harga
+    acuan (20 barang, tetap di semua tier). Baris 2..(1+n) permintaan:
+    kode diundi (boleh berulang — barang yang sama bisa diminta dua
+    kali), jumlah 1-20. Empat baris pertama dipaksa [BRG-05, BRG-01,
+    BRG-11, BRG-20] supaya tiap tier melatih harga di atas dan di bawah
+    Rp100.000. Di bawah tabel: "Total Jumlah" (kolom C), "Total Harga"
+    (kolom E), "Rata-rata Harga Satuan" (kolom D), "Barang Harga di Atas
+    100.000" (kolom D, hitung). Bila n < 20, baris tambahan sesudah
+    ringkasan hanya membawa tabel acuan (kolom F-G). Seed sama -> 10
+    baris pertama sama di semua tier.
+    """
+    rng = buat_rng_dari_seed(seed)
+    if tier == 1:
+        n = 10
+    elif tier == 2:
+        n = 15
+    elif tier == 3:
+        n = 20
+    else:
+        raise ValueError(f"Tier tidak dikenal: {tier}")
+    kode = []
+    jumlah = []
+    for i in range(n):
+        # Kode dan Jumlah diundi per baris dalam satu putaran, supaya 10
+        # baris pertama sama di semua tier (pelajaran 7.8).
+        if i < len(KODE_PAKSA_CARI_HARGA):
+            k = KODE_PAKSA_CARI_HARGA[i]
+        else:
+            k = DAFTAR_HARGA_CARI[math.floor(rng() * len(DAFTAR_HARGA_CARI))][0]
+        kode.append(k)
+        jumlah.append(1 + math.floor(rng() * 20))
+    nama = {k: nm for k, nm, _h in DAFTAR_HARGA_CARI}
+    aoa = [["Kode Barang", "Nama Barang", "Jumlah", "Harga Satuan", "Total Harga", "Kode", "Harga"]]
+    for i in range(n):
+        aoa.append([kode[i], nama[kode[i]], jumlah[i], None, None, None, None])
+    aoa.append(["Total Jumlah", None, None, None, None, None, None])
+    aoa.append(["Total Harga", None, None, None, None, None, None])
+    aoa.append(["Rata-rata Harga Satuan", None, None, None, None, None, None])
+    aoa.append(["Barang Harga di Atas 100.000", None, None, None, None, None, None])
+    # Baris tambahan hanya untuk tabel acuan (kolom F-G): AOA harus
+    # mencapai baris 21 supaya F2:G21 lengkap (T1: 6 baris, T2: 1 baris).
+    while len(aoa) < 21:
+        aoa.append([None, None, None, None, None, None, None])
+    # Isi tabel acuan F2:G21 (20 barang).
+    for r in range(20):
+        k, _nm, harga = DAFTAR_HARGA_CARI[r]
+        aoa[1 + r][5] = k
+        aoa[1 + r][6] = harga
+    return aoa
+
+
 def buat_data_tugas(tugas_id, seed, tier=1):
     """Data tugas sebagai array of arrays untuk sheet "Data".
 

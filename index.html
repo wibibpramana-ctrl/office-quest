@@ -5881,6 +5881,22 @@
               <p class="task__selesai" data-penanda-selesai="harga_jual" hidden>✓ Selesai</p>
               <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="harga_jual" disabled>Terkunci</button>
             </li>
+            <li class="task task--locked" data-jobdesk-tugas="cari_harga">
+              <div class="task__head">
+                <div>
+                  <h3 class="task__title">Cari Harga</h3>
+                  <p class="task__from">
+                    <span class="task__from-line">Dari Pak Bima</span>
+                    <span class="task__from-line">Cari harga dari tabel</span>
+                  </p>
+                </div>
+                <span class="badge badge--locked" data-jobdesk-lencana="cari_harga">🔒 Terkunci</span>
+              </div>
+              <p class="task__skill">Skill: VLOOKUP, XLOOKUP</p>
+              <p class="task__slot" data-jobdesk-slot="cari_harga"></p>
+              <p class="task__selesai" data-penanda-selesai="cari_harga" hidden>✓ Selesai</p>
+              <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="cari_harga" disabled>Terkunci</button>
+            </li>
           </ul>
         </aside>
 
@@ -6631,6 +6647,32 @@
             "Margin dihitung dari harga jual, markup dari harga pokok — di sini kita memakai markup, jadi rumusnya B*(1+C), bukan B/(1-C).",
           ],
         },
+        cari_harga: {
+          id: "cari_harga",
+          judul: "Cari Harga",
+          dari: "Pak Bima",
+          deadline: "Kirim sebelum jam 5",
+          skill: ["VLOOKUP", "XLOOKUP"],
+          brief:
+            "Pagi! Tolong cari harga barang bulan ini ya. Kode barang sudah ada, daftar harganya juga — Harga Satuan itu dicari dari tabel harga pakai VLOOKUP (atau XLOOKUP kalau mau). Lalu total harga per baris, total jumlah, total harga, rata-rata harga satuan, dan jumlah barang yang harganya di atas 100.000. Kirim balik sebelum jam 5.",
+          ringkas: "Cari harga barang dari tabel harga dengan VLOOKUP, lalu ringkasannya.",
+          lampiran: { nama: "Template Cari Harga.xlsx" },
+          // Hint Rina: arah jawaban dalam tiga tingkat (konsep,
+          // nama fungsi, rumus ringkasan).
+          hint: [
+            "Harga Satuan dicari dari tabel harga: =VLOOKUP(A2,$F$2:$G$21,2,FALSE) — FALSE artinya harus cocok persis.",
+            "Total Harga per baris itu Jumlah dikali Harga Satuan — =C2*D2.",
+            "Jumlah barang yang harganya di atas 100.000 pakai COUNTIF dengan \">100000\".",
+          ],
+          // Trik Dito: trik alat dan pengecekan, tidak
+          // membocorkan jawaban (kolom pertama acuan, $,
+          // XLOOKUP).
+          trik: [
+            "VLOOKUP selalu mencari di kolom PERTAMA tabel acuan — makanya Kode ada di kolom F, bukan G.",
+            "Pakai $ di $F$2:$G$21 supaya tabel acuannya tidak bergeser saat rumus disalin ke bawah.",
+            "XLOOKUP lebih baru: =XLOOKUP(A2,$F$2:$F$21,$G$2:$G$21) — tidak perlu hitung nomor kolom.",
+          ],
+        },
       };
 
       // Data Tantangan (rekonstruksi 4.1). Daftar placeholder
@@ -6935,6 +6977,7 @@
         { kunci: "tugas", berkas: "content/tugas/bonus_sales.json" },
         { kunci: "tugas", berkas: "content/tugas/hitung_lembur.json" },
         { kunci: "tugas", berkas: "content/tugas/harga_jual.json" },
+        { kunci: "tugas", berkas: "content/tugas/cari_harga.json" },
         { kunci: "wawancara", berkas: "content/wawancara.json" },
       ];
 

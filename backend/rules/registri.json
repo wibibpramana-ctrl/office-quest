@@ -202,6 +202,31 @@
         "2": "Pagi! Tolong tentukan harga jual produk bulan ini ya. Ada 15 produk — Harga Pokok sudah ada, Markup % juga. Harga Jual itu Harga Pokok dikali (1 + Markup %), dibulatkan ke ratusan terdekat pakai ROUND. Lalu total harga pokok, total harga jual, rata-rata markup, dan jumlah produk yang markup-nya 30% ke atas. Kirim balik sebelum jam 5.",
         "3": "Pagi! Tolong tentukan harga jual produk bulan ini ya. Ada 20 produk — Harga Pokok sudah ada, Markup % juga. Harga Jual itu Harga Pokok dikali (1 + Markup %), dibulatkan ke ratusan terdekat pakai ROUND. Lalu total harga pokok, total harga jual, rata-rata markup, dan jumlah produk yang markup-nya 30% ke atas. Kirim balik sebelum jam 5."
       }
+    },
+    {
+      "id": "cari_harga",
+      "nama": "Cari Harga",
+      "jabatan_minimal": "Staff",
+      "skill": [
+        "VLOOKUP",
+        "XLOOKUP"
+      ],
+      "generator": "buat_data_cari_harga",
+      "aturan": "cari_harga.json",
+      "nama_file_template": "Template Cari Harga.xlsx",
+      "tier": [
+        1,
+        2,
+        3
+      ],
+      "brief": [
+        "Pagi! Tolong cari harga barang bulan ini ya. Kode barang sudah ada, daftar harganya juga — Harga Satuan itu dicari dari tabel harga pakai VLOOKUP (atau XLOOKUP kalau mau). Lalu total harga per baris, total jumlah, total harga, rata-rata harga satuan, dan jumlah barang yang harganya di atas 100.000. Kirim balik sebelum jam 5.",
+        "Ada daftar permintaan barang yang harganya belum terisi. Cari Harga Satuan tiap barang dari tabel harga dengan VLOOKUP atau XLOOKUP, lalu hitung total harga per baris dan ringkasannya."
+      ],
+      "brief_tier": {
+        "2": "Pagi! Tolong cari harga barang bulan ini ya. Ada 15 barang — Kode barang sudah ada, daftar harganya juga. Harga Satuan itu dicari dari tabel harga pakai VLOOKUP (atau XLOOKUP kalau mau). Lalu total harga per baris, total jumlah, total harga, rata-rata harga satuan, dan jumlah barang yang harganya di atas 100.000. Kirim balik sebelum jam 5.",
+        "3": "Pagi! Tolong cari harga barang bulan ini ya. Ada 20 barang — Kode barang sudah ada, daftar harganya juga. Harga Satuan itu dicari dari tabel harga pakai VLOOKUP (atau XLOOKUP kalau mau). Lalu total harga per baris, total jumlah, total harga, rata-rata harga satuan, dan jumlah barang yang harganya di atas 100.000. Kirim balik sebelum jam 5."
+      }
     }
   ],
   "versi": 1

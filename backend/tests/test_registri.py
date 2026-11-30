@@ -21,13 +21,14 @@ def test_tiga_jenis_lama_dalam_urutan():
         "bonus_sales",
         "hitung_lembur",
         "harga_jual",
+        "cari_harga",
     ]
 
 
 def test_entri_lengkap_dan_konsisten():
     for tugas_id in daftar_jenis():
         entri = ambil_jenis(tugas_id)
-        assert entri["jabatan_minimal"] == "Magang"
+        assert entri["jabatan_minimal"] in ("Magang", "Staff")
         assert entri["skill"] and entri["brief"]
         # Generator yang dirujuk registri ada dan menghasilkan data.
         fungsi = getattr(generator, entri["generator"])
@@ -44,6 +45,7 @@ def test_nama_file_template_sama_dengan_yang_lama():
     assert nama_file_template("bonus_sales") == "Template Bonus Sales.xlsx"
     assert nama_file_template("hitung_lembur") == "Template Hitung Lembur.xlsx"
     assert nama_file_template("harga_jual") == "Template Harga Jual.xlsx"
+    assert nama_file_template("cari_harga") == "Template Cari Harga.xlsx"
 
 
 def test_skill_dan_brief_sama_dengan_yang_lama():
@@ -53,6 +55,8 @@ def test_skill_dan_brief_sama_dengan_yang_lama():
     assert ambil_jenis("rekap_penjualan")["brief"][0].startswith("Pagi! Tolong rekap")
     assert ambil_jenis("absensi")["brief"][0].startswith("Bu Wati dari HRD")
     assert ambil_jenis("penilaian_magang")["brief"][0].startswith("Tolong nilai anak magang")
+    assert ambil_jenis("cari_harga")["jabatan_minimal"] == "Staff"
+    assert ambil_jenis("cari_harga")["skill"] == ["VLOOKUP", "XLOOKUP"]
 
 
 def test_id_tidak_dikenal_ditolak():

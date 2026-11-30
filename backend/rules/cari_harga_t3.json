@@ -1,0 +1,114 @@
+{
+  "tugas": "cari_harga",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value_each",
+      "range": "D2:D21",
+      "evaluator": {
+        "jenis": "cari",
+        "kolom_kunci": "A",
+        "kolom_acuan": "F",
+        "kolom_nilai": "G",
+        "baris_awal": 2,
+        "baris_akhir": 21
+      },
+      "points": 20,
+      "label": "Harga Satuan benar (D2:D21)"
+    },
+    {
+      "type": "value_each",
+      "range": "E2:E21",
+      "evaluator": {
+        "jenis": "kali",
+        "kolom": [
+          "C",
+          "D"
+        ]
+      },
+      "points": 15,
+      "label": "Total Harga per baris benar (E2:E21)"
+    },
+    {
+      "type": "value",
+      "cell": "C22",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "sum",
+        "range": "C2:C21"
+      },
+      "points": 10,
+      "label": "Total Jumlah benar (C22)"
+    },
+    {
+      "type": "value",
+      "cell": "E23",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "sum",
+        "range": "E2:E21"
+      },
+      "points": 15,
+      "label": "Total Harga benar (E23)"
+    },
+    {
+      "type": "value",
+      "cell": "D24",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "avg",
+        "range": "D2:D21"
+      },
+      "points": 10,
+      "label": "Rata-rata Harga Satuan benar (D24)"
+    },
+    {
+      "type": "value",
+      "cell": "D25",
+      "evaluator": {
+        "jenis": "hitung_bersyarat",
+        "range": "D2:D21",
+        "operator": ">",
+        "kriteria": 100000
+      },
+      "points": 5,
+      "label": "Barang Harga di Atas 100.000 benar (D25)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "D2:D21",
+      "functions": [
+        "VLOOKUP",
+        "XLOOKUP"
+      ],
+      "points": 5,
+      "label": "Harga Satuan memakai rumus VLOOKUP atau XLOOKUP (D2:D21)"
+    },
+    {
+      "type": "is_formula",
+      "range": "D2:D21",
+      "points": 5,
+      "label": "Harga Satuan diisi rumus, bukan angka ketikan (D2:D21)"
+    },
+    {
+      "type": "format_angka",
+      "range": "D2:D21",
+      "format": "mata_uang",
+      "points": 5,
+      "label": "Harga Satuan berformat Rupiah (D2:D21)"
+    },
+    {
+      "type": "format_angka",
+      "range": "E2:E21",
+      "format": "mata_uang",
+      "points": 5,
+      "label": "Total Harga berformat Rupiah (E2:E21)"
+    },
+    {
+      "type": "no_errors",
+      "points": 5,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}

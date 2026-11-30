@@ -290,3 +290,48 @@ def test_jual_tanpa_kasus_batas_pembulatan():
         for m in MARKUP_HARGA_JUAL:
             x = pokok * (Decimal(1) + Decimal(str(m)))
             assert x % 100 != 50
+
+
+# --- 7.10: cari_harga ---
+
+def test_bentuk_cari_harga():
+    """Tiap tier: header (7 kolom) + data + 4 baris ringkasan; AOA
+    mencapai baris 21 supaya tabel acuan F2:G21 lengkap; kode 4 baris
+    pertama dipaksa [BRG-05, BRG-01, BRG-11, BRG-20]; jumlah 1-20;
+    harga acuan kelipatan Rp5.000, Rp15.000-Rp295.000, 10 dari 20 di
+    atas Rp100.000. Helper cari_harga: harga dari kode, None bila
+    kode tidak ada."""
+    from app.generator import DAFTAR_HARGA_CARI, cari_harga
+
+    assert len(DAFTAR_HARGA_CARI) == 20
+    assert [k for k, _n, _h in DAFTAR_HARGA_CARI] == [f"BRG-{i:02d}" for i in range(1, 21)]
+    assert all(isinstance(h, int) and 15000 <= h <= 295000 and h % 5000 == 0 for _k, _n, h in DAFTAR_HARGA_CARI)
+    assert sum(1 for _k, _n, h in DAFTAR_HARGA_CARI if h > 100000) == 10
+    for tier, n in ((1, 10), (2, 15), (3, 20)):
+        aoa = buat_data_tugas("cari_harga", "fixture-tahap2", tier)
+        assert len(aoa) == max(1 + n + 4, 21)
+        assert aoa[0] == ["Kode Barang", "Nama Barang", "Jumlah", "Harga Satuan", "Total Harga", "Kode", "Harga"]
+        assert [b[0] for b in aoa[1 + n:5 + n]] == [
+            "Total Jumlah",
+            "Total Harga",
+            "Rata-rata Harga Satuan",
+            "Barang Harga di Atas 100.000",
+        ]
+        assert [b[0] for b in aoa[1:5]] == ["BRG-05", "BRG-01", "BRG-11", "BRG-20"]
+        assert all(isinstance(b[2], int) and 1 <= b[2] <= 20 for b in aoa[1:1 + n])
+        # Tabel acuan F2:G21 lengkap dan sama dengan daftar tetap.
+        acuan = [(b[5], b[6]) for b in aoa[1:21]]
+        assert acuan == [(k, h) for k, _n, h in DAFTAR_HARGA_CARI]
+        assert cari_harga("BRG-05") == 185000
+        assert cari_harga("BRG-20") == 15000
+        assert cari_harga("BRG-99") is None
+
+
+def test_cari_paritas_tier():
+    """Seed sama -> 10 baris pertama sama di semua tier."""
+    t1 = buat_data_tugas("cari_harga", "fixture-tahap2", 1)
+    t2 = buat_data_tugas("cari_harga", "fixture-tahap2", 2)
+    t3 = buat_data_tugas("cari_harga", "fixture-tahap2", 3)
+    assert t1[1:11] == t2[1:11] == t3[1:11]
+    assert t2[11:16] == t3[11:16]
+    assert t1 != t2 != t3

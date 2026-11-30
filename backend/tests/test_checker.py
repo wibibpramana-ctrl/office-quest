@@ -1,4 +1,4 @@
-"""Tes mesin pemeriksa (3.4 + 7.3 + 7.5 + 7.6 + 7.7 + 7.8 + 7.9): 120 fixtures cocok (skor dan kode)
+"""Tes mesin pemeriksa (3.4 + 7.3 + 7.5 + 7.6 + 7.7 + 7.8 + 7.9 + 7.10): 135 fixtures cocok (skor dan kode)
 dengan manifest, plus kasus sheet hilang, tugas tidak dikenal, dan
 file bukan .xlsx.
 
@@ -26,9 +26,9 @@ def _muat_manifes():
         return json.load(f)
 
 
-def test_120_fixtures_cocok():
+def test_135_fixtures_cocok():
     manifes = _muat_manifes()
-    assert len(manifes["fixtures"]) == 120
+    assert len(manifes["fixtures"]) == 135
     cache_aturan = {}
     gagal = []
     for entri in manifes["fixtures"]:

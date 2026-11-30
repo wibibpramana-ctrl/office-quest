@@ -733,6 +733,32 @@ def nilai_harapan(cek, aoa, kolom, baris, daftar_cek):
         )
         return float(hasil)
 
+    if jenis == "cari":
+        # Cari harga (7.10): harga satuan dari tabel acuan — kunci
+        # dibaca dari kolom seed pada baris yang sama, dicari di kolom
+        # acuan (baris_awal..baris_akhir), nilainya dari kolom nilai.
+        kunci = None
+        idx_kunci = kolom_ke_indeks(ev.get("kolom_kunci", "A"))
+        if 0 <= baris - 1 < len(aoa):
+            baris_data = aoa[baris - 1]
+            if 0 <= idx_kunci < len(baris_data):
+                kunci = baris_data[idx_kunci]
+        if kunci is None:
+            return None
+        idx_acuan = kolom_ke_indeks(ev.get("kolom_acuan", "F"))
+        idx_nilai = kolom_ke_indeks(ev.get("kolom_nilai", "G"))
+        for r in range(int(ev.get("baris_awal", 2)), int(ev.get("baris_akhir", 21)) + 1):
+            if r - 1 < 0 or r - 1 >= len(aoa):
+                continue
+            baris_acuan = aoa[r - 1]
+            if idx_acuan < len(baris_acuan) and baris_acuan[idx_acuan] == kunci:
+                if idx_nilai < len(baris_acuan):
+                    n = _ke_angka(baris_acuan[idx_nilai])
+                    if isinstance(n, (int, float)) and not isinstance(n, bool) and math.isfinite(n):
+                        return n
+                return None
+        return None
+
     return None
 
 
