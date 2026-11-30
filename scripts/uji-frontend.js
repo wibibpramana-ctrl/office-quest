@@ -104,6 +104,13 @@ cek('koleksi 8.5: tiap lapisan <= 40 KB', ['topi_jerami', 'kacamata_hitam', 'kem
   const akhir = html.indexOf('"', mulai + awalan.length);
   return akhir > mulai && (akhir - (mulai + awalan.length)) * 3 / 4 <= 40 * 1024;
 }));
+// 8.6: Avatar kecil pemain berlapis (bar atas + pop-up + chat).
+cek('avatar 8.6: tampilkanAvatarPemain menumpuk dasar + lapisan', html.includes('function tampilkanAvatarPemain(el)') && html.includes('["sepatu", "celana", "baju", "kepala", "wajah"].forEach(function (slot) {'));
+cek('avatar 8.6: bar atas punya avatar pemain', html.includes('id="topbar-avatar"') && html.includes('.topbar__avatar {'));
+cek('avatar 8.6: pop-up kamu memakai avatar berlapis', html.includes('tampilkanAvatarPemain(document.getElementById("popup-avatar"))'));
+cek('avatar 8.6: bar atas disegarkan sesudah Simpan', html.includes('perbaruiAvatarBarAtas();') && html.includes('function perbaruiAvatarBarAtas()'));
+cek('avatar 8.6: pesan pemain beravatar di chat', html.includes('chat__avatar-pesan--pemain') && html.includes('tampilkanAvatarPemain(avatarPemain)'));
+cek('avatar 8.6: CSS potong avatar ke wajah', html.includes('.avatar-lapis .avatar-lapis__gambar') && html.includes('width: 141%'));
 cek('toko 8.2: toko.json ada di DAFTAR_KONTEN', html.includes('{ kunci: "toko", berkas: "content/toko.json" }'));
 cek('toko 8.2: kontenValid punya cabang toko', html.includes('if (kunci === "toko")') && html.includes('data.kategori[0].id !== "semua"'));
 cek('toko 8.2: muatKonten gabung toko (ikon dipertahankan)', html.includes('const tokoBaru = hasil.find(function (h) { return h.kunci === "toko"; })') && html.includes('barangBaru[id].ikon = DATA_TOKO[id].ikon'));

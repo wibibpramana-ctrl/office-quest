@@ -3081,6 +3081,48 @@
         line-height: 1;
       }
 
+      /* Avatar pemain di samping balon pesan sendiri
+         (8.6): seperti avatar pengirim, tapi di kanan balon. */
+      .chat__avatar-pesan--pemain {
+        margin-right: 0;
+        margin-left: 8px;
+      }
+
+      /* 8.6: avatar kecil pemain — dasar karakter + lapisan
+         item terpasang, ditumpuk lalu dipotong ke wajah
+         (jendela x 70-415, y 0-345 dari gambar 486x670)
+         supaya topi dan kacamata terlihat di lingkaran. */
+      .avatar-lapis {
+        position: relative;
+        overflow: hidden;
+      }
+      .avatar-lapis .avatar-lapis__gambar {
+        position: absolute;
+        width: 141%;
+        height: auto;
+        left: -20.3%;
+        top: 0;
+        border-radius: 0;
+      }
+
+      /* 8.6: avatar pemain di bar atas — lingkaran kecil
+         sebelum logo; diketuk membuka pop-up profil pemain. */
+      .topbar__avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        padding: 0;
+        border-radius: 50%;
+        background: var(--avatar-bg);
+        border: 2px solid var(--accent);
+        font-size: 1.2rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+
       /* Jam di dalam balon, kanan bawah. */
       .balon__jam {
         display: block;
@@ -5524,6 +5566,15 @@
     <div class="app">
       <!-- ============ BAR ATAS ============ -->
       <header class="topbar">
+        <!-- 8.6: avatar kecil pemain di bar atas — dasar +
+             lapisan item terpasang; diketuk membuka pop-up
+             profil pemain (seperti hotspot pemain di Kantor). -->
+        <button
+          type="button"
+          class="topbar__avatar"
+          id="topbar-avatar"
+          aria-label="Profil kamu — buka pop-up"
+        >🐻</button>
         <div class="logo"><span class="logo__mark" aria-hidden="true">🏢</span>Office Quest</div>
 
         <!-- 11.12: .xp dipindah ke luar .topbar__stats supaya di HP
@@ -7723,6 +7774,8 @@
         if (koinEl) koinEl.setAttribute("aria-label", "Koin kamu: " + state.koin);
         const labelRole = document.querySelector(".hotspot--player .hotspot__label-role");
         if (labelRole) labelRole.textContent = " · " + jabatan;
+        // 8.6: avatar kecil pemain di bar atas ikut item terpasang.
+        perbaruiAvatarBarAtas();
       }
 
       // ============================================================
@@ -10676,6 +10729,8 @@
         simpanProgres();
         renderDaftarKoleksi();
         renderPratinjauKoleksi();
+        // 8.6: avatar bar atas ikut kostum yang baru disimpan.
+        perbaruiAvatarBarAtas();
         tampilkanToast("Kostum disimpan.");
       }
 
@@ -11573,6 +11628,10 @@
       function tampilkanAvatar(el, data) {
         el.textContent = "";
         el.innerHTML = "";
+        // 8.6: bila elemen ini sebelumnya menampilkan avatar
+        // pemain berlapis, buang penanda lapisnya supaya foto
+        // tunggal tidak ikut dipotong ke wajah.
+        el.classList.remove("avatar-lapis");
         if (data.foto) {
           const img = document.createElement("img");
           img.src = data.foto;
@@ -11583,6 +11642,44 @@
           // "avatar", DATA_KARAKTER_KOLEKSI memakai "emoji" (7.2).
           el.textContent = data.avatar || data.emoji;
         }
+      }
+
+      // 8.6: avatar kecil pemain — dasar karakter + lapisan
+      // item terpasang (state.kostum), ditumpuk seperti
+      // pratinjau Koleksi; potongan ke wajah diatur CSS
+      // (.avatar-lapis). Karakter tanpa dasar (Panda/Koala/
+      // Pinguin) memakai emoji seperti sebelumnya.
+      function tampilkanAvatarPemain(el) {
+        if (!el) return;
+        const data = DATA_KARAKTER_KOLEKSI[normalisasiKarakter(state.karakter)];
+        el.textContent = "";
+        el.innerHTML = "";
+        el.classList.remove("avatar-lapis");
+        if (data.dasar) {
+          el.classList.add("avatar-lapis");
+          const dasar = document.createElement("img");
+          dasar.src = data.dasar;
+          dasar.alt = "";
+          dasar.className = "avatar-lapis__gambar";
+          el.appendChild(dasar);
+          ["sepatu", "celana", "baju", "kepala", "wajah"].forEach(function (slot) {
+            const id = state.kostum[slot];
+            if (!id || !data.lapisan || !data.lapisan[id]) return;
+            const lapis = document.createElement("img");
+            lapis.src = data.lapisan[id];
+            lapis.alt = "";
+            lapis.className = "avatar-lapis__gambar";
+            el.appendChild(lapis);
+          });
+        } else {
+          el.textContent = data.emoji;
+        }
+      }
+
+      // 8.6: segarkan avatar bar atas (dipanggil tiap
+      // renderBarAtas dan sesudah Simpan kostum).
+      function perbaruiAvatarBarAtas() {
+        tampilkanAvatarPemain(document.getElementById("topbar-avatar"));
       }
 
       // Daftar kontak: satu tombol per karakter (foto,
@@ -11786,6 +11883,16 @@
             balon.appendChild(jamEl);
           }
           baris.appendChild(balon);
+          // 8.6: pesan pemain memakai avatar kecil berlapis
+          // (dasar + item terpasang), cermin avatar kontak di
+          // pesan masuk — diletakkan sesudah balon (kanan).
+          if (dariPemain) {
+            const avatarPemain = document.createElement("span");
+            avatarPemain.className = "chat__avatar-pesan chat__avatar-pesan--pemain";
+            avatarPemain.setAttribute("aria-hidden", "true");
+            tampilkanAvatarPemain(avatarPemain);
+            baris.appendChild(avatarPemain);
+          }
           wadah.appendChild(baris);
         });
 
@@ -12430,14 +12537,14 @@
         popupPemicu = pemicu || null;
 
         // Avatar pop-up memakai ilustrasi bila ada (aturan 2.6):
-        // Bima/Rina/Dito dari foto mereka; "Kamu" mengikuti
-        // karakter yang dipilih di Koleksi (tetap polos, tanpa
-        // kostum — Q10).
-        const dataAvatar =
-          idKarakter === "kamu"
-            ? DATA_KARAKTER_KOLEKSI[normalisasiKarakter(state.karakter)]
-            : data;
-        tampilkanAvatar(document.getElementById("popup-avatar"), dataAvatar);
+        // Bima/Rina/Dito dari foto mereka; "Kamu" memakai
+        // avatar kecil berlapis 8.6 (dasar karakter +
+        // item terpasang), bukan lagi polos tanpa kostum.
+        if (idKarakter === "kamu") {
+          tampilkanAvatarPemain(document.getElementById("popup-avatar"));
+        } else {
+          tampilkanAvatar(document.getElementById("popup-avatar"), data);
+        }
         document.getElementById("popup-nama").textContent =
           idKarakter === "kamu" ? namaPemainTampil() : data.nama;
         document.getElementById("popup-peran").textContent =
@@ -13211,6 +13318,14 @@
         const btnKeluarAtas = document.getElementById("btn-keluar");
         if (btnKeluarAtas) {
           btnKeluarAtas.addEventListener("click", keluarAkun);
+        }
+        // 8.6: avatar pemain di bar atas — diketuk membuka
+        // pop-up profil pemain (seperti hotspot pemain).
+        const avatarBarAtas = document.getElementById("topbar-avatar");
+        if (avatarBarAtas) {
+          avatarBarAtas.addEventListener("click", function () {
+            bukaPopupKarakter("kamu", avatarBarAtas);
+          });
         }
         // 5.4: tombol dialog migrasi progres.
         const btnMigrasiYa = document.getElementById("dialog-migrasi-ya");
