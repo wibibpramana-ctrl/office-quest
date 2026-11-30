@@ -86,6 +86,13 @@ cek('konsumsi 8.3b: kategori Konsumsi, kupon tidak dibuat', html.includes('{ id:
 cek('konsumsi 8.3b: batas bantuan 3/hari + jatah penuh', html.includes('const BATAS_BANTUAN_HARIAN = 3;') && html.includes('alasan: "batas_harian"') && html.includes('alasan: "jatah_penuh"'));
 cek('konsumsi 8.3b: batas hint ikut bonus barang', html.includes('function batasHintEfektif(panjangDaftar, kata)') && html.includes('batasHintEfektif(daftar.length, konfig.kata)'));
 cek('konsumsi 8.3b: bonus + hitungan harian tersimpan', html.includes('bonusBantuan: state.bonusBantuan,') && html.includes('bantuanHariIni: state.bantuanHariIni,') && html.includes('function normalisasiBonusBantuan(') && html.includes('function normalisasiBantuanHariIni('));
+// 8.4: Koleksi — hanya item dimiliki + Pakai/Lepas + pratinjau placeholder.
+cek('koleksi 8.4: daftar hanya item dimiliki', html.includes('function itemDimilikiKoleksi()') && !html.includes('ITEM_DIMILIKI'));
+cek('koleksi 8.4: coba pakai + Pakai menolak tak dimiliki', html.includes('hanya item yang dimiliki yang bisa dicoba pakai') && html.includes('belum kamu miliki.'));
+cek('koleksi 8.4: pratinjau menolak item basi', html.includes('item coba pakai yang tidak dimiliki'));
+cek('koleksi 8.4: pesan kosong arah ke Toko', html.includes('Belum ada item di kategori ini. Beli dulu di Toko.'));
+cek('koleksi 8.4: set meja ikut kepemilikan', html.includes('const terkunci = (state.inventori || []).indexOf(id) === -1;') && html.includes('set meja yang belum dimiliki tidak bisa dipilih'));
+cek('koleksi 8.4: daftar karakter utuh (data.terkunci)', html.includes('if (data.terkunci) kartu.setAttribute("aria-label"'));
 cek('toko 8.2: toko.json ada di DAFTAR_KONTEN', html.includes('{ kunci: "toko", berkas: "content/toko.json" }'));
 cek('toko 8.2: kontenValid punya cabang toko', html.includes('if (kunci === "toko")') && html.includes('data.kategori[0].id !== "semua"'));
 cek('toko 8.2: muatKonten gabung toko (ikon dipertahankan)', html.includes('const tokoBaru = hasil.find(function (h) { return h.kunci === "toko"; })') && html.includes('barangBaru[id].ikon = DATA_TOKO[id].ikon'));

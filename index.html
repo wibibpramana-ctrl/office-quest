@@ -10219,10 +10219,17 @@
       // kostum tersimpan lewat tombol Simpan (6.2).
       // ============================================================
       const SLOT_KOSTUM = ["kepala", "wajah", "baju", "celana", "sepatu"];
-      // Rekonstruksi: semua item Toko sudah dimiliki
-      // (placeholder); kepemilikan dari pembelian menyusul di
-      // Tahap 2.
-      const ITEM_DIMILIKI = URUTAN_TOKO.slice();
+      // 8.4: Koleksi hanya menampilkan item kostum yang
+      // DIMILIKI (state.inventori, dari pembelian Toko 8.2).
+      // Sebelumnya semua item Toko dianggap dimiliki
+      // (placeholder Tahap 1). Urutan tampil mengikuti
+      // URUTAN_TOKO, bukan urutan beli.
+      function itemDimilikiKoleksi() {
+        const milik = state.inventori || [];
+        return URUTAN_TOKO.filter(function (id) {
+          return milik.indexOf(id) !== -1;
+        });
+      }
 
       // Kostum awal pemain baru: Topi Jerami dipakai (sesuai
       // mockup Koleksi); slot lain kosong.
@@ -10334,7 +10341,7 @@
         const wadah = document.getElementById("koleksi-daftar");
         if (!wadah) return;
         wadah.innerHTML = "";
-        const daftar = ITEM_DIMILIKI.filter(function (id) {
+        const daftar = itemDimilikiKoleksi().filter(function (id) {
           const item = DATA_TOKO[id];
           // 10.3: Koleksi hanya menampilkan item yang bisa
           // dipakai (kategori = slot kostum). Kopi barang
@@ -10349,7 +10356,7 @@
         if (daftar.length === 0) {
           const kosong = document.createElement("p");
           kosong.className = "koleksi__kosong";
-          kosong.textContent = "Belum ada item di kategori ini.";
+          kosong.textContent = "Belum ada item di kategori ini. Beli dulu di Toko.";
           wadah.appendChild(kosong);
           return;
         }
@@ -10418,6 +10425,8 @@
       function pilihItemKoleksi(id) {
         const item = DATA_TOKO[id];
         if (!item) return;
+        // 8.4: hanya item yang dimiliki yang bisa dicoba pakai.
+        if ((state.inventori || []).indexOf(id) === -1) return;
         // 11.6: klik sekali hanya MEMILIH (coba pakai) — item
         // tampil di pratinjau, BELUM masuk draf. Tombol
         // "Pakai" yang menulisnya ke draf; "Lepas" yang
@@ -10434,7 +10443,11 @@
         const efektif = Object.assign({}, drafKoleksi());
         if (itemTerpilihKoleksi) {
           const item = DATA_TOKO[itemTerpilihKoleksi];
-          if (item) efektif[item.kategori] = itemTerpilihKoleksi;
+          // 8.4: item coba pakai yang tidak dimiliki (mis.
+          // simpanan lama) tidak tampil di pratinjau.
+          if (item && (state.inventori || []).indexOf(itemTerpilihKoleksi) !== -1) {
+            efektif[item.kategori] = itemTerpilihKoleksi;
+          }
         }
         return efektif;
       }
@@ -10466,6 +10479,11 @@
         if (!id) return;
         const item = DATA_TOKO[id];
         if (!item) return;
+        // 8.4: item yang tidak dimiliki tidak bisa dipakai.
+        if ((state.inventori || []).indexOf(id) === -1) {
+          tampilkanToast(item.nama + " belum kamu miliki.");
+          return;
+        }
         drafKoleksi()[item.kategori] = id;
         renderDaftarKoleksi();
         renderPratinjauKoleksi();
@@ -10757,13 +10775,17 @@
         URUTAN_MEJA.forEach(function (id) {
           const data = DATA_MEJA[id];
           const terpilih = state.meja === id;
+          // 8.4: set meja hanya bisa dipilih bila dimiliki
+          // (set_meja_1 bawaan pemain baru; set_meja_2 belum
+          // bisa dibeli, jadi terkunci sampai ada harganya).
+          const terkunci = (state.inventori || []).indexOf(id) === -1;
           const kartu = document.createElement("button");
           kartu.type = "button";
           kartu.className =
             "koleksi-karakter-kartu" + (terpilih ? " koleksi-karakter-kartu--terpilih" : "");
           kartu.setAttribute("data-meja", id);
           if (terpilih) kartu.setAttribute("aria-current", "true");
-          if (data.terkunci) kartu.setAttribute("aria-label", data.nama + " — terkunci");
+          if (terkunci) kartu.setAttribute("aria-label", data.nama + " — terkunci");
           const avatar = document.createElement("span");
           avatar.className = "koleksi-karakter-kartu__avatar";
           if (data.foto) {
@@ -10786,7 +10808,7 @@
             tag.className = "badge badge--selesai";
             tag.textContent = "Dipakai";
             teks.appendChild(tag);
-          } else if (data.terkunci) {
+          } else if (terkunci) {
             const status = document.createElement("span");
             status.className = "koleksi-karakter-kartu__status";
             status.textContent =
@@ -10805,7 +10827,9 @@
       function pilihMeja(id) {
         const data = DATA_MEJA[id];
         if (!data) return;
-        if (data.terkunci) {
+        if (state.meja === id) return;
+        // 8.4: set meja yang belum dimiliki tidak bisa dipilih.
+        if ((state.inventori || []).indexOf(id) === -1) {
           tampilkanToast(
             data.nama +
               " terkunci. " +
@@ -10813,7 +10837,6 @@
           );
           return;
         }
-        if (state.meja === id) return;
         state.meja = id;
         simpanProgres();
         renderDaftarMeja();
