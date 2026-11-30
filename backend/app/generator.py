@@ -700,6 +700,99 @@ def buat_data_hitung_lembur(seed, tier=1):
     return aoa
 
 
+DAFTAR_PRODUK_HARGA_JUAL = [
+    "Buku Catatan A5",
+    "Pulpen Gel",
+    "Stapler",
+    "Kertas A4",
+    "Tas Ransel",
+    "Botol Minum",
+    "Mug Keramik",
+    "Kaos Polos",
+    "Topi",
+    "Payung Lipat",
+    "Jam Dinding",
+    "Lampu Meja",
+    "Mouse",
+    "Keyboard",
+    "Flashdisk 32GB",
+    "Powerbank",
+    "Earphone",
+    "Tas Selempang",
+    "Dompet Kulit",
+    "Gantungan Kunci",
+]
+
+# Markup yang dipakai (7.9). Dipilih supaya ROUND(..., -2) tidak pernah
+# jatuh tepat di batas .5: Harga Pokok kelipatan Rp1.000 dan markup dari
+# daftar ini membuat Harga Pokok*(1+markup) mod 100 tidak pernah 50
+# (dibuktikan uji numerik atas semua kombinasi), jadi pembulatan biner
+# Excel dan desimal eksak selalu sepakat. Empat baris pertama dipaksa
+# [10%, 20%, 30%, 12%] — 30% melatih batas hitungan ringkasan, 12%
+# membuat ROUND benar-benar mengubah nilai (produk bukan kelipatan 100).
+MARKUP_HARGA_JUAL = [0.10, 0.12, 0.18, 0.20, 0.22, 0.28, 0.30, 0.40, 0.50]
+MARKUP_PAKSA_HARGA_JUAL = [0.10, 0.20, 0.30, 0.12]
+PEMBULATAN_HARGA_JUAL = -2
+
+
+def harga_jual(pokok, markup):
+    """Harga jual dari harga pokok dan markup (dipakai tes paritas).
+
+    ROUND(pokok*(1+markup), -2) gaya Excel (setengah menjauh dari nol).
+    Dipakai Decimal supaya hasilnya eksak.
+    """
+    from decimal import Decimal, ROUND_HALF_UP
+
+    # Kuantum = 10^(-digit): digit -2 -> 1E+2 (ratusan terdekat).
+    hasil = (Decimal(str(pokok)) * (Decimal(1) + Decimal(str(markup)))).quantize(
+        Decimal(1).scaleb(-PEMBULATAN_HARGA_JUAL), rounding=ROUND_HALF_UP
+    )
+    return float(hasil)
+
+
+def buat_data_harga_jual(seed, tier=1):
+    """Data Harga Jual sebagai array of arrays.
+
+    Baris 1: header Nama Produk | Harga Pokok | Markup % | Harga Jual.
+    Baris 2..(1+n) produk (Harga Pokok kelipatan Rp1.000,
+    Rp20.000-Rp499.000; Markup % dari MARKUP_HARGA_JUAL). Empat baris
+    pertama dipaksa mewakili markup 10%, 20%, 30%, 12%. Di bawah tabel:
+    "Total Harga Pokok" (kolom B), "Total Harga Jual" (kolom D),
+    "Rata-rata Markup %" (kolom C), "Produk Markup 30% ke atas"
+    (kolom C, hitung). Seed sama -> 10 produk pertama dan
+    Pokok/Markupnya sama di semua tier.
+    """
+    rng = buat_rng_dari_seed(seed)
+    if tier == 1:
+        n = 10
+    elif tier == 2:
+        n = 15
+    elif tier == 3:
+        n = 20
+    else:
+        raise ValueError(f"Tier tidak dikenal: {tier}")
+    pokok = []
+    markup = []
+    for i in range(n):
+        # Pokok dan Markup diundi per baris dalam satu putaran, supaya 10
+        # baris pertama sama di semua tier (bila diundi sebagai dua
+        # daftar terpisah, daftar kedua bergeser menurut n — pelajaran 7.8).
+        if i < len(MARKUP_PAKSA_HARGA_JUAL):
+            m = MARKUP_PAKSA_HARGA_JUAL[i]
+        else:
+            m = MARKUP_HARGA_JUAL[math.floor(rng() * len(MARKUP_HARGA_JUAL))]
+        markup.append(m)
+        pokok.append((20 + math.floor(rng() * 480)) * 1000)
+    aoa = [["Nama Produk", "Harga Pokok", "Markup %", "Harga Jual"]]
+    for i in range(n):
+        aoa.append([DAFTAR_PRODUK_HARGA_JUAL[i], pokok[i], markup[i], None])
+    aoa.append(["Total Harga Pokok", None, None, None])
+    aoa.append(["Total Harga Jual", None, None, None])
+    aoa.append(["Rata-rata Markup %", None, None, None])
+    aoa.append(["Produk Markup 30% ke atas", None, None, None])
+    return aoa
+
+
 def buat_data_tugas(tugas_id, seed, tier=1):
     """Data tugas sebagai array of arrays untuk sheet "Data".
 

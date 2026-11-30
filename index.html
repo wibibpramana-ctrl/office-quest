@@ -5865,6 +5865,22 @@
               <p class="task__selesai" data-penanda-selesai="hitung_lembur" hidden>✓ Selesai</p>
               <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="hitung_lembur" disabled>Terkunci</button>
             </li>
+            <li class="task task--locked" data-jobdesk-tugas="harga_jual">
+              <div class="task__head">
+                <div>
+                  <h3 class="task__title">Harga Jual</h3>
+                  <p class="task__from">
+                    <span class="task__from-line">Dari Pak Bima</span>
+                    <span class="task__from-line">Hitung harga jual</span>
+                  </p>
+                </div>
+                <span class="badge badge--locked" data-jobdesk-lencana="harga_jual">🔒 Terkunci</span>
+              </div>
+              <p class="task__skill">Skill: Margin dan Markup, ROUND</p>
+              <p class="task__slot" data-jobdesk-slot="harga_jual"></p>
+              <p class="task__selesai" data-penanda-selesai="harga_jual" hidden>✓ Selesai</p>
+              <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="harga_jual" disabled>Terkunci</button>
+            </li>
           </ul>
         </aside>
 
@@ -6589,6 +6605,32 @@
             "Format Rupiah ada di toolbar angka — atau tekan Ctrl+1 untuk membuka Format Sel.",
           ],
         },
+        harga_jual: {
+          id: "harga_jual",
+          judul: "Harga Jual",
+          dari: "Pak Bima",
+          deadline: "Kirim sebelum jam 5",
+          skill: ["Margin dan markup", "ROUND"],
+          brief:
+            "Pagi! Tolong tentukan harga jual produk bulan ini ya. Harga Pokok sudah ada, Markup % juga — Harga Jual itu Harga Pokok dikali (1 + Markup %), dibulatkan ke ratusan terdekat pakai ROUND. Lalu total harga pokok, total harga jual, rata-rata markup, dan jumlah produk yang markup-nya 30% ke atas. Kirim balik sebelum jam 5.",
+          ringkas: "Hitung harga jual dengan markup dan ROUND, lalu ringkasannya.",
+          lampiran: { nama: "Template Harga Jual.xlsx" },
+          // Hint Rina: arah jawaban dalam tiga tingkat (konsep,
+          // nama fungsi, rumus ringkasan).
+          hint: [
+            "Harga Jual itu ROUND: Harga Pokok dikali (1 + Markup %), dibulatkan ke ratusan terdekat — =ROUND(B2*(1+C2),-2).",
+            "Total Harga Pokok pakai SUM kolom B, Total Harga Jual pakai SUM kolom D.",
+            "Jumlah produk yang markup-nya 30% ke atas pakai COUNTIF dengan \">=0,3\".",
+          ],
+          // Trik Dito: trik alat dan pengecekan, tidak
+          // membocorkan jawaban (desimal persen, arti -2,
+          // beda margin dan markup).
+          trik: [
+            "Markup ditulis sebagai desimal: 12% itu 0,12 — kalau diketik 12, harganya jadi 13 kali lipat.",
+            "ROUND(angka,-2) membulatkan ke ratusan terdekat; -2 itu jumlah nolnya.",
+            "Margin dihitung dari harga jual, markup dari harga pokok — di sini kita memakai markup, jadi rumusnya B*(1+C), bukan B/(1-C).",
+          ],
+        },
       };
 
       // Data Tantangan (rekonstruksi 4.1). Daftar placeholder
@@ -6892,6 +6934,7 @@
         { kunci: "tugas", berkas: "content/tugas/anggaran_acara.json" },
         { kunci: "tugas", berkas: "content/tugas/bonus_sales.json" },
         { kunci: "tugas", berkas: "content/tugas/hitung_lembur.json" },
+        { kunci: "tugas", berkas: "content/tugas/harga_jual.json" },
         { kunci: "wawancara", berkas: "content/wawancara.json" },
       ];
 

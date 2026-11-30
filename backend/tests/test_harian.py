@@ -98,7 +98,7 @@ def test_masukan_tidak_sah_ditolak(kolam_delapan):
 
 
 def test_kolam_kecil_tetap_jalan_tiga_jenis():
-    """Registri sungguhan (7 jenis, 7.8): set harian 3 dari 7 jenis,
+    """Registri sungguhan (8 jenis, 7.9): set harian 3 dari 8 jenis,
     deterministik, tiket sah — aturan tanpa-ulang belum bisa berlaku."""
     a = terbitkan_harian("pemain-a", "Magang", 1, GARAM_TES)
     b = terbitkan_harian("pemain-a", "Magang", 1, GARAM_TES)
@@ -112,6 +112,7 @@ def test_kolam_kecil_tetap_jalan_tiga_jenis():
         "anggaran_acara",
         "bonus_sales",
         "hitung_lembur",
+        "harga_jual",
     }
     for t in a["tugas"]:
         muatan = periksa_tiket(t["tiket"], GARAM_TES)

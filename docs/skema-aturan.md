@@ -97,6 +97,7 @@ tugas itu). `evaluator` selalu objek `{ "jenis": ..., ...parameter }`.
 | `kurang` (7.5) | `a` (evaluator), `b` (evaluator) | — | Selisih dua nilai harapan (evaluator boleh bersarang) |
 | `if_bertingkat` (7.7) | `kolom`, `tingkat` (daftar `{batas, nilai}` urut dari batas terbesar), `lainnya` | IF bertingkat | Bandingkan nilai harapan kolom rujukan dengan daftar batas; batas pertama yang terpenuhi (`>= batas`) menentukan nilai; bila tidak ada yang terpenuhi, pakai `lainnya` |
 | `lembur` (7.8) | `jam`, `tarif`, `jam_awal` (1), `kali_awal` (1.5), `kali_lanjut` (2) | `IF(jam<=jam_awal, jam*tarif*kali_awal, tarif*kali_awal*jam_awal+(jam-jam_awal)*tarif*kali_lanjut)` | Upah lembur: jam pertama (`<= jam_awal`) dikali `kali_awal`, jam berikutnya dikali `kali_lanjut`; jam dan tarif dibaca dari kolom seed pada baris yang sama |
+| `jual` (7.9) | `pokok`, `markup`, `pembulatan` (-2) | `ROUND(pokok*(1+markup), pembulatan)` | Harga jual: harga pokok dikali (1 + markup), dibulatkan ke `pembulatan` (Decimal, setengah menjauh dari nol, seperti ROUND Excel); pokok dan markup dibaca dari kolom seed pada baris yang sama |
 
 Evaluator `kali` (7.7): bila salah satu kolomnya bukan data seed (mis.
 Bonus % hasil IF bertingkat), nilainya diambil dari cek `value_each`

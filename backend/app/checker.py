@@ -700,6 +700,39 @@ def nilai_harapan(cek, aoa, kolom, baris, daftar_cek):
             return jam * tarif * kali_awal
         return tarif * kali_awal * jam_awal + (jam - jam_awal) * tarif * kali_lanjut
 
+    if jenis == "jual":
+        # Harga jual (7.9): ROUND(pokok*(1+markup), pembulatan).
+        # Dipakai Decimal (setengah menjauh dari nol, seperti ROUND
+        # Excel) supaya hasilnya eksak. Pokok dan markup dibaca dari
+        # kolom seed pada baris yang sama.
+        pokok = nilai_harapan_sel(aoa, kolom_ke_indeks(ev.get("pokok", "B")), baris)
+        if pokok is None:
+            pokok = nilai_harapan_kolom_rujukan(
+                cek, aoa, kolom_ke_indeks(ev.get("pokok", "B")), baris, daftar_cek
+            )
+        markup = nilai_harapan_sel(aoa, kolom_ke_indeks(ev.get("markup", "C")), baris)
+        if markup is None:
+            markup = nilai_harapan_kolom_rujukan(
+                cek, aoa, kolom_ke_indeks(ev.get("markup", "C")), baris, daftar_cek
+            )
+        if (
+            not isinstance(pokok, (int, float))
+            or isinstance(pokok, bool)
+            or not math.isfinite(pokok)
+            or not isinstance(markup, (int, float))
+            or isinstance(markup, bool)
+            or not math.isfinite(markup)
+        ):
+            return None
+        from decimal import Decimal, ROUND_HALF_UP
+
+        digit = ev.get("pembulatan", -2)
+        # Kuantum = 10^(-digit): digit -2 -> 1E+2 (ratusan terdekat).
+        hasil = (Decimal(str(pokok)) * (Decimal(1) + Decimal(str(markup)))).quantize(
+            Decimal(1).scaleb(-digit), rounding=ROUND_HALF_UP
+        )
+        return float(hasil)
+
     return None
 
 

@@ -235,3 +235,58 @@ def test_lembur_paritas_tier():
     assert t1[1:11] == t2[1:11] == t3[1:11]
     assert t2[11:16] == t3[11:16]
     assert t1 != t2 != t3
+
+
+# --- 7.9: harga_jual ---
+
+def test_bentuk_harga_jual():
+    """Tiap tier: header (4 kolom) + data + 4 baris ringkasan;
+    Harga Pokok kelipatan Rp1.000, Rp20.000-Rp499.000; Markup % dari
+    daftar 9 nilai; empat baris pertama dipaksa (10%, 20%, 30%, 12%).
+    Helper harga_jual: ROUND ke ratusan, setengah menjauh dari nol."""
+    from app.generator import MARKUP_HARGA_JUAL, harga_jual
+
+    for tier, n in ((1, 10), (2, 15), (3, 20)):
+        aoa = buat_data_tugas("harga_jual", "fixture-tahap2", tier)
+        assert len(aoa) == 1 + n + 4
+        assert aoa[0] == ["Nama Produk", "Harga Pokok", "Markup %", "Harga Jual"]
+        assert [b[0] for b in aoa[1 + n:]] == [
+            "Total Harga Pokok",
+            "Total Harga Jual",
+            "Rata-rata Markup %",
+            "Produk Markup 30% ke atas",
+        ]
+        pokok = [b[1] for b in aoa[1:1 + n]]
+        markup = [b[2] for b in aoa[1:1 + n]]
+        assert all(isinstance(v, int) and 20000 <= v <= 499000 and v % 1000 == 0 for v in pokok)
+        assert all(m in MARKUP_HARGA_JUAL for m in markup)
+        assert len({b[0] for b in aoa[1:1 + n]}) == n  # nama unik
+        assert markup[:4] == [0.10, 0.20, 0.30, 0.12]
+        assert harga_jual(47000, 0.18) == 55500
+        assert harga_jual(447000, 0.12) == 500600
+        assert harga_jual(20000, 0.10) == 22000
+        assert harga_jual(20000, 0.50) == 30000
+
+
+def test_jual_paritas_tier():
+    """Seed sama -> 10 produk pertama dan Pokok/Markupnya sama di semua tier."""
+    t1 = buat_data_tugas("harga_jual", "fixture-tahap2", 1)
+    t2 = buat_data_tugas("harga_jual", "fixture-tahap2", 2)
+    t3 = buat_data_tugas("harga_jual", "fixture-tahap2", 3)
+    assert t1[1:11] == t2[1:11] == t3[1:11]
+    assert t2[11:16] == t3[11:16]
+    assert t1 != t2 != t3
+
+
+def test_jual_tanpa_kasus_batas_pembulatan():
+    """Tidak ada kombinasi (pokok, markup) yang jatuh tepat di batas
+    .5 pembulatan ratusan — jadi ROUND biner Excel dan Decimal sepakat."""
+    from decimal import Decimal
+
+    from app.generator import MARKUP_HARGA_JUAL
+
+    for k in range(20, 500):
+        pokok = Decimal(k * 1000)
+        for m in MARKUP_HARGA_JUAL:
+            x = pokok * (Decimal(1) + Decimal(str(m)))
+            assert x % 100 != 50

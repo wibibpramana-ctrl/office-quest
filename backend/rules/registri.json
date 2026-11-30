@@ -177,6 +177,31 @@
         "2": "Pagi! Tolong hitung upah lembur bulan ini ya. Ada 15 karyawan — jam pertama 1,5x upah per jam, jam berikutnya 2x. Pakai IF untuk Upah Lembur, lalu total jam, total upah, rata-rata upah, dan jumlah karyawan yang lemburnya di atas 4 jam. Kirim balik sebelum jam 5.",
         "3": "Pagi! Tolong hitung upah lembur bulan ini ya. Ada 20 karyawan — jam pertama 1,5x upah per jam, jam berikutnya 2x. Pakai IF untuk Upah Lembur, lalu total jam, total upah, rata-rata upah, dan jumlah karyawan yang lemburnya di atas 4 jam. Kirim balik sebelum jam 5."
       }
+    },
+    {
+      "id": "harga_jual",
+      "nama": "Harga Jual",
+      "jabatan_minimal": "Magang",
+      "skill": [
+        "Margin dan markup",
+        "ROUND"
+      ],
+      "generator": "buat_data_harga_jual",
+      "aturan": "harga_jual.json",
+      "nama_file_template": "Template Harga Jual.xlsx",
+      "tier": [
+        1,
+        2,
+        3
+      ],
+      "brief": [
+        "Pagi! Tolong tentukan harga jual produk bulan ini ya. Harga Pokok sudah ada, Markup % juga — Harga Jual itu Harga Pokok dikali (1 + Markup %), dibulatkan ke ratusan terdekat pakai ROUND. Lalu total harga pokok, total harga jual, rata-rata markup, dan jumlah produk yang markup-nya 30% ke atas. Kirim balik sebelum jam 5.",
+        "Produk baru mau dijual. Hitung Harga Jual tiap produk dengan ROUND (Harga Pokok dikali 1 + Markup %, dibulatkan ke ratusan terdekat), lalu total harga pokok, total harga jual, rata-rata markup, dan jumlah produk yang markup-nya 30% ke atas atau lebih."
+      ],
+      "brief_tier": {
+        "2": "Pagi! Tolong tentukan harga jual produk bulan ini ya. Ada 15 produk — Harga Pokok sudah ada, Markup % juga. Harga Jual itu Harga Pokok dikali (1 + Markup %), dibulatkan ke ratusan terdekat pakai ROUND. Lalu total harga pokok, total harga jual, rata-rata markup, dan jumlah produk yang markup-nya 30% ke atas. Kirim balik sebelum jam 5.",
+        "3": "Pagi! Tolong tentukan harga jual produk bulan ini ya. Ada 20 produk — Harga Pokok sudah ada, Markup % juga. Harga Jual itu Harga Pokok dikali (1 + Markup %), dibulatkan ke ratusan terdekat pakai ROUND. Lalu total harga pokok, total harga jual, rata-rata markup, dan jumlah produk yang markup-nya 30% ke atas. Kirim balik sebelum jam 5."
+      }
     }
   ],
   "versi": 1

@@ -1,0 +1,105 @@
+{
+  "tugas": "harga_jual",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value_each",
+      "range": "D2:D11",
+      "evaluator": {
+        "jenis": "jual",
+        "pokok": "B",
+        "markup": "C",
+        "pembulatan": -2
+      },
+      "points": 30,
+      "label": "Harga Jual benar (D2:D11)"
+    },
+    {
+      "type": "value",
+      "cell": "B12",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "sum",
+        "range": "B2:B11"
+      },
+      "points": 10,
+      "label": "Total Harga Pokok benar (B12)"
+    },
+    {
+      "type": "value",
+      "cell": "D13",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "sum",
+        "range": "D2:D11"
+      },
+      "points": 15,
+      "label": "Total Harga Jual benar (D13)"
+    },
+    {
+      "type": "value",
+      "cell": "C14",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "avg",
+        "range": "C2:C11"
+      },
+      "points": 10,
+      "label": "Rata-rata Markup % benar (C14)"
+    },
+    {
+      "type": "value",
+      "cell": "C15",
+      "evaluator": {
+        "jenis": "hitung_bersyarat",
+        "range": "C2:C11",
+        "operator": ">=",
+        "kriteria": 0.3
+      },
+      "points": 5,
+      "label": "Produk Markup 30% ke atas benar (C15)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "D2:D11",
+      "functions": [
+        "ROUND"
+      ],
+      "points": 5,
+      "label": "Harga Jual memakai rumus ROUND (D2:D11)"
+    },
+    {
+      "type": "is_formula",
+      "range": "D2:D11",
+      "points": 5,
+      "label": "Harga Jual diisi rumus, bukan angka ketikan (D2:D11)"
+    },
+    {
+      "type": "format_angka",
+      "range": "B2:B11",
+      "format": "mata_uang",
+      "points": 5,
+      "label": "Harga Pokok berformat Rupiah (B2:B11)"
+    },
+    {
+      "type": "format_angka",
+      "range": "C2:C11",
+      "format": "persen",
+      "points": 5,
+      "label": "Markup % berformat persen (C2:C11)"
+    },
+    {
+      "type": "format_angka",
+      "range": "D2:D11",
+      "format": "mata_uang",
+      "points": 5,
+      "label": "Harga Jual berformat Rupiah (D2:D11)"
+    },
+    {
+      "type": "no_errors",
+      "points": 5,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}
