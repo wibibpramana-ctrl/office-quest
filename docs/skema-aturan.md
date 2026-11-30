@@ -99,6 +99,7 @@ tugas itu). `evaluator` selalu objek `{ "jenis": ..., ...parameter }`.
 | `lembur` (7.8) | `jam`, `tarif`, `jam_awal` (1), `kali_awal` (1.5), `kali_lanjut` (2) | `IF(jam<=jam_awal, jam*tarif*kali_awal, tarif*kali_awal*jam_awal+(jam-jam_awal)*tarif*kali_lanjut)` | Upah lembur: jam pertama (`<= jam_awal`) dikali `kali_awal`, jam berikutnya dikali `kali_lanjut`; jam dan tarif dibaca dari kolom seed pada baris yang sama |
 | `jual` (7.9) | `pokok`, `markup`, `pembulatan` (-2) | `ROUND(pokok*(1+markup), pembulatan)` | Harga jual: harga pokok dikali (1 + markup), dibulatkan ke `pembulatan` (Decimal, setengah menjauh dari nol, seperti ROUND Excel); pokok dan markup dibaca dari kolom seed pada baris yang sama |
 | `cari` (7.10) | `kolom_kunci`, `kolom_acuan`, `kolom_nilai`, `baris_awal` (2), `baris_akhir` (21) | `VLOOKUP(kunci, acuan, 2, FALSE)` | Cari harga: kunci dibaca dari kolom seed pada baris yang sama, dicari di kolom acuan (baris_awal..baris_akhir), nilainya dari kolom nilai pada baris yang kuncinya cocok; bila kunci tidak ditemukan, nilai harapan kosong |
+| `hitung_baris_kriteria` (7.11) | `range` (mis. `"A2:B11"`), `kriteria` (daftar `{kolom, nilai}`) | `COUNTIFS(A2:A11,"Jakarta",B2:B11,"Elektronik")` | Hitung baris di range yang memenuhi SEMUA pasangan kriteria (teks dibandingkan persis) |
 
 Evaluator `kali` (7.7): bila salah satu kolomnya bukan data seed (mis.
 Bonus % hasil IF bertingkat), nilainya diambil dari cek `value_each`

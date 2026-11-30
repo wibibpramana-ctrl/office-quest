@@ -5,7 +5,7 @@ Dokumen ini merancang format file JSON di `content/` — tempat semua teks game
 `index.html`. Tujuannya: teks bisa diubah tanpa menyentuh kode, dan backend bisa
 membaca brief tanpa kunci jawaban.
 
-- **Format:** JSON, UTF-8, tanpa komentar. Teks memakai tanda baca tipografis (’ “ ”) — kecuali kutip lurus yang membungkus kriteria Excel (mis. ">=0,1" di COUNTIF): itu sintaks Excel dan harus tetap lurus (30 Nov 2026).
+- **Format:** JSON, UTF-8, tanpa komentar. Teks memakai tanda baca tipografis (’ “ ”) — kecuali kutip lurus yang membungkus kriteria Excel (mis. ">=0,1" di COUNTIF) dan kutip lurus di dalam rumus (mis. "Jakarta" di SUMIFS): itu sintaks Excel dan harus tetap lurus (30 Nov 2026; rumus 7.11).
 - **Aturan umum:** semua id huruf kecil dengan garis bawah (`rekap_penjualan`).
   Tidak ada rumus jawaban lengkap di file konten mana pun — kecuali di `hint`/`trik` tugas dan soal wawancara, yang memang mengajari pola rumusnya (30 Nov 2026).
 - **Validasi:** skrip validasi dibuat di Langkah 1.6; skema di sini adalah acuannya.

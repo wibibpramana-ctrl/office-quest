@@ -227,6 +227,31 @@
         "2": "Pagi! Tolong cari harga barang bulan ini ya. Ada 15 barang — Kode barang sudah ada, daftar harganya juga. Harga Satuan itu dicari dari tabel harga pakai VLOOKUP (atau XLOOKUP kalau mau). Lalu total harga per baris, total jumlah, total harga, rata-rata harga satuan, dan jumlah barang yang harganya di atas 100.000. Kirim balik sebelum jam 5.",
         "3": "Pagi! Tolong cari harga barang bulan ini ya. Ada 20 barang — Kode barang sudah ada, daftar harganya juga. Harga Satuan itu dicari dari tabel harga pakai VLOOKUP (atau XLOOKUP kalau mau). Lalu total harga per baris, total jumlah, total harga, rata-rata harga satuan, dan jumlah barang yang harganya di atas 100.000. Kirim balik sebelum jam 5."
       }
+    },
+    {
+      "id": "laporan_wilayah",
+      "nama": "Laporan Wilayah",
+      "jabatan_minimal": "Staff",
+      "skill": [
+        "SUMIFS",
+        "COUNTIFS"
+      ],
+      "generator": "buat_data_laporan_wilayah",
+      "aturan": "laporan_wilayah.json",
+      "nama_file_template": "Template Laporan Wilayah.xlsx",
+      "tier": [
+        1,
+        2,
+        3
+      ],
+      "brief": [
+        "Pagi! Tolong buatkan laporan penjualan per wilayah ya. Datanya sudah ada — total penjualan Jakarta dan Surabaya itu pakai SUMIFS, jumlah transaksi Elektronik di Jakarta pakai COUNTIFS, lalu total penjualan, rata-rata penjualan, dan jumlah transaksi di atas 1.000.000. Kirim balik sebelum jam 5.",
+        "Ada data penjualan per wilayah yang belum diringkas. Hitung total penjualan Jakarta dan Surabaya dengan SUMIFS, transaksi Elektronik di Jakarta dengan COUNTIFS, lalu total, rata-rata, dan jumlah transaksi di atas 1.000.000."
+      ],
+      "brief_tier": {
+        "2": "Pagi! Tolong buatkan laporan penjualan per wilayah ya. Ada 15 transaksi — total penjualan Jakarta dan Surabaya itu pakai SUMIFS, jumlah transaksi Elektronik di Jakarta pakai COUNTIFS, lalu total penjualan, rata-rata penjualan, dan jumlah transaksi di atas 1.000.000. Kirim balik sebelum jam 5.",
+        "3": "Pagi! Tolong buatkan laporan penjualan per wilayah ya. Ada 20 transaksi — total penjualan Jakarta dan Surabaya itu pakai SUMIFS, jumlah transaksi Elektronik di Jakarta pakai COUNTIFS, lalu total penjualan, rata-rata penjualan, dan jumlah transaksi di atas 1.000.000. Kirim balik sebelum jam 5."
+      }
     }
   ],
   "versi": 1

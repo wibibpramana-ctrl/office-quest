@@ -886,6 +886,69 @@ def buat_data_cari_harga(seed, tier=1):
     return aoa
 
 
+# Laporan Wilayah (7.11): 5 wilayah, 3 kategori, 8 nama sales.
+# Penjualan kelipatan Rp10.000, Rp100.000-Rp2.000.000. Empat baris
+# pertama dipaksa [(Jakarta, Elektronik), (Surabaya, ATK),
+# (Jakarta, Kebersihan), (Surabaya, Elektronik)] supaya tiap tier
+# melatih SUMIFS Jakarta dan Surabaya serta COUNTIFS Elektronik di
+# Jakarta; baris pertama penjualannya dipaksa Rp1.500.000 supaya
+# selalu ada transaksi di atas Rp1.000.000.
+WILAYAH_LAPORAN = ["Jakarta", "Bandung", "Surabaya", "Medan", "Makassar"]
+KATEGORI_LAPORAN = ["ATK", "Elektronik", "Kebersihan"]
+NAMA_SALES_LAPORAN = ["Andi", "Budi", "Citra", "Dewi", "Eko", "Fitri", "Gita", "Hadi"]
+PAKSA_LAPORAN = [
+    ("Jakarta", "Elektronik"),
+    ("Surabaya", "ATK"),
+    ("Jakarta", "Kebersihan"),
+    ("Surabaya", "Elektronik"),
+]
+
+
+def buat_data_laporan_wilayah(seed, tier=1):
+    """Data Laporan Wilayah sebagai array of arrays.
+
+    Baris 1: header Wilayah | Kategori | Penjualan | Sales.
+    Baris 2..(1+n) transaksi: wilayah, kategori, penjualan, dan sales
+    diundi per baris dalam satu putaran, supaya 10 baris pertama sama
+    di semua tier (pelajaran 7.8). Di bawah tabel: "Total Penjualan
+    Jakarta" (SUMIFS), "Total Penjualan Surabaya" (SUMIFS), "Transaksi
+    Elektronik di Jakarta" (COUNTIFS dua kriteria), "Total Penjualan"
+    (SUM), "Rata-rata Penjualan" (AVERAGE), "Transaksi di Atas
+    1.000.000" (COUNTIF >1000000). Nilai ringkasan di kolom C.
+    Kolom Sales hanya label — tidak dipakai aturan mana pun, jadi
+    varian data-diubah mengubah nama sales pertama.
+    """
+    rng = buat_rng_dari_seed(seed)
+    if tier == 1:
+        n = 10
+    elif tier == 2:
+        n = 15
+    elif tier == 3:
+        n = 20
+    else:
+        raise ValueError(f"Tier tidak dikenal: {tier}")
+    aoa = [["Wilayah", "Kategori", "Penjualan", "Sales"]]
+    for i in range(n):
+        if i < len(PAKSA_LAPORAN):
+            wilayah, kategori = PAKSA_LAPORAN[i]
+        else:
+            wilayah = WILAYAH_LAPORAN[math.floor(rng() * len(WILAYAH_LAPORAN))]
+            kategori = KATEGORI_LAPORAN[math.floor(rng() * len(KATEGORI_LAPORAN))]
+        if i == 0:
+            penjualan = 1500000
+        else:
+            penjualan = (10 + math.floor(rng() * 191)) * 10000
+        sales = NAMA_SALES_LAPORAN[math.floor(rng() * len(NAMA_SALES_LAPORAN))]
+        aoa.append([wilayah, kategori, penjualan, sales])
+    aoa.append(["Total Penjualan Jakarta", None, None, None])
+    aoa.append(["Total Penjualan Surabaya", None, None, None])
+    aoa.append(["Transaksi Elektronik di Jakarta", None, None, None])
+    aoa.append(["Total Penjualan", None, None, None])
+    aoa.append(["Rata-rata Penjualan", None, None, None])
+    aoa.append(["Transaksi di Atas 1.000.000", None, None, None])
+    return aoa
+
+
 def buat_data_tugas(tugas_id, seed, tier=1):
     """Data tugas sebagai array of arrays untuk sheet "Data".
 

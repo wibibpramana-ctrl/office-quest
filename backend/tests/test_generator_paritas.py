@@ -335,3 +335,55 @@ def test_cari_paritas_tier():
     assert t1[1:11] == t2[1:11] == t3[1:11]
     assert t2[11:16] == t3[11:16]
     assert t1 != t2 != t3
+
+
+# --- 7.11: laporan_wilayah ---
+
+def test_bentuk_laporan_wilayah():
+    """Tiap tier: header (4 kolom) + data + 6 baris ringkasan; 4 baris
+    pertama dipaksa [(Jakarta, Elektronik), (Surabaya, ATK),
+    (Jakarta, Kebersihan), (Surabaya, Elektronik)]; penjualan baris
+    pertama dipaksa Rp1.500.000; penjualan kelipatan Rp10.000
+    Rp100.000-Rp2.000.000; wilayah 5, kategori 3, sales 8 nama."""
+    from app.generator import KATEGORI_LAPORAN, NAMA_SALES_LAPORAN, WILAYAH_LAPORAN
+
+    assert WILAYAH_LAPORAN == ["Jakarta", "Bandung", "Surabaya", "Medan", "Makassar"]
+    assert KATEGORI_LAPORAN == ["ATK", "Elektronik", "Kebersihan"]
+    assert len(NAMA_SALES_LAPORAN) == 8
+    for tier, n in ((1, 10), (2, 15), (3, 20)):
+        aoa = buat_data_tugas("laporan_wilayah", "fixture-tahap2", tier)
+        assert len(aoa) == 1 + n + 6
+        assert aoa[0] == ["Wilayah", "Kategori", "Penjualan", "Sales"]
+        assert [b[0] for b in aoa[1 + n:7 + n]] == [
+            "Total Penjualan Jakarta",
+            "Total Penjualan Surabaya",
+            "Transaksi Elektronik di Jakarta",
+            "Total Penjualan",
+            "Rata-rata Penjualan",
+            "Transaksi di Atas 1.000.000",
+        ]
+        assert [(b[0], b[1]) for b in aoa[1:5]] == [
+            ("Jakarta", "Elektronik"),
+            ("Surabaya", "ATK"),
+            ("Jakarta", "Kebersihan"),
+            ("Surabaya", "Elektronik"),
+        ]
+        assert aoa[1][2] == 1500000
+        assert all(b[0] in WILAYAH_LAPORAN for b in aoa[1:1 + n])
+        assert all(b[1] in KATEGORI_LAPORAN for b in aoa[1:1 + n])
+        assert all(isinstance(b[2], int) and 100000 <= b[2] <= 2000000 and b[2] % 10000 == 0 for b in aoa[1:1 + n])
+        assert all(b[3] in NAMA_SALES_LAPORAN for b in aoa[1:1 + n])
+        # Selalu ada transaksi di atas Rp1.000.000 dan transaksi
+        # Elektronik di Jakarta (baris pertama memaksa keduanya).
+        assert sum(1 for b in aoa[1:1 + n] if b[2] > 1000000) >= 1
+        assert sum(1 for b in aoa[1:1 + n] if b[0] == "Jakarta" and b[1] == "Elektronik") >= 1
+
+
+def test_laporan_paritas_tier():
+    """Seed sama -> 10 baris pertama sama di semua tier."""
+    t1 = buat_data_tugas("laporan_wilayah", "fixture-tahap2", 1)
+    t2 = buat_data_tugas("laporan_wilayah", "fixture-tahap2", 2)
+    t3 = buat_data_tugas("laporan_wilayah", "fixture-tahap2", 3)
+    assert t1[1:11] == t2[1:11] == t3[1:11]
+    assert t2[11:16] == t3[11:16]
+    assert t1 != t2 != t3

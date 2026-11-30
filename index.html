@@ -5897,6 +5897,22 @@
               <p class="task__selesai" data-penanda-selesai="cari_harga" hidden>✓ Selesai</p>
               <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="cari_harga" disabled>Terkunci</button>
             </li>
+            <li class="task task--locked" data-jobdesk-tugas="laporan_wilayah">
+              <div class="task__head">
+                <div>
+                  <h3 class="task__title">Laporan Wilayah</h3>
+                  <p class="task__from">
+                    <span class="task__from-line">Dari Pak Bima</span>
+                    <span class="task__from-line">Laporan penjualan per wilayah</span>
+                  </p>
+                </div>
+                <span class="badge badge--locked" data-jobdesk-lencana="laporan_wilayah">🔒 Terkunci</span>
+              </div>
+              <p class="task__skill">Skill: SUMIFS, COUNTIFS</p>
+              <p class="task__slot" data-jobdesk-slot="laporan_wilayah"></p>
+              <p class="task__selesai" data-penanda-selesai="laporan_wilayah" hidden>✓ Selesai</p>
+              <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="laporan_wilayah" disabled>Terkunci</button>
+            </li>
           </ul>
         </aside>
 
@@ -6673,6 +6689,32 @@
             "XLOOKUP lebih baru: =XLOOKUP(A2,$F$2:$F$21,$G$2:$G$21) — tidak perlu hitung nomor kolom.",
           ],
         },
+        laporan_wilayah: {
+          id: "laporan_wilayah",
+          judul: "Laporan Wilayah",
+          dari: "Pak Bima",
+          deadline: "Kirim sebelum jam 5",
+          skill: ["SUMIFS", "COUNTIFS"],
+          brief:
+            "Pagi! Tolong buatkan laporan penjualan per wilayah ya. Datanya sudah ada — total penjualan Jakarta dan Surabaya itu pakai SUMIFS, jumlah transaksi Elektronik di Jakarta pakai COUNTIFS, lalu total penjualan, rata-rata penjualan, dan jumlah transaksi di atas 1.000.000. Kirim balik sebelum jam 5.",
+          ringkas: "Laporan penjualan per wilayah dengan SUMIFS dan COUNTIFS.",
+          lampiran: { nama: "Template Laporan Wilayah.xlsx" },
+          // Hint Rina: arah jawaban dalam tiga tingkat (konsep,
+          // nama fungsi, rumus ringkasan).
+          hint: [
+            "Total penjualan per wilayah itu jumlah Penjualan yang Wilayahnya cocok — SUMIFS menjumlahkan kolom C hanya untuk baris yang kriterianya cocok.",
+            "COUNTIFS bisa dua syarat sekaligus: Wilayahnya Jakarta DAN Kategorinya Elektronik — keduanya ditulis berpasangan di dalam rumusnya.",
+            "Rumusnya =SUMIFS(C2:C11,A2:A11,\"Jakarta\") — range jumlah ditulis dulu, lalu range kriteria dan kriterianya.",
+          ],
+          // Trik Dito: trik alat dan pengecekan, tidak
+          // membocorkan jawaban (jamak vs tunggal, kutip
+          // kriteria, urutan range SUMIFS).
+          trik: [
+            "SUMIFS dan COUNTIFS itu jamak — beda dengan SUMIF dan COUNTIF yang cuma satu syarat. Di sini dua-duanya dipakai.",
+            "Kriteria teks harus pakai tanda kutip: “Jakarta” — kalau tidak pakai kutip, Excel mengira itu nama range.",
+            "Range jumlah di SUMIFS ditulis PERTAMA (C2:C11), baru range kriterianya — kebalikan dari urutan SUMIF lama.",
+          ],
+        },
       };
 
       // Data Tantangan (rekonstruksi 4.1). Daftar placeholder
@@ -6978,6 +7020,7 @@
         { kunci: "tugas", berkas: "content/tugas/hitung_lembur.json" },
         { kunci: "tugas", berkas: "content/tugas/harga_jual.json" },
         { kunci: "tugas", berkas: "content/tugas/cari_harga.json" },
+        { kunci: "tugas", berkas: "content/tugas/laporan_wilayah.json" },
         { kunci: "wawancara", berkas: "content/wawancara.json" },
       ];
 

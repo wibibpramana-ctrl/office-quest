@@ -13,8 +13,9 @@
 // Yang diperiksa:
 //   - Umum: JSON bisa di-parse; semua id huruf kecil + garis bawah;
 //     teks memakai tanda baca tipografis (’ “ ”, bukan ' ") — kecuali
-//     kutip lurus yang membungkus kriteria Excel (mis. ">=0,1" di COUNTIF):
-//     itu sintaks Excel dan harus tetap lurus (30 Nov 2026);
+//     kutip lurus yang membungkus kriteria Excel (mis. ">=0,1" di COUNTIF)
+//     dan kutip lurus di dalam rumus (mis. "Jakarta" di SUMIFS): itu
+//     sintaks Excel dan harus tetap lurus (30 Nov 2026; rumus 7.11);
 //     tidak ada rumus jawaban lengkap (mis. =SUM(D2:D11)) — kecuali di
 //     hint/trik tugas dan soal wawancara, yang memang mengajari pola
 //     rumusnya (30 Nov 2026; nilai yang dinilai dihitung pemeriksa dari
@@ -81,6 +82,10 @@ function idValid(id) {
 // dikeluarkan dulu sebelum cek kutip (30 Nov 2026).
 const KRITERIA_EXCEL = /"(>=|<=|>|<|=)[^"]*"/g;
 
+// Kutip lurus di dalam rumus (mis. "Jakarta" di SUMIFS) juga sintaks
+// Excel — dikeluarkan dulu seperti kriteria (7.11, 30 Nov 2026).
+const RUMUS = /=[A-Za-z]+\([^)]*\)/g;
+
 // Cek umum: tanda baca tipografis + rumus jawaban lengkap + placeholder.
 // lewatiRumus: true = lewati cek rumus untuk semua jalur; fungsi =
 // lewati hanya jalur yang dikembalikannya (mis. hint/trik tugas).
@@ -88,7 +93,7 @@ function cekUmum(file, data, lewatiRumus) {
   const teks = [];
   kumpulkanTeks(data, file, teks);
   for (const [jalur, s] of teks) {
-    const tanpaKriteria = s.replace(KRITERIA_EXCEL, "");
+    const tanpaKriteria = s.replace(KRITERIA_EXCEL, "").replace(RUMUS, "");
     if (tanpaKriteria.includes("'")) gagal(file, jalur + " memakai apostrof lurus (') — pakai ’");
     if (tanpaKriteria.includes('"')) gagal(file, jalur + ' memakai kutip lurus (") — pakai “ ”');
   }

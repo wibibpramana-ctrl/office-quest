@@ -1,0 +1,121 @@
+{
+  "tugas": "laporan_wilayah",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "cell": "C12",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "C2:C11",
+        "kolom_kriteria": "A",
+        "kriteria": "Jakarta"
+      },
+      "points": 20,
+      "label": "Total Penjualan Jakarta benar (C12)"
+    },
+    {
+      "type": "value",
+      "cell": "C13",
+      "evaluator": {
+        "jenis": "jumlah_kriteria",
+        "range": "C2:C11",
+        "kolom_kriteria": "A",
+        "kriteria": "Surabaya"
+      },
+      "points": 20,
+      "label": "Total Penjualan Surabaya benar (C13)"
+    },
+    {
+      "type": "value",
+      "cell": "C14",
+      "evaluator": {
+        "jenis": "hitung_baris_kriteria",
+        "range": "A2:B11",
+        "kriteria": [
+          {
+            "kolom": "A",
+            "nilai": "Jakarta"
+          },
+          {
+            "kolom": "B",
+            "nilai": "Elektronik"
+          }
+        ]
+      },
+      "points": 10,
+      "label": "Transaksi Elektronik di Jakarta benar (C14)"
+    },
+    {
+      "type": "value",
+      "cell": "C15",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "sum",
+        "range": "C2:C11"
+      },
+      "points": 10,
+      "label": "Total Penjualan benar (C15)"
+    },
+    {
+      "type": "value",
+      "cell": "C16",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "avg",
+        "range": "C2:C11"
+      },
+      "points": 10,
+      "label": "Rata-rata Penjualan benar (C16)"
+    },
+    {
+      "type": "value",
+      "cell": "C17",
+      "evaluator": {
+        "jenis": "hitung_bersyarat",
+        "range": "C2:C11",
+        "operator": ">",
+        "kriteria": 1000000
+      },
+      "points": 5,
+      "label": "Transaksi di Atas 1.000.000 benar (C17)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "C12:C13",
+      "functions": [
+        "SUMIFS"
+      ],
+      "points": 5,
+      "label": "Total per wilayah memakai rumus SUMIFS (C12:C13)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "C14",
+      "functions": [
+        "COUNTIFS"
+      ],
+      "points": 5,
+      "label": "Transaksi Elektronik di Jakarta memakai rumus COUNTIFS (C14)"
+    },
+    {
+      "type": "is_formula",
+      "range": "C12:C17",
+      "points": 5,
+      "label": "Ringkasan diisi rumus, bukan angka ketikan (C12:C17)"
+    },
+    {
+      "type": "format_angka",
+      "range": "C2:C11",
+      "format": "mata_uang",
+      "points": 5,
+      "label": "Penjualan berformat Rupiah (C2:C11)"
+    },
+    {
+      "type": "no_errors",
+      "points": 5,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}

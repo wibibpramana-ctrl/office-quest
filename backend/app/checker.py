@@ -620,6 +620,32 @@ def nilai_harapan(cek, aoa, kolom, baris, daftar_cek):
                 hitung += 1
         return hitung
 
+    if jenis == "hitung_baris_kriteria":
+        # COUNTIFS: hitung baris di range yang memenuhi SEMUA pasangan
+        # kriteria (7.11). Param: "range" (mis. "A2:B11" — baris yang
+        # dipindai), "kriteria" daftar {"kolom", "nilai"} (mis.
+        # [{"kolom": "A", "nilai": "Jakarta"}, {"kolom": "B",
+        # "nilai": "Elektronik"}]). Nilai dibandingkan persis (teks).
+        daftar = parse_range(ev.get("range", ""))
+        pasangan = ev.get("kriteria", [])
+        if not daftar or not pasangan:
+            return None
+        baris_terlihat = sorted({a["baris"] for a in daftar})
+        hitung = 0
+        for r in baris_terlihat:
+            if r - 1 < 0 or r - 1 >= len(aoa):
+                continue
+            baris_data = aoa[r - 1]
+            cocok = True
+            for p in pasangan:
+                idx = kolom_ke_indeks(p.get("kolom", ""))
+                if idx >= len(baris_data) or baris_data[idx] != p.get("nilai"):
+                    cocok = False
+                    break
+            if cocok:
+                hitung += 1
+        return hitung
+
     if jenis == "kurang":
         # Selisih dua nilai harapan (evaluator bersarang), mis. COUNTIF
         # "<10" dikurangi COUNTIF "=0" untuk rentang 1-9.
