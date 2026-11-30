@@ -125,6 +125,8 @@ cek('tantangan 8.8: terima minta tiket server lalu potong 20 energi', html.inclu
 cek('tantangan 8.8: hitung mundur dihitung saat render (tanpa interval)', html.includes('function teksSisaTantangan()') && html.includes('function sisaTantanganMs()') && !html.includes('setInterval('));
 cek('tantangan 8.8: unggah sertakan tiket tantangan', html.includes('tiketTantanganUntuk(tugasId)') && html.includes('data.append("tiket_tantangan", tiketTantangan);'));
 cek('tantangan 8.8: hadiah x1,5 + lencana Jobdesk', html.includes('function terapkanHadiah(tugasId, hasil, pengali)') && html.includes('(Tantangan ×1,5)') && html.includes('badge--tantangan') && html.includes('data-jobdesk-tantangan'));
+// 8.8b: lencana + info Tantangan di kartu daftar Tugas (daftar dibuat ulang dari nol).
+cek('tantangan 8.8b: lencana + info di kartu daftar Tugas', html.includes('data-tugas-tantangan') && html.includes('tugas-kartu__tantangan') && html.includes('terbuka sesudah tugas sebelumnya selesai.'));
 cek('toko 8.2: toko.json ada di DAFTAR_KONTEN', html.includes('{ kunci: "toko", berkas: "content/toko.json" }'));
 cek('toko 8.2: kontenValid punya cabang toko', html.includes('if (kunci === "toko")') && html.includes('data.kategori[0].id !== "semua"'));
 cek('toko 8.2: muatKonten gabung toko (ikon dipertahankan)', html.includes('const tokoBaru = hasil.find(function (h) { return h.kunci === "toko"; })') && html.includes('barangBaru[id].ikon = DATA_TOKO[id].ikon'));

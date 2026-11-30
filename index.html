@@ -3457,6 +3457,17 @@
         display: none;
       }
 
+      /* 8.8b: lencana + info Tantangan di kartu daftar Tugas. */
+      .tugas-kartu__lencana-tantangan {
+        align-self: flex-start;
+      }
+
+      .tugas-kartu__tantangan {
+        font-size: 0.82rem;
+        color: #8a6d00;
+        line-height: 1.45;
+      }
+
       /* --- Grid 3: panel Penilaian --- */
       .tugas-nilai__isi {
         display: flex;
@@ -9871,6 +9882,25 @@
                   : "Dikerjakan";
           baris.appendChild(judul);
           baris.appendChild(tag);
+          // 8.8b: lencana + info Tantangan di kartu daftar Tugas
+          // (panel Jobdesk di beranda sudah punya lencana via
+          // perbaruiJobdesk, tapi daftar ini dibuat ulang dari nol
+          // tanpa lencana — temuan verifikasi live 8.8).
+          const punyaTantangan = tugasPunyaTantangan(id);
+          let lencanaTantangan = null;
+          let infoTantangan = null;
+          if (punyaTantangan) {
+            lencanaTantangan = document.createElement("span");
+            lencanaTantangan.className = "badge badge--tantangan tugas-kartu__lencana-tantangan";
+            lencanaTantangan.setAttribute("data-tugas-tantangan", id);
+            lencanaTantangan.textContent = "⚡ Tantangan";
+            const tawaran = tawaranTantangan();
+            infoTantangan = document.createElement("span");
+            infoTantangan.className = "tugas-kartu__tantangan";
+            infoTantangan.textContent =
+              "⚡ Tantangan: " + tawaran.batas_menit + " menit · hadiah ×1,5 · biaya ⚡ " + tawaran.biaya_energi + " energi" +
+              (status === "terkunci" ? " — terbuka sesudah tugas sebelumnya selesai." : "");
+          }
           const brief = document.createElement("span");
           brief.className = "tugas-kartu__brief";
           brief.textContent = tugas.ringkas || tugas.brief || "";
@@ -9879,7 +9909,9 @@
           slot.className = "tugas-kartu__slot";
           slot.textContent = labelTugasHarian(id);
           btn.appendChild(baris);
+          if (lencanaTantangan) btn.appendChild(lencanaTantangan);
           btn.appendChild(slot);
+          if (infoTantangan) btn.appendChild(infoTantangan);
           btn.appendChild(brief);
           btn.addEventListener("click", function () {
             pilihTugas(id);
