@@ -1,0 +1,156 @@
+{
+  "biaya_harapan": [
+    {
+      "biaya": "Sewa tempat lama",
+      "jenis": "Tetap",
+      "jumlah": 6000000,
+      "satuan": "per bulan"
+    },
+    {
+      "biaya": "Tepung terigu",
+      "jenis": "Variabel",
+      "jumlah": 1000,
+      "satuan": "per roti"
+    },
+    {
+      "biaya": "Gaji karyawan",
+      "jenis": "Tetap",
+      "jumlah": 9000000,
+      "satuan": "per bulan"
+    },
+    {
+      "biaya": "Ragi",
+      "jenis": "Variabel",
+      "jumlah": 500,
+      "satuan": "per roti"
+    },
+    {
+      "biaya": "Listrik & air",
+      "jenis": "Tetap",
+      "jumlah": 1200000,
+      "satuan": "per bulan"
+    },
+    {
+      "biaya": "Mentega",
+      "jenis": "Variabel",
+      "jumlah": 1000,
+      "satuan": "per roti"
+    },
+    {
+      "biaya": "Depresiasi oven",
+      "jenis": "Tetap",
+      "jumlah": 1200000,
+      "satuan": "per bulan"
+    },
+    {
+      "biaya": "Gula pasir",
+      "jenis": "Variabel",
+      "jumlah": 500,
+      "satuan": "per roti"
+    },
+    {
+      "biaya": "Iuran kebersihan",
+      "jenis": "Tetap",
+      "jumlah": 200000,
+      "satuan": "per bulan"
+    },
+    {
+      "biaya": "Susu cair",
+      "jenis": "Variabel",
+      "jumlah": 500,
+      "satuan": "per roti"
+    },
+    {
+      "biaya": "Biaya internet & telepon",
+      "jenis": "Tetap",
+      "jumlah": 200000,
+      "satuan": "per bulan"
+    },
+    {
+      "biaya": "Telur",
+      "jenis": "Variabel",
+      "jumlah": 500,
+      "satuan": "per roti"
+    },
+    {
+      "biaya": "Asuransi tempat",
+      "jenis": "Tetap",
+      "jumlah": 100000,
+      "satuan": "per bulan"
+    },
+    {
+      "biaya": "Dus kemasan",
+      "jenis": "Variabel",
+      "jumlah": 1000,
+      "satuan": "per roti"
+    },
+    {
+      "biaya": "Iuran keamanan",
+      "jenis": "Tetap",
+      "jumlah": 100000,
+      "satuan": "per bulan"
+    },
+    {
+      "biaya": "Gas oven",
+      "jenis": "Variabel",
+      "jumlah": 500,
+      "satuan": "per roti"
+    },
+    {
+      "biaya": "Cokelat meses",
+      "jenis": "Variabel",
+      "jumlah": 500,
+      "satuan": "per roti"
+    },
+    {
+      "biaya": "Keju parut",
+      "jenis": "Variabel",
+      "jumlah": 500,
+      "satuan": "per roti"
+    },
+    {
+      "biaya": "Plastik pembungkus",
+      "jenis": "Variabel",
+      "jumlah": 500,
+      "satuan": "per roti"
+    },
+    {
+      "biaya": "Stiker label",
+      "jenis": "Variabel",
+      "jumlah": 500,
+      "satuan": "per roti"
+    }
+  ],
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "harga_jual_per_roti": 15000,
+  "kode_tantangan": "U-14",
+  "sebelum": {
+    "bep_rupiah": 36000000,
+    "bep_unit": 2400,
+    "biaya_tetap": 18000000,
+    "biaya_variabel_per_roti": 7500,
+    "margin_kontribusi": 7500,
+    "target_unit_laba_15jt": 4400
+  },
+  "sesudah": {
+    "bep_rupiah": 48000000,
+    "bep_unit": 3200,
+    "biaya_tetap": 24000000,
+    "biaya_variabel_per_roti": 7500,
+    "margin_kontribusi": 7500,
+    "target_unit_laba_15jt": 5200
+  },
+  "sewa_baru": 12000000,
+  "sewa_lama": 6000000,
+  "sheets": [
+    "Instruksi",
+    "Titik Impas"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sulit-u-14-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-14",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-14 Office Quest",
+  "type": "spreadsheet"
+}

@@ -1,0 +1,130 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "kode_tantangan": "U-11",
+  "saldo_buku_kas": 125000000,
+  "saldo_disesuaikan": 125596000,
+  "saldo_rekening_koran": 125901000,
+  "selisih_akhir": 0,
+  "selisih_harapan": [
+    {
+      "jumlah": 85000,
+      "keterangan": "Biaya admin bank — kliring",
+      "klasifikasi": "Biaya admin",
+      "tanggal": "2026-11-14"
+    },
+    {
+      "jumlah": 420000,
+      "keterangan": "Bunga bank — simpanan",
+      "klasifikasi": "Bunga",
+      "tanggal": "2026-11-15"
+    },
+    {
+      "jumlah": 270000,
+      "keterangan": "Selisih catat — Toko Berkah Jaya — Bank Rp1.520.000, Buku Rp1.250.000",
+      "klasifikasi": "Kesalahan catat",
+      "tanggal": "2026-11-12"
+    },
+    {
+      "jumlah": 1320000,
+      "keterangan": "Setoran Toko Sejahtera",
+      "klasifikasi": "Setoran dalam perjalanan",
+      "tanggal": "2026-11-30"
+    },
+    {
+      "jumlah": 2800000,
+      "keterangan": "Cek keluar — Sewa Gudang Cikarang",
+      "klasifikasi": "Cek belum cair",
+      "tanggal": "2026-11-25"
+    },
+    {
+      "jumlah": 2400000,
+      "keterangan": "Setoran Toko Anugerah",
+      "klasifikasi": "Setoran dalam perjalanan",
+      "tanggal": "2026-11-29"
+    },
+    {
+      "jumlah": 185000,
+      "keterangan": "Bunga bank — deposito",
+      "klasifikasi": "Bunga",
+      "tanggal": "2026-11-30"
+    },
+    {
+      "jumlah": 180000,
+      "keterangan": "Selisih catat — Toko Sinar Abadi — Bank Rp860.000, Buku Rp680.000",
+      "klasifikasi": "Kesalahan catat",
+      "tanggal": "2026-11-18"
+    },
+    {
+      "jumlah": 3500000,
+      "keterangan": "Cek keluar — PT Sinar Kemas",
+      "klasifikasi": "Cek belum cair",
+      "tanggal": "2026-11-20"
+    },
+    {
+      "jumlah": 950000,
+      "keterangan": "Cek keluar — Gaji Karyawan November",
+      "klasifikasi": "Cek belum cair",
+      "tanggal": "2026-11-27"
+    },
+    {
+      "jumlah": 150000,
+      "keterangan": "Biaya admin bank — layanan bulanan",
+      "klasifikasi": "Biaya admin",
+      "tanggal": "2026-11-21"
+    },
+    {
+      "jumlah": 1750000,
+      "keterangan": "Cek keluar — PT Mitra Logistik",
+      "klasifikasi": "Cek belum cair",
+      "tanggal": "2026-11-23"
+    },
+    {
+      "jumlah": 2150000,
+      "keterangan": "Setoran Toko Harapan Baru",
+      "klasifikasi": "Setoran dalam perjalanan",
+      "tanggal": "2026-11-30"
+    },
+    {
+      "jumlah": -99000,
+      "keterangan": "Selisih catat — Toko Maju Bersama — Bank Rp445.000, Buku Rp544.000",
+      "klasifikasi": "Kesalahan catat",
+      "tanggal": "2026-11-24"
+    },
+    {
+      "jumlah": 1850000,
+      "keterangan": "Setoran Toko Cahaya Baru",
+      "klasifikasi": "Setoran dalam perjalanan",
+      "tanggal": "2026-11-28"
+    },
+    {
+      "jumlah": 975000,
+      "keterangan": "Setoran Toko Makmur Jaya",
+      "klasifikasi": "Setoran dalam perjalanan",
+      "tanggal": "2026-11-29"
+    },
+    {
+      "jumlah": 125000,
+      "keterangan": "Biaya admin bank — transfer antarbank",
+      "klasifikasi": "Biaya admin",
+      "tanggal": "2026-11-07"
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Mutasi Bank",
+    "Buku Kas",
+    "Rekonsiliasi Bank"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-11-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-11",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-11 Office Quest",
+  "total_biaya_admin": 360000,
+  "total_bunga": 605000,
+  "total_cek_belum_cair": 9000000,
+  "total_koreksi_kesalahan_catat": 351000,
+  "total_setoran_dalam_perjalanan": 8695000,
+  "type": "spreadsheet"
+}

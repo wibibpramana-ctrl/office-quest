@@ -1,0 +1,122 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "hari_harapan": [
+    {
+      "ewallet_aktual": 226550,
+      "ewallet_diharapkan": 226550,
+      "qris_aktual": 0,
+      "qris_diharapkan": 0,
+      "selisih_bersih": 0,
+      "selisih_ewallet": 0,
+      "selisih_qris": 0,
+      "selisih_tunai": 0,
+      "status": "Wajar",
+      "tanggal": "2026-11-23",
+      "tunai_aktual": 370000,
+      "tunai_diharapkan": 370000
+    },
+    {
+      "ewallet_aktual": 128050,
+      "ewallet_diharapkan": 128050,
+      "qris_aktual": 258180,
+      "qris_diharapkan": 258180,
+      "selisih_bersih": 0,
+      "selisih_ewallet": 0,
+      "selisih_qris": 0,
+      "selisih_tunai": 0,
+      "status": "Wajar",
+      "tanggal": "2026-11-24",
+      "tunai_aktual": 110000,
+      "tunai_diharapkan": 110000
+    },
+    {
+      "ewallet_aktual": 113275,
+      "ewallet_diharapkan": 113275,
+      "qris_aktual": 521325,
+      "qris_diharapkan": 521325,
+      "selisih_bersih": -150000,
+      "selisih_ewallet": 0,
+      "selisih_qris": 0,
+      "selisih_tunai": -150000,
+      "status": "Selidiki",
+      "tanggal": "2026-11-25",
+      "tunai_aktual": 120000,
+      "tunai_diharapkan": 270000
+    },
+    {
+      "ewallet_aktual": 206850,
+      "ewallet_diharapkan": 206850,
+      "qris_aktual": 233355,
+      "qris_diharapkan": 233355,
+      "selisih_bersih": 0,
+      "selisih_ewallet": 0,
+      "selisih_qris": 0,
+      "selisih_tunai": 0,
+      "status": "Wajar",
+      "tanggal": "2026-11-26",
+      "tunai_aktual": 275000,
+      "tunai_diharapkan": 275000
+    },
+    {
+      "ewallet_aktual": 157600,
+      "ewallet_diharapkan": 157600,
+      "qris_aktual": 366885,
+      "qris_diharapkan": 441885,
+      "selisih_bersih": -75000,
+      "selisih_ewallet": 0,
+      "selisih_qris": -75000,
+      "selisih_tunai": 0,
+      "status": "Selidiki",
+      "tanggal": "2026-11-27",
+      "tunai_aktual": 280000,
+      "tunai_diharapkan": 280000
+    },
+    {
+      "ewallet_aktual": 9850,
+      "ewallet_diharapkan": 9850,
+      "qris_aktual": 332655,
+      "qris_diharapkan": 332655,
+      "selisih_bersih": 0,
+      "selisih_ewallet": 0,
+      "selisih_qris": 0,
+      "selisih_tunai": 0,
+      "status": "Wajar",
+      "tanggal": "2026-11-28",
+      "tunai_aktual": 345000,
+      "tunai_diharapkan": 345000
+    },
+    {
+      "ewallet_aktual": 128050,
+      "ewallet_diharapkan": 128050,
+      "qris_aktual": 521325,
+      "qris_diharapkan": 521325,
+      "selisih_bersih": 0,
+      "selisih_ewallet": 0,
+      "selisih_qris": 0,
+      "selisih_tunai": 0,
+      "status": "Wajar",
+      "tanggal": "2026-11-29",
+      "tunai_aktual": 495000,
+      "tunai_diharapkan": 495000
+    }
+  ],
+  "hari_selidiki": [
+    "2026-11-25",
+    "2026-11-27"
+  ],
+  "jumlah_batal": 14,
+  "jumlah_transaksi": 200,
+  "kode_tantangan": "U-22",
+  "sheets": [
+    "Instruksi",
+    "Rekonsiliasi"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-22-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-22",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-22 Office Quest",
+  "total_selisih_bersih": -225000,
+  "type": "spreadsheet"
+}

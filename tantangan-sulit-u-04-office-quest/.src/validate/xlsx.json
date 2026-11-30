@@ -1,0 +1,68 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sulit-u-04-office-quest/tantangan-sulit-u-04-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Penjualan",
+    "Biaya",
+    "Daftar Cabang",
+    "Laporan Direktur"
+  ],
+  "sheet_count": 5,
+  "populated_cells": 283,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 27,
+      "formulas": 0,
+      "rows": 25,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 126,
+      "formulas": 0,
+      "rows": 44,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 96,
+      "formulas": 0,
+      "rows": 34,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "rows": 9,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 13,
+      "formulas": 0,
+      "rows": 9,
+      "columns": 5,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Penjualan",
+      "Biaya",
+      "Daftar Cabang",
+      "Laporan Direktur"
+    ]
+  }
+}

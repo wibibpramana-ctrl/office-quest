@@ -1,0 +1,113 @@
+{
+  "dana_talangan": 58000000,
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "jumlah_minggu_negatif": 7,
+  "kode_tantangan": "U-21",
+  "minggu_harapan": [
+    {
+      "arus_kas_bersih": -36000000,
+      "minggu": "Minggu 1",
+      "saldo_kas": 14000000,
+      "status": "Aman",
+      "total_kas_keluar": 46000000
+    },
+    {
+      "arus_kas_bersih": -33000000,
+      "minggu": "Minggu 2",
+      "saldo_kas": -19000000,
+      "status": "Butuh Talangan",
+      "total_kas_keluar": 45000000
+    },
+    {
+      "arus_kas_bersih": -21000000,
+      "minggu": "Minggu 3",
+      "saldo_kas": -40000000,
+      "status": "Butuh Talangan",
+      "total_kas_keluar": 36000000
+    },
+    {
+      "arus_kas_bersih": -15000000,
+      "minggu": "Minggu 4",
+      "saldo_kas": -55000000,
+      "status": "Butuh Talangan",
+      "total_kas_keluar": 33000000
+    },
+    {
+      "arus_kas_bersih": -3000000,
+      "minggu": "Minggu 5",
+      "saldo_kas": -58000000,
+      "status": "Butuh Talangan",
+      "total_kas_keluar": 25000000
+    },
+    {
+      "arus_kas_bersih": 3000000,
+      "minggu": "Minggu 6",
+      "saldo_kas": -55000000,
+      "status": "Butuh Talangan",
+      "total_kas_keluar": 25000000
+    },
+    {
+      "arus_kas_bersih": 13000000,
+      "minggu": "Minggu 7",
+      "saldo_kas": -42000000,
+      "status": "Butuh Talangan",
+      "total_kas_keluar": 22000000
+    },
+    {
+      "arus_kas_bersih": 22000000,
+      "minggu": "Minggu 8",
+      "saldo_kas": -20000000,
+      "status": "Butuh Talangan",
+      "total_kas_keluar": 23000000
+    },
+    {
+      "arus_kas_bersih": 39000000,
+      "minggu": "Minggu 9",
+      "saldo_kas": 19000000,
+      "status": "Aman",
+      "total_kas_keluar": 21000000
+    },
+    {
+      "arus_kas_bersih": 47000000,
+      "minggu": "Minggu 10",
+      "saldo_kas": 66000000,
+      "status": "Aman",
+      "total_kas_keluar": 23000000
+    },
+    {
+      "arus_kas_bersih": 59000000,
+      "minggu": "Minggu 11",
+      "saldo_kas": 125000000,
+      "status": "Aman",
+      "total_kas_keluar": 21000000
+    },
+    {
+      "arus_kas_bersih": 64000000,
+      "minggu": "Minggu 12",
+      "saldo_kas": 189000000,
+      "status": "Aman",
+      "total_kas_keluar": 21000000
+    },
+    {
+      "arus_kas_bersih": 70000000,
+      "minggu": "Minggu 13",
+      "saldo_kas": 259000000,
+      "status": "Aman",
+      "total_kas_keluar": 20000000
+    }
+  ],
+  "minggu_saldo_terendah": "Minggu 5",
+  "saldo_akhir": 259000000,
+  "saldo_awal": 50000000,
+  "sheets": [
+    "Instruksi",
+    "Arus Kas"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-21-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-21",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-21 Office Quest",
+  "type": "spreadsheet"
+}

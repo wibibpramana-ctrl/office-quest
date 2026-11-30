@@ -1,0 +1,267 @@
+{
+  "anggota_harapan": [
+    {
+      "anggota": "Agus Setiawan",
+      "jasa_modal": 10000000,
+      "jasa_pinjaman": 14000000,
+      "total_pinjaman": 140000000,
+      "total_shu": 24000000,
+      "total_simpanan": 100000000
+    },
+    {
+      "anggota": "Andi Wijaya",
+      "jasa_modal": 8000000,
+      "jasa_pinjaman": 12000000,
+      "total_pinjaman": 120000000,
+      "total_shu": 20000000,
+      "total_simpanan": 80000000
+    },
+    {
+      "anggota": "Bambang Sutrisno",
+      "jasa_modal": 8000000,
+      "jasa_pinjaman": 12000000,
+      "total_pinjaman": 120000000,
+      "total_shu": 20000000,
+      "total_simpanan": 80000000
+    },
+    {
+      "anggota": "Budi Hartono",
+      "jasa_modal": 6000000,
+      "jasa_pinjaman": 2000000,
+      "total_pinjaman": 20000000,
+      "total_shu": 8000000,
+      "total_simpanan": 60000000
+    },
+    {
+      "anggota": "Budi Santoso",
+      "jasa_modal": 6000000,
+      "jasa_pinjaman": 10000000,
+      "total_pinjaman": 100000000,
+      "total_shu": 16000000,
+      "total_simpanan": 60000000
+    },
+    {
+      "anggota": "Chandra Gunawan",
+      "jasa_modal": 6000000,
+      "jasa_pinjaman": 10000000,
+      "total_pinjaman": 100000000,
+      "total_shu": 16000000,
+      "total_simpanan": 60000000
+    },
+    {
+      "anggota": "Citra Lestari",
+      "jasa_modal": 6000000,
+      "jasa_pinjaman": 8000000,
+      "total_pinjaman": 80000000,
+      "total_shu": 14000000,
+      "total_simpanan": 60000000
+    },
+    {
+      "anggota": "Dedi Kurniawan",
+      "jasa_modal": 5000000,
+      "jasa_pinjaman": 2000000,
+      "total_pinjaman": 20000000,
+      "total_shu": 7000000,
+      "total_simpanan": 50000000
+    },
+    {
+      "anggota": "Dedi Supriadi",
+      "jasa_modal": 5000000,
+      "jasa_pinjaman": 8000000,
+      "total_pinjaman": 80000000,
+      "total_shu": 13000000,
+      "total_simpanan": 50000000
+    },
+    {
+      "anggota": "Dewi Anggraini",
+      "jasa_modal": 5000000,
+      "jasa_pinjaman": 8000000,
+      "total_pinjaman": 80000000,
+      "total_shu": 13000000,
+      "total_simpanan": 50000000
+    },
+    {
+      "anggota": "Dian Cahyono",
+      "jasa_modal": 5000000,
+      "jasa_pinjaman": 6000000,
+      "total_pinjaman": 60000000,
+      "total_shu": 11000000,
+      "total_simpanan": 50000000
+    },
+    {
+      "anggota": "Eko Prasetyo",
+      "jasa_modal": 4000000,
+      "jasa_pinjaman": 1000000,
+      "total_pinjaman": 10000000,
+      "total_shu": 5000000,
+      "total_simpanan": 40000000
+    },
+    {
+      "anggota": "Fajar Nugroho",
+      "jasa_modal": 4000000,
+      "jasa_pinjaman": 6000000,
+      "total_pinjaman": 60000000,
+      "total_shu": 10000000,
+      "total_simpanan": 40000000
+    },
+    {
+      "anggota": "Fitri Handayani",
+      "jasa_modal": 4000000,
+      "jasa_pinjaman": 6000000,
+      "total_pinjaman": 60000000,
+      "total_shu": 10000000,
+      "total_simpanan": 40000000
+    },
+    {
+      "anggota": "Gita Permata",
+      "jasa_modal": 4000000,
+      "jasa_pinjaman": 6000000,
+      "total_pinjaman": 60000000,
+      "total_shu": 10000000,
+      "total_simpanan": 40000000
+    },
+    {
+      "anggota": "Hana Wijayanti",
+      "jasa_modal": 4000000,
+      "jasa_pinjaman": 5000000,
+      "total_pinjaman": 50000000,
+      "total_shu": 9000000,
+      "total_simpanan": 40000000
+    },
+    {
+      "anggota": "Hendra Saputra",
+      "jasa_modal": 3000000,
+      "jasa_pinjaman": 5000000,
+      "total_pinjaman": 50000000,
+      "total_shu": 8000000,
+      "total_simpanan": 30000000
+    },
+    {
+      "anggota": "Indra Lesmana",
+      "jasa_modal": 3000000,
+      "jasa_pinjaman": 5000000,
+      "total_pinjaman": 50000000,
+      "total_shu": 8000000,
+      "total_simpanan": 30000000
+    },
+    {
+      "anggota": "Joko Susilo",
+      "jasa_modal": 3000000,
+      "jasa_pinjaman": 5000000,
+      "total_pinjaman": 50000000,
+      "total_shu": 8000000,
+      "total_simpanan": 30000000
+    },
+    {
+      "anggota": "Kartika Sari",
+      "jasa_modal": 3000000,
+      "jasa_pinjaman": 5000000,
+      "total_pinjaman": 50000000,
+      "total_shu": 8000000,
+      "total_simpanan": 30000000
+    },
+    {
+      "anggota": "Lina Marlina",
+      "jasa_modal": 3000000,
+      "jasa_pinjaman": 4000000,
+      "total_pinjaman": 40000000,
+      "total_shu": 7000000,
+      "total_simpanan": 30000000
+    },
+    {
+      "anggota": "Lukman Hakim",
+      "jasa_modal": 3000000,
+      "jasa_pinjaman": 4000000,
+      "total_pinjaman": 40000000,
+      "total_shu": 7000000,
+      "total_simpanan": 30000000
+    },
+    {
+      "anggota": "Maya Kusuma",
+      "jasa_modal": 2000000,
+      "jasa_pinjaman": 4000000,
+      "total_pinjaman": 40000000,
+      "total_shu": 6000000,
+      "total_simpanan": 20000000
+    },
+    {
+      "anggota": "Nadia Putri",
+      "jasa_modal": 2000000,
+      "jasa_pinjaman": 4000000,
+      "total_pinjaman": 40000000,
+      "total_shu": 6000000,
+      "total_simpanan": 20000000
+    },
+    {
+      "anggota": "Putri Ayu Lestari",
+      "jasa_modal": 2000000,
+      "jasa_pinjaman": 8000000,
+      "total_pinjaman": 80000000,
+      "total_shu": 10000000,
+      "total_simpanan": 20000000
+    },
+    {
+      "anggota": "Ratna Dewi",
+      "jasa_modal": 2000000,
+      "jasa_pinjaman": 2000000,
+      "total_pinjaman": 20000000,
+      "total_shu": 4000000,
+      "total_simpanan": 20000000
+    },
+    {
+      "anggota": "Rizky Ananda",
+      "jasa_modal": 1000000,
+      "jasa_pinjaman": 10000000,
+      "total_pinjaman": 100000000,
+      "total_shu": 11000000,
+      "total_simpanan": 10000000
+    },
+    {
+      "anggota": "Sari Handayani",
+      "jasa_modal": 1000000,
+      "jasa_pinjaman": 2000000,
+      "total_pinjaman": 20000000,
+      "total_shu": 3000000,
+      "total_simpanan": 10000000
+    },
+    {
+      "anggota": "Sinta Maharani",
+      "jasa_modal": 1000000,
+      "jasa_pinjaman": 6000000,
+      "total_pinjaman": 60000000,
+      "total_shu": 7000000,
+      "total_simpanan": 10000000
+    },
+    {
+      "anggota": "Slamet Riyadi",
+      "jasa_modal": 1000000,
+      "jasa_pinjaman": 0,
+      "total_pinjaman": 0,
+      "total_shu": 1000000,
+      "total_simpanan": 10000000
+    }
+  ],
+  "format": "xlsx",
+  "hadiah_item_eksklusif": "EKS-11 Sepatu Oxford Eksklusif Cokelat Tua",
+  "hadiah_koin": 10000,
+  "jumlah_transaksi": 148,
+  "kode_tantangan": "U-25",
+  "penerima_shu_terbesar": "Agus Setiawan",
+  "selisih": 0,
+  "sheets": [
+    "Instruksi",
+    "SHU Koperasi"
+  ],
+  "shu_dibagikan": 300000000,
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-25-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-25",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-25 Office Quest",
+  "total_jasa_modal": 120000000,
+  "total_jasa_pinjaman": 180000000,
+  "total_pinjaman": 1800000000,
+  "total_shu": 300000000,
+  "total_simpanan": 1200000000,
+  "type": "spreadsheet"
+}

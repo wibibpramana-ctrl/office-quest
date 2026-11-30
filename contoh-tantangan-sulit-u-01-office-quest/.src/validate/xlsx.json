@@ -1,0 +1,68 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/contoh-tantangan-sulit-u-01-office-quest/contoh-tantangan-sulit-u-01-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Data Transaksi",
+    "Rekap Kuartal",
+    "Jawaban",
+    "Kunci Pemeriksa"
+  ],
+  "sheet_count": 5,
+  "populated_cells": 1079,
+  "formulas": 14,
+  "per_sheet": [
+    {
+      "populated_cells": 35,
+      "formulas": 0,
+      "rows": 34,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 913,
+      "formulas": 1,
+      "rows": 155,
+      "columns": 8,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 43,
+      "formulas": 13,
+      "rows": 17,
+      "columns": 5,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 19,
+      "formulas": 0,
+      "rows": 15,
+      "columns": 6,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 69,
+      "formulas": 0,
+      "rows": 14,
+      "columns": 6,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Data Transaksi",
+      "Rekap Kuartal",
+      "Jawaban",
+      "Kunci Pemeriksa"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sulit-u-20-office-quest/tantangan-sulit-u-20-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Evaluasi Supplier"
+  ],
+  "sheet_count": 2,
+  "populated_cells": 912,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 27,
+      "formulas": 0,
+      "rows": 25,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 885,
+      "formulas": 0,
+      "rows": 137,
+      "columns": 11,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Evaluasi Supplier"
+    ]
+  }
+}

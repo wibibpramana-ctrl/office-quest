@@ -1,0 +1,52 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sulit-u-18-office-quest/tantangan-sulit-u-18-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Data Penjualan",
+    "Dashboard"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 1862,
+  "formulas": 0,
+  "charts": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 27,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 25,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 1737,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 292,
+      "columns": 6,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 98,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 36,
+      "columns": 10,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Data Penjualan",
+      "Dashboard"
+    ]
+  }
+}

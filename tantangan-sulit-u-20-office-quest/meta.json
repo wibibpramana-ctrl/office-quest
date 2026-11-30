@@ -1,0 +1,91 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "kode_tantangan": "U-20",
+  "sheets": [
+    "Instruksi",
+    "Evaluasi Supplier"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sulit-u-20-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-20",
+  "supplier_cadangan": "PT Berkah Jaya",
+  "supplier_harapan": [
+    {
+      "harga_rata_rata": 8500,
+      "peringkat": 4,
+      "persen_cacat": 0.12,
+      "persen_tepat_waktu": 0.5,
+      "skor_akhir": 70,
+      "skor_cacat": 88,
+      "skor_fleksibilitas": 20,
+      "skor_harga": 100,
+      "skor_tepat_waktu": 50,
+      "supplier": "PT Sinar Abadi"
+    },
+    {
+      "harga_rata_rata": 9000,
+      "peringkat": 2,
+      "persen_cacat": 0.04,
+      "persen_tepat_waktu": 0.8,
+      "skor_akhir": 81,
+      "skor_cacat": 96,
+      "skor_fleksibilitas": 60,
+      "skor_harga": 80,
+      "skor_tepat_waktu": 80,
+      "supplier": "PT Berkah Jaya"
+    },
+    {
+      "harga_rata_rata": 9500,
+      "peringkat": 1,
+      "persen_cacat": 0.04,
+      "persen_tepat_waktu": 1.0,
+      "skor_akhir": 84,
+      "skor_cacat": 96,
+      "skor_fleksibilitas": 80,
+      "skor_harga": 60,
+      "skor_tepat_waktu": 100,
+      "supplier": "PT Makmur Sentosa"
+    },
+    {
+      "harga_rata_rata": 10000,
+      "peringkat": 3,
+      "persen_cacat": 0.04,
+      "persen_tepat_waktu": 0.9,
+      "skor_akhir": 72,
+      "skor_cacat": 96,
+      "skor_fleksibilitas": 60,
+      "skor_harga": 40,
+      "skor_tepat_waktu": 90,
+      "supplier": "PT Cahaya Baru"
+    },
+    {
+      "harga_rata_rata": 10500,
+      "peringkat": 5,
+      "persen_cacat": 0.08,
+      "persen_tepat_waktu": 0.7,
+      "skor_akhir": 62,
+      "skor_cacat": 92,
+      "skor_fleksibilitas": 80,
+      "skor_harga": 20,
+      "skor_tepat_waktu": 70,
+      "supplier": "PT Rezeki Lancar"
+    },
+    {
+      "harga_rata_rata": 11000,
+      "peringkat": 6,
+      "persen_cacat": 0.12,
+      "persen_tepat_waktu": 0.8,
+      "skor_akhir": 61,
+      "skor_cacat": 88,
+      "skor_fleksibilitas": 100,
+      "skor_harga": 0,
+      "skor_tepat_waktu": 80,
+      "supplier": "PT Dewi Sartika"
+    }
+  ],
+  "supplier_utama": "PT Makmur Sentosa",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-20 Office Quest",
+  "type": "spreadsheet"
+}

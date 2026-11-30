@@ -1,0 +1,173 @@
+{
+  "cabang_rugi_berturut": "Medan",
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "kode_tantangan": "U-16",
+  "konsolidasi_harapan": [
+    {
+      "biaya_operasional": 30000000,
+      "bulan": "Oktober",
+      "cabang": "Jakarta Pusat",
+      "hpp": 50000000,
+      "laba": 30000000,
+      "penjualan_netto": 110000000
+    },
+    {
+      "biaya_operasional": 23000000,
+      "bulan": "Oktober",
+      "cabang": "Bandung",
+      "hpp": 38000000,
+      "laba": 24000000,
+      "penjualan_netto": 85000000
+    },
+    {
+      "biaya_operasional": 24000000,
+      "bulan": "Oktober",
+      "cabang": "Surabaya",
+      "hpp": 38000000,
+      "laba": 18000000,
+      "penjualan_netto": 80000000
+    },
+    {
+      "biaya_operasional": 25000000,
+      "bulan": "Oktober",
+      "cabang": "Medan",
+      "hpp": 36000000,
+      "laba": -6000000,
+      "penjualan_netto": 55000000
+    },
+    {
+      "biaya_operasional": 31000000,
+      "bulan": "Oktober",
+      "cabang": "Jakarta Selatan",
+      "hpp": 40000000,
+      "laba": -3000000,
+      "penjualan_netto": 68000000
+    },
+    {
+      "biaya_operasional": 133000000,
+      "bulan": "Oktober",
+      "cabang": "Total",
+      "hpp": 202000000,
+      "laba": 63000000,
+      "penjualan_netto": 398000000
+    },
+    {
+      "biaya_operasional": 30000000,
+      "bulan": "November",
+      "cabang": "Jakarta Pusat",
+      "hpp": 55000000,
+      "laba": 35000000,
+      "penjualan_netto": 120000000
+    },
+    {
+      "biaya_operasional": 25000000,
+      "bulan": "November",
+      "cabang": "Bandung",
+      "hpp": 42000000,
+      "laba": 28000000,
+      "penjualan_netto": 95000000
+    },
+    {
+      "biaya_operasional": 26000000,
+      "bulan": "November",
+      "cabang": "Surabaya",
+      "hpp": 40000000,
+      "laba": 22000000,
+      "penjualan_netto": 88000000
+    },
+    {
+      "biaya_operasional": 26000000,
+      "bulan": "November",
+      "cabang": "Medan",
+      "hpp": 38000000,
+      "laba": -4000000,
+      "penjualan_netto": 60000000
+    },
+    {
+      "biaya_operasional": 22000000,
+      "bulan": "November",
+      "cabang": "Jakarta Selatan",
+      "hpp": 35000000,
+      "laba": 19000000,
+      "penjualan_netto": 76000000
+    },
+    {
+      "biaya_operasional": 129000000,
+      "bulan": "November",
+      "cabang": "Total",
+      "hpp": 210000000,
+      "laba": 100000000,
+      "penjualan_netto": 439000000
+    }
+  ],
+  "kontribusi_laba": [
+    {
+      "cabang": "Jakarta Pusat",
+      "kontribusi": 0.35,
+      "laba_november": 35000000
+    },
+    {
+      "cabang": "Bandung",
+      "kontribusi": 0.28,
+      "laba_november": 28000000
+    },
+    {
+      "cabang": "Surabaya",
+      "kontribusi": 0.22,
+      "laba_november": 22000000
+    },
+    {
+      "cabang": "Medan",
+      "kontribusi": -0.04,
+      "laba_november": -4000000
+    },
+    {
+      "cabang": "Jakarta Selatan",
+      "kontribusi": 0.19,
+      "laba_november": 19000000
+    }
+  ],
+  "laba_per_cabang_bulanan": [
+    {
+      "cabang": "Jakarta Pusat",
+      "november": 35000000,
+      "oktober": 30000000
+    },
+    {
+      "cabang": "Bandung",
+      "november": 28000000,
+      "oktober": 24000000
+    },
+    {
+      "cabang": "Surabaya",
+      "november": 22000000,
+      "oktober": 18000000
+    },
+    {
+      "cabang": "Medan",
+      "november": -4000000,
+      "oktober": -6000000
+    },
+    {
+      "cabang": "Jakarta Selatan",
+      "november": 19000000,
+      "oktober": -3000000
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Jakarta Pusat",
+    "Bandung",
+    "Surabaya",
+    "Medan",
+    "Jakarta Selatan",
+    "Konsolidasi"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-16-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-16",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-16 Office Quest",
+  "type": "spreadsheet"
+}

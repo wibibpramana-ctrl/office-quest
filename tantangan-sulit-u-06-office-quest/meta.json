@@ -1,0 +1,318 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "jumlah_diusulkan": 4,
+  "karyawan_harapan": [
+    {
+      "kehadiran": 100,
+      "masa_kerja": 12,
+      "nama": "Maya Anggraini",
+      "nilai_kinerja": 98,
+      "peringkat": 1,
+      "rekomendasi": "Diusulkan",
+      "skor_akhir": 99.0,
+      "skor_masa_kerja": 100
+    },
+    {
+      "kehadiran": 98,
+      "masa_kerja": 11,
+      "nama": "Dian Cahyono",
+      "nilai_kinerja": 96,
+      "peringkat": 2,
+      "rekomendasi": "Diusulkan",
+      "skor_akhir": 97.4,
+      "skor_masa_kerja": 100
+    },
+    {
+      "kehadiran": 97,
+      "masa_kerja": 10,
+      "nama": "Rizky Ananda",
+      "nilai_kinerja": 95,
+      "peringkat": 3,
+      "rekomendasi": "Diusulkan",
+      "skor_akhir": 96.6,
+      "skor_masa_kerja": 100
+    },
+    {
+      "kehadiran": 96,
+      "masa_kerja": 9,
+      "nama": "Dedi Supriadi",
+      "nilai_kinerja": 94,
+      "peringkat": 4,
+      "rekomendasi": "Diusulkan",
+      "skor_akhir": 93.8,
+      "skor_masa_kerja": 90
+    },
+    {
+      "kehadiran": 90,
+      "masa_kerja": 8,
+      "nama": "Joko Santoso",
+      "nilai_kinerja": 97,
+      "peringkat": 5,
+      "rekomendasi": "Belum",
+      "skor_akhir": 91.5,
+      "skor_masa_kerja": 80
+    },
+    {
+      "kehadiran": 94,
+      "masa_kerja": 7,
+      "nama": "Sari Melati",
+      "nilai_kinerja": 88,
+      "peringkat": 7,
+      "rekomendasi": "Belum",
+      "skor_akhir": 86.2,
+      "skor_masa_kerja": 70
+    },
+    {
+      "kehadiran": 88,
+      "masa_kerja": 6,
+      "nama": "Ayu Lestari",
+      "nilai_kinerja": 90,
+      "peringkat": 10,
+      "rekomendasi": "Belum",
+      "skor_akhir": 83.4,
+      "skor_masa_kerja": 60
+    },
+    {
+      "kehadiran": 92,
+      "masa_kerja": 5,
+      "nama": "Hendra Gunawan",
+      "nilai_kinerja": 89,
+      "peringkat": 12,
+      "rekomendasi": "Belum",
+      "skor_akhir": 82.1,
+      "skor_masa_kerja": 50
+    },
+    {
+      "kehadiran": 85,
+      "masa_kerja": 8,
+      "nama": "Tono Wibowo",
+      "nilai_kinerja": 87,
+      "peringkat": 9,
+      "rekomendasi": "Belum",
+      "skor_akhir": 85.0,
+      "skor_masa_kerja": 80
+    },
+    {
+      "kehadiran": 91,
+      "masa_kerja": 4,
+      "nama": "Fitri Amelia",
+      "nilai_kinerja": 86,
+      "peringkat": 17,
+      "rekomendasi": "Belum",
+      "skor_akhir": 78.3,
+      "skor_masa_kerja": 40
+    },
+    {
+      "kehadiran": 80,
+      "masa_kerja": 10,
+      "nama": "Dewi Sartika",
+      "nilai_kinerja": 85,
+      "peringkat": 6,
+      "rekomendasi": "Belum",
+      "skor_akhir": 86.5,
+      "skor_masa_kerja": 100
+    },
+    {
+      "kehadiran": 94,
+      "masa_kerja": 3,
+      "nama": "Eko Saputra",
+      "nilai_kinerja": 84,
+      "peringkat": 22,
+      "rekomendasi": "Belum",
+      "skor_akhir": 76.2,
+      "skor_masa_kerja": 30
+    },
+    {
+      "kehadiran": 82,
+      "masa_kerja": 12,
+      "nama": "Putri Maharani",
+      "nilai_kinerja": 83,
+      "peringkat": 8,
+      "rekomendasi": "Belum",
+      "skor_akhir": 86.1,
+      "skor_masa_kerja": 100
+    },
+    {
+      "kehadiran": 90,
+      "masa_kerja": 6,
+      "nama": "Andi Firmansyah",
+      "nilai_kinerja": 82,
+      "peringkat": 14,
+      "rekomendasi": "Belum",
+      "skor_akhir": 80.0,
+      "skor_masa_kerja": 60
+    },
+    {
+      "kehadiran": 96,
+      "masa_kerja": 2,
+      "nama": "Rina Wijaya",
+      "nilai_kinerja": 81,
+      "peringkat": 25,
+      "rekomendasi": "Belum",
+      "skor_akhir": 73.3,
+      "skor_masa_kerja": 20
+    },
+    {
+      "kehadiran": 77,
+      "masa_kerja": 15,
+      "nama": "Budi Santosa",
+      "nilai_kinerja": 80,
+      "peringkat": 11,
+      "rekomendasi": "Belum",
+      "skor_akhir": 83.1,
+      "skor_masa_kerja": 100
+    },
+    {
+      "kehadiran": 84,
+      "masa_kerja": 7,
+      "nama": "Agus Setiawan",
+      "nilai_kinerja": 79,
+      "peringkat": 16,
+      "rekomendasi": "Belum",
+      "skor_akhir": 78.7,
+      "skor_masa_kerja": 70
+    },
+    {
+      "kehadiran": 99,
+      "masa_kerja": 1,
+      "nama": "Lina Marlina",
+      "nilai_kinerja": 78,
+      "peringkat": 27,
+      "rekomendasi": "Belum",
+      "skor_akhir": 70.7,
+      "skor_masa_kerja": 10
+    },
+    {
+      "kehadiran": 76,
+      "masa_kerja": 9,
+      "nama": "Rizal Ramadhan",
+      "nilai_kinerja": 77,
+      "peringkat": 15,
+      "rekomendasi": "Belum",
+      "skor_akhir": 79.3,
+      "skor_masa_kerja": 90
+    },
+    {
+      "kehadiran": 88,
+      "masa_kerja": 5,
+      "nama": "Anisa Rahmawati",
+      "nilai_kinerja": 76,
+      "peringkat": 23,
+      "rekomendasi": "Belum",
+      "skor_akhir": 74.4,
+      "skor_masa_kerja": 50
+    },
+    {
+      "kehadiran": 92,
+      "masa_kerja": 4,
+      "nama": "Yoga Pratama",
+      "nilai_kinerja": 75,
+      "peringkat": 26,
+      "rekomendasi": "Belum",
+      "skor_akhir": 73.1,
+      "skor_masa_kerja": 40
+    },
+    {
+      "kehadiran": 79,
+      "masa_kerja": 11,
+      "nama": "Ratna Dewi",
+      "nilai_kinerja": 74,
+      "peringkat": 13,
+      "rekomendasi": "Belum",
+      "skor_akhir": 80.7,
+      "skor_masa_kerja": 100
+    },
+    {
+      "kehadiran": 83,
+      "masa_kerja": 6,
+      "nama": "Dedi Kurniawan",
+      "nilai_kinerja": 73,
+      "peringkat": 24,
+      "rekomendasi": "Belum",
+      "skor_akhir": 73.4,
+      "skor_masa_kerja": 60
+    },
+    {
+      "kehadiran": 86,
+      "masa_kerja": 8,
+      "nama": "Sinta Maharani",
+      "nilai_kinerja": 72,
+      "peringkat": 19,
+      "rekomendasi": "Belum",
+      "skor_akhir": 77.8,
+      "skor_masa_kerja": 80
+    },
+    {
+      "kehadiran": 75,
+      "masa_kerja": 13,
+      "nama": "Kartika Sari",
+      "nilai_kinerja": 71,
+      "peringkat": 18,
+      "rekomendasi": "Belum",
+      "skor_akhir": 78.0,
+      "skor_masa_kerja": 100
+    },
+    {
+      "kehadiran": 81,
+      "masa_kerja": 9,
+      "nama": "Fajar Ramadhan",
+      "nilai_kinerja": 70,
+      "peringkat": 21,
+      "rekomendasi": "Belum",
+      "skor_akhir": 77.3,
+      "skor_masa_kerja": 90
+    },
+    {
+      "kehadiran": 77,
+      "masa_kerja": 14,
+      "nama": "Wulan Sari",
+      "nilai_kinerja": 69,
+      "peringkat": 20,
+      "rekomendasi": "Belum",
+      "skor_akhir": 77.6,
+      "skor_masa_kerja": 100
+    },
+    {
+      "kehadiran": 89,
+      "masa_kerja": 3,
+      "nama": "Bambang Sutrisno",
+      "nilai_kinerja": 68,
+      "peringkat": 29,
+      "rekomendasi": "Belum",
+      "skor_akhir": 66.7,
+      "skor_masa_kerja": 30
+    },
+    {
+      "kehadiran": 93,
+      "masa_kerja": 2,
+      "nama": "Citra Lestari",
+      "nilai_kinerja": 67,
+      "peringkat": 30,
+      "rekomendasi": "Belum",
+      "skor_akhir": 65.4,
+      "skor_masa_kerja": 20
+    },
+    {
+      "kehadiran": 80,
+      "masa_kerja": 5,
+      "nama": "Gita Permata",
+      "nilai_kinerja": 66,
+      "peringkat": 28,
+      "rekomendasi": "Belum",
+      "skor_akhir": 67.0,
+      "skor_masa_kerja": 50
+    }
+  ],
+  "kode_tantangan": "U-06",
+  "sheets": [
+    "Instruksi",
+    "Penilaian Promosi"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-06-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-06",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-06 Office Quest",
+  "type": "spreadsheet"
+}

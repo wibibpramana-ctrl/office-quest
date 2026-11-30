@@ -1,0 +1,173 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sulit-u-10-office-quest/tantangan-sulit-u-10-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Januari",
+    "Februari",
+    "Maret",
+    "April",
+    "Mei",
+    "Juni",
+    "Juli",
+    "Agustus",
+    "September",
+    "Oktober",
+    "November",
+    "Desember",
+    "Laporan Tahunan"
+  ],
+  "sheet_count": 14,
+  "populated_cells": 318,
+  "formulas": 0,
+  "charts": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 27,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 25,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 9,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 9,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 9,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 9,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 9,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 9,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 9,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 9,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 9,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 9,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 9,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 9,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 39,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 33,
+      "columns": 4,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Januari",
+      "Februari",
+      "Maret",
+      "April",
+      "Mei",
+      "Juni",
+      "Juli",
+      "Agustus",
+      "September",
+      "Oktober",
+      "November",
+      "Desember",
+      "Laporan Tahunan"
+    ]
+  }
+}

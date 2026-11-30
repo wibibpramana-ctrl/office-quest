@@ -1,0 +1,132 @@
+{
+  "alokasi_harapan": [
+    {
+      "blok_a": 48000000,
+      "blok_b": 42000000,
+      "blok_c": 30000000,
+      "dasar_alokasi": "Luas",
+      "jenis_biaya": "Sewa crane",
+      "total": 120000000
+    },
+    {
+      "blok_a": 36000000,
+      "blok_b": 27000000,
+      "blok_c": 27000000,
+      "dasar_alokasi": "Jam kerja",
+      "jenis_biaya": "Upah mandor",
+      "total": 90000000
+    },
+    {
+      "blok_a": 24000000,
+      "blok_b": 21000000,
+      "blok_c": 15000000,
+      "dasar_alokasi": "Luas",
+      "jenis_biaya": "Listrik proyek",
+      "total": 60000000
+    },
+    {
+      "blok_a": 60000000,
+      "blok_b": 52500000,
+      "blok_c": 37500000,
+      "dasar_alokasi": "Pemakaian material",
+      "jenis_biaya": "Material bersama",
+      "total": 150000000
+    },
+    {
+      "blok_a": 19200000,
+      "blok_b": 14400000,
+      "blok_c": 14400000,
+      "dasar_alokasi": "Jam kerja",
+      "jenis_biaya": "Biaya keamanan",
+      "total": 48000000
+    },
+    {
+      "blok_a": 28800000,
+      "blok_b": 25200000,
+      "blok_c": 18000000,
+      "dasar_alokasi": "Pemakaian material",
+      "jenis_biaya": "Sewa alat berat",
+      "total": 72000000
+    }
+  ],
+  "blok_laba_terbesar": "Blok A",
+  "dasar_alokasi": {
+    "blok_a": {
+      "jam_kerja": 1200,
+      "luas_m2": 400,
+      "material_kg": 800
+    },
+    "blok_b": {
+      "jam_kerja": 900,
+      "luas_m2": 350,
+      "material_kg": 700
+    },
+    "blok_c": {
+      "jam_kerja": 900,
+      "luas_m2": 250,
+      "material_kg": 500
+    }
+  },
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "kode_tantangan": "U-15",
+  "laba_per_blok": [
+    {
+      "blok": "Blok A",
+      "laba": 234000000,
+      "pendapatan": 450000000,
+      "total_biaya": 216000000
+    },
+    {
+      "blok": "Blok B",
+      "laba": 197900000,
+      "pendapatan": 380000000,
+      "total_biaya": 182100000
+    },
+    {
+      "blok": "Blok C",
+      "laba": 158100000,
+      "pendapatan": 300000000,
+      "total_biaya": 141900000
+    }
+  ],
+  "pendapatan_per_blok": [
+    {
+      "blok": "Blok A",
+      "pendapatan": 450000000
+    },
+    {
+      "blok": "Blok B",
+      "pendapatan": 380000000
+    },
+    {
+      "blok": "Blok C",
+      "pendapatan": 300000000
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Biaya Proyek",
+    "Alokasi per Blok"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-15-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-15",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-15 Office Quest",
+  "total_biaya_per_blok": [
+    {
+      "blok": "Blok A",
+      "total_biaya": 216000000
+    },
+    {
+      "blok": "Blok B",
+      "total_biaya": 182100000
+    },
+    {
+      "blok": "Blok C",
+      "total_biaya": 141900000
+    }
+  ],
+  "type": "spreadsheet"
+}

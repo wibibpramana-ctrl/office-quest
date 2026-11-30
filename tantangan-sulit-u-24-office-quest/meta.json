@@ -1,0 +1,154 @@
+{
+  "di_bawah_minimum": {
+    "marketplace": 6,
+    "reseller": 10,
+    "toko": 3
+  },
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "kode_tantangan": "U-24",
+  "produk_harapan": [
+    {
+      "harga_jual": 20000,
+      "harga_min_marketplace": 13750,
+      "harga_min_reseller": 18000,
+      "harga_min_toko": 12375,
+      "hpp": 9900,
+      "produk": "Keripik Singkong Balado",
+      "status_marketplace": "OK",
+      "status_reseller": "OK",
+      "status_toko": "OK"
+    },
+    {
+      "harga_jual": 25000,
+      "harga_min_marketplace": 27500,
+      "harga_min_reseller": 36000,
+      "harga_min_toko": 24750,
+      "hpp": 19800,
+      "produk": "Kopi Bubuk Robusta 250g",
+      "status_marketplace": "Di bawah minimum",
+      "status_reseller": "Di bawah minimum",
+      "status_toko": "OK"
+    },
+    {
+      "harga_jual": 35000,
+      "harga_min_marketplace": 41250,
+      "harga_min_reseller": 54000,
+      "harga_min_toko": 37125,
+      "hpp": 29700,
+      "produk": "Teh Melati Sachet",
+      "status_marketplace": "Di bawah minimum",
+      "status_reseller": "Di bawah minimum",
+      "status_toko": "Di bawah minimum"
+    },
+    {
+      "harga_jual": 60000,
+      "harga_min_marketplace": 55000,
+      "harga_min_reseller": 72000,
+      "harga_min_toko": 49500,
+      "hpp": 39600,
+      "produk": "Gula Aren Cair 500 ml",
+      "status_marketplace": "OK",
+      "status_reseller": "Di bawah minimum",
+      "status_toko": "OK"
+    },
+    {
+      "harga_jual": 65000,
+      "harga_min_marketplace": 68750,
+      "harga_min_reseller": 90000,
+      "harga_min_toko": 61875,
+      "hpp": 49500,
+      "produk": "Biskuit Kelapa",
+      "status_marketplace": "Di bawah minimum",
+      "status_reseller": "Di bawah minimum",
+      "status_toko": "OK"
+    },
+    {
+      "harga_jual": 85000,
+      "harga_min_marketplace": 82500,
+      "harga_min_reseller": 108000,
+      "harga_min_toko": 74250,
+      "hpp": 59400,
+      "produk": "Sambal Terasi Botol",
+      "status_marketplace": "OK",
+      "status_reseller": "Di bawah minimum",
+      "status_toko": "OK"
+    },
+    {
+      "harga_jual": 80000,
+      "harga_min_marketplace": 96250,
+      "harga_min_reseller": 126000,
+      "harga_min_toko": 86625,
+      "hpp": 69300,
+      "produk": "Kerupuk Udang",
+      "status_marketplace": "Di bawah minimum",
+      "status_reseller": "Di bawah minimum",
+      "status_toko": "Di bawah minimum"
+    },
+    {
+      "harga_jual": 120000,
+      "harga_min_marketplace": 110000,
+      "harga_min_reseller": 144000,
+      "harga_min_toko": 99000,
+      "hpp": 79200,
+      "produk": "Cokelat Batangan",
+      "status_marketplace": "OK",
+      "status_reseller": "Di bawah minimum",
+      "status_toko": "OK"
+    },
+    {
+      "harga_jual": 115000,
+      "harga_min_marketplace": 123750,
+      "harga_min_reseller": 162000,
+      "harga_min_toko": 111375,
+      "hpp": 89100,
+      "produk": "Mie Instan Goreng",
+      "status_marketplace": "Di bawah minimum",
+      "status_reseller": "Di bawah minimum",
+      "status_toko": "OK"
+    },
+    {
+      "harga_jual": 150000,
+      "harga_min_marketplace": 137500,
+      "harga_min_reseller": 180000,
+      "harga_min_toko": 123750,
+      "hpp": 99000,
+      "produk": "Minyak Goreng 1 L",
+      "status_marketplace": "OK",
+      "status_reseller": "Di bawah minimum",
+      "status_toko": "OK"
+    },
+    {
+      "harga_jual": 210000,
+      "harga_min_marketplace": 151250,
+      "harga_min_reseller": 198000,
+      "harga_min_toko": 136125,
+      "hpp": 108900,
+      "produk": "Sirup Cocopandan",
+      "status_marketplace": "OK",
+      "status_reseller": "OK",
+      "status_toko": "OK"
+    },
+    {
+      "harga_jual": 140000,
+      "harga_min_marketplace": 165000,
+      "harga_min_reseller": 216000,
+      "harga_min_toko": 148500,
+      "hpp": 118800,
+      "produk": "Abon Sapi",
+      "status_marketplace": "Di bawah minimum",
+      "status_reseller": "Di bawah minimum",
+      "status_toko": "Di bawah minimum"
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Harga per Kanal"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-24-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-24",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-24 Office Quest",
+  "type": "spreadsheet"
+}

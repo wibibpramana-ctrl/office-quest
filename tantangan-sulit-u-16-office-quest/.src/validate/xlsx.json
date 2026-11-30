@@ -1,0 +1,88 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sulit-u-16-office-quest/tantangan-sulit-u-16-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Jakarta Pusat",
+    "Bandung",
+    "Surabaya",
+    "Medan",
+    "Jakarta Selatan",
+    "Konsolidasi"
+  ],
+  "sheet_count": 7,
+  "populated_cells": 152,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 26,
+      "formulas": 0,
+      "rows": 24,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 18,
+      "formulas": 0,
+      "rows": 8,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 18,
+      "formulas": 0,
+      "rows": 8,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 15,
+      "formulas": 0,
+      "rows": 7,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "rows": 14,
+      "columns": 2,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 15,
+      "formulas": 0,
+      "rows": 6,
+      "columns": 4,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 39,
+      "formulas": 0,
+      "rows": 26,
+      "columns": 7,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Jakarta Pusat",
+      "Bandung",
+      "Surabaya",
+      "Medan",
+      "Jakarta Selatan",
+      "Konsolidasi"
+    ]
+  }
+}

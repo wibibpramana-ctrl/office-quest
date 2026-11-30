@@ -1,0 +1,144 @@
+{
+  "bulan_terbaik": {
+    "bulan": "Desember",
+    "laba": 30000000
+  },
+  "bulan_terburuk": {
+    "bulan": "Januari",
+    "laba": 12000000
+  },
+  "format": "xlsx",
+  "hadiah_item_eksklusif": "EKS-09 Blazer Eksekutif Navy",
+  "hadiah_koin": 10000,
+  "kode_tantangan": "U-10",
+  "laba_per_bulan": [
+    {
+      "bulan": "Januari",
+      "laba": 12000000,
+      "total_biaya": 18000000,
+      "total_penjualan": 30000000
+    },
+    {
+      "bulan": "Februari",
+      "laba": 14000000,
+      "total_biaya": 19000000,
+      "total_penjualan": 33000000
+    },
+    {
+      "bulan": "Maret",
+      "laba": 16000000,
+      "total_biaya": 20000000,
+      "total_penjualan": 36000000
+    },
+    {
+      "bulan": "April",
+      "laba": 18000000,
+      "total_biaya": 21000000,
+      "total_penjualan": 39000000
+    },
+    {
+      "bulan": "Mei",
+      "laba": 19000000,
+      "total_biaya": 23000000,
+      "total_penjualan": 42000000
+    },
+    {
+      "bulan": "Juni",
+      "laba": 21000000,
+      "total_biaya": 24000000,
+      "total_penjualan": 45000000
+    },
+    {
+      "bulan": "Juli",
+      "laba": 13000000,
+      "total_biaya": 21000000,
+      "total_penjualan": 34000000
+    },
+    {
+      "bulan": "Agustus",
+      "laba": 15000000,
+      "total_biaya": 21000000,
+      "total_penjualan": 36000000
+    },
+    {
+      "bulan": "September",
+      "laba": 17000000,
+      "total_biaya": 21000000,
+      "total_penjualan": 38000000
+    },
+    {
+      "bulan": "Oktober",
+      "laba": 20000000,
+      "total_biaya": 22000000,
+      "total_penjualan": 42000000
+    },
+    {
+      "bulan": "November",
+      "laba": 25000000,
+      "total_biaya": 23000000,
+      "total_penjualan": 48000000
+    },
+    {
+      "bulan": "Desember",
+      "laba": 30000000,
+      "total_biaya": 25000000,
+      "total_penjualan": 55000000
+    }
+  ],
+  "laporan_harapan": [
+    {
+      "cabang": "Jakarta Pusat",
+      "laba": 60000000,
+      "total_biaya": 53900000,
+      "total_penjualan": 113900000
+    },
+    {
+      "cabang": "Jakarta Selatan",
+      "laba": 50000000,
+      "total_biaya": 48100000,
+      "total_penjualan": 98100000
+    },
+    {
+      "cabang": "Bandung",
+      "laba": 44000000,
+      "total_biaya": 52200000,
+      "total_penjualan": 96200000
+    },
+    {
+      "cabang": "Surabaya",
+      "laba": 38000000,
+      "total_biaya": 46300000,
+      "total_penjualan": 84300000
+    },
+    {
+      "cabang": "Medan",
+      "laba": 28000000,
+      "total_biaya": 57500000,
+      "total_penjualan": 85500000
+    }
+  ],
+  "memerlukan_grafik": true,
+  "pertumbuhan_paruh_kedua": 0.2,
+  "sheets": [
+    "Instruksi",
+    "Januari",
+    "Februari",
+    "Maret",
+    "April",
+    "Mei",
+    "Juni",
+    "Juli",
+    "Agustus",
+    "September",
+    "Oktober",
+    "November",
+    "Desember",
+    "Laporan Tahunan"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-10-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-10",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-10 Office Quest",
+  "type": "spreadsheet"
+}

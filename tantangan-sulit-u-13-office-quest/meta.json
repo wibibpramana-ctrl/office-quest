@@ -1,0 +1,602 @@
+{
+  "faktur_harapan": [
+    {
+      "bucket": "1–30 hari",
+      "jumlah_piutang": 1430000,
+      "no_faktur": "INV-001",
+      "pelanggan": "Toko Maju Bersama",
+      "tanggal_faktur": "2026-10-06",
+      "tanggal_jatuh_tempo": "2026-10-31",
+      "umur": 30
+    },
+    {
+      "bucket": "Lancar",
+      "jumlah_piutang": 11220000,
+      "no_faktur": "INV-002",
+      "pelanggan": "Toko Lestari Abadi",
+      "tanggal_faktur": "2026-10-05",
+      "tanggal_jatuh_tempo": "2026-12-16",
+      "umur": -16
+    },
+    {
+      "bucket": ">90 hari",
+      "jumlah_piutang": 15240000,
+      "no_faktur": "INV-003",
+      "pelanggan": "Toko Eka Jaya",
+      "tanggal_faktur": "2026-06-13",
+      "tanggal_jatuh_tempo": "2026-08-28",
+      "umur": 94
+    },
+    {
+      "bucket": "1–30 hari",
+      "jumlah_piutang": 8270000,
+      "no_faktur": "INV-004",
+      "pelanggan": "Toko Jaya Abadi",
+      "tanggal_faktur": "2026-10-14",
+      "tanggal_jatuh_tempo": "2026-11-16",
+      "umur": 14
+    },
+    {
+      "bucket": ">90 hari",
+      "jumlah_piutang": 15030000,
+      "no_faktur": "INV-005",
+      "pelanggan": "Toko Kencana Wungu",
+      "tanggal_faktur": "2026-04-20",
+      "tanggal_jatuh_tempo": "2026-07-07",
+      "umur": 146
+    },
+    {
+      "bucket": "61–90 hari",
+      "jumlah_piutang": 17000000,
+      "no_faktur": "INV-006",
+      "pelanggan": "Toko Makmur Sentosa",
+      "tanggal_faktur": "2026-06-21",
+      "tanggal_jatuh_tempo": "2026-09-16",
+      "umur": 75
+    },
+    {
+      "bucket": "1–30 hari",
+      "jumlah_piutang": 19240000,
+      "no_faktur": "INV-007",
+      "pelanggan": "Toko Permata Hati",
+      "tanggal_faktur": "2026-10-21",
+      "tanggal_jatuh_tempo": "2026-11-27",
+      "umur": 3
+    },
+    {
+      "bucket": "61–90 hari",
+      "jumlah_piutang": 9570000,
+      "no_faktur": "INV-008",
+      "pelanggan": "Toko Sumber Rezeki",
+      "tanggal_faktur": "2026-06-15",
+      "tanggal_jatuh_tempo": "2026-09-01",
+      "umur": 90
+    },
+    {
+      "bucket": "61–90 hari",
+      "jumlah_piutang": 13000000,
+      "no_faktur": "INV-009",
+      "pelanggan": "Toko Rezeki Lancar",
+      "tanggal_faktur": "2026-06-21",
+      "tanggal_jatuh_tempo": "2026-09-06",
+      "umur": 85
+    },
+    {
+      "bucket": "1–30 hari",
+      "jumlah_piutang": 19010000,
+      "no_faktur": "INV-010",
+      "pelanggan": "Toko Citra Mandiri",
+      "tanggal_faktur": "2026-08-08",
+      "tanggal_jatuh_tempo": "2026-11-16",
+      "umur": 14
+    },
+    {
+      "bucket": "31–60 hari",
+      "jumlah_piutang": 2370000,
+      "no_faktur": "INV-011",
+      "pelanggan": "Toko Sinar Jaya",
+      "tanggal_faktur": "2026-09-29",
+      "tanggal_jatuh_tempo": "2026-10-23",
+      "umur": 38
+    },
+    {
+      "bucket": "Lancar",
+      "jumlah_piutang": 1420000,
+      "no_faktur": "INV-012",
+      "pelanggan": "Toko Budi Luhur",
+      "tanggal_faktur": "2026-11-08",
+      "tanggal_jatuh_tempo": "2026-12-19",
+      "umur": -19
+    },
+    {
+      "bucket": "31–60 hari",
+      "jumlah_piutang": 14000000,
+      "no_faktur": "INV-013",
+      "pelanggan": "Toko Cahaya Baru",
+      "tanggal_faktur": "2026-06-14",
+      "tanggal_jatuh_tempo": "2026-10-06",
+      "umur": 55
+    },
+    {
+      "bucket": "31–60 hari",
+      "jumlah_piutang": 1540000,
+      "no_faktur": "INV-014",
+      "pelanggan": "Toko Purnama Indah",
+      "tanggal_faktur": "2026-07-05",
+      "tanggal_jatuh_tempo": "2026-10-25",
+      "umur": 36
+    },
+    {
+      "bucket": "1–30 hari",
+      "jumlah_piutang": 9980000,
+      "no_faktur": "INV-015",
+      "pelanggan": "Toko Sari Rasa",
+      "tanggal_faktur": "2026-09-27",
+      "tanggal_jatuh_tempo": "2026-11-24",
+      "umur": 6
+    },
+    {
+      "bucket": "61–90 hari",
+      "jumlah_piutang": 9580000,
+      "no_faktur": "INV-016",
+      "pelanggan": "Toko Utama Jaya",
+      "tanggal_faktur": "2026-06-15",
+      "tanggal_jatuh_tempo": "2026-09-09",
+      "umur": 82
+    },
+    {
+      "bucket": ">90 hari",
+      "jumlah_piutang": 1540000,
+      "no_faktur": "INV-017",
+      "pelanggan": "Toko Maju Bersama",
+      "tanggal_faktur": "2026-05-02",
+      "tanggal_jatuh_tempo": "2026-07-16",
+      "umur": 137
+    },
+    {
+      "bucket": "31–60 hari",
+      "jumlah_piutang": 5970000,
+      "no_faktur": "INV-018",
+      "pelanggan": "Toko Anugerah Baru",
+      "tanggal_faktur": "2026-09-11",
+      "tanggal_jatuh_tempo": "2026-10-19",
+      "umur": 42
+    },
+    {
+      "bucket": ">90 hari",
+      "jumlah_piutang": 24000000,
+      "no_faktur": "INV-019",
+      "pelanggan": "Toko Berkah Jaya",
+      "tanggal_faktur": "2026-05-26",
+      "tanggal_jatuh_tempo": "2026-08-02",
+      "umur": 120
+    },
+    {
+      "bucket": ">90 hari",
+      "jumlah_piutang": 7470000,
+      "no_faktur": "INV-020",
+      "pelanggan": "Toko Pelita Jaya",
+      "tanggal_faktur": "2026-02-26",
+      "tanggal_jatuh_tempo": "2026-06-13",
+      "umur": 170
+    },
+    {
+      "bucket": "Lancar",
+      "jumlah_piutang": 3000000,
+      "no_faktur": "INV-021",
+      "pelanggan": "Toko Mitra Usaha",
+      "tanggal_faktur": "2026-09-09",
+      "tanggal_jatuh_tempo": "2026-12-10",
+      "umur": -10
+    },
+    {
+      "bucket": "61–90 hari",
+      "jumlah_piutang": 9440000,
+      "no_faktur": "INV-022",
+      "pelanggan": "Toko Mitra Usaha",
+      "tanggal_faktur": "2026-08-03",
+      "tanggal_jatuh_tempo": "2026-09-20",
+      "umur": 71
+    },
+    {
+      "bucket": "Lancar",
+      "jumlah_piutang": 17380000,
+      "no_faktur": "INV-023",
+      "pelanggan": "Toko Tunas Harapan",
+      "tanggal_faktur": "2026-09-14",
+      "tanggal_jatuh_tempo": "2026-12-17",
+      "umur": -17
+    },
+    {
+      "bucket": "Lancar",
+      "jumlah_piutang": 9280000,
+      "no_faktur": "INV-024",
+      "pelanggan": "Toko Nusantara Jaya",
+      "tanggal_faktur": "2026-11-29",
+      "tanggal_jatuh_tempo": "2026-12-15",
+      "umur": -15
+    },
+    {
+      "bucket": ">90 hari",
+      "jumlah_piutang": 15000000,
+      "no_faktur": "INV-025",
+      "pelanggan": "Toko Cahaya Baru",
+      "tanggal_faktur": "2026-07-02",
+      "tanggal_jatuh_tempo": "2026-08-22",
+      "umur": 100
+    },
+    {
+      "bucket": "Lancar",
+      "jumlah_piutang": 11060000,
+      "no_faktur": "INV-026",
+      "pelanggan": "Toko Garuda Mas",
+      "tanggal_faktur": "2026-11-15",
+      "tanggal_jatuh_tempo": "2026-12-23",
+      "umur": -23
+    },
+    {
+      "bucket": "Lancar",
+      "jumlah_piutang": 3370000,
+      "no_faktur": "INV-027",
+      "pelanggan": "Toko Cahaya Fajar",
+      "tanggal_faktur": "2026-09-17",
+      "tanggal_jatuh_tempo": "2026-12-17",
+      "umur": -17
+    },
+    {
+      "bucket": "1–30 hari",
+      "jumlah_piutang": 16000000,
+      "no_faktur": "INV-028",
+      "pelanggan": "Toko Makmur Sentosa",
+      "tanggal_faktur": "2026-09-17",
+      "tanggal_jatuh_tempo": "2026-11-12",
+      "umur": 18
+    },
+    {
+      "bucket": "61–90 hari",
+      "jumlah_piutang": 12000000,
+      "no_faktur": "INV-029",
+      "pelanggan": "Toko Rezeki Lancar",
+      "tanggal_faktur": "2026-07-04",
+      "tanggal_jatuh_tempo": "2026-09-26",
+      "umur": 65
+    },
+    {
+      "bucket": "1–30 hari",
+      "jumlah_piutang": 18000000,
+      "no_faktur": "INV-030",
+      "pelanggan": "Toko Sinar Abadi",
+      "tanggal_faktur": "2026-08-27",
+      "tanggal_jatuh_tempo": "2026-11-05",
+      "umur": 25
+    },
+    {
+      "bucket": ">90 hari",
+      "jumlah_piutang": 3690000,
+      "no_faktur": "INV-031",
+      "pelanggan": "Toko Pelita Jaya",
+      "tanggal_faktur": "2026-05-24",
+      "tanggal_jatuh_tempo": "2026-08-13",
+      "umur": 109
+    },
+    {
+      "bucket": "61–90 hari",
+      "jumlah_piutang": 1040000,
+      "no_faktur": "INV-032",
+      "pelanggan": "Toko Cahaya Fajar",
+      "tanggal_faktur": "2026-08-01",
+      "tanggal_jatuh_tempo": "2026-09-28",
+      "umur": 63
+    },
+    {
+      "bucket": "31–60 hari",
+      "jumlah_piutang": 10960000,
+      "no_faktur": "INV-033",
+      "pelanggan": "Toko Harapan Baru",
+      "tanggal_faktur": "2026-08-30",
+      "tanggal_jatuh_tempo": "2026-10-08",
+      "umur": 53
+    },
+    {
+      "bucket": "Lancar",
+      "jumlah_piutang": 7850000,
+      "no_faktur": "INV-034",
+      "pelanggan": "Toko Bintang Timur",
+      "tanggal_faktur": "2026-10-29",
+      "tanggal_jatuh_tempo": "2026-12-07",
+      "umur": -7
+    },
+    {
+      "bucket": ">90 hari",
+      "jumlah_piutang": 3900000,
+      "no_faktur": "INV-035",
+      "pelanggan": "Toko Sumber Rezeki",
+      "tanggal_faktur": "2026-06-22",
+      "tanggal_jatuh_tempo": "2026-08-15",
+      "umur": 107
+    },
+    {
+      "bucket": "Lancar",
+      "jumlah_piutang": 8880000,
+      "no_faktur": "INV-036",
+      "pelanggan": "Toko Wijaya Kusuma",
+      "tanggal_faktur": "2026-09-28",
+      "tanggal_jatuh_tempo": "2026-12-13",
+      "umur": -13
+    },
+    {
+      "bucket": "31–60 hari",
+      "jumlah_piutang": 22000000,
+      "no_faktur": "INV-037",
+      "pelanggan": "Toko Berkah Jaya",
+      "tanggal_faktur": "2026-07-22",
+      "tanggal_jatuh_tempo": "2026-10-16",
+      "umur": 45
+    },
+    {
+      "bucket": "61–90 hari",
+      "jumlah_piutang": 8480000,
+      "no_faktur": "INV-038",
+      "pelanggan": "Toko Mentari Pagi",
+      "tanggal_faktur": "2026-08-02",
+      "tanggal_jatuh_tempo": "2026-09-10",
+      "umur": 81
+    },
+    {
+      "bucket": "31–60 hari",
+      "jumlah_piutang": 19810000,
+      "no_faktur": "INV-039",
+      "pelanggan": "Toko Dewi Sartika",
+      "tanggal_faktur": "2026-09-12",
+      "tanggal_jatuh_tempo": "2026-10-22",
+      "umur": 39
+    },
+    {
+      "bucket": "Lancar",
+      "jumlah_piutang": 2530000,
+      "no_faktur": "INV-040",
+      "pelanggan": "Toko Sari Rasa",
+      "tanggal_faktur": "2026-08-23",
+      "tanggal_jatuh_tempo": "2026-12-14",
+      "umur": -14
+    },
+    {
+      "bucket": "Lancar",
+      "jumlah_piutang": 10250000,
+      "no_faktur": "INV-041",
+      "pelanggan": "Toko Intan Permata",
+      "tanggal_faktur": "2026-11-18",
+      "tanggal_jatuh_tempo": "2026-12-10",
+      "umur": -10
+    },
+    {
+      "bucket": "31–60 hari",
+      "jumlah_piutang": 9570000,
+      "no_faktur": "INV-042",
+      "pelanggan": "Toko Bintang Timur",
+      "tanggal_faktur": "2026-08-15",
+      "tanggal_jatuh_tempo": "2026-10-27",
+      "umur": 34
+    },
+    {
+      "bucket": "1–30 hari",
+      "jumlah_piutang": 13830000,
+      "no_faktur": "INV-043",
+      "pelanggan": "Toko Harmoni Jaya",
+      "tanggal_faktur": "2026-09-22",
+      "tanggal_jatuh_tempo": "2026-11-16",
+      "umur": 14
+    },
+    {
+      "bucket": "61–90 hari",
+      "jumlah_piutang": 10050000,
+      "no_faktur": "INV-044",
+      "pelanggan": "Toko Keluarga Bahagia",
+      "tanggal_faktur": "2026-06-06",
+      "tanggal_jatuh_tempo": "2026-09-21",
+      "umur": 70
+    },
+    {
+      "bucket": ">90 hari",
+      "jumlah_piutang": 6670000,
+      "no_faktur": "INV-045",
+      "pelanggan": "Toko Damai Sejahtera",
+      "tanggal_faktur": "2026-05-05",
+      "tanggal_jatuh_tempo": "2026-07-03",
+      "umur": 150
+    },
+    {
+      "bucket": ">90 hari",
+      "jumlah_piutang": 20000000,
+      "no_faktur": "INV-046",
+      "pelanggan": "Toko Sinar Abadi",
+      "tanggal_faktur": "2026-06-19",
+      "tanggal_jatuh_tempo": "2026-07-03",
+      "umur": 150
+    },
+    {
+      "bucket": "1–30 hari",
+      "jumlah_piutang": 8680000,
+      "no_faktur": "INV-047",
+      "pelanggan": "Toko Sinar Jaya",
+      "tanggal_faktur": "2026-07-08",
+      "tanggal_jatuh_tempo": "2026-11-03",
+      "umur": 27
+    },
+    {
+      "bucket": "31–60 hari",
+      "jumlah_piutang": 1640000,
+      "no_faktur": "INV-048",
+      "pelanggan": "Toko Harapan Baru",
+      "tanggal_faktur": "2026-09-17",
+      "tanggal_jatuh_tempo": "2026-10-05",
+      "umur": 56
+    },
+    {
+      "bucket": "61–90 hari",
+      "jumlah_piutang": 6300000,
+      "no_faktur": "INV-049",
+      "pelanggan": "Toko Keluarga Bahagia",
+      "tanggal_faktur": "2026-07-01",
+      "tanggal_jatuh_tempo": "2026-09-28",
+      "umur": 63
+    },
+    {
+      "bucket": "Lancar",
+      "jumlah_piutang": 6620000,
+      "no_faktur": "INV-050",
+      "pelanggan": "Toko Damai Sejahtera",
+      "tanggal_faktur": "2026-08-03",
+      "tanggal_jatuh_tempo": "2026-11-30",
+      "umur": 0
+    },
+    {
+      "bucket": "1–30 hari",
+      "jumlah_piutang": 14760000,
+      "no_faktur": "INV-051",
+      "pelanggan": "Toko Setia Kawan",
+      "tanggal_faktur": "2026-11-01",
+      "tanggal_jatuh_tempo": "2026-11-20",
+      "umur": 10
+    },
+    {
+      "bucket": "1–30 hari",
+      "jumlah_piutang": 10670000,
+      "no_faktur": "INV-052",
+      "pelanggan": "Toko Sejahtera Abadi",
+      "tanggal_faktur": "2026-10-16",
+      "tanggal_jatuh_tempo": "2026-11-15",
+      "umur": 15
+    },
+    {
+      "bucket": "31–60 hari",
+      "jumlah_piutang": 3070000,
+      "no_faktur": "INV-053",
+      "pelanggan": "Toko Jaya Abadi",
+      "tanggal_faktur": "2026-07-12",
+      "tanggal_jatuh_tempo": "2026-10-01",
+      "umur": 60
+    },
+    {
+      "bucket": "1–30 hari",
+      "jumlah_piutang": 12510000,
+      "no_faktur": "INV-054",
+      "pelanggan": "Toko Ratu Jaya",
+      "tanggal_faktur": "2026-10-02",
+      "tanggal_jatuh_tempo": "2026-11-14",
+      "umur": 16
+    },
+    {
+      "bucket": "1–30 hari",
+      "jumlah_piutang": 17640000,
+      "no_faktur": "INV-055",
+      "pelanggan": "Toko Fajar Indah",
+      "tanggal_faktur": "2026-10-31",
+      "tanggal_jatuh_tempo": "2026-11-21",
+      "umur": 9
+    },
+    {
+      "bucket": "31–60 hari",
+      "jumlah_piutang": 8880000,
+      "no_faktur": "INV-056",
+      "pelanggan": "Toko Melati Indah",
+      "tanggal_faktur": "2026-08-15",
+      "tanggal_jatuh_tempo": "2026-10-07",
+      "umur": 54
+    },
+    {
+      "bucket": "31–60 hari",
+      "jumlah_piutang": 3050000,
+      "no_faktur": "INV-057",
+      "pelanggan": "Toko Purnama Indah",
+      "tanggal_faktur": "2026-06-09",
+      "tanggal_jatuh_tempo": "2026-10-06",
+      "umur": 55
+    },
+    {
+      "bucket": ">90 hari",
+      "jumlah_piutang": 7220000,
+      "no_faktur": "INV-058",
+      "pelanggan": "Toko Sejahtera Abadi",
+      "tanggal_faktur": "2026-06-12",
+      "tanggal_jatuh_tempo": "2026-08-04",
+      "umur": 118
+    },
+    {
+      "bucket": "1–30 hari",
+      "jumlah_piutang": 5880000,
+      "no_faktur": "INV-059",
+      "pelanggan": "Toko Melati Indah",
+      "tanggal_faktur": "2026-09-23",
+      "tanggal_jatuh_tempo": "2026-11-17",
+      "umur": 13
+    },
+    {
+      "bucket": ">90 hari",
+      "jumlah_piutang": 19350000,
+      "no_faktur": "INV-060",
+      "pelanggan": "Toko Yudha Pratama",
+      "tanggal_faktur": "2026-06-12",
+      "tanggal_jatuh_tempo": "2026-07-21",
+      "umur": 132
+    }
+  ],
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "kode_tantangan": "U-13",
+  "pelanggan_tunggakan_terbesar": [
+    {
+      "pelanggan": "Toko Berkah Jaya",
+      "total_tunggakan": 46000000
+    },
+    {
+      "pelanggan": "Toko Sinar Abadi",
+      "total_tunggakan": 38000000
+    },
+    {
+      "pelanggan": "Toko Makmur Sentosa",
+      "total_tunggakan": 33000000
+    },
+    {
+      "pelanggan": "Toko Cahaya Baru",
+      "total_tunggakan": 29000000
+    },
+    {
+      "pelanggan": "Toko Rezeki Lancar",
+      "total_tunggakan": 25000000
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Umur Piutang"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-13-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-13",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-13 Office Quest",
+  "total_per_bucket": [
+    {
+      "bucket": "Lancar",
+      "total": 92860000
+    },
+    {
+      "bucket": "1–30 hari",
+      "total": 175900000
+    },
+    {
+      "bucket": "31–60 hari",
+      "total": 102860000
+    },
+    {
+      "bucket": "61–90 hari",
+      "total": 96460000
+    },
+    {
+      "bucket": ">90 hari",
+      "total": 139110000
+    }
+  ],
+  "total_piutang": 607190000,
+  "type": "spreadsheet"
+}

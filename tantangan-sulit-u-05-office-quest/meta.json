@@ -1,0 +1,198 @@
+{
+  "barang_harapan": [
+    {
+      "barang": "Kopi Tubruk",
+      "rata_rata": 60,
+      "status": "Pesan",
+      "stok_usulan": 72
+    },
+    {
+      "barang": "Kopi Susu",
+      "rata_rata": 85,
+      "status": "Cukup",
+      "stok_usulan": 102
+    },
+    {
+      "barang": "Gula Pasir 1 kg",
+      "rata_rata": 120,
+      "status": "Pesan",
+      "stok_usulan": 144
+    },
+    {
+      "barang": "Teh Melati",
+      "rata_rata": 45,
+      "status": "Cukup",
+      "stok_usulan": 54
+    },
+    {
+      "barang": "Biskuit Cokelat",
+      "rata_rata": 70,
+      "status": "Pesan",
+      "stok_usulan": 84
+    },
+    {
+      "barang": "Permen Mint",
+      "rata_rata": 150,
+      "status": "Cukup",
+      "stok_usulan": 180
+    },
+    {
+      "barang": "Permen Jahe",
+      "rata_rata": 40,
+      "status": "Pesan",
+      "stok_usulan": 48
+    },
+    {
+      "barang": "Permen Stroberi",
+      "rata_rata": 95,
+      "status": "Cukup",
+      "stok_usulan": 114
+    },
+    {
+      "barang": "Kopi Hitam Sachet",
+      "rata_rata": 110,
+      "status": "Pesan",
+      "stok_usulan": 132
+    },
+    {
+      "barang": "Air Mineral 600 ml",
+      "rata_rata": 130,
+      "status": "Cukup",
+      "stok_usulan": 156
+    },
+    {
+      "barang": "Mie Instan Goreng",
+      "rata_rata": 75,
+      "status": "Pesan",
+      "stok_usulan": 90
+    },
+    {
+      "barang": "Mie Instan Kuah",
+      "rata_rata": 65,
+      "status": "Cukup",
+      "stok_usulan": 78
+    },
+    {
+      "barang": "Beras 5 kg",
+      "rata_rata": 25,
+      "status": "Pesan",
+      "stok_usulan": 30
+    },
+    {
+      "barang": "Minyak Goreng 1 L",
+      "rata_rata": 55,
+      "status": "Cukup",
+      "stok_usulan": 66
+    },
+    {
+      "barang": "Susu UHT 1 L",
+      "rata_rata": 90,
+      "status": "Cukup",
+      "stok_usulan": 108
+    },
+    {
+      "barang": "Roti Tawar",
+      "rata_rata": 100,
+      "status": "Pesan",
+      "stok_usulan": 120
+    },
+    {
+      "barang": "Telur Ayam (kg)",
+      "rata_rata": 35,
+      "status": "Cukup",
+      "stok_usulan": 42
+    },
+    {
+      "barang": "Sabun Mandi",
+      "rata_rata": 50,
+      "status": "Pesan",
+      "stok_usulan": 60
+    },
+    {
+      "barang": "Sampo Sachet",
+      "rata_rata": 80,
+      "status": "Cukup",
+      "stok_usulan": 96
+    },
+    {
+      "barang": "Pasta Gigi",
+      "rata_rata": 30,
+      "status": "Pesan",
+      "stok_usulan": 36
+    },
+    {
+      "barang": "Tisu Wajah",
+      "rata_rata": 105,
+      "status": "Pesan",
+      "stok_usulan": 126
+    },
+    {
+      "barang": "Kopi Gula Aren",
+      "rata_rata": 140,
+      "status": "Cukup",
+      "stok_usulan": 168
+    },
+    {
+      "barang": "Cokelat Batang",
+      "rata_rata": 20,
+      "status": "Pesan",
+      "stok_usulan": 24
+    },
+    {
+      "barang": "Kerupuk",
+      "rata_rata": 115,
+      "status": "Cukup",
+      "stok_usulan": 138
+    },
+    {
+      "barang": "Kacang Tanah",
+      "rata_rata": 160,
+      "status": "Pesan",
+      "stok_usulan": 192
+    },
+    {
+      "barang": "Teh Celup",
+      "rata_rata": 125,
+      "status": "Cukup",
+      "stok_usulan": 150
+    },
+    {
+      "barang": "Susu Kental Manis",
+      "rata_rata": 15,
+      "status": "Cukup",
+      "stok_usulan": 18
+    },
+    {
+      "barang": "Kecap Manis",
+      "rata_rata": 170,
+      "status": "Pesan",
+      "stok_usulan": 204
+    },
+    {
+      "barang": "Saus Sambal",
+      "rata_rata": 135,
+      "status": "Cukup",
+      "stok_usulan": 162
+    },
+    {
+      "barang": "Garam Dapur",
+      "rata_rata": 145,
+      "status": "Pesan",
+      "stok_usulan": 174
+    }
+  ],
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "jumlah_pesan": 15,
+  "kode_tantangan": "U-05",
+  "sheets": [
+    "Instruksi",
+    "Prediksi Stok"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sulit-u-05-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-05",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-05 Office Quest",
+  "type": "spreadsheet"
+}

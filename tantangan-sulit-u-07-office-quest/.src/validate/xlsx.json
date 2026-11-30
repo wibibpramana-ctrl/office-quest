@@ -1,0 +1,52 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sulit-u-07-office-quest/tantangan-sulit-u-07-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Data Bulanan",
+    "Dashboard"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 193,
+  "formulas": 0,
+  "charts": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 27,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 25,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 135,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 51,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 31,
+      "formulas": 0,
+      "charts": 0,
+      "rows": 32,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Data Bulanan",
+      "Dashboard"
+    ]
+  }
+}

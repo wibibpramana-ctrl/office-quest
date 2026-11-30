@@ -1,0 +1,305 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "kode_tantangan": "U-23",
+  "kuadran_harapan": [
+    {
+      "jumlah": 6,
+      "kuadran": "Laris–Margin Besar"
+    },
+    {
+      "jumlah": 6,
+      "kuadran": "Laris–Margin Kecil"
+    },
+    {
+      "jumlah": 6,
+      "kuadran": "Sepi–Margin Besar"
+    },
+    {
+      "jumlah": 6,
+      "kuadran": "Sepi–Margin Kecil"
+    }
+  ],
+  "menu_harapan": [
+    {
+      "food_cost": 15000,
+      "harga_jual": 25000,
+      "jumlah_terjual": 180,
+      "kategori": "Makanan Utama",
+      "kuadran": "Laris–Margin Besar",
+      "margin_per_porsi": 10000,
+      "margin_persen": 0.4,
+      "menu": "Nasi Goreng Spesial",
+      "total_margin": 1800000
+    },
+    {
+      "food_cost": 16000,
+      "harga_jual": 20000,
+      "jumlah_terjual": 320,
+      "kategori": "Makanan Utama",
+      "kuadran": "Laris–Margin Kecil",
+      "margin_per_porsi": 4000,
+      "margin_persen": 0.2,
+      "menu": "Nasi Ayam Geprek",
+      "total_margin": 1280000
+    },
+    {
+      "food_cost": 30000,
+      "harga_jual": 60000,
+      "jumlah_terjual": 45,
+      "kategori": "Makanan Utama",
+      "kuadran": "Sepi–Margin Besar",
+      "margin_per_porsi": 30000,
+      "margin_persen": 0.5,
+      "menu": "Steak Daging Sapi",
+      "total_margin": 1350000
+    },
+    {
+      "food_cost": 25000,
+      "harga_jual": 20000,
+      "jumlah_terjual": 40,
+      "kategori": "Makanan Utama",
+      "kuadran": "Sepi–Margin Kecil",
+      "margin_per_porsi": -5000,
+      "margin_persen": -0.25,
+      "menu": "Nasi Uduk Ayam",
+      "total_margin": -200000
+    },
+    {
+      "food_cost": 15000,
+      "harga_jual": 30000,
+      "jumlah_terjual": 150,
+      "kategori": "Makanan Utama",
+      "kuadran": "Laris–Margin Besar",
+      "margin_per_porsi": 15000,
+      "margin_persen": 0.5,
+      "menu": "Ayam Bakar Madu",
+      "total_margin": 2250000
+    },
+    {
+      "food_cost": 20000,
+      "harga_jual": 25000,
+      "jumlah_terjual": 250,
+      "kategori": "Makanan Utama",
+      "kuadran": "Laris–Margin Kecil",
+      "margin_per_porsi": 5000,
+      "margin_persen": 0.2,
+      "menu": "Sate Ayam",
+      "total_margin": 1250000
+    },
+    {
+      "food_cost": 22000,
+      "harga_jual": 55000,
+      "jumlah_terjual": 30,
+      "kategori": "Makanan Utama",
+      "kuadran": "Sepi–Margin Besar",
+      "margin_per_porsi": 33000,
+      "margin_persen": 0.6,
+      "menu": "Salmon Panggang",
+      "total_margin": 990000
+    },
+    {
+      "food_cost": 16000,
+      "harga_jual": 20000,
+      "jumlah_terjual": 80,
+      "kategori": "Makanan Utama",
+      "kuadran": "Sepi–Margin Kecil",
+      "margin_per_porsi": 4000,
+      "margin_persen": 0.2,
+      "menu": "Bakso Urat",
+      "total_margin": 320000
+    },
+    {
+      "food_cost": 4000,
+      "harga_jual": 10000,
+      "jumlah_terjual": 220,
+      "kategori": "Minuman",
+      "kuadran": "Laris–Margin Besar",
+      "margin_per_porsi": 6000,
+      "margin_persen": 0.6,
+      "menu": "Es Teh Manis",
+      "total_margin": 1320000
+    },
+    {
+      "food_cost": 14000,
+      "harga_jual": 20000,
+      "jumlah_terjual": 210,
+      "kategori": "Makanan Utama",
+      "kuadran": "Laris–Margin Kecil",
+      "margin_per_porsi": 6000,
+      "margin_persen": 0.3,
+      "menu": "Soto Ayam",
+      "total_margin": 1260000
+    },
+    {
+      "food_cost": 9000,
+      "harga_jual": 18000,
+      "jumlah_terjual": 90,
+      "kategori": "Minuman",
+      "kuadran": "Sepi–Margin Besar",
+      "margin_per_porsi": 9000,
+      "margin_persen": 0.5,
+      "menu": "Es Kopi Susu Gula Aren",
+      "total_margin": 810000
+    },
+    {
+      "food_cost": 12000,
+      "harga_jual": 15000,
+      "jumlah_terjual": 85,
+      "kategori": "Makanan Utama",
+      "kuadran": "Sepi–Margin Kecil",
+      "margin_per_porsi": 3000,
+      "margin_persen": 0.2,
+      "menu": "Gado-Gado",
+      "total_margin": 255000
+    },
+    {
+      "food_cost": 6000,
+      "harga_jual": 15000,
+      "jumlah_terjual": 135,
+      "kategori": "Camilan",
+      "kuadran": "Laris–Margin Besar",
+      "margin_per_porsi": 9000,
+      "margin_persen": 0.6,
+      "menu": "Pisang Goreng Cokelat",
+      "total_margin": 1215000
+    },
+    {
+      "food_cost": 10500,
+      "harga_jual": 15000,
+      "jumlah_terjual": 160,
+      "kategori": "Minuman",
+      "kuadran": "Laris–Margin Kecil",
+      "margin_per_porsi": 4500,
+      "margin_persen": 0.3,
+      "menu": "Jus Alpukat",
+      "total_margin": 720000
+    },
+    {
+      "food_cost": 6000,
+      "harga_jual": 12000,
+      "jumlah_terjual": 70,
+      "kategori": "Penutup",
+      "kuadran": "Sepi–Margin Besar",
+      "margin_per_porsi": 6000,
+      "margin_persen": 0.5,
+      "menu": "Puding Cokelat",
+      "total_margin": 420000
+    },
+    {
+      "food_cost": 6000,
+      "harga_jual": 8000,
+      "jumlah_terjual": 95,
+      "kategori": "Minuman",
+      "kuadran": "Sepi–Margin Kecil",
+      "margin_per_porsi": 2000,
+      "margin_persen": 0.25,
+      "menu": "Es Jeruk Peras",
+      "total_margin": 190000
+    },
+    {
+      "food_cost": 9000,
+      "harga_jual": 20000,
+      "jumlah_terjual": 130,
+      "kategori": "Makanan Utama",
+      "kuadran": "Laris–Margin Besar",
+      "margin_per_porsi": 11000,
+      "margin_persen": 0.55,
+      "menu": "Mie Goreng Jawa",
+      "total_margin": 1430000
+    },
+    {
+      "food_cost": 9000,
+      "harga_jual": 12000,
+      "jumlah_terjual": 280,
+      "kategori": "Camilan",
+      "kuadran": "Laris–Margin Kecil",
+      "margin_per_porsi": 3000,
+      "margin_persen": 0.25,
+      "menu": "Kentang Goreng",
+      "total_margin": 840000
+    },
+    {
+      "food_cost": 18000,
+      "harga_jual": 45000,
+      "jumlah_terjual": 55,
+      "kategori": "Makanan Utama",
+      "kuadran": "Sepi–Margin Besar",
+      "margin_per_porsi": 27000,
+      "margin_persen": 0.6,
+      "menu": "Sup Buntut",
+      "total_margin": 1485000
+    },
+    {
+      "food_cost": 8000,
+      "harga_jual": 10000,
+      "jumlah_terjual": 75,
+      "kategori": "Camilan",
+      "kuadran": "Sepi–Margin Kecil",
+      "margin_per_porsi": 2000,
+      "margin_persen": 0.2,
+      "menu": "Roti Bakar Cokelat",
+      "total_margin": 150000
+    },
+    {
+      "food_cost": 6000,
+      "harga_jual": 15000,
+      "jumlah_terjual": 190,
+      "kategori": "Minuman",
+      "kuadran": "Laris–Margin Besar",
+      "margin_per_porsi": 9000,
+      "margin_persen": 0.6,
+      "menu": "Kopi Tubruk",
+      "total_margin": 1710000
+    },
+    {
+      "food_cost": 13000,
+      "harga_jual": 20000,
+      "jumlah_terjual": 110,
+      "kategori": "Minuman",
+      "kuadran": "Laris–Margin Kecil",
+      "margin_per_porsi": 7000,
+      "margin_persen": 0.35,
+      "menu": "Teh Tarik",
+      "total_margin": 770000
+    },
+    {
+      "food_cost": 11000,
+      "harga_jual": 20000,
+      "jumlah_terjual": 60,
+      "kategori": "Penutup",
+      "kuadran": "Sepi–Margin Besar",
+      "margin_per_porsi": 9000,
+      "margin_persen": 0.45,
+      "menu": "Salad Buah",
+      "total_margin": 540000
+    },
+    {
+      "food_cost": 9000,
+      "harga_jual": 12000,
+      "jumlah_terjual": 55,
+      "kategori": "Makanan Utama",
+      "kuadran": "Sepi–Margin Kecil",
+      "margin_per_porsi": 3000,
+      "margin_persen": 0.25,
+      "menu": "Bubur Ayam",
+      "total_margin": 165000
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Profitabilitas Menu"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sulit-u-23-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-23",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-23 Office Quest",
+  "total_margin": 22320000,
+  "type": "spreadsheet",
+  "usulan_harapan": [
+    "Nasi Uduk Ayam",
+    "Roti Bakar Cokelat",
+    "Bubur Ayam"
+  ]
+}

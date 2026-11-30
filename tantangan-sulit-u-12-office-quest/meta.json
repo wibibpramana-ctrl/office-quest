@@ -1,0 +1,293 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "karyawan_harapan": [
+    {
+      "biaya_jabatan": 2400000,
+      "bruto_setahun": 48000000,
+      "gaji_per_bulan": 4000000,
+      "nama": "Agus Setiawan",
+      "neto": 45600000,
+      "pkp": 0,
+      "pph21": 0,
+      "ptkp": 54000000,
+      "status_ptkp": "TK/0"
+    },
+    {
+      "biaya_jabatan": 3600000,
+      "bruto_setahun": 72000000,
+      "gaji_per_bulan": 6000000,
+      "nama": "Ratna Dewi",
+      "neto": 68400000,
+      "pkp": 14400000,
+      "pph21": 720000,
+      "ptkp": 54000000,
+      "status_ptkp": "TK/0"
+    },
+    {
+      "biaya_jabatan": 5100000,
+      "bruto_setahun": 102000000,
+      "gaji_per_bulan": 8500000,
+      "nama": "Budi Santoso",
+      "neto": 96900000,
+      "pkp": 42900000,
+      "pph21": 2145000,
+      "ptkp": 54000000,
+      "status_ptkp": "TK/0"
+    },
+    {
+      "biaya_jabatan": 6000000,
+      "bruto_setahun": 144000000,
+      "gaji_per_bulan": 12000000,
+      "nama": "Maya Kusuma",
+      "neto": 138000000,
+      "pkp": 84000000,
+      "pph21": 6600000,
+      "ptkp": 54000000,
+      "status_ptkp": "TK/0"
+    },
+    {
+      "biaya_jabatan": 6000000,
+      "bruto_setahun": 540000000,
+      "gaji_per_bulan": 45000000,
+      "nama": "Rizal Ramadhan",
+      "neto": 534000000,
+      "pkp": 480000000,
+      "pph21": 89000000,
+      "ptkp": 54000000,
+      "status_ptkp": "TK/0"
+    },
+    {
+      "biaya_jabatan": 2700000,
+      "bruto_setahun": 54000000,
+      "gaji_per_bulan": 4500000,
+      "nama": "Sinta Maharani",
+      "neto": 51300000,
+      "pkp": 0,
+      "pph21": 0,
+      "ptkp": 58500000,
+      "status_ptkp": "K/0"
+    },
+    {
+      "biaya_jabatan": 4200000,
+      "bruto_setahun": 84000000,
+      "gaji_per_bulan": 7000000,
+      "nama": "Dedi Kurniawan",
+      "neto": 79800000,
+      "pkp": 21300000,
+      "pph21": 1065000,
+      "ptkp": 58500000,
+      "status_ptkp": "K/0"
+    },
+    {
+      "biaya_jabatan": 5400000,
+      "bruto_setahun": 108000000,
+      "gaji_per_bulan": 9000000,
+      "nama": "Fitri Handayani",
+      "neto": 102600000,
+      "pkp": 44100000,
+      "pph21": 2205000,
+      "ptkp": 58500000,
+      "status_ptkp": "K/0"
+    },
+    {
+      "biaya_jabatan": 6000000,
+      "bruto_setahun": 180000000,
+      "gaji_per_bulan": 15000000,
+      "nama": "Andi Wijaya",
+      "neto": 174000000,
+      "pkp": 115500000,
+      "pph21": 11325000,
+      "ptkp": 58500000,
+      "status_ptkp": "K/0"
+    },
+    {
+      "biaya_jabatan": 6000000,
+      "bruto_setahun": 300000000,
+      "gaji_per_bulan": 25000000,
+      "nama": "Dewi Anggraini",
+      "neto": 294000000,
+      "pkp": 235500000,
+      "pph21": 29325000,
+      "ptkp": 58500000,
+      "status_ptkp": "K/0"
+    },
+    {
+      "biaya_jabatan": 3000000,
+      "bruto_setahun": 60000000,
+      "gaji_per_bulan": 5000000,
+      "nama": "Joko Susilo",
+      "neto": 57000000,
+      "pkp": 0,
+      "pph21": 0,
+      "ptkp": 63000000,
+      "status_ptkp": "K/1"
+    },
+    {
+      "biaya_jabatan": 6000000,
+      "bruto_setahun": 120000000,
+      "gaji_per_bulan": 10000000,
+      "nama": "Lina Marlina",
+      "neto": 114000000,
+      "pkp": 51000000,
+      "pph21": 2550000,
+      "ptkp": 63000000,
+      "status_ptkp": "K/1"
+    },
+    {
+      "biaya_jabatan": 6000000,
+      "bruto_setahun": 132000000,
+      "gaji_per_bulan": 11000000,
+      "nama": "Bambang Sutrisno",
+      "neto": 126000000,
+      "pkp": 63000000,
+      "pph21": 3450000,
+      "ptkp": 63000000,
+      "status_ptkp": "K/1"
+    },
+    {
+      "biaya_jabatan": 6000000,
+      "bruto_setahun": 240000000,
+      "gaji_per_bulan": 20000000,
+      "nama": "Citra Lestari",
+      "neto": 234000000,
+      "pkp": 171000000,
+      "pph21": 19650000,
+      "ptkp": 63000000,
+      "status_ptkp": "K/1"
+    },
+    {
+      "biaya_jabatan": 6000000,
+      "bruto_setahun": 420000000,
+      "gaji_per_bulan": 35000000,
+      "nama": "Eko Prasetyo",
+      "neto": 414000000,
+      "pkp": 351000000,
+      "pph21": 56750000,
+      "ptkp": 63000000,
+      "status_ptkp": "K/1"
+    },
+    {
+      "biaya_jabatan": 3300000,
+      "bruto_setahun": 66000000,
+      "gaji_per_bulan": 5500000,
+      "nama": "Fajar Nugroho",
+      "neto": 62700000,
+      "pkp": 0,
+      "pph21": 0,
+      "ptkp": 67500000,
+      "status_ptkp": "K/2"
+    },
+    {
+      "biaya_jabatan": 4800000,
+      "bruto_setahun": 96000000,
+      "gaji_per_bulan": 8000000,
+      "nama": "Hana Wijayanti",
+      "neto": 91200000,
+      "pkp": 23700000,
+      "pph21": 1185000,
+      "ptkp": 67500000,
+      "status_ptkp": "K/2"
+    },
+    {
+      "biaya_jabatan": 6000000,
+      "bruto_setahun": 156000000,
+      "gaji_per_bulan": 13000000,
+      "nama": "Indra Lesmana",
+      "neto": 150000000,
+      "pkp": 82500000,
+      "pph21": 6375000,
+      "ptkp": 67500000,
+      "status_ptkp": "K/2"
+    },
+    {
+      "biaya_jabatan": 6000000,
+      "bruto_setahun": 216000000,
+      "gaji_per_bulan": 18000000,
+      "nama": "Kartika Sari",
+      "neto": 210000000,
+      "pkp": 142500000,
+      "pph21": 15375000,
+      "ptkp": 67500000,
+      "status_ptkp": "K/2"
+    },
+    {
+      "biaya_jabatan": 6000000,
+      "bruto_setahun": 360000000,
+      "gaji_per_bulan": 30000000,
+      "nama": "Lukman Hakim",
+      "neto": 354000000,
+      "pkp": 286500000,
+      "pph21": 40625000,
+      "ptkp": 67500000,
+      "status_ptkp": "K/2"
+    },
+    {
+      "biaya_jabatan": 3900000,
+      "bruto_setahun": 78000000,
+      "gaji_per_bulan": 6500000,
+      "nama": "Nadia Putri",
+      "neto": 74100000,
+      "pkp": 2100000,
+      "pph21": 105000,
+      "ptkp": 72000000,
+      "status_ptkp": "K/3"
+    },
+    {
+      "biaya_jabatan": 5700000,
+      "bruto_setahun": 114000000,
+      "gaji_per_bulan": 9500000,
+      "nama": "Putri Ayu Lestari",
+      "neto": 108300000,
+      "pkp": 36300000,
+      "pph21": 1815000,
+      "ptkp": 72000000,
+      "status_ptkp": "K/3"
+    },
+    {
+      "biaya_jabatan": 6000000,
+      "bruto_setahun": 168000000,
+      "gaji_per_bulan": 14000000,
+      "nama": "Rina Wijaya",
+      "neto": 162000000,
+      "pkp": 90000000,
+      "pph21": 7500000,
+      "ptkp": 72000000,
+      "status_ptkp": "K/3"
+    },
+    {
+      "biaya_jabatan": 6000000,
+      "bruto_setahun": 264000000,
+      "gaji_per_bulan": 22000000,
+      "nama": "Slamet Riyadi",
+      "neto": 258000000,
+      "pkp": 186000000,
+      "pph21": 21900000,
+      "ptkp": 72000000,
+      "status_ptkp": "K/3"
+    },
+    {
+      "biaya_jabatan": 6000000,
+      "bruto_setahun": 480000000,
+      "gaji_per_bulan": 40000000,
+      "nama": "Chandra Gunawan",
+      "neto": 474000000,
+      "pkp": 402000000,
+      "pph21": 69500000,
+      "ptkp": 72000000,
+      "status_ptkp": "K/3"
+    }
+  ],
+  "kode_tantangan": "U-12",
+  "sheets": [
+    "Instruksi",
+    "PPh 21"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-12-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-12",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-12 Office Quest",
+  "total_pph21": 389165000,
+  "type": "spreadsheet"
+}

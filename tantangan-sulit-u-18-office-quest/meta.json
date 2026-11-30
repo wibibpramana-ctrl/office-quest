@@ -1,0 +1,208 @@
+{
+  "format": "xlsx",
+  "hadiah_item_eksklusif": "EKS-10 Lencana Analis Data",
+  "hadiah_koin": 10000,
+  "kode_tantangan": "U-18",
+  "memerlukan_grafik": true,
+  "sales_harapan": [
+    {
+      "pencapaian": 0.86,
+      "peringkat": 11,
+      "sales": "Budi Santoso",
+      "target_per_bulan": 1500000,
+      "total_penjualan": 7740000,
+      "total_target": 9000000,
+      "wilayah": "Jakarta"
+    },
+    {
+      "pencapaian": 0.9,
+      "peringkat": 10,
+      "sales": "Maya Kusuma",
+      "target_per_bulan": 1200000,
+      "total_penjualan": 6480000,
+      "total_target": 7200000,
+      "wilayah": "Jakarta"
+    },
+    {
+      "pencapaian": 0.96,
+      "peringkat": 8,
+      "sales": "Andi Wijaya",
+      "target_per_bulan": 1000000,
+      "total_penjualan": 5760000,
+      "total_target": 6000000,
+      "wilayah": "Jakarta"
+    },
+    {
+      "pencapaian": 0.85,
+      "peringkat": 12,
+      "sales": "Dewi Anggraini",
+      "target_per_bulan": 1400000,
+      "total_penjualan": 7140000,
+      "total_target": 8400000,
+      "wilayah": "Bandung"
+    },
+    {
+      "pencapaian": 1.15,
+      "peringkat": 5,
+      "sales": "Rizal Ramadhan",
+      "target_per_bulan": 1100000,
+      "total_penjualan": 7590000,
+      "total_target": 6600000,
+      "wilayah": "Bandung"
+    },
+    {
+      "pencapaian": 1.05,
+      "peringkat": 7,
+      "sales": "Sari Handayani",
+      "target_per_bulan": 900000,
+      "total_penjualan": 5670000,
+      "total_target": 5400000,
+      "wilayah": "Bandung"
+    },
+    {
+      "pencapaian": 1.2,
+      "peringkat": 3,
+      "sales": "Eko Prasetyo",
+      "target_per_bulan": 1300000,
+      "total_penjualan": 9360000,
+      "total_target": 7800000,
+      "wilayah": "Surabaya"
+    },
+    {
+      "pencapaian": 1.16,
+      "peringkat": 4,
+      "sales": "Ratna Dewi",
+      "target_per_bulan": 1000000,
+      "total_penjualan": 6960000,
+      "total_target": 6000000,
+      "wilayah": "Surabaya"
+    },
+    {
+      "pencapaian": 1.25,
+      "peringkat": 2,
+      "sales": "Fajar Nugroho",
+      "target_per_bulan": 800000,
+      "total_penjualan": 6000000,
+      "total_target": 4800000,
+      "wilayah": "Surabaya"
+    },
+    {
+      "pencapaian": 0.95,
+      "peringkat": 9,
+      "sales": "Dedi Kurniawan",
+      "target_per_bulan": 1200000,
+      "total_penjualan": 6840000,
+      "total_target": 7200000,
+      "wilayah": "Medan"
+    },
+    {
+      "pencapaian": 1.3,
+      "peringkat": 1,
+      "sales": "Lina Marlina",
+      "target_per_bulan": 900000,
+      "total_penjualan": 7020000,
+      "total_target": 5400000,
+      "wilayah": "Medan"
+    },
+    {
+      "pencapaian": 1.1,
+      "peringkat": 6,
+      "sales": "Agus Setiawan",
+      "target_per_bulan": 700000,
+      "total_penjualan": 4620000,
+      "total_target": 4200000,
+      "wilayah": "Medan"
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Data Penjualan",
+    "Dashboard"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-18-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-18",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-18 Office Quest",
+  "tren_harapan": [
+    {
+      "Bandung": 3570000,
+      "Jakarta": 2990000,
+      "Medan": 3320000,
+      "Surabaya": 3530000,
+      "bulan": "Juni 2026",
+      "total": 13410000
+    },
+    {
+      "Bandung": 3170000,
+      "Jakarta": 3530000,
+      "Medan": 2990000,
+      "Surabaya": 3790000,
+      "bulan": "Juli 2026",
+      "total": 13480000
+    },
+    {
+      "Bandung": 3680000,
+      "Jakarta": 3230000,
+      "Medan": 3240000,
+      "Surabaya": 3430000,
+      "bulan": "Agustus 2026",
+      "total": 13580000
+    },
+    {
+      "Bandung": 3260000,
+      "Jakarta": 3640000,
+      "Medan": 2870000,
+      "Surabaya": 3980000,
+      "bulan": "September 2026",
+      "total": 13750000
+    },
+    {
+      "Bandung": 3500000,
+      "Jakarta": 3130000,
+      "Medan": 3270000,
+      "Surabaya": 3720000,
+      "bulan": "Oktober 2026",
+      "total": 13620000
+    },
+    {
+      "Bandung": 3220000,
+      "Jakarta": 3460000,
+      "Medan": 2790000,
+      "Surabaya": 3870000,
+      "bulan": "November 2026",
+      "total": 13340000
+    }
+  ],
+  "type": "spreadsheet",
+  "wilayah_harapan": [
+    {
+      "pencapaian": 0.9,
+      "status": "Di bawah target",
+      "total_penjualan": 19980000,
+      "total_target": 22200000,
+      "wilayah": "Jakarta"
+    },
+    {
+      "pencapaian": 1.0,
+      "status": "Di atas target",
+      "total_penjualan": 20400000,
+      "total_target": 20400000,
+      "wilayah": "Bandung"
+    },
+    {
+      "pencapaian": 1.2,
+      "status": "Di atas target",
+      "total_penjualan": 22320000,
+      "total_target": 18600000,
+      "wilayah": "Surabaya"
+    },
+    {
+      "pencapaian": 1.1,
+      "status": "Di atas target",
+      "total_penjualan": 18480000,
+      "total_target": 16800000,
+      "wilayah": "Medan"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "angka_kunci": {
+    "laba": 36000000,
+    "rata_rata_harian": 3000000,
+    "total_biaya": 54000000,
+    "total_penjualan": 90000000,
+    "total_transaksi": 960
+  },
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "hari_terbaik": {
+    "penjualan": 3900000,
+    "tanggal": "2026-11-26"
+  },
+  "kode_tantangan": "U-07",
+  "memerlukan_grafik": true,
+  "penjualan_harian": [
+    {
+      "penjualan": 2800000,
+      "tanggal": "2026-11-01"
+    },
+    {
+      "penjualan": 3100000,
+      "tanggal": "2026-11-02"
+    },
+    {
+      "penjualan": 2500000,
+      "tanggal": "2026-11-03"
+    },
+    {
+      "penjualan": 3400000,
+      "tanggal": "2026-11-04"
+    },
+    {
+      "penjualan": 2900000,
+      "tanggal": "2026-11-05"
+    },
+    {
+      "penjualan": 3300000,
+      "tanggal": "2026-11-06"
+    },
+    {
+      "penjualan": 3300000,
+      "tanggal": "2026-11-07"
+    },
+    {
+      "penjualan": 2700000,
+      "tanggal": "2026-11-08"
+    },
+    {
+      "penjualan": 3000000,
+      "tanggal": "2026-11-09"
+    },
+    {
+      "penjualan": 3200000,
+      "tanggal": "2026-11-10"
+    },
+    {
+      "penjualan": 2600000,
+      "tanggal": "2026-11-11"
+    },
+    {
+      "penjualan": 3200000,
+      "tanggal": "2026-11-12"
+    },
+    {
+      "penjualan": 3100000,
+      "tanggal": "2026-11-13"
+    },
+    {
+      "penjualan": 2400000,
+      "tanggal": "2026-11-14"
+    },
+    {
+      "penjualan": 3200000,
+      "tanggal": "2026-11-15"
+    },
+    {
+      "penjualan": 2900000,
+      "tanggal": "2026-11-16"
+    },
+    {
+      "penjualan": 3400000,
+      "tanggal": "2026-11-17"
+    },
+    {
+      "penjualan": 2800000,
+      "tanggal": "2026-11-18"
+    },
+    {
+      "penjualan": 3100000,
+      "tanggal": "2026-11-19"
+    },
+    {
+      "penjualan": 3000000,
+      "tanggal": "2026-11-20"
+    },
+    {
+      "penjualan": 2600000,
+      "tanggal": "2026-11-21"
+    },
+    {
+      "penjualan": 3400000,
+      "tanggal": "2026-11-22"
+    },
+    {
+      "penjualan": 2900000,
+      "tanggal": "2026-11-23"
+    },
+    {
+      "penjualan": 3200000,
+      "tanggal": "2026-11-24"
+    },
+    {
+      "penjualan": 2700000,
+      "tanggal": "2026-11-25"
+    },
+    {
+      "penjualan": 3900000,
+      "tanggal": "2026-11-26"
+    },
+    {
+      "penjualan": 3000000,
+      "tanggal": "2026-11-27"
+    },
+    {
+      "penjualan": 2500000,
+      "tanggal": "2026-11-28"
+    },
+    {
+      "penjualan": 3100000,
+      "tanggal": "2026-11-29"
+    },
+    {
+      "penjualan": 2800000,
+      "tanggal": "2026-11-30"
+    }
+  ],
+  "penjualan_per_cabang": [
+    {
+      "bulan_ini": 25000000,
+      "bulan_lalu": 20000000,
+      "cabang": "Jakarta Pusat"
+    },
+    {
+      "bulan_ini": 21000000,
+      "bulan_lalu": 18000000,
+      "cabang": "Jakarta Selatan"
+    },
+    {
+      "bulan_ini": 18000000,
+      "bulan_lalu": 15000000,
+      "cabang": "Bandung"
+    },
+    {
+      "bulan_ini": 15000000,
+      "bulan_lalu": 13000000,
+      "cabang": "Surabaya"
+    },
+    {
+      "bulan_ini": 11000000,
+      "bulan_lalu": 9000000,
+      "cabang": "Medan"
+    }
+  ],
+  "perubahan_vs_bulan_lalu": {
+    "biaya": -0.1,
+    "laba": 1.4,
+    "penjualan": 0.2
+  },
+  "sheets": [
+    "Instruksi",
+    "Data Bulanan",
+    "Dashboard"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-07-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-07",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-07 Office Quest",
+  "type": "spreadsheet"
+}

@@ -1,0 +1,31 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "jumlah_baris_awal": 500,
+  "jumlah_baris_bersih": 480,
+  "jumlah_diperbaiki": 193,
+  "jumlah_duplikat": 20,
+  "kode_duplikat": [
+    "PKG-013",
+    "PKG-056",
+    "PKG-101",
+    "PKG-146",
+    "PKG-192",
+    "PKG-237",
+    "PKG-282",
+    "PKG-327",
+    "PKG-371",
+    "PKG-416"
+  ],
+  "kode_tantangan": "U-08",
+  "sheets": [
+    "Instruksi",
+    "Arsip Paket"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-08-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-08",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-08 Office Quest",
+  "type": "spreadsheet"
+}

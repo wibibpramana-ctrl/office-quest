@@ -1,0 +1,38 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sulit-u-08-office-quest/tantangan-sulit-u-08-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Arsip Paket"
+  ],
+  "sheet_count": 2,
+  "populated_cells": 2037,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 26,
+      "formulas": 0,
+      "rows": 24,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 2011,
+      "formulas": 0,
+      "rows": 509,
+      "columns": 4,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Arsip Paket"
+    ]
+  }
+}

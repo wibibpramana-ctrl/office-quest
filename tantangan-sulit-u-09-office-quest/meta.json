@@ -1,0 +1,111 @@
+{
+  "barang_harapan": [
+    {
+      "barang": "Kopi Tubruk 250g",
+      "harga_usulan_10": 27500,
+      "harga_usulan_5": 26250,
+      "laba_per_unit_sekarang": 7000,
+      "laba_sekarang": 840000,
+      "laba_usulan_10": 1140000,
+      "laba_usulan_5": 990000
+    },
+    {
+      "barang": "Kopi Susu Sachet",
+      "harga_usulan_10": 16500,
+      "harga_usulan_5": 15750,
+      "laba_per_unit_sekarang": 3000,
+      "laba_sekarang": 600000,
+      "laba_usulan_10": 900000,
+      "laba_usulan_5": 750000
+    },
+    {
+      "barang": "Gula Pasir 1 kg",
+      "harga_usulan_10": 22000,
+      "harga_usulan_5": 21000,
+      "laba_per_unit_sekarang": 3000,
+      "laba_sekarang": 450000,
+      "laba_usulan_10": 750000,
+      "laba_usulan_5": 600000
+    },
+    {
+      "barang": "Teh Melati",
+      "harga_usulan_10": 13200,
+      "harga_usulan_5": 12600,
+      "laba_per_unit_sekarang": 4000,
+      "laba_sekarang": 400000,
+      "laba_usulan_10": 520000,
+      "laba_usulan_5": 460000
+    },
+    {
+      "barang": "Biskuit Cokelat",
+      "harga_usulan_10": 15400,
+      "harga_usulan_5": 14700,
+      "laba_per_unit_sekarang": 4000,
+      "laba_sekarang": 320000,
+      "laba_usulan_10": 432000,
+      "laba_usulan_5": 376000
+    },
+    {
+      "barang": "Permen Mint",
+      "harga_usulan_10": 8800,
+      "harga_usulan_5": 8400,
+      "laba_per_unit_sekarang": 3000,
+      "laba_sekarang": 540000,
+      "laba_usulan_10": 684000,
+      "laba_usulan_5": 612000
+    },
+    {
+      "barang": "Air Mineral 600 ml",
+      "harga_usulan_10": 5500,
+      "harga_usulan_5": 5250,
+      "laba_per_unit_sekarang": 2000,
+      "laba_sekarang": 320000,
+      "laba_usulan_10": 400000,
+      "laba_usulan_5": 360000
+    },
+    {
+      "barang": "Kopi Bubuk Premium",
+      "harga_usulan_10": 44000,
+      "harga_usulan_5": 42000,
+      "laba_per_unit_sekarang": -3000,
+      "laba_sekarang": -180000,
+      "laba_usulan_10": 60000,
+      "laba_usulan_5": -60000
+    },
+    {
+      "barang": "Teh Hijau Sachet",
+      "harga_usulan_10": 33000,
+      "harga_usulan_5": 31500,
+      "laba_per_unit_sekarang": -5000,
+      "laba_sekarang": -250000,
+      "laba_usulan_10": -100000,
+      "laba_usulan_5": -175000
+    },
+    {
+      "barang": "Susu UHT 1 L",
+      "harga_usulan_10": 16500,
+      "harga_usulan_5": 15750,
+      "laba_per_unit_sekarang": -3000,
+      "laba_sekarang": -270000,
+      "laba_usulan_10": -135000,
+      "laba_usulan_5": -202500
+    }
+  ],
+  "format": "xlsx",
+  "hadiah_koin": 10000,
+  "kode_tantangan": "U-09",
+  "rekomendasi_arah": "Naikkan harga 10%: total laba 4.651.000 (tertinggi, vs 3.710.500 di +5% dan 2.770.000 sekarang). Catatan: Teh Hijau Sachet dan Susu UHT 1 L tetap rugi bahkan di +10% dan perlu ditinjau terpisah (turunkan harga pokoknya atau hentikan).",
+  "sheets": [
+    "Instruksi",
+    "Simulasi Harga"
+  ],
+  "skor_minimum": 70,
+  "slug": "tantangan-sulit-u-09-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-09",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-09 Office Quest",
+  "total_laba_10": 4651000,
+  "total_laba_5": 3710500,
+  "total_laba_sekarang": 2770000,
+  "type": "spreadsheet"
+}

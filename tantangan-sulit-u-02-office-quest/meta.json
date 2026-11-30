@@ -1,0 +1,430 @@
+{
+  "format": "xlsx",
+  "gaji_harapan": [
+    {
+      "gaji_pokok": 6000000,
+      "gaji_total": 6200000,
+      "jabatan": "Staff",
+      "jam_lembur": 8,
+      "nama": "Agus Setiawan",
+      "status": "Lengkap",
+      "tarif": 25000,
+      "upah_lembur": 200000
+    },
+    {
+      "gaji_pokok": 5500000,
+      "gaji_total": 5925000,
+      "jabatan": "Staff",
+      "jam_lembur": 17,
+      "nama": "Ratna Dewi",
+      "status": "Lengkap",
+      "tarif": 25000,
+      "upah_lembur": 425000
+    },
+    {
+      "gaji_pokok": 4800000,
+      "gaji_total": 4925000,
+      "jabatan": "Staff",
+      "jam_lembur": 5,
+      "nama": "Budi Santoso",
+      "status": "Lengkap",
+      "tarif": 25000,
+      "upah_lembur": 125000
+    },
+    {
+      "gaji_pokok": 4900000,
+      "gaji_total": 4900000,
+      "jabatan": "Staff",
+      "jam_lembur": 0,
+      "nama": "Maya Kusuma",
+      "status": "Data lembur tidak ditemukan",
+      "tarif": 25000,
+      "upah_lembur": 0
+    },
+    {
+      "gaji_pokok": 4600000,
+      "gaji_total": 4700000,
+      "jabatan": "Staff",
+      "jam_lembur": 4,
+      "nama": "Rizal Ramadhan",
+      "status": "Lengkap",
+      "tarif": 25000,
+      "upah_lembur": 100000
+    },
+    {
+      "gaji_pokok": 4200000,
+      "gaji_total": 4525000,
+      "jabatan": "Staff",
+      "jam_lembur": 13,
+      "nama": "Sinta Maharani",
+      "status": "Lengkap",
+      "tarif": 25000,
+      "upah_lembur": 325000
+    },
+    {
+      "gaji_pokok": 4200000,
+      "gaji_total": 4450000,
+      "jabatan": "Staff",
+      "jam_lembur": 10,
+      "nama": "Dedi Kurniawan",
+      "status": "Lengkap",
+      "tarif": 25000,
+      "upah_lembur": 250000
+    },
+    {
+      "gaji_pokok": 4800000,
+      "gaji_total": 4850000,
+      "jabatan": "Staff",
+      "jam_lembur": 2,
+      "nama": "Fitri Handayani",
+      "status": "Lengkap",
+      "tarif": 25000,
+      "upah_lembur": 50000
+    },
+    {
+      "gaji_pokok": 5700000,
+      "gaji_total": 6125000,
+      "jabatan": "Staff",
+      "jam_lembur": 17,
+      "nama": "Andi Wijaya",
+      "status": "Lengkap",
+      "tarif": 25000,
+      "upah_lembur": 425000
+    },
+    {
+      "gaji_pokok": 5000000,
+      "gaji_total": 5075000,
+      "jabatan": "Staff",
+      "jam_lembur": 3,
+      "nama": "Dewi Anggraini",
+      "status": "Lengkap",
+      "tarif": 25000,
+      "upah_lembur": 75000
+    },
+    {
+      "gaji_pokok": 4800000,
+      "gaji_total": 4950000,
+      "jabatan": "Staff",
+      "jam_lembur": 6,
+      "nama": "Joko Susilo",
+      "status": "Lengkap",
+      "tarif": 25000,
+      "upah_lembur": 150000
+    },
+    {
+      "gaji_pokok": 5100000,
+      "gaji_total": 5475000,
+      "jabatan": "Staff",
+      "jam_lembur": 15,
+      "nama": "Lina Marlina",
+      "status": "Lengkap",
+      "tarif": 25000,
+      "upah_lembur": 375000
+    },
+    {
+      "gaji_pokok": 8200000,
+      "gaji_total": 8400000,
+      "jabatan": "Senior",
+      "jam_lembur": 5,
+      "nama": "Bambang Sutrisno",
+      "status": "Lengkap",
+      "tarif": 40000,
+      "upah_lembur": 200000
+    },
+    {
+      "gaji_pokok": 7500000,
+      "gaji_total": 7860000,
+      "jabatan": "Senior",
+      "jam_lembur": 9,
+      "nama": "Citra Lestari",
+      "status": "Lengkap",
+      "tarif": 40000,
+      "upah_lembur": 360000
+    },
+    {
+      "gaji_pokok": 7700000,
+      "gaji_total": 8420000,
+      "jabatan": "Senior",
+      "jam_lembur": 18,
+      "nama": "Eko Prasetyo",
+      "status": "Lengkap",
+      "tarif": 40000,
+      "upah_lembur": 720000
+    },
+    {
+      "gaji_pokok": 7700000,
+      "gaji_total": 7780000,
+      "jabatan": "Senior",
+      "jam_lembur": 2,
+      "nama": "Fajar Nugroho",
+      "status": "Lengkap",
+      "tarif": 40000,
+      "upah_lembur": 80000
+    },
+    {
+      "gaji_pokok": 8500000,
+      "gaji_total": 8740000,
+      "jabatan": "Senior",
+      "jam_lembur": 6,
+      "nama": "Hana Wijayanti",
+      "status": "Lengkap",
+      "tarif": 40000,
+      "upah_lembur": 240000
+    },
+    {
+      "gaji_pokok": 7200000,
+      "gaji_total": 7240000,
+      "jabatan": "Senior",
+      "jam_lembur": 1,
+      "nama": "Indra Lesmana",
+      "status": "Lengkap",
+      "tarif": 40000,
+      "upah_lembur": 40000
+    },
+    {
+      "gaji_pokok": 9000000,
+      "gaji_total": 9000000,
+      "jabatan": "Senior",
+      "jam_lembur": 0,
+      "nama": "Kartika Sari",
+      "status": "Data lembur tidak ditemukan",
+      "tarif": 40000,
+      "upah_lembur": 0
+    },
+    {
+      "gaji_pokok": 8800000,
+      "gaji_total": 9400000,
+      "jabatan": "Senior",
+      "jam_lembur": 15,
+      "nama": "Lukman Hakim",
+      "status": "Lengkap",
+      "tarif": 40000,
+      "upah_lembur": 600000
+    },
+    {
+      "gaji_pokok": 9000000,
+      "gaji_total": 9200000,
+      "jabatan": "Senior",
+      "jam_lembur": 5,
+      "nama": "Nadia Putri",
+      "status": "Lengkap",
+      "tarif": 40000,
+      "upah_lembur": 200000
+    },
+    {
+      "gaji_pokok": 7200000,
+      "gaji_total": 7680000,
+      "jabatan": "Senior",
+      "jam_lembur": 12,
+      "nama": "Putri Ayu Lestari",
+      "status": "Lengkap",
+      "tarif": 40000,
+      "upah_lembur": 480000
+    },
+    {
+      "gaji_pokok": 8900000,
+      "gaji_total": 9660000,
+      "jabatan": "Senior",
+      "jam_lembur": 19,
+      "nama": "Rina Wijaya",
+      "status": "Lengkap",
+      "tarif": 40000,
+      "upah_lembur": 760000
+    },
+    {
+      "gaji_pokok": 8300000,
+      "gaji_total": 9060000,
+      "jabatan": "Senior",
+      "jam_lembur": 19,
+      "nama": "Slamet Riyadi",
+      "status": "Lengkap",
+      "tarif": 40000,
+      "upah_lembur": 760000
+    },
+    {
+      "gaji_pokok": 12400000,
+      "gaji_total": 13240000,
+      "jabatan": "Supervisor",
+      "jam_lembur": 14,
+      "nama": "Chandra Gunawan",
+      "status": "Lengkap",
+      "tarif": 60000,
+      "upah_lembur": 840000
+    },
+    {
+      "gaji_pokok": 11300000,
+      "gaji_total": 11480000,
+      "jabatan": "Supervisor",
+      "jam_lembur": 3,
+      "nama": "Dian Puspita",
+      "status": "Lengkap",
+      "tarif": 60000,
+      "upah_lembur": 180000
+    },
+    {
+      "gaji_pokok": 12300000,
+      "gaji_total": 12900000,
+      "jabatan": "Supervisor",
+      "jam_lembur": 10,
+      "nama": "Endang Sulistiani",
+      "status": "Lengkap",
+      "tarif": 60000,
+      "upah_lembur": 600000
+    },
+    {
+      "gaji_pokok": 10100000,
+      "gaji_total": 11000000,
+      "jabatan": "Supervisor",
+      "jam_lembur": 15,
+      "nama": "Gita Permata",
+      "status": "Lengkap",
+      "tarif": 60000,
+      "upah_lembur": 900000
+    },
+    {
+      "gaji_pokok": 12100000,
+      "gaji_total": 12100000,
+      "jabatan": "Supervisor",
+      "jam_lembur": 0,
+      "nama": "Hendra Saputra",
+      "status": "Data lembur tidak ditemukan",
+      "tarif": 60000,
+      "upah_lembur": 0
+    },
+    {
+      "gaji_pokok": 11400000,
+      "gaji_total": 12300000,
+      "jabatan": "Supervisor",
+      "jam_lembur": 15,
+      "nama": "Muhammad Rizky",
+      "status": "Lengkap",
+      "tarif": 60000,
+      "upah_lembur": 900000
+    },
+    {
+      "gaji_pokok": 11100000,
+      "gaji_total": 11820000,
+      "jabatan": "Supervisor",
+      "jam_lembur": 12,
+      "nama": "Anisa Rahmawati",
+      "status": "Lengkap",
+      "tarif": 60000,
+      "upah_lembur": 720000
+    },
+    {
+      "gaji_pokok": 10000000,
+      "gaji_total": 10060000,
+      "jabatan": "Supervisor",
+      "jam_lembur": 1,
+      "nama": "Yoga Pratama",
+      "status": "Lengkap",
+      "tarif": 60000,
+      "upah_lembur": 60000
+    },
+    {
+      "gaji_pokok": 19100000,
+      "gaji_total": 20060000,
+      "jabatan": "Manager",
+      "jam_lembur": 12,
+      "nama": "Sari Handayani",
+      "status": "Lengkap",
+      "tarif": 80000,
+      "upah_lembur": 960000
+    },
+    {
+      "gaji_pokok": 18000000,
+      "gaji_total": 18480000,
+      "jabatan": "Manager",
+      "jam_lembur": 6,
+      "nama": "Anton Wijaya",
+      "status": "Lengkap",
+      "tarif": 80000,
+      "upah_lembur": 480000
+    },
+    {
+      "gaji_pokok": 16600000,
+      "gaji_total": 17320000,
+      "jabatan": "Manager",
+      "jam_lembur": 9,
+      "nama": "Dewi Lestari",
+      "status": "Lengkap",
+      "tarif": 80000,
+      "upah_lembur": 720000
+    },
+    {
+      "gaji_pokok": 15800000,
+      "gaji_total": 16280000,
+      "jabatan": "Manager",
+      "jam_lembur": 6,
+      "nama": "Rudi Hartono",
+      "status": "Lengkap",
+      "tarif": 80000,
+      "upah_lembur": 480000
+    },
+    {
+      "gaji_pokok": 18900000,
+      "gaji_total": 20180000,
+      "jabatan": "Manager",
+      "jam_lembur": 16,
+      "nama": "Sinta Wijaya",
+      "status": "Lengkap",
+      "tarif": 80000,
+      "upah_lembur": 1280000
+    },
+    {
+      "gaji_pokok": 17100000,
+      "gaji_total": 18060000,
+      "jabatan": "Manager",
+      "jam_lembur": 12,
+      "nama": "Agus Prasetyo",
+      "status": "Lengkap",
+      "tarif": 80000,
+      "upah_lembur": 960000
+    },
+    {
+      "gaji_pokok": 18900000,
+      "gaji_total": 20260000,
+      "jabatan": "Manager",
+      "jam_lembur": 17,
+      "nama": "Lina Sari",
+      "status": "Lengkap",
+      "tarif": 80000,
+      "upah_lembur": 1360000
+    },
+    {
+      "gaji_pokok": 19100000,
+      "gaji_total": 19260000,
+      "jabatan": "Manager",
+      "jam_lembur": 2,
+      "nama": "Bambang Wijaya",
+      "status": "Lengkap",
+      "tarif": 80000,
+      "upah_lembur": 160000
+    }
+  ],
+  "hadiah_item_eksklusif": "EKS-08 Lencana Rekonsiliator Andal",
+  "hadiah_koin": 10000,
+  "kode_tantangan": "U-02",
+  "nama_ekstra_jam_lembur": [
+    "Tono Saputra",
+    "Wulan Sari"
+  ],
+  "nama_tidak_ditemukan": [
+    "Maya Kusuma",
+    "Kartika Sari",
+    "Hendra Saputra"
+  ],
+  "sheets": [
+    "Instruksi",
+    "Gaji Pokok",
+    "Jam Lembur",
+    "Rekap Gaji"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-sulit-u-02-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri U-02",
+  "tingkat": "Sulit",
+  "title": "Tantangan Sulit U-02 Office Quest",
+  "total_gaji": 409340000,
+  "type": "spreadsheet"
+}

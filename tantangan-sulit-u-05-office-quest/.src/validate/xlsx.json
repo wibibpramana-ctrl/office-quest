@@ -1,0 +1,38 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-sulit-u-05-office-quest/tantangan-sulit-u-05-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Prediksi Stok"
+  ],
+  "sheet_count": 2,
+  "populated_cells": 188,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 25,
+      "formulas": 0,
+      "rows": 23,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 163,
+      "formulas": 0,
+      "rows": 37,
+      "columns": 8,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Prediksi Stok"
+    ]
+  }
+}
