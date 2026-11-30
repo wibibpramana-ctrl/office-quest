@@ -3,7 +3,7 @@ dari tiket tugas, tenggat = terbit + batas menit (batas_waktu) atau
 kedaluwarsa tiket tugas (tanpa_hint), dalam/lewat batas, palsu
 ditolak, tidak cocok dengan tugas ditolak."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import pytest
 
@@ -13,6 +13,7 @@ from app.tiket import (
     periksa_tiket_tantangan,
     terbitkan_tiket,
     terbitkan_tiket_tantangan,
+    urai_benih_harian,
 )
 
 GARAM_TES = "garam-tes-8-8"
@@ -92,3 +93,21 @@ def test_batas_tidak_sah_dan_tiket_tugas_kedaluwarsa_ditolak():
     lama = terbitkan_tiket("rekap_penjualan", GARAM_TES, sekarang=kemarin)
     with pytest.raises(GalatTiket):
         terbitkan_tiket_tantangan(lama, GARAM_TES, "batas_waktu", 20, sekarang=KINI)
+
+
+# --- 8.9b: urai benih harian (regresi: NameError date di 8.9) ---
+
+
+def test_urai_benih_harian():
+    id_pemain, tanggal = urai_benih_harian("harian-2026-11-30-uji_89c-bonus_sales")
+    assert id_pemain == "uji_89c"
+    assert tanggal == date(2026, 11, 30)
+
+
+def test_urai_benih_harian_bukan_harian_ditolak():
+    with pytest.raises(ValueError):
+        urai_benih_harian("benih-88")
+    with pytest.raises(ValueError):
+        urai_benih_harian("harian-2026-11-30-")
+    with pytest.raises(ValueError):
+        urai_benih_harian("")

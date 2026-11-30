@@ -333,3 +333,23 @@ def test_periksa_dengan_tantangan_tanpa_hint():
     body = resp.json()
     assert body["skor"] == 70
     assert body["tantangan"] == {"dalam_batas": True, "pengali": 1.4}
+
+
+def test_tugas_tantangan_tiket_harian_jenis_dihitung_ulang_server():
+    """8.9b (regresi 500): tiket dari /tugas/harian -> endpoint menghitung
+    ulang jenis dari benih harian, BUKAN memakai jenis yang diminta klien."""
+    klien = _klien()
+    harian = klien.post(
+        "/tugas/harian", json={"id_pemain": "pemain-api-89", "jabatan": "Magang", "tier": 1}
+    )
+    assert harian.status_code == 200, harian.text
+    tawaran = harian.json()["tantangan"]
+    slot = tawaran["slot"]
+    tiket = [t for t in harian.json()["tugas"] if t["slot"] == slot][0]["tiket"]
+    lawan = "batas_waktu" if tawaran["jenis"] == "tanpa_hint" else "tanpa_hint"
+    resp = klien.post("/tugas/tantangan", json={"tiket": tiket, "jenis": lawan})
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["modifier"] == tawaran["jenis"]
+    assert body["pengali"] == tawaran["pengali"]
+    assert body["batas_menit"] == tawaran["batas_menit"]
