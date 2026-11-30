@@ -1,0 +1,124 @@
+{
+  "format": "xlsx",
+  "hadiah_item_eksklusif": "EKS-16 Lencana Legenda Kantor",
+  "hadiah_koin": 15000,
+  "jurnal_harapan": [
+    {
+      "akun_debit": "Beban Gaji",
+      "akun_kredit": "Utang Gaji",
+      "jumlah_debit": 260000000,
+      "jumlah_kredit": 260000000,
+      "kode": "P-1",
+      "penyesuaian": "Akrual Gaji"
+    },
+    {
+      "akun_debit": "Beban Asuransi",
+      "akun_kredit": "Asuransi Dibayar Dimuka",
+      "jumlah_debit": 360000000,
+      "jumlah_kredit": 360000000,
+      "kode": "P-2",
+      "penyesuaian": "Asuransi Dibayar Dimuka"
+    },
+    {
+      "akun_debit": "Beban Depresiasi",
+      "akun_kredit": "Akumulasi Penyusutan Peralatan",
+      "jumlah_debit": 480000000,
+      "jumlah_kredit": 480000000,
+      "kode": "P-3",
+      "penyesuaian": "Depresiasi Peralatan"
+    },
+    {
+      "akun_debit": "Beban Cadangan Piutang",
+      "akun_kredit": "Cadangan Piutang Tak Tertagih",
+      "jumlah_debit": 100000000,
+      "jumlah_kredit": 100000000,
+      "kode": "P-4",
+      "penyesuaian": "Cadangan Piutang Tak Tertagih"
+    },
+    {
+      "akun_debit": "Laba Ditahan Awal",
+      "akun_kredit": "Piutang Usaha",
+      "jumlah_debit": 400000000,
+      "jumlah_kredit": 400000000,
+      "kode": "P-5",
+      "penyesuaian": "Koreksi Kesalahan Tahun Lalu"
+    },
+    {
+      "akun_debit": "Beban Cadangan Piutang",
+      "akun_kredit": "Cadangan Piutang Tak Tertagih",
+      "jumlah_debit": 300000000,
+      "jumlah_kredit": 300000000,
+      "kode": "P-6",
+      "penyesuaian": "Cadangan Khusus (K-1)"
+    }
+  ],
+  "kode_tantangan": "X-25",
+  "laba_bersih_sebelum_penyesuaian": 3300000000,
+  "laporan_harapan": {
+    "laba_rugi": {
+      "beban_operasi": 4800000000,
+      "hpp": 8400000000,
+      "laba_bersih": 1800000000,
+      "laba_kotor": 6600000000,
+      "pendapatan": 15000000000
+    },
+    "neraca": {
+      "aset_lancar": 8060000000,
+      "aset_tetap_bersih": 3120000000,
+      "modal_laba_ditahan_akhir": 5420000000,
+      "selisih": 0,
+      "total_aset": 11180000000,
+      "total_pasiva": 11180000000,
+      "total_utang": 5760000000,
+      "utang_jangka_panjang": 3000000000,
+      "utang_lancar": 2760000000
+    }
+  },
+  "memerlukan_grafik": true,
+  "rasio_harapan": {
+    "leverage": 0.52,
+    "margin_laba_bersih": 0.12,
+    "perputaran_persediaan": 2.8,
+    "perputaran_piutang": 9.38,
+    "rasio_lancar": 2.92
+  },
+  "ringkasan_harapan": {
+    "kejadian_k2": "Kebakaran gudang Februari 2027 — diungkapkan, tidak mengubah angka",
+    "laba_bersih": 1800000000,
+    "margin_laba_bersih": 0.12,
+    "rasio_lancar": 2.92,
+    "total_aset": 11180000000
+  },
+  "sheets": [
+    "Instruksi",
+    "Data Laporan",
+    "Laporan dan Analisis"
+  ],
+  "skor_minimum": 85,
+  "slug": "tantangan-ekstra-sulit-x-25-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-25",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-25 Office Quest",
+  "tren_harapan": [
+    {
+      "arus_kas_operasi": 1600000000,
+      "laba_bersih": 1200000000,
+      "tahun": 2024
+    },
+    {
+      "arus_kas_operasi": 1900000000,
+      "laba_bersih": 1500000000,
+      "tahun": 2025
+    },
+    {
+      "arus_kas_operasi": 2100000000,
+      "laba_bersih": 1800000000,
+      "tahun": 2026
+    }
+  ],
+  "trial_balance_harapan": {
+    "total_debit": 25720000000,
+    "total_kredit": 25720000000
+  },
+  "type": "spreadsheet"
+}

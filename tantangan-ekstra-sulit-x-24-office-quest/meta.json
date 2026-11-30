@@ -1,0 +1,100 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "kelompok_harapan": [
+    {
+      "kelompok": "Kritis",
+      "skenario_terpilih": "A — Stok Pengaman",
+      "total_a": 29400000,
+      "total_b": 41400000,
+      "total_c": 207000000
+    },
+    {
+      "kelompok": "Tidak Kritis",
+      "skenario_terpilih": "C — Terima Risiko",
+      "total_a": 15720000,
+      "total_b": 12900000,
+      "total_c": 9000000
+    }
+  ],
+  "kode_tantangan": "X-24",
+  "produk_harapan": [
+    {
+      "biaya_a": 9600000,
+      "biaya_b": 14400000,
+      "biaya_c": 72000000,
+      "kelompok": "Kritis",
+      "margin_per_unit": 300000,
+      "nilai_stok": 160000000,
+      "permintaan_6_bulan": 2400,
+      "produk": "Komponen Mesin Presisi"
+    },
+    {
+      "biaya_a": 12600000,
+      "biaya_b": 18000000,
+      "biaya_c": 81000000,
+      "kelompok": "Kritis",
+      "margin_per_unit": 450000,
+      "nilai_stok": 210000000,
+      "permintaan_6_bulan": 1800,
+      "produk": "Modul Kontrol Elektronik"
+    },
+    {
+      "biaya_a": 7200000,
+      "biaya_b": 9000000,
+      "biaya_c": 54000000,
+      "kelompok": "Kritis",
+      "margin_per_unit": 180000,
+      "nilai_stok": 120000000,
+      "permintaan_6_bulan": 3000,
+      "produk": "Bahan Kimia Khusus"
+    },
+    {
+      "biaya_a": 5280000,
+      "biaya_b": 4800000,
+      "biaya_c": 3600000,
+      "kelompok": "Tidak Kritis",
+      "margin_per_unit": 3000,
+      "nilai_stok": 88000000,
+      "permintaan_6_bulan": 12000,
+      "produk": "Karton Kemasan"
+    },
+    {
+      "biaya_a": 6480000,
+      "biaya_b": 4500000,
+      "biaya_c": 3600000,
+      "kelompok": "Tidak Kritis",
+      "margin_per_unit": 4000,
+      "nilai_stok": 108000000,
+      "permintaan_6_bulan": 9000,
+      "produk": "Paku & Sekrup"
+    },
+    {
+      "biaya_a": 3960000,
+      "biaya_b": 3600000,
+      "biaya_c": 1800000,
+      "kelompok": "Tidak Kritis",
+      "margin_per_unit": 1000,
+      "nilai_stok": 66000000,
+      "permintaan_6_bulan": 18000,
+      "produk": "Label & Stiker"
+    }
+  ],
+  "rekap_harapan": {
+    "penghematan_vs_termahal": 184320000,
+    "skenario_kritis": "A — Stok Pengaman",
+    "skenario_tidak_kritis": "C — Terima Risiko",
+    "total_biaya_harapan": 38400000
+  },
+  "sheets": [
+    "Instruksi",
+    "Data Rantai Pasok",
+    "Simulasi Skenario"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-ekstra-sulit-x-24-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-24",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-24 Office Quest",
+  "type": "spreadsheet"
+}

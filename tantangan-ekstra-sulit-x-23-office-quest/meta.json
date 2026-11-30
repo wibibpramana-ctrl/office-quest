@@ -1,0 +1,1406 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "item_harapan": [
+    {
+      "jumlah_dibayar": 9600000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-01",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Galian tanah pondasi"
+    },
+    {
+      "jumlah_dibayar": 4800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-02",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Urugan tanah kembali"
+    },
+    {
+      "jumlah_dibayar": 65340000,
+      "kategori": "Keduanya",
+      "kelebihan_bayar": 11340000,
+      "kode": "STR-03",
+      "selisih_harga": 90000,
+      "selisih_volume": 6,
+      "uraian": "Pasangan batu kali pondasi"
+    },
+    {
+      "jumlah_dibayar": 59400000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 5400000,
+      "kode": "STR-04",
+      "selisih_harga": 120000,
+      "selisih_volume": 0,
+      "uraian": "Beton K-225 footplat"
+    },
+    {
+      "jumlah_dibayar": 84000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-05",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Beton K-300 kolom"
+    },
+    {
+      "jumlah_dibayar": 116200000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 11200000,
+      "kode": "STR-06",
+      "selisih_harga": 0,
+      "selisih_volume": 8,
+      "uraian": "Beton K-300 balok"
+    },
+    {
+      "jumlah_dibayar": 117000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-07",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Beton K-250 pelat lantai"
+    },
+    {
+      "jumlah_dibayar": 48000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-08",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Beton K-225 sloof"
+    },
+    {
+      "jumlah_dibayar": 287500000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 37500000,
+      "kode": "STR-09",
+      "selisih_harga": 3000,
+      "selisih_volume": 0,
+      "uraian": "Pembesian ulir D13"
+    },
+    {
+      "jumlah_dibayar": 164000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-10",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pembesian polos D10"
+    },
+    {
+      "jumlah_dibayar": 72000000,
+      "kategori": "Fiktif",
+      "kelebihan_bayar": 72000000,
+      "kode": "STR-11",
+      "selisih_harga": 0,
+      "selisih_volume": 600,
+      "uraian": "Pembesian wiremesh M8"
+    },
+    {
+      "jumlah_dibayar": 86400000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-12",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Bekisting kolom"
+    },
+    {
+      "jumlah_dibayar": 93600000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-13",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Bekisting balok"
+    },
+    {
+      "jumlah_dibayar": 137920000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 17920000,
+      "kode": "STR-14",
+      "selisih_harga": 0,
+      "selisih_volume": 112,
+      "uraian": "Bekisting pelat"
+    },
+    {
+      "jumlah_dibayar": 22500000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-15",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Lantai kerja / lean concrete"
+    },
+    {
+      "jumlah_dibayar": 96000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-16",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Tiang pancang beton"
+    },
+    {
+      "jumlah_dibayar": 45500000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-17",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pile cap beton"
+    },
+    {
+      "jumlah_dibayar": 129600000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 21600000,
+      "kode": "STR-18",
+      "selisih_harga": 120000,
+      "selisih_volume": 0,
+      "uraian": "Bore pile dia 40 cm"
+    },
+    {
+      "jumlah_dibayar": 60000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-19",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Waterproofing membran"
+    },
+    {
+      "jumlah_dibayar": 71500000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-20",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Cor dak beton"
+    },
+    {
+      "jumlah_dibayar": 16800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-21",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Tangga beton"
+    },
+    {
+      "jumlah_dibayar": 46080000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 7680000,
+      "kode": "STR-22",
+      "selisih_harga": 0,
+      "selisih_volume": 64,
+      "uraian": "Kolom praktis 15x15"
+    },
+    {
+      "jumlah_dibayar": 33600000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-23",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Ring balok"
+    },
+    {
+      "jumlah_dibayar": 16000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-24",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Plat injakan tangga"
+    },
+    {
+      "jumlah_dibayar": 52800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-25",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Dinding penahan tanah"
+    },
+    {
+      "jumlah_dibayar": 14000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-26",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pasir urug bawah pondasi"
+    },
+    {
+      "jumlah_dibayar": 26000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-27",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Batu pecah 2/3"
+    },
+    {
+      "jumlah_dibayar": 206250000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 41250000,
+      "kode": "STR-28",
+      "selisih_harga": 375000,
+      "selisih_volume": 0,
+      "uraian": "Cor beton readymix K-350"
+    },
+    {
+      "jumlah_dibayar": 6400000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-29",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Grouting kolom"
+    },
+    {
+      "jumlah_dibayar": 44000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "STR-30",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pasangan batu bata pondasi"
+    },
+    {
+      "jumlah_dibayar": 134964000,
+      "kategori": "Keduanya",
+      "kelebihan_bayar": 32964000,
+      "kode": "ARS-01",
+      "selisih_harga": 18000,
+      "selisih_volume": 128,
+      "uraian": "Dinding bata merah 1/2 bata"
+    },
+    {
+      "jumlah_dibayar": 100800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-02",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Dinding bata ringan (hebel)"
+    },
+    {
+      "jumlah_dibayar": 117000000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 27000000,
+      "kode": "ARS-03",
+      "selisih_harga": 18000,
+      "selisih_volume": 0,
+      "uraian": "Plesteran dinding"
+    },
+    {
+      "jumlah_dibayar": 60000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-04",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Acian dinding"
+    },
+    {
+      "jumlah_dibayar": 48000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-05",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Cat dinding interior"
+    },
+    {
+      "jumlah_dibayar": 36000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-06",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Cat dinding eksterior"
+    },
+    {
+      "jumlah_dibayar": 66880000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 6080000,
+      "kode": "ARS-07",
+      "selisih_harga": 0,
+      "selisih_volume": 38,
+      "uraian": "Keramik lantai 40x40"
+    },
+    {
+      "jumlah_dibayar": 92400000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 8400000,
+      "kode": "ARS-08",
+      "selisih_harga": 20000,
+      "selisih_volume": 0,
+      "uraian": "Keramik lantai 60x60"
+    },
+    {
+      "jumlah_dibayar": 104000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-09",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Granit lantai 60x60"
+    },
+    {
+      "jumlah_dibayar": 76800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-10",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Plafon gypsum"
+    },
+    {
+      "jumlah_dibayar": 18000000,
+      "kategori": "Fiktif",
+      "kelebihan_bayar": 18000000,
+      "kode": "ARS-11",
+      "selisih_harga": 0,
+      "selisih_volume": 180,
+      "uraian": "Plafon PVC"
+    },
+    {
+      "jumlah_dibayar": 58880000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 7680000,
+      "kode": "ARS-12",
+      "selisih_harga": 12000,
+      "selisih_volume": 0,
+      "uraian": "Rangka plafon hollow"
+    },
+    {
+      "jumlah_dibayar": 28800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-13",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pintu panel kayu"
+    },
+    {
+      "jumlah_dibayar": 25200000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 3600000,
+      "kode": "ARS-14",
+      "selisih_harga": 0,
+      "selisih_volume": 2,
+      "uraian": "Pintu aluminium"
+    },
+    {
+      "jumlah_dibayar": 36000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-15",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Jendela aluminium"
+    },
+    {
+      "jumlah_dibayar": 48000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-16",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Kusen aluminium"
+    },
+    {
+      "jumlah_dibayar": 18000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-17",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Kaca jendela 5 mm"
+    },
+    {
+      "jumlah_dibayar": 76800000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 12800000,
+      "kode": "ARS-18",
+      "selisih_harga": 40000,
+      "selisih_volume": 0,
+      "uraian": "Atap genteng keramik"
+    },
+    {
+      "jumlah_dibayar": 57600000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-19",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Rangka atap baja ringan"
+    },
+    {
+      "jumlah_dibayar": 4800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-20",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Talang air PVC"
+    },
+    {
+      "jumlah_dibayar": 4800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-21",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Lisplang kayu"
+    },
+    {
+      "jumlah_dibayar": 14400000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-22",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Kanopi polycarbonate"
+    },
+    {
+      "jumlah_dibayar": 19200000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-23",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Partisi gypsum"
+    },
+    {
+      "jumlah_dibayar": 12000000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 2400000,
+      "kode": "ARS-24",
+      "selisih_harga": 0,
+      "selisih_volume": 2,
+      "uraian": "Wastafel + instalasi"
+    },
+    {
+      "jumlah_dibayar": 16000000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 3200000,
+      "kode": "ARS-25",
+      "selisih_harga": 400000,
+      "selisih_volume": 0,
+      "uraian": "Closet duduk"
+    },
+    {
+      "jumlah_dibayar": 4000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-26",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Keran air"
+    },
+    {
+      "jumlah_dibayar": 1920000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-27",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Floor drain"
+    },
+    {
+      "jumlah_dibayar": 15000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-28",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Wallpaper dinding"
+    },
+    {
+      "jumlah_dibayar": 36000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ARS-29",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Lantai vinyl"
+    },
+    {
+      "jumlah_dibayar": 20160000,
+      "kategori": "Keduanya",
+      "kelebihan_bayar": 5760000,
+      "kode": "ARS-30",
+      "selisih_harga": 480000,
+      "selisih_volume": 1,
+      "uraian": "Pintu geser kaca"
+    },
+    {
+      "jumlah_dibayar": 24000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-01",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Instalasi titik lampu"
+    },
+    {
+      "jumlah_dibayar": 16000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-02",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Instalasi stop kontak"
+    },
+    {
+      "jumlah_dibayar": 31200000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 7200000,
+      "kode": "ME-03",
+      "selisih_harga": 12000,
+      "selisih_volume": 0,
+      "uraian": "Kabel NYM 3x2,5 mm"
+    },
+    {
+      "jumlah_dibayar": 32000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-04",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Kabel NYM 3x1,5 mm"
+    },
+    {
+      "jumlah_dibayar": 3120000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 240000,
+      "kode": "ME-05",
+      "selisih_harga": 0,
+      "selisih_volume": 2,
+      "uraian": "MCB 10A"
+    },
+    {
+      "jumlah_dibayar": 2160000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-06",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "MCB 16A"
+    },
+    {
+      "jumlah_dibayar": 8800000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 800000,
+      "kode": "ME-07",
+      "selisih_harga": 400000,
+      "selisih_volume": 0,
+      "uraian": "Panel listrik utama"
+    },
+    {
+      "jumlah_dibayar": 4800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-08",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Saklar tunggal"
+    },
+    {
+      "jumlah_dibayar": 4000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-09",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Saklar ganda"
+    },
+    {
+      "jumlah_dibayar": 20700000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 2700000,
+      "kode": "ME-10",
+      "selisih_harga": 30000,
+      "selisih_volume": 0,
+      "uraian": "Lampu LED downlight"
+    },
+    {
+      "jumlah_dibayar": 9000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-11",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Lampu LED panel"
+    },
+    {
+      "jumlah_dibayar": 14400000,
+      "kategori": "Fiktif",
+      "kelebihan_bayar": 14400000,
+      "kode": "ME-12",
+      "selisih_harga": 0,
+      "selisih_volume": 240,
+      "uraian": "Pipa air bersih PVC 3/4\""
+    },
+    {
+      "jumlah_dibayar": 18000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-13",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pipa air kotor PVC 4\""
+    },
+    {
+      "jumlah_dibayar": 16560000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 2160000,
+      "kode": "ME-14",
+      "selisih_harga": 0,
+      "selisih_volume": 18,
+      "uraian": "Pipa PPR 1\""
+    },
+    {
+      "jumlah_dibayar": 4800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-15",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pompa air jet pump"
+    },
+    {
+      "jumlah_dibayar": 3600000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-16",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Tandon air 1000 L"
+    },
+    {
+      "jumlah_dibayar": 43200000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 7200000,
+      "kode": "ME-17",
+      "selisih_harga": 720000,
+      "selisih_volume": 0,
+      "uraian": "AC split 1 PK"
+    },
+    {
+      "jumlah_dibayar": 20000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-18",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "AC split 2 PK"
+    },
+    {
+      "jumlah_dibayar": 10800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-19",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pipa AC + drain"
+    },
+    {
+      "jumlah_dibayar": 4000000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 800000,
+      "kode": "ME-20",
+      "selisih_harga": 0,
+      "selisih_volume": 2,
+      "uraian": "Exhaust fan"
+    },
+    {
+      "jumlah_dibayar": 4800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-21",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Instalasi CCTV"
+    },
+    {
+      "jumlah_dibayar": 15000000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 3000000,
+      "kode": "ME-22",
+      "selisih_harga": 250000,
+      "selisih_volume": 0,
+      "uraian": "Kamera CCTV dome"
+    },
+    {
+      "jumlah_dibayar": 4800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-23",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "DVR 8 channel"
+    },
+    {
+      "jumlah_dibayar": 4000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-24",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Instalasi interkom"
+    },
+    {
+      "jumlah_dibayar": 2625000,
+      "kategori": "Keduanya",
+      "kelebihan_bayar": 825000,
+      "kode": "ME-25",
+      "selisih_harga": 75000,
+      "selisih_volume": 1,
+      "uraian": "Grounding rod"
+    },
+    {
+      "jumlah_dibayar": 4000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-26",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Penangkal petir"
+    },
+    {
+      "jumlah_dibayar": 6000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-27",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Septic tank bio"
+    },
+    {
+      "jumlah_dibayar": 4200000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-28",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Sumur resapan"
+    },
+    {
+      "jumlah_dibayar": 8800000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 800000,
+      "kode": "ME-29",
+      "selisih_harga": 0,
+      "selisih_volume": 2,
+      "uraian": "Fire alarm detector"
+    },
+    {
+      "jumlah_dibayar": 3600000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "ME-30",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Instalasi hydrant"
+    },
+    {
+      "jumlah_dibayar": 7200000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-01",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pengecatan kusen kayu"
+    },
+    {
+      "jumlah_dibayar": 7200000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-02",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Vernis pintu kayu"
+    },
+    {
+      "jumlah_dibayar": 78000000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 18000000,
+      "kode": "FIN-03",
+      "selisih_harga": 120000,
+      "selisih_volume": 0,
+      "uraian": "Lantai parket"
+    },
+    {
+      "jumlah_dibayar": 25200000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 3200000,
+      "kode": "FIN-04",
+      "selisih_harga": 0,
+      "selisih_volume": 16,
+      "uraian": "Keramik dinding kamar mandi"
+    },
+    {
+      "jumlah_dibayar": 21600000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-05",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Kitchen set atas"
+    },
+    {
+      "jumlah_dibayar": 24000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-06",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Kitchen set bawah"
+    },
+    {
+      "jumlah_dibayar": 13200000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 1200000,
+      "kode": "FIN-07",
+      "selisih_harga": 100000,
+      "selisih_volume": 0,
+      "uraian": "Meja dapur granit"
+    },
+    {
+      "jumlah_dibayar": 3600000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-08",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Backsplash keramik dapur"
+    },
+    {
+      "jumlah_dibayar": 4680000,
+      "kategori": "Keduanya",
+      "kelebihan_bayar": 1480000,
+      "kode": "FIN-09",
+      "selisih_harga": 120000,
+      "selisih_volume": 1,
+      "uraian": "Cermin kamar mandi"
+    },
+    {
+      "jumlah_dibayar": 4800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-10",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Shower set"
+    },
+    {
+      "jumlah_dibayar": 1680000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 240000,
+      "kode": "FIN-11",
+      "selisih_harga": 0,
+      "selisih_volume": 2,
+      "uraian": "Gantungan handuk"
+    },
+    {
+      "jumlah_dibayar": 1600000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-12",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Rak handuk"
+    },
+    {
+      "jumlah_dibayar": 4140000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 540000,
+      "kode": "FIN-13",
+      "selisih_harga": 15000,
+      "selisih_volume": 0,
+      "uraian": "Handle pintu"
+    },
+    {
+      "jumlah_dibayar": 2880000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-14",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Engsel pintu"
+    },
+    {
+      "jumlah_dibayar": 7200000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-15",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Kunci pintu"
+    },
+    {
+      "jumlah_dibayar": 2160000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-16",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Grendel jendela"
+    },
+    {
+      "jumlah_dibayar": 21600000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 3600000,
+      "kode": "FIN-17",
+      "selisih_harga": 60000,
+      "selisih_volume": 0,
+      "uraian": "Teralis jendela"
+    },
+    {
+      "jumlah_dibayar": 9600000,
+      "kategori": "Fiktif",
+      "kelebihan_bayar": 9600000,
+      "kode": "FIN-18",
+      "selisih_harga": 0,
+      "selisih_volume": 24,
+      "uraian": "Kanopi besi hollow"
+    },
+    {
+      "jumlah_dibayar": 32000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-19",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pagar besi"
+    },
+    {
+      "jumlah_dibayar": 6000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-20",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pintu gerbang besi"
+    },
+    {
+      "jumlah_dibayar": 3840000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-21",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Roster ventilasi"
+    },
+    {
+      "jumlah_dibayar": 14080000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 1280000,
+      "kode": "FIN-22",
+      "selisih_harga": 0,
+      "selisih_volume": 32,
+      "uraian": "Skirting lantai"
+    },
+    {
+      "jumlah_dibayar": 11200000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-23",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "List plafon"
+    },
+    {
+      "jumlah_dibayar": 8000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-24",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Ornamen gypsum"
+    },
+    {
+      "jumlah_dibayar": 9000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-25",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Cat duco pintu"
+    },
+    {
+      "jumlah_dibayar": 9000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-26",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pelapis HPL meja"
+    },
+    {
+      "jumlah_dibayar": 12000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-27",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Meja kerja kayu"
+    },
+    {
+      "jumlah_dibayar": 38400000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-28",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Lemari pakaian built-in"
+    },
+    {
+      "jumlah_dibayar": 9600000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-29",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Gorden + rel"
+    },
+    {
+      "jumlah_dibayar": 24000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "FIN-30",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Karpet lantai"
+    },
+    {
+      "jumlah_dibayar": 48000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-01",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Paving block K-300"
+    },
+    {
+      "jumlah_dibayar": 18000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-02",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Kanstin beton"
+    },
+    {
+      "jumlah_dibayar": 45000000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 9000000,
+      "kode": "EXT-03",
+      "selisih_harga": 75000,
+      "selisih_volume": 0,
+      "uraian": "Saluran drainase U-ditch"
+    },
+    {
+      "jumlah_dibayar": 14400000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-04",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Tutup U-ditch"
+    },
+    {
+      "jumlah_dibayar": 7200000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 1200000,
+      "kode": "EXT-05",
+      "selisih_harga": 0,
+      "selisih_volume": 2,
+      "uraian": "Bak kontrol"
+    },
+    {
+      "jumlah_dibayar": 6400000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-06",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Lampu taman"
+    },
+    {
+      "jumlah_dibayar": 9360000,
+      "kategori": "Mark-Up Harga",
+      "kelebihan_bayar": 2160000,
+      "kode": "EXT-07",
+      "selisih_harga": 360000,
+      "selisih_volume": 0,
+      "uraian": "Tiang lampu jalan"
+    },
+    {
+      "jumlah_dibayar": 32000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-08",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pagar keliling bata"
+    },
+    {
+      "jumlah_dibayar": 7200000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-09",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pintu pagar utama"
+    },
+    {
+      "jumlah_dibayar": 24000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-10",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Carport beton"
+    },
+    {
+      "jumlah_dibayar": 12000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-11",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Taman rumput"
+    },
+    {
+      "jumlah_dibayar": 4000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-12",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Tanaman hias"
+    },
+    {
+      "jumlah_dibayar": 2880000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-13",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Pot tanaman"
+    },
+    {
+      "jumlah_dibayar": 9600000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-14",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Kolam ikan kecil"
+    },
+    {
+      "jumlah_dibayar": 45000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-15",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Jalan beton cor"
+    },
+    {
+      "jumlah_dibayar": 3200000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-16",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Marka jalan"
+    },
+    {
+      "jumlah_dibayar": 2400000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-17",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Rambu lalu lintas"
+    },
+    {
+      "jumlah_dibayar": 4800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-18",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Tangga eksterior"
+    },
+    {
+      "jumlah_dibayar": 8000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-19",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Ramp disabilitas"
+    },
+    {
+      "jumlah_dibayar": 8000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-20",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Gazebo kayu"
+    },
+    {
+      "jumlah_dibayar": 4800000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-21",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Bangku taman"
+    },
+    {
+      "jumlah_dibayar": 2000000,
+      "kategori": "Fiktif",
+      "kelebihan_bayar": 2000000,
+      "kode": "EXT-22",
+      "selisih_harga": 0,
+      "selisih_volume": 10,
+      "uraian": "Tempat sampah taman"
+    },
+    {
+      "jumlah_dibayar": 12960000,
+      "kategori": "Volume Digembungkan",
+      "kelebihan_bayar": 2160000,
+      "kode": "EXT-23",
+      "selisih_harga": 0,
+      "selisih_volume": 18,
+      "uraian": "Pipa drainase 6\""
+    },
+    {
+      "jumlah_dibayar": 16000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-24",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Sumur bor"
+    },
+    {
+      "jumlah_dibayar": 5000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-25",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Menara air"
+    },
+    {
+      "jumlah_dibayar": 8000000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-26",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Cat pagar"
+    },
+    {
+      "jumlah_dibayar": 15840000,
+      "kategori": "Keduanya",
+      "kelebihan_bayar": 3840000,
+      "kode": "EXT-27",
+      "selisih_harga": 6000,
+      "selisih_volume": 40,
+      "uraian": "Plester pagar"
+    },
+    {
+      "jumlah_dibayar": 3600000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-28",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Lampu sorot"
+    },
+    {
+      "jumlah_dibayar": 7200000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-29",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "CCTV luar ruangan"
+    },
+    {
+      "jumlah_dibayar": 1600000,
+      "kategori": "Tidak Ada",
+      "kelebihan_bayar": 0,
+      "kode": "EXT-30",
+      "selisih_harga": 0,
+      "selisih_volume": 0,
+      "uraian": "Papan nama proyek"
+    }
+  ],
+  "kode_tantangan": "X-23",
+  "rekap_harapan": {
+    "kategori": [
+      {
+        "jumlah_item": 20,
+        "kategori": "Mark-Up Harga",
+        "kelebihan_bayar": 220230000,
+        "total_dibayar": 1334030000
+      },
+      {
+        "jumlah_item": 15,
+        "kategori": "Volume Digembungkan",
+        "kelebihan_bayar": 60960000,
+        "total_dibayar": 497880000
+      },
+      {
+        "jumlah_item": 5,
+        "kategori": "Fiktif",
+        "kelebihan_bayar": 116000000,
+        "total_dibayar": 116000000
+      },
+      {
+        "jumlah_item": 6,
+        "kategori": "Keduanya",
+        "kelebihan_bayar": 56209000,
+        "total_dibayar": 243609000
+      },
+      {
+        "jumlah_item": 104,
+        "kategori": "Tidak Ada",
+        "kelebihan_bayar": 0,
+        "total_dibayar": 2548540000
+      }
+    ],
+    "persen_kelebihan": 0.0957,
+    "total_dibayar": 4740059000,
+    "total_item": 150,
+    "total_kelebihan": 453399000
+  },
+  "sheets": [
+    "Instruksi",
+    "Data Proyek",
+    "Investigasi Mark-Up"
+  ],
+  "skor_minimum": 90,
+  "slug": "tantangan-ekstra-sulit-x-23-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-23",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-23 Office Quest",
+  "type": "spreadsheet"
+}

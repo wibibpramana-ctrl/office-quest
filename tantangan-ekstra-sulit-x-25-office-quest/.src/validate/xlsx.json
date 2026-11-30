@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-ekstra-sulit-x-25-office-quest/tantangan-ekstra-sulit-x-25-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Data Laporan",
+    "Laporan dan Analisis"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 309,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 27,
+      "formulas": 0,
+      "rows": 25,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 165,
+      "formulas": 0,
+      "rows": 47,
+      "columns": 6,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 117,
+      "formulas": 0,
+      "rows": 59,
+      "columns": 6,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Data Laporan",
+      "Laporan dan Analisis"
+    ]
+  }
+}
