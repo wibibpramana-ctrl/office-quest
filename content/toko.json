@@ -43,7 +43,16 @@
       "kategori": "kopi",
       "nama": "Kopi"
     },
+    "roti": {
+      "deskripsi": "Pulihkan 40 energi.",
+      "emoji": "🍞",
+      "harga": 750,
+      "id": "roti",
+      "kategori": "kopi",
+      "nama": "Roti"
+    },
     "buku_catatan": {
+      "deskripsi": "Memberi hint.",
       "emoji": "📓",
       "harga": 200,
       "id": "buku_catatan",
@@ -51,6 +60,7 @@
       "nama": "Buku Catatan"
     },
     "permen": {
+      "deskripsi": "Memberi trik.",
       "emoji": "🍬",
       "harga": 150,
       "id": "permen",
@@ -85,7 +95,7 @@
     },
     {
       "id": "kopi",
-      "nama": "Kopi"
+      "nama": "Konsumsi"
     }
   ]
 }

@@ -74,6 +74,18 @@ cek('ekonomi 8.1: muat server baca inventori/energi', html.includes('jauh.invent
 cek('ekonomi 8.1: terpasang dipastikan dimiliki', html.includes('function pastikanTerpasangDimiliki'));
 
 // 8.2: Toko — katalog di content/toko.json, pembelian sungguhan.
+// 8.3: Barang konsumsi — pakai kopi (+20 energi).
+cek('konsumsi 8.3: efek kopi +20 energi', html.includes('kopi: { energi: 20 }'));
+cek('konsumsi 8.3: pakaiItem ada', html.includes('function pakaiItem(id)') && html.includes('if (state.energi >= ENERGI_MAKS) return { ok: false, alasan: "energi_penuh" };'));
+cek('konsumsi 8.3: jumlah habis -> keluar inventori', html.includes('state.inventori = state.inventori.filter(function (x) { return x !== id; });'));
+cek('konsumsi 8.3: tombol Pakai di panel', html.includes('id="btn-pakai"') && html.includes('btnPakai.hidden = !(EFEK_HABIS_PAKAI[id]'));
+cek('konsumsi 8.3: handler Pakai simpan + render', html.includes('const hasil = pakaiItem(id);') && html.includes('Energi sudah penuh.'));
+cek('konsumsi 8.3b: roti 750 (+40 energi)', html.includes('roti: { id: "roti", nama: "Roti", kategori: "kopi", harga: 750, deskripsi: "Pulihkan 40 energi.", emoji: "🍞" }') && html.includes('roti: { energi: 40 }'));
+cek('konsumsi 8.3b: buku +1 hint, permen +1 trik', html.includes('buku_catatan: { hint: 1 }') && html.includes('permen: { trik: 1 }') && html.includes('Memberi hint.') && html.includes('Memberi trik.'));
+cek('konsumsi 8.3b: kategori Konsumsi, kupon tidak dibuat', html.includes('{ id: "kopi", nama: "Konsumsi" }') && !html.includes('kupon_hint'));
+cek('konsumsi 8.3b: batas bantuan 3/hari + jatah penuh', html.includes('const BATAS_BANTUAN_HARIAN = 3;') && html.includes('alasan: "batas_harian"') && html.includes('alasan: "jatah_penuh"'));
+cek('konsumsi 8.3b: batas hint ikut bonus barang', html.includes('function batasHintEfektif(panjangDaftar, kata)') && html.includes('batasHintEfektif(daftar.length, konfig.kata)'));
+cek('konsumsi 8.3b: bonus + hitungan harian tersimpan', html.includes('bonusBantuan: state.bonusBantuan,') && html.includes('bantuanHariIni: state.bantuanHariIni,') && html.includes('function normalisasiBonusBantuan(') && html.includes('function normalisasiBantuanHariIni('));
 cek('toko 8.2: toko.json ada di DAFTAR_KONTEN', html.includes('{ kunci: "toko", berkas: "content/toko.json" }'));
 cek('toko 8.2: kontenValid punya cabang toko', html.includes('if (kunci === "toko")') && html.includes('data.kategori[0].id !== "semua"'));
 cek('toko 8.2: muatKonten gabung toko (ikon dipertahankan)', html.includes('const tokoBaru = hasil.find(function (h) { return h.kunci === "toko"; })') && html.includes('barangBaru[id].ikon = DATA_TOKO[id].ikon'));
