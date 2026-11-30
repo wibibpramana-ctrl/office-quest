@@ -8264,6 +8264,24 @@
 
       // Daftar datar server -> chat lokal {kontak: [{dari, teks,
       // waktu}]} + hitungan belum dibaca per kontak.
+      // 7.9b: server hanya menyimpan 5 kolom pesan (karakter,
+      // pengirim, isi, dibuat_pada, dibaca) — lampiran, briefUntuk,
+      // briefTanggal, dan label pesan brief terbuang saat progres
+      // disimpan (skema 5.5), jadi sesudah muat ulang dari server
+      // lampiran template hilang dari balon chat. Pulihkan dari
+      // teks brief: tiap brief tugas unik (8 tugas, 8 teks
+      // berbeda), jadi teksnya cukup untuk menemukan tugas +
+      // lampirannya.
+      function tugasDariTeksBrief(teks) {
+        if (typeof teks !== "string" || !teks) return null;
+        const ids = Object.keys(DATA_TUGAS || {});
+        for (let i = 0; i < ids.length; i++) {
+          const tugas = DATA_TUGAS[ids[i]];
+          if (tugas && tugas.brief === teks) return { id: ids[i], tugas: tugas };
+        }
+        return null;
+      }
+
       function bangunChatDariDaftar(daftar) {
         const chat = {};
         const belumDibaca = {};
@@ -8273,11 +8291,20 @@
           if (typeof karakter !== "string" || !karakter) return;
           if (!Array.isArray(chat[karakter])) chat[karakter] = [];
           const waktu = Date.parse(butir.dibuat_pada);
-          chat[karakter].push({
+          const pesanBaru = {
             dari: butir.pengirim === "kamu" ? "kamu" : karakter,
             teks: butir.isi,
             waktu: isFinite(waktu) ? waktu : Date.now(),
-          });
+          };
+          // 7.9b: pulihkan penanda brief yang terbuang di server.
+          const cocokBrief = tugasDariTeksBrief(butir.isi);
+          if (cocokBrief) {
+            pesanBaru.briefUntuk = cocokBrief.id;
+            if (cocokBrief.tugas.lampiran) {
+              pesanBaru.lampiran = { nama: cocokBrief.tugas.lampiran.nama };
+            }
+          }
+          chat[karakter].push(pesanBaru);
           if (butir.pengirim !== "kamu" && butir.dibaca === false) {
             belumDibaca[karakter] = (belumDibaca[karakter] || 0) + 1;
           }
@@ -10878,13 +10905,13 @@
         if (!tugas || !tugas.brief) return;
         if (!state.chat.bima) state.chat.bima = [];
         const sudahTerkirim = state.chat.bima.some(function (pesan) {
+          // 7.9b: teks brief saja sudah cukup — tiap brief unik
+          // per tugas, dan pesan dari server tidak lagi membawa
+          // lampiran/briefUntuk (skema 5.5), jadi syarat lampiran
+          // di sini dulu membuat penjaga buta.
           const cocok =
             pesan.briefUntuk === tugasId ||
-            (!pesan.briefUntuk &&
-              pesan.teks === tugas.brief &&
-              pesan.lampiran &&
-              tugas.lampiran &&
-              pesan.lampiran.nama === tugas.lampiran.nama);
+            (!pesan.briefUntuk && pesan.teks === tugas.brief);
           if (!cocok) return false;
           if (!tanggal) return true;
           const tanggalPesan = pesan.briefTanggal || tanggalDariWaktu(pesan.waktu);
@@ -10945,12 +10972,9 @@
           for (let i = 0; i < state.chat.bima.length; i++) {
             const p = state.chat.bima[i];
             if (p.briefUntuk === tugasId) { idxAda = i; break; }
-            if (
-              p.teks === tugas.brief &&
-              p.lampiran &&
-              tugas.lampiran &&
-              p.lampiran.nama === tugas.lampiran.nama
-            ) { idxAda = i; break; }
+            // 7.9b: teks brief saja sudah cukup (unik per tugas);
+            // pesan dari server tidak membawa lampiran (skema 5.5).
+            if (p.teks === tugas.brief) { idxAda = i; break; }
           }
           if (idxAda !== -1) {
             posisi = idxAda + 1;
