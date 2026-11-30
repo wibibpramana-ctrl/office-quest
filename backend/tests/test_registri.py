@@ -23,6 +23,7 @@ def test_tiga_jenis_lama_dalam_urutan():
         "harga_jual",
         "cari_harga",
         "laporan_wilayah",
+        "rapikan_teks",
     ]
 
 
@@ -48,6 +49,7 @@ def test_nama_file_template_sama_dengan_yang_lama():
     assert nama_file_template("harga_jual") == "Template Harga Jual.xlsx"
     assert nama_file_template("cari_harga") == "Template Cari Harga.xlsx"
     assert nama_file_template("laporan_wilayah") == "Template Laporan Wilayah.xlsx"
+    assert nama_file_template("rapikan_teks") == "Template Rapikan Teks.xlsx"
 
 
 def test_skill_dan_brief_sama_dengan_yang_lama():
@@ -61,6 +63,8 @@ def test_skill_dan_brief_sama_dengan_yang_lama():
     assert ambil_jenis("cari_harga")["skill"] == ["VLOOKUP", "XLOOKUP"]
     assert ambil_jenis("laporan_wilayah")["jabatan_minimal"] == "Staff"
     assert ambil_jenis("laporan_wilayah")["skill"] == ["SUMIFS", "COUNTIFS"]
+    assert ambil_jenis("rapikan_teks")["jabatan_minimal"] == "Staff"
+    assert ambil_jenis("rapikan_teks")["skill"] == ["TRIM", "PROPER", "LEFT", "RIGHT"]
 
 
 def test_id_tidak_dikenal_ditolak():

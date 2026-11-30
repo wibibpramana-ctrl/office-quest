@@ -1,0 +1,91 @@
+{
+  "tugas": "rapikan_teks",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value_each",
+      "range": "B2:B11",
+      "evaluator": {
+        "jenis": "teks",
+        "kolom": "A",
+        "bentuk": "rapi"
+      },
+      "points": 20,
+      "label": "Nama Rapi benar (B2:B11)"
+    },
+    {
+      "type": "value_each",
+      "range": "C2:C11",
+      "evaluator": {
+        "jenis": "teks",
+        "kolom": "A",
+        "bentuk": "depan"
+      },
+      "points": 20,
+      "label": "Nama Depan benar (C2:C11)"
+    },
+    {
+      "type": "value_each",
+      "range": "D2:D11",
+      "evaluator": {
+        "jenis": "teks",
+        "kolom": "A",
+        "bentuk": "belakang"
+      },
+      "points": 20,
+      "label": "Nama Belakang benar (D2:D11)"
+    },
+    {
+      "type": "value_each",
+      "range": "E2:E11",
+      "evaluator": {
+        "jenis": "teks",
+        "kolom": "A",
+        "bentuk": "sapaan",
+        "awalan": "Halo, "
+      },
+      "points": 15,
+      "label": "Sapaan benar (E2:E11)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "B2:B11",
+      "functions": [
+        "PROPER",
+        "TRIM"
+      ],
+      "points": 5,
+      "label": "Nama Rapi memakai rumus PROPER/TRIM (B2:B11)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "C2:C11",
+      "functions": [
+        "LEFT"
+      ],
+      "points": 5,
+      "label": "Nama Depan memakai rumus LEFT (C2:C11)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "D2:D11",
+      "functions": [
+        "RIGHT"
+      ],
+      "points": 5,
+      "label": "Nama Belakang memakai rumus RIGHT (D2:D11)"
+    },
+    {
+      "type": "is_formula",
+      "range": "B2:E11",
+      "points": 5,
+      "label": "Jawaban diisi rumus, bukan ketikan (B2:E11)"
+    },
+    {
+      "type": "no_errors",
+      "points": 5,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}

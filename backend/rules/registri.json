@@ -252,6 +252,33 @@
         "2": "Pagi! Tolong buatkan laporan penjualan per wilayah ya. Ada 15 transaksi — total penjualan Jakarta dan Surabaya itu pakai SUMIFS, jumlah transaksi Elektronik di Jakarta pakai COUNTIFS, lalu total penjualan, rata-rata penjualan, dan jumlah transaksi di atas 1.000.000. Kirim balik sebelum jam 5.",
         "3": "Pagi! Tolong buatkan laporan penjualan per wilayah ya. Ada 20 transaksi — total penjualan Jakarta dan Surabaya itu pakai SUMIFS, jumlah transaksi Elektronik di Jakarta pakai COUNTIFS, lalu total penjualan, rata-rata penjualan, dan jumlah transaksi di atas 1.000.000. Kirim balik sebelum jam 5."
       }
+    },
+    {
+      "id": "rapikan_teks",
+      "nama": "Rapikan Teks",
+      "jabatan_minimal": "Staff",
+      "skill": [
+        "TRIM",
+        "PROPER",
+        "LEFT",
+        "RIGHT"
+      ],
+      "generator": "buat_data_rapikan_teks",
+      "aturan": "rapikan_teks.json",
+      "nama_file_template": "Template Rapikan Teks.xlsx",
+      "tier": [
+        1,
+        2,
+        3
+      ],
+      "brief": [
+        "Pagi! Tolong rapikan daftar nama ini ya. Namanya berantakan — huruf besar-kecilnya acak dan spasinya ke mana-mana. Nama Rapi itu TRIM dulu baru PROPER, Nama Depan pakai LEFT, Nama Belakang pakai RIGHT, lalu Sapaannya digabung dari nama depan. Kirim balik sebelum jam 5.",
+        "Ada daftar nama yang berantakan: hurufnya acak, spasinya dobel-dobel. Rapikan dengan TRIM dan PROPER, pisahkan nama depan dan belakang dengan LEFT dan RIGHT, lalu buat sapaannya dari nama depan."
+      ],
+      "brief_tier": {
+        "2": "Pagi! Tolong rapikan daftar nama ini ya. Ada 15 nama — huruf besar-kecilnya acak dan spasinya ke mana-mana. Nama Rapi itu TRIM dulu baru PROPER, Nama Depan pakai LEFT, Nama Belakang pakai RIGHT, lalu Sapaannya digabung dari nama depan. Kirim balik sebelum jam 5.",
+        "3": "Pagi! Tolong rapikan daftar nama ini ya. Ada 20 nama — huruf besar-kecilnya acak dan spasinya ke mana-mana. Nama Rapi itu TRIM dulu baru PROPER, Nama Depan pakai LEFT, Nama Belakang pakai RIGHT, lalu Sapaannya digabung dari nama depan. Kirim balik sebelum jam 5."
+      }
     }
   ],
   "versi": 1

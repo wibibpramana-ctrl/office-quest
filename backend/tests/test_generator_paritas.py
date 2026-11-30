@@ -387,3 +387,43 @@ def test_laporan_paritas_tier():
     assert t1[1:11] == t2[1:11] == t3[1:11]
     assert t2[11:16] == t3[11:16]
     assert t1 != t2 != t3
+
+
+# --- 7.12: rapikan_teks ---
+
+def test_bentuk_rapikan_teks():
+    """Tiap tier: header (5 kolom) + data, tanpa baris ringkasan; 4 baris
+    pertama dipaksa berantakan dengan pola berbeda (spasi ganda, kapital
+    semua, spasi depan-belakang, campur aduk); baris berikutnya diundi
+    (nama depan/belakang dari 10 nama + huruf acak + spasi 0-2/1-3)."""
+    from app.generator import NAMA_BELAKANG_RAPIKAN, NAMA_DEPAN_RAPIKAN, PAKSA_RAPIKAN
+
+    assert len(NAMA_DEPAN_RAPIKAN) == 10
+    assert len(NAMA_BELAKANG_RAPIKAN) == 10
+    assert PAKSA_RAPIKAN == [
+        "andi   prasetyo",
+        "BUDI SANTOSO",
+        "  citra lestari  ",
+        " dEwI  aNgGrAiNi",
+    ]
+    for tier, n in ((1, 10), (2, 15), (3, 20)):
+        aoa = buat_data_tugas("rapikan_teks", "fixture-tahap2", tier)
+        assert len(aoa) == 1 + n
+        assert aoa[0] == ["Nama Berantakan", "Nama Rapi", "Nama Depan", "Nama Belakang", "Sapaan"]
+        assert [b[0] for b in aoa[1:5]] == PAKSA_RAPIKAN
+        # Tiap baris data: dua kata sesudah TRIM, dan jawaban kosong.
+        for b in aoa[1:]:
+            assert len(b[0].split()) == 2
+            assert b[1:] == [None, None, None, None]
+            assert b[0].split()[0].capitalize() in NAMA_DEPAN_RAPIKAN
+            assert b[0].split()[1].capitalize() in NAMA_BELAKANG_RAPIKAN
+
+
+def test_rapikan_paritas_tier():
+    """Seed sama -> 10 baris pertama sama di semua tier."""
+    t1 = buat_data_tugas("rapikan_teks", "fixture-tahap2", 1)
+    t2 = buat_data_tugas("rapikan_teks", "fixture-tahap2", 2)
+    t3 = buat_data_tugas("rapikan_teks", "fixture-tahap2", 3)
+    assert t1[1:11] == t2[1:11] == t3[1:11]
+    assert t2[11:16] == t3[11:16]
+    assert t1 != t2 != t3

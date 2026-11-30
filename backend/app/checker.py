@@ -646,6 +646,33 @@ def nilai_harapan(cek, aoa, kolom, baris, daftar_cek):
                 hitung += 1
         return hitung
 
+    if jenis == "teks":
+        # Rapikan teks (7.12): bersihkan teks seed kolom "kolom" seperti
+        # TRIM + PROPER Excel. Param "bentuk": "rapi" (TRIM+PROPER),
+        # "depan" (kata pertama dari nama rapi), "belakang" (sisanya),
+        # "sapaan" (awalan + nama depan, mis. "Halo, "). Selalu dihitung
+        # dari teks seed (kolom A), bukan dari sel jawaban lain, supaya
+        # tiap sel dinilai sendiri terhadap kebenaran.
+        idx = kolom_ke_indeks(ev.get("kolom", "A"))
+        mentah = nilai_harapan_sel(aoa, idx, baris)
+        if not isinstance(mentah, str):
+            return None
+        kata = mentah.split()
+        rapi = " ".join(w[:1].upper() + w[1:].lower() if w else "" for w in kata)
+        bentuk = ev.get("bentuk", "rapi")
+        if bentuk == "rapi":
+            return rapi
+        if " " not in rapi:
+            return None
+        depan, belakang = rapi.split(" ", 1)
+        if bentuk == "depan":
+            return depan
+        if bentuk == "belakang":
+            return belakang
+        if bentuk == "sapaan":
+            return str(ev.get("awalan", "Halo, ")) + depan
+        return None
+
     if jenis == "kurang":
         # Selisih dua nilai harapan (evaluator bersarang), mis. COUNTIF
         # "<10" dikurangi COUNTIF "=0" untuk rentang 1-9.

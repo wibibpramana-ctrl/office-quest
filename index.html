@@ -5913,6 +5913,22 @@
               <p class="task__selesai" data-penanda-selesai="laporan_wilayah" hidden>✓ Selesai</p>
               <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="laporan_wilayah" disabled>Terkunci</button>
             </li>
+            <li class="task task--locked" data-jobdesk-tugas="rapikan_teks">
+              <div class="task__head">
+                <div>
+                  <h3 class="task__title">Rapikan Teks</h3>
+                  <p class="task__from">
+                    <span class="task__from-line">Dari Pak Bima</span>
+                    <span class="task__from-line">Daftar nama berantakan</span>
+                  </p>
+                </div>
+                <span class="badge badge--locked" data-jobdesk-lencana="rapikan_teks">🔒 Terkunci</span>
+              </div>
+              <p class="task__skill">Skill: TRIM, PROPER, LEFT, RIGHT</p>
+              <p class="task__slot" data-jobdesk-slot="rapikan_teks"></p>
+              <p class="task__selesai" data-penanda-selesai="rapikan_teks" hidden>✓ Selesai</p>
+              <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="rapikan_teks" disabled>Terkunci</button>
+            </li>
           </ul>
         </aside>
 
@@ -6715,6 +6731,31 @@
             "Range jumlah di SUMIFS ditulis PERTAMA (C2:C11), baru range kriterianya — kebalikan dari urutan SUMIF lama.",
           ],
         },
+        rapikan_teks: {
+          id: "rapikan_teks",
+          judul: "Rapikan Teks",
+          dari: "Pak Bima",
+          deadline: "Kirim sebelum jam 5",
+          skill: ["TRIM", "PROPER", "LEFT", "RIGHT"],
+          brief:
+            "Pagi! Tolong rapikan daftar nama ini ya. Namanya berantakan — huruf besar-kecilnya acak dan spasinya ke mana-mana. Nama Rapi itu TRIM dulu baru PROPER, Nama Depan pakai LEFT, Nama Belakang pakai RIGHT, lalu Sapaannya digabung dari nama depan. Kirim balik sebelum jam 5.",
+          ringkas: "Daftar nama berantakan yang dirapikan dengan TRIM, PROPER, LEFT, RIGHT, dan CONCAT.",
+          lampiran: { nama: "Template Rapikan Teks.xlsx" },
+          // Hint Rina: arah jawaban dalam tiga tingkat (konsep,
+          // nama fungsi, rumus pemisah nama depan).
+          hint: [
+            "Nama yang berantakan itu dibersihkan dulu: TRIM membuang spasi depan, belakang, dan spasi ganda di tengah — tapi hurufnya tidak berubah.",
+            "PROPER mengubah huruf jadi huruf besar di awal tiap kata — tapi tidak membuang spasi, jadi TRIM dulu baru PROPER.",
+            "Nama depan diambil dari kiri: =LEFT(B2,FIND(\" \",B2)-1) — FIND mencari posisi spasi pertama.",
+          ],
+          // Trik Dito: trik alat dan pengecekan, tidak
+          // membocorkan jawaban (TRIM vs PROPER, FIND, gabung teks).
+          trik: [
+            "TRIM hanya membuang spasi — huruf besar-kecil tidak berubah, itu tugas PROPER.",
+            "FIND itu peka huruf besar-kecil; untuk spasi tidak masalah karena spasi tidak punya huruf.",
+            "Gabung teks pakai CONCAT: =CONCAT(\"Halo, \",C2) — atau & kalau mau menulisnya langsung.",
+          ],
+        },
       };
 
       // Data Tantangan (rekonstruksi 4.1). Daftar placeholder
@@ -7021,6 +7062,7 @@
         { kunci: "tugas", berkas: "content/tugas/harga_jual.json" },
         { kunci: "tugas", berkas: "content/tugas/cari_harga.json" },
         { kunci: "tugas", berkas: "content/tugas/laporan_wilayah.json" },
+        { kunci: "tugas", berkas: "content/tugas/rapikan_teks.json" },
         { kunci: "wawancara", berkas: "content/wawancara.json" },
       ];
 

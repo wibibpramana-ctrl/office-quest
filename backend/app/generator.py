@@ -949,6 +949,69 @@ def buat_data_laporan_wilayah(seed, tier=1):
     return aoa
 
 
+# Rapikan Teks (7.12): 10 nama depan, 10 nama belakang. Empat baris
+# pertama dipaksa berantakan dengan pola berbeda (spasi ganda,
+# kapital semua, spasi depan-belakang, campur aduk) supaya tiap tier
+# melatih keempat pola; baris berikutnya diundi (nama + gaya acak
+# huruf + spasi depan/belakang/tengah 0-2).
+NAMA_DEPAN_RAPIKAN = ["Andi", "Budi", "Citra", "Dewi", "Eko", "Fitri", "Gita", "Hadi", "Intan", "Joko"]
+NAMA_BELAKANG_RAPIKAN = ["Prasetyo", "Santoso", "Lestari", "Anggraini", "Wijaya", "Kusuma", "Rahmawati", "Nugroho", "Saputra", "Hartono"]
+PAKSA_RAPIKAN = [
+    "andi   prasetyo",
+    "BUDI SANTOSO",
+    "  citra lestari  ",
+    " dEwI  aNgGrAiNi",
+]
+
+
+def _acak_huruf(teks, rng):
+    """Acak besar-kecil tiap huruf (7.12)."""
+    hasil = []
+    for h in teks:
+        if h.isalpha() and rng() < 0.5:
+            hasil.append(h.upper())
+        else:
+            hasil.append(h.lower())
+    return "".join(hasil)
+
+
+def buat_data_rapikan_teks(seed, tier=1):
+    """Data Rapikan Teks sebagai array of arrays.
+
+    Baris 1: header Nama Berantakan | Nama Rapi | Nama Depan |
+    Nama Belakang | Sapaan. Baris 2..(1+n) nama berantakan: nama depan
+    + belakang diundi per baris dalam satu putaran, supaya 10 baris
+    pertama sama di semua tier (pelajaran 7.8). Jawaban (kolom B-E)
+    dihitung pemain: B = PROPER(TRIM(A)), C = LEFT(B, FIND(" ", B)-1),
+    D = RIGHT(B, LEN(B)-FIND(" ", B)), E = CONCAT("Halo, ", C).
+    Tidak ada baris ringkasan — semua jawaban per baris.
+    """
+    rng = buat_rng_dari_seed(seed)
+    if tier == 1:
+        n = 10
+    elif tier == 2:
+        n = 15
+    elif tier == 3:
+        n = 20
+    else:
+        raise ValueError(f"Tier tidak dikenal: {tier}")
+    aoa = [["Nama Berantakan", "Nama Rapi", "Nama Depan", "Nama Belakang", "Sapaan"]]
+    for i in range(n):
+        if i < len(PAKSA_RAPIKAN):
+            berantakan = PAKSA_RAPIKAN[i]
+        else:
+            depan = NAMA_DEPAN_RAPIKAN[math.floor(rng() * len(NAMA_DEPAN_RAPIKAN))]
+            belakang = NAMA_BELAKANG_RAPIKAN[math.floor(rng() * len(NAMA_BELAKANG_RAPIKAN))]
+            nama = _acak_huruf(depan + " " + belakang, rng)
+            depan_spasi = " " * math.floor(rng() * 3)
+            belakang_spasi = " " * math.floor(rng() * 3)
+            tengah = " " * (1 + math.floor(rng() * 3))
+            bagian = nama.split(" ", 1)
+            berantakan = depan_spasi + bagian[0] + tengah + bagian[1] + belakang_spasi
+        aoa.append([berantakan, None, None, None, None])
+    return aoa
+
+
 def buat_data_tugas(tugas_id, seed, tier=1):
     """Data tugas sebagai array of arrays untuk sheet "Data".
 

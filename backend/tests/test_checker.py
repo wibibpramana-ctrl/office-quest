@@ -26,9 +26,9 @@ def _muat_manifes():
         return json.load(f)
 
 
-def test_150_fixtures_cocok():
+def test_165_fixtures_cocok():
     manifes = _muat_manifes()
-    assert len(manifes["fixtures"]) == 150
+    assert len(manifes["fixtures"]) == 165
     cache_aturan = {}
     gagal = []
     for entri in manifes["fixtures"]:
@@ -53,7 +53,7 @@ def test_150_fixtures_cocok():
 
 def test_centang_lengkap_dan_poin_total_100():
     manifes = _muat_manifes()
-    for tugas in ["rekap_penjualan", "absensi", "penilaian_magang", "stok_gudang", "anggaran_acara", "bonus_sales", "hitung_lembur", "harga_jual", "cari_harga", "laporan_wilayah"]:
+    for tugas in ["rekap_penjualan", "absensi", "penilaian_magang", "stok_gudang", "anggaran_acara", "bonus_sales", "hitung_lembur", "harga_jual", "cari_harga", "laporan_wilayah", "rapikan_teks"]:
         for tier in (1, 2, 3):
             aturan = muat_aturan(tugas, tier)
             assert sum(c.get("points") or 0 for c in aturan["checks"]) == 100
