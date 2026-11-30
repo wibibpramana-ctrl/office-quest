@@ -8155,6 +8155,7 @@
             koin: Math.round(dasar * kali),
             bonus: bonus,
             tantangan: kali > 1,
+            pengali: kali,
           };
           state.xp += hadiah.xp;
           state.koin += hadiah.koin;
@@ -9549,7 +9550,7 @@
           if (hadiah) {
             hadiahEl.textContent =
               (hadiah.bonus ? "Bonus: +" : "Hadiah: +") + hadiah.xp + " XP, +" + hadiah.koin + " koin" +
-              (hadiah.tantangan ? " (Tantangan ×1,5)" : "");
+              (hadiah.tantangan ? " (Tantangan ×" + teksPengali(hadiah.pengali || 1.5) + ")" : "");
             hadiahEl.hidden = false;
           } else {
             hadiahEl.textContent = "";
@@ -9897,8 +9898,14 @@
             const tawaran = tawaranTantangan();
             infoTantangan = document.createElement("span");
             infoTantangan.className = "tugas-kartu__tantangan";
+            // 8.9: info menurut jenis tawaran (batas_waktu pakai
+            // menit, tanpa_hint pakai syaratnya), pengali dinamis.
+            const rincianTantangan =
+              tawaran.jenis === "tanpa_hint"
+                ? "tanpa hint & trik"
+                : tawaran.batas_menit + " menit";
             infoTantangan.textContent =
-              "⚡ Tantangan: " + tawaran.batas_menit + " menit · hadiah ×1,5 · biaya ⚡ " + tawaran.biaya_energi + " energi" +
+              "⚡ Tantangan: " + rincianTantangan + " · hadiah ×" + teksPengali(tawaran.pengali) + " · biaya ⚡ " + tawaran.biaya_energi + " energi" +
               (status === "terkunci" ? " — terbuka sesudah tugas sebelumnya selesai." : "");
           }
           const brief = document.createElement("span");
@@ -10543,6 +10550,9 @@
           kata = efek.hint ? "hint" : "trik";
           const tugasId = tugasAktifId();
           if (!tugasId) return { ok: false, alasan: "tanpa_tugas_aktif" };
+          // 8.9: buku/permen (yang memberi hint/trik) tidak bisa
+          // dipakai selama Tantangan tanpa_hint aktif pada tugas ini.
+          if (tantanganTanpaHintAktif(tugasId)) return { ok: false, alasan: "tantangan_tanpa_hint", kata: kata };
           const daftar = (DATA_TUGAS[tugasId] && DATA_TUGAS[tugasId][kata]) || [];
           if (batasHintEfektif(daftar.length, kata) >= daftar.length) {
             return { ok: false, alasan: "jatah_penuh", kata: kata };
@@ -11708,23 +11718,40 @@
       // mengikat adalah yang diperiksa server saat /periksa.
       // ============================================================
       const BIAYA_TANTANGAN_HARIAN = 20;
-      const PENGALI_TANTANGAN = 1.5;
+      const JENIS_TANTANGAN = ["batas_waktu", "tanpa_hint"];
+      const PENGALI_TANTANGAN = { batas_waktu: 1.5, tanpa_hint: 1.4 };
       const KUNCI_TANTANGAN = "office-quest-tantangan";
 
+      // Pengali sebagai teks Indonesia ("1,5" / "1,4").
+      function teksPengali(pengali) {
+        return String(pengali).replace(".", ",");
+      }
+
       // Validasi tawaran Tantangan dari server (null bila
-      // tidak ada / rusak): slot dikenal, jenis batas_waktu,
-      // batas 1–60 menit, biaya bilangan >= 0.
+      // tidak ada / rusak): slot dikenal, jenis dikenal,
+      // batas 1–60 menit (batas_waktu saja; tanpa_hint null),
+      // biaya bilangan >= 0, pengali > 1 (bila tidak ada /
+      // rusak, pakai pengali jenisnya).
       function normalisasiTantangan(nilai) {
         if (!nilai || typeof nilai !== "object" || Array.isArray(nilai)) return null;
         if (URUTAN_SLOT.indexOf(nilai.slot) === -1) return null;
-        if (nilai.jenis !== "batas_waktu") return null;
-        if (typeof nilai.batas_menit !== "number" || nilai.batas_menit < 1 || nilai.batas_menit > 60) return null;
+        if (JENIS_TANTANGAN.indexOf(nilai.jenis) === -1) return null;
+        let batas = null;
+        if (nilai.jenis === "batas_waktu") {
+          if (typeof nilai.batas_menit !== "number" || nilai.batas_menit < 1 || nilai.batas_menit > 60) return null;
+          batas = nilai.batas_menit;
+        }
         if (typeof nilai.biaya_energi !== "number" || nilai.biaya_energi < 0) return null;
+        const pengali =
+          typeof nilai.pengali === "number" && nilai.pengali > 1 && nilai.pengali <= 2
+            ? nilai.pengali
+            : PENGALI_TANTANGAN[nilai.jenis];
         return {
           slot: nilai.slot,
-          jenis: "batas_waktu",
-          batas_menit: nilai.batas_menit,
+          jenis: nilai.jenis,
+          batas_menit: batas,
           biaya_energi: nilai.biaya_energi,
+          pengali: pengali,
         };
       }
 
@@ -11758,6 +11785,24 @@
         return status === "ditawarkan" || status === "aktif";
       }
 
+      // 8.9: True bila tugas ini sedang menjalani Tantangan
+      // tanpa_hint (hint dan trik nonaktif selama itu).
+      function tantanganTanpaHintAktif(tugasId) {
+        if (!tugasId) return false;
+        if (statusTantanganHariIni() !== "aktif") return false;
+        const aktif = state.tantanganAktif;
+        if (!aktif || aktif.tugasId !== tugasId) return false;
+        const jenis = aktif.jenis || (tawaranTantangan() && tawaranTantangan().jenis);
+        return jenis === "tanpa_hint";
+      }
+
+      // 8.9: jumlah hint + trik yang sudah dipakai pada satu
+      // tugas (Rina + Dito) — bila > 0, tawaran tanpa_hint
+      // sudah tidak bisa diterima lagi.
+      function jumlahBantuanDipakai(tugasId) {
+        return jumlahBantuanTerpakai(tugasId, "rina") + jumlahBantuanTerpakai(tugasId, "dito");
+      }
+
       // Muat Tantangan tersimpan (kunci terpisah): hanya berlaku
       // bila tanggalnya hari ini dan (untuk yang aktif) tenggat
       // belum lewat. Nilai lama/rusak dibuang.
@@ -11785,6 +11830,9 @@
           tenggat: nilai.tenggat,
           tanggal: nilai.tanggal,
           tugasId: nilai.tugasId,
+          // 8.9: jenis tersimpan (simpanan lama tanpa jenis
+          // dianggap batas_waktu); batas 0 bila tanpa_hint.
+          jenis: JENIS_TANTANGAN.indexOf(nilai.jenis) === -1 ? "batas_waktu" : nilai.jenis,
           batas_menit: typeof nilai.batas_menit === "number" ? nilai.batas_menit : 0,
         };
         return state.tantanganAktif;
@@ -11868,6 +11916,8 @@
       // (20), minta tiket Tantangan ke server, baru potong
       // energi dan simpan Tantangan aktif. Tiket gagal ->
       // energi tidak terpotong. Mengembalikan {ok, alasan}.
+      // 8.9: tawaran tanpa_hint ditolak bila hint/trik sudah
+      // dipakai pada tugas itu sebelum terima.
       async function terimaTantanganHarian() {
         const tawaran = tawaranTantangan();
         const tugasId = tugasTantanganHariIni();
@@ -11875,6 +11925,9 @@
         if (statusTugas(tugasId) === "selesai") return { ok: false, alasan: "tugas_selesai" };
         if (state.tantanganAktif && state.tantanganAktif.status === "aktif" && state.tantanganAktif.tugasId === tugasId) {
           return { ok: false, alasan: "sudah_diterima" };
+        }
+        if (tawaran.jenis === "tanpa_hint" && jumlahBantuanDipakai(tugasId) > 0) {
+          return { ok: false, alasan: "hint_sudah_dipakai" };
         }
         segarkanEnergi();
         const biaya = tawaran.biaya_energi;
@@ -11885,7 +11938,7 @@
         if (!tiketTugas) return { ok: false, alasan: "tiket_gagal" };
         const respons = await panggilApi("/tugas/tantangan", {
           metode: "POST",
-          badan: { tiket: tiketTugas.tiket },
+          badan: { tiket: tiketTugas.tiket, jenis: tawaran.jenis },
         });
         if (!respons.ok || !respons.data || !respons.data.tiket_tantangan || !respons.data.tenggat) {
           return { ok: false, alasan: "server" };
@@ -11899,6 +11952,7 @@
           tenggat: tenggat,
           tanggal: tanggalHariIniWIB(),
           tugasId: tugasId,
+          jenis: respons.data.modifier || tawaran.jenis,
           batas_menit: tawaran.batas_menit,
         };
         simpanTantangan();
@@ -11906,7 +11960,7 @@
         renderBarAtas();
         renderTantanganTugas();
         perbaruiJobdesk();
-        return { ok: true, biaya: biaya, batas_menit: tawaran.batas_menit };
+        return { ok: true, biaya: biaya, batas_menit: tawaran.batas_menit, jenis: tawaran.jenis, pengali: tawaran.pengali };
       }
 
       // Tolak tawaran hari ini (tanpa biaya); tawaran tidak
@@ -11922,10 +11976,12 @@
       }
 
       // Render panel Tantangan di kartu tugas aktif (grid 1):
-      // tawaran (dengan biaya + hadiah ×1,5), hitung mundur
-      // saat aktif, atau pesan habis saat kedaluwarsa. Panel
-      // tersembunyi bila tugas ini bukan tawaran hari ini,
-      // tugas sudah selesai, atau tawaran ditolak/selesai.
+      // tawaran (dengan biaya + hadiah ×pengali jenisnya), hitung
+      // mundur saat aktif (batas_waktu) atau pesan tanpa hint
+      // saat aktif (tanpa_hint), atau pesan habis saat
+      // kedaluwarsa. Panel tersembunyi bila tugas ini bukan
+      // tawaran hari ini, tugas sudah selesai, atau tawaran
+      // ditolak/selesai.
       function renderTantanganTugas() {
         const panel = document.getElementById("tugas-tantangan");
         if (!panel) return;
@@ -11943,21 +11999,49 @@
         if (status === "ditawarkan") {
           const tawaran = tawaranTantangan();
           if (teksEl) {
-            teksEl.textContent =
-              "⚡ Tantangan: selesaikan tugas ini dalam " +
-              tawaran.batas_menit +
-              " menit dan hadiahnya dikali 1,5! Biaya: ⚡ " +
-              tawaran.biaya_energi +
-              " energi.";
+            if (tawaran.jenis === "tanpa_hint") {
+              teksEl.textContent =
+                "⚡ Tantangan: kerjakan tugas ini tanpa hint dan trik, hadiah dikali " +
+                teksPengali(tawaran.pengali) +
+                "! Biaya: ⚡ " +
+                tawaran.biaya_energi +
+                " energi.";
+            } else {
+              teksEl.textContent =
+                "⚡ Tantangan: selesaikan tugas ini dalam " +
+                tawaran.batas_menit +
+                " menit dan hadiahnya dikali " +
+                teksPengali(tawaran.pengali) +
+                "! Biaya: ⚡ " +
+                tawaran.biaya_energi +
+                " energi.";
+            }
           }
           if (btnTerima) btnTerima.hidden = false;
           if (btnTolak) btnTolak.hidden = false;
         } else if (status === "aktif") {
+          // 8.9: jenis dari simpanan aktif (tawaran hari ini
+          // sebagai cadangan) — tanpa_hint tanpa hitung mundur.
+          const jenisAktif =
+            (state.tantanganAktif && state.tantanganAktif.jenis) ||
+            (tawaranTantangan() && tawaranTantangan().jenis) ||
+            "batas_waktu";
+          const pengaliAktif =
+            (tawaranTantangan() && tawaranTantangan().pengali) || PENGALI_TANTANGAN[jenisAktif] || 1.5;
           if (teksEl) {
-            teksEl.textContent =
-              "⏱ Tantangan berjalan — sisa " +
-              teksSisaTantangan() +
-              ". Selesaikan sebelum waktu habis untuk hadiah ×1,5!";
+            if (jenisAktif === "tanpa_hint") {
+              teksEl.textContent =
+                "⏱ Tantangan berjalan — tanpa hint dan trik. Selesaikan untuk hadiah ×" +
+                teksPengali(pengaliAktif) +
+                "!";
+            } else {
+              teksEl.textContent =
+                "⏱ Tantangan berjalan — sisa " +
+                teksSisaTantangan() +
+                ". Selesaikan sebelum waktu habis untuk hadiah ×" +
+                teksPengali(pengaliAktif) +
+                "!";
+            }
           }
           if (btnTerima) btnTerima.hidden = true;
           if (btnTolak) btnTolak.hidden = true;
@@ -12674,9 +12758,16 @@
           const terpakai = jumlahBantuanTerpakai(tugasId, state.chatAktif);
           // 5.7: total mengikuti jatah hint tingkat wawancara.
           const batas = batasHintEfektif(daftar.length, konfig.kata);
-          btn.textContent =
-            "Minta " + konfig.kata + " (" + Math.min(terpakai, batas) + "/" + batas + ")";
-          btn.disabled = terpakai >= batas;
+          // 8.9: selama Tantangan tanpa_hint aktif pada tugas
+          // ini, hint/trik nonaktif — tombol mati + berlabel.
+          if (tantanganTanpaHintAktif(tugasId)) {
+            btn.textContent = konfig.kata === "hint" ? "Hint nonaktif (Tantangan)" : "Trik nonaktif (Tantangan)";
+            btn.disabled = true;
+          } else {
+            btn.textContent =
+              "Minta " + konfig.kata + " (" + Math.min(terpakai, batas) + "/" + batas + ")";
+            btn.disabled = terpakai >= batas;
+          }
         }
         // 5.6: selama wawancara aktif di chat Pak Bima, tombol
         // biasa disembunyikan dan yang tampil hanya pilihan
@@ -12779,6 +12870,10 @@
         if (!konfig) return;
         const tugasId = tugasAktifId();
         if (!tugasId) return;
+        // 8.9: hint/trik nonaktif selama Tantangan tanpa_hint
+        // aktif pada tugas ini (tombol sudah mati; ini lapis
+        // kedua bila dipanggil langsung).
+        if (tantanganTanpaHintAktif(tugasId)) return;
         const daftar = DATA_TUGAS[tugasId][konfig.field];
         if (!daftar || !daftar.length) return;
         const terpakai = jumlahBantuanTerpakai(tugasId, id);
@@ -13528,13 +13623,18 @@
           btnTerimaTantangan.addEventListener("click", function () {
             terimaTantanganHarian().then(function (hasil) {
               if (hasil.ok) {
+                // 8.9: toast menurut jenis (tanpa_hint tanpa menit).
                 tampilkanToast(
-                  "Tantangan diterima! Selesaikan dalam " + hasil.batas_menit + " menit untuk hadiah ×1,5.",
+                  hasil.jenis === "tanpa_hint"
+                    ? "Tantangan diterima! Kerjakan tanpa hint dan trik untuk hadiah ×" + teksPengali(hasil.pengali || 1.4) + "."
+                    : "Tantangan diterima! Selesaikan dalam " + hasil.batas_menit + " menit untuk hadiah ×" + teksPengali(hasil.pengali || 1.5) + ".",
                 );
               } else if (hasil.alasan === "energi_kurang") {
                 tampilkanToast(
                   "Energi kurang — butuh ⚡ " + hasil.biaya + " (sekarang " + hasil.energi + ").",
                 );
+              } else if (hasil.alasan === "hint_sudah_dipakai") {
+                tampilkanToast("Hint sudah dipakai di tugas ini — Tantangan tanpa hint tidak bisa diterima.");
               } else if (hasil.alasan === "tiket_gagal" || hasil.alasan === "server") {
                 tampilkanToast("Tidak bisa terhubung ke server. Coba lagi sebentar lagi.");
               }
@@ -13672,6 +13772,8 @@
               tampilkanToast("Jatah " + (hasil.kata || "bantuan") + " tugas ini sudah penuh.");
             } else if (hasil.alasan === "batas_harian") {
               tampilkanToast("Batas bantuan hari ini sudah habis (3/hari).");
+            } else if (hasil.alasan === "tantangan_tanpa_hint") {
+              tampilkanToast("Hint dan trik nonaktif selama Tantangan ini.");
             } else {
               tampilkanToast("Item tidak dikenal.");
             }
