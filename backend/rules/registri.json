@@ -279,6 +279,32 @@
         "2": "Pagi! Tolong rapikan daftar nama ini ya. Ada 15 nama — huruf besar-kecilnya acak dan spasinya ke mana-mana. Nama Rapi itu TRIM dulu baru PROPER, Nama Depan pakai LEFT, Nama Belakang pakai RIGHT, lalu Sapaannya digabung dari nama depan. Kirim balik sebelum jam 5.",
         "3": "Pagi! Tolong rapikan daftar nama ini ya. Ada 20 nama — huruf besar-kecilnya acak dan spasinya ke mana-mana. Nama Rapi itu TRIM dulu baru PROPER, Nama Depan pakai LEFT, Nama Belakang pakai RIGHT, lalu Sapaannya digabung dari nama depan. Kirim balik sebelum jam 5."
       }
+    },
+    {
+      "id": "jatuh_tempo",
+      "nama": "Jatuh Tempo",
+      "jabatan_minimal": "Staff",
+      "skill": [
+        "DATE",
+        "EDATE",
+        "NETWORKDAYS"
+      ],
+      "generator": "buat_data_jatuh_tempo",
+      "aturan": "jatuh_tempo.json",
+      "nama_file_template": "Template Jatuh Tempo.xlsx",
+      "tier": [
+        1,
+        2,
+        3
+      ],
+      "brief": [
+        "Pagi! Tolong hitung tanggal jatuh tempo tagihan ini ya. Tanggal Terbit itu dibangun dari Tahun, Bulan, dan Tanggal pakai DATE, Jatuh Tempo-nya EDATE dari Tanggal Terbit ditambah Tempo (Bulan), lalu Hari Kerja-nya NETWORKDAYS dari Tanggal Terbit sampai Jatuh Tempo. Terakhir, Total Hari Kerja di baris bawah. Kirim balik sebelum jam 5.",
+        "Ada daftar tagihan yang tanggal jatuh temponya belum dihitung. Bangun Tanggal Terbit dengan DATE, tambah Tempo (Bulan) dengan EDATE, lalu hitung hari kerjanya dengan NETWORKDAYS dan totalkan di bawah."
+      ],
+      "brief_tier": {
+        "2": "Pagi! Tolong hitung tanggal jatuh tempo tagihan ini ya. Ada 15 tagihan — Tanggal Terbit itu dibangun dari Tahun, Bulan, dan Tanggal pakai DATE, Jatuh Tempo-nya EDATE dari Tanggal Terbit ditambah Tempo (Bulan), lalu Hari Kerja-nya NETWORKDAYS dari Tanggal Terbit sampai Jatuh Tempo. Terakhir, Total Hari Kerja di baris bawah. Kirim balik sebelum jam 5.",
+        "3": "Pagi! Tolong hitung tanggal jatuh tempo tagihan ini ya. Ada 20 tagihan — Tanggal Terbit itu dibangun dari Tahun, Bulan, dan Tanggal pakai DATE, Jatuh Tempo-nya EDATE dari Tanggal Terbit ditambah Tempo (Bulan), lalu Hari Kerja-nya NETWORKDAYS dari Tanggal Terbit sampai Jatuh Tempo. Terakhir, Total Hari Kerja di baris bawah. Kirim balik sebelum jam 5."
+      }
     }
   ],
   "versi": 1

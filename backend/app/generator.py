@@ -1012,6 +1012,55 @@ def buat_data_rapikan_teks(seed, tier=1):
     return aoa
 
 
+# Jatuh Tempo (7.13): 4 baris pertama dipaksa (Jan 2026 tempo 1,
+# Feb 2026 tempo 1, Des 2026 tempo 2 — melewati tahun —, Jun 2026
+# tempo 3); baris berikutnya diundi (bulan 1-12, tanggal 1-28, tempo
+# 1-3 bulan). Tanggal dibatasi 1-28 supaya EDATE tidak pernah
+# menjepit hari (semua bulan punya tanggal 1-28). "Tanggal acuan"
+# TETAP: semua tanggal terbit dan tempo tertulis di data — tidak ada
+# TODAY() — supaya harapan selalu sama dari seed mana pun.
+PAKSA_JATUH_TEMPO = [
+    (1, 15, 1),
+    (2, 28, 1),
+    (12, 10, 2),
+    (6, 1, 3),
+]
+
+
+def buat_data_jatuh_tempo(seed, tier=1):
+    """Data Jatuh Tempo sebagai array of arrays.
+
+    Baris 1: header Tagihan | Tahun | Bulan | Tanggal | Tempo (Bulan) |
+    Tanggal Terbit | Jatuh Tempo | Hari Kerja. Baris 2..(1+n) data
+    seed (tagihan INV-001..., tahun 2026, bulan, tanggal, tempo);
+    jawaban di F-H dihitung pemain: F = DATE(Tahun, Bulan, Tanggal),
+    G = EDATE(F, Tempo), H = NETWORKDAYS(F, G). Baris ringkasan di
+    akhir (label "Total Hari Kerja" di kolom A, nilai di kolom H):
+    H = SUM(Hari Kerja). Diundi per baris dalam satu putaran, supaya
+    10 baris pertama sama di semua tier (pelajaran 7.8).
+    """
+    rng = buat_rng_dari_seed(seed)
+    if tier == 1:
+        n = 10
+    elif tier == 2:
+        n = 15
+    elif tier == 3:
+        n = 20
+    else:
+        raise ValueError(f"Tier tidak dikenal: {tier}")
+    aoa = [["Tagihan", "Tahun", "Bulan", "Tanggal", "Tempo (Bulan)", "Tanggal Terbit", "Jatuh Tempo", "Hari Kerja"]]
+    for i in range(n):
+        if i < len(PAKSA_JATUH_TEMPO):
+            bulan, tanggal, tempo = PAKSA_JATUH_TEMPO[i]
+        else:
+            bulan = 1 + math.floor(rng() * 12)
+            tanggal = 1 + math.floor(rng() * 28)
+            tempo = 1 + math.floor(rng() * 3)
+        aoa.append([f"INV-{i + 1:03d}", 2026, bulan, tanggal, tempo, None, None, None])
+    aoa.append(["Total Hari Kerja", None, None, None, None, None, None, None])
+    return aoa
+
+
 def buat_data_tugas(tugas_id, seed, tier=1):
     """Data tugas sebagai array of arrays untuk sheet "Data".
 

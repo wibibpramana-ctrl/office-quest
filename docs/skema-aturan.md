@@ -40,7 +40,7 @@ menilai file .xlsx dengan aturan yang sama persis seperti pemeriksa browser.
 | `nama` | string | Bila sheet | Nama sheet yang harus ada (untuk `sheet_ada`) |
 | `arah` | string | Bila urutan | `"naik"` atau `"turun"` (untuk `urutan`) |
 | `kolom` | string | Bila urutan | Huruf kolom kunci urutan, mis. `"C"` (untuk `urutan`; bila kosong, kolom pertama range) |
-| `format` | string | Bila format | `"mata_uang"` atau `"persen"` (untuk `format_angka`) |
+| `format` | string | Bila format | `"mata_uang"`, `"persen"`, atau `"tanggal"` (7.13, untuk `format_angka`) |
 
 Satu cek memakai `range` ATAU `cell`, tidak keduanya. `evaluator` hanya untuk
 cek yang membandingkan nilai (`value`, `value_each`).
@@ -59,7 +59,7 @@ seperti `periksaWorkbook` di `index.html`):
 | `no_errors` | Tidak ada sel error (tipe `e`) di sheet. Ada → `err`. | `err` |
 | `urutan` (7.5) | Data di `range` terurut `arah` (`naik`/`turun`) menurut kolom kunci `kolom`, dengan tiap baris tetap utuh (multiset baris file sama dengan multiset baris referensi — mengurutkan satu kolom saja gagal). | `urutan` |
 | `filter_aktif` (7.5) | Filter otomatis terpasang pada `range` (rentang `auto_filter` mencakup range). | `filter` |
-| `format_angka` (7.6) | Format `format` (`mata_uang`/`persen`) terpasang pada semua sel di `range` ("mata_uang" = format mengandung "Rp", "persen" = mengandung "%"). | `format` |
+| `format_angka` (7.6) | Format `format` (`mata_uang`/`persen`/`tanggal`) terpasang pada semua sel di `range` ("mata_uang" = format mengandung "Rp", "persen" = mengandung "%", "tanggal" (7.13) = format mengandung token tanggal "y" atau "d" sesudah membuang teks dalam kutip). | `format` |
 
 Jenis baru (untuk tugas Fase 7; mesinnya dibuat di Fase 3/7):
 
@@ -101,6 +101,7 @@ tugas itu). `evaluator` selalu objek `{ "jenis": ..., ...parameter }`.
 | `cari` (7.10) | `kolom_kunci`, `kolom_acuan`, `kolom_nilai`, `baris_awal` (2), `baris_akhir` (21) | `VLOOKUP(kunci, acuan, 2, FALSE)` | Cari harga: kunci dibaca dari kolom seed pada baris yang sama, dicari di kolom acuan (baris_awal..baris_akhir), nilainya dari kolom nilai pada baris yang kuncinya cocok; bila kunci tidak ditemukan, nilai harapan kosong |
 | `hitung_baris_kriteria` (7.11) | `range` (mis. `"A2:B11"`), `kriteria` (daftar `{kolom, nilai}`) | `COUNTIFS(A2:A11,"Jakarta",B2:B11,"Elektronik")` | Hitung baris di range yang memenuhi SEMUA pasangan kriteria (teks dibandingkan persis) |
 | `teks` (7.12) | `kolom` (teks seed, mis. `"A"`), `bentuk` (`"rapi"`/`"depan"`/`"belakang"`/`"sapaan"`), `awalan` (untuk sapaan, mis. `"Halo, "`) | `PROPER(TRIM(A2))` / `LEFT(B2,FIND(" ",B2)-1)` / `RIGHT(B2,LEN(B2)-FIND(" ",B2))` / `CONCAT("Halo, ",C2)` | Bersihkan teks seed seperti TRIM + PROPER Excel (buang spasi depan/belakang/ganda, kapital di awal tiap kata); "depan" = kata pertama nama rapi, "belakang" = sisanya, "sapaan" = awalan + nama depan; selalu dari teks seed, bukan dari sel jawaban lain |
+| `tanggal` (7.13) | `bentuk` (`"gabung"`/`"edate"`/`"kerja"`), `kolom_tahun`/`kolom_bulan`/`kolom_tanggal` (gabung), `kolom_tanggal` + `kolom_bulan` (edate), `kolom_awal`/`kolom_akhir` (kerja) | `DATE(B2,C2,D2)` / `EDATE(F2,E2)` / `NETWORKDAYS(F2,G2)` | Tanggal diwakili nomor seri Excel (hari sejak 1899-12-30); "gabung" = DATE dari kolom tahun/bulan/tanggal seed; "edate" = EDATE (tambah bulan, hari dijepit ke akhir bulan bila meluap) dari tanggal rujukan + kolom tempo seed; "kerja" = NETWORKDAYS (Senin–Jumat, ujung inklusif) antara dua tanggal rujukan; tanggal rujukan dibaca lewat cek `value_each` lain, seperti kali/bagi |
 
 Evaluator `kali` (7.7): bila salah satu kolomnya bukan data seed (mis.
 Bonus % hasil IF bertingkat), nilainya diambil dari cek `value_each`

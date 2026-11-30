@@ -5929,6 +5929,22 @@
               <p class="task__selesai" data-penanda-selesai="rapikan_teks" hidden>✓ Selesai</p>
               <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="rapikan_teks" disabled>Terkunci</button>
             </li>
+            <li class="task task--locked" data-jobdesk-tugas="jatuh_tempo">
+              <div class="task__head">
+                <div>
+                  <h3 class="task__title">Jatuh Tempo</h3>
+                  <p class="task__from">
+                    <span class="task__from-line">Dari Pak Bima</span>
+                    <span class="task__from-line">Tanggal jatuh tempo tagihan</span>
+                  </p>
+                </div>
+                <span class="badge badge--locked" data-jobdesk-lencana="jatuh_tempo">🔒 Terkunci</span>
+              </div>
+              <p class="task__skill">Skill: DATE, EDATE, NETWORKDAYS</p>
+              <p class="task__slot" data-jobdesk-slot="jatuh_tempo"></p>
+              <p class="task__selesai" data-penanda-selesai="jatuh_tempo" hidden>✓ Selesai</p>
+              <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="jatuh_tempo" disabled>Terkunci</button>
+            </li>
           </ul>
         </aside>
 
@@ -6756,6 +6772,31 @@
             "Gabung teks pakai CONCAT: =CONCAT(\"Halo, \",C2) — atau & kalau mau menulisnya langsung.",
           ],
         },
+        jatuh_tempo: {
+          id: "jatuh_tempo",
+          judul: "Jatuh Tempo",
+          dari: "Pak Bima",
+          deadline: "Kirim sebelum jam 5",
+          skill: ["DATE", "EDATE", "NETWORKDAYS"],
+          brief:
+            "Pagi! Tolong hitung tanggal jatuh tempo tagihan ini ya. Tanggal Terbit itu dibangun dari Tahun, Bulan, dan Tanggal pakai DATE, Jatuh Tempo-nya EDATE dari Tanggal Terbit ditambah Tempo (Bulan), lalu Hari Kerja-nya NETWORKDAYS dari Tanggal Terbit sampai Jatuh Tempo. Terakhir, Total Hari Kerja di baris bawah. Kirim balik sebelum jam 5.",
+          ringkas: "Tanggal jatuh tempo tagihan dengan DATE, EDATE, dan NETWORKDAYS.",
+          lampiran: { nama: "Template Jatuh Tempo.xlsx" },
+          // Hint Rina: arah jawaban dalam tiga tingkat (konsep,
+          // nama fungsi, rumus tiap kolom).
+          hint: [
+            "Tanggal Terbit itu dibangun dari tiga angka: =DATE(B2,C2,D2) — tahun, bulan, tanggal, urutannya begitu.",
+            "Jatuh Tempo itu Tanggal Terbit ditambah Tempo (Bulan): =EDATE(F2,E2) — EDATE menambah bulan, bukan hari.",
+            "Hari Kerja itu hari Senin sampai Jumat saja: =NETWORKDAYS(F2,G2) — Sabtu dan Minggu tidak dihitung.",
+          ],
+          // Trik Dito: trik alat dan pengecekan, tidak
+          // membocorkan jawaban (urutan DATE, EDATE, ujung NETWORKDAYS).
+          trik: [
+            "DATE butuh tiga angka: tahun, bulan, tanggal — kalau bulannya 13, Excel menggeser ke Januari tahun berikut.",
+            "EDATE menambah bulan penuh: 15 Januari + 1 bulan = 15 Februari — tanggalnya ikut, bukan 30 hari.",
+            "NETWORKDAYS menghitung ujung-ujungnya juga: Senin sampai Jumat di minggu yang sama itu 5, bukan 4.",
+          ],
+        },
       };
 
       // Data Tantangan (rekonstruksi 4.1). Daftar placeholder
@@ -7063,6 +7104,7 @@
         { kunci: "tugas", berkas: "content/tugas/cari_harga.json" },
         { kunci: "tugas", berkas: "content/tugas/laporan_wilayah.json" },
         { kunci: "tugas", berkas: "content/tugas/rapikan_teks.json" },
+        { kunci: "tugas", berkas: "content/tugas/jatuh_tempo.json" },
         { kunci: "wawancara", berkas: "content/wawancara.json" },
       ];
 

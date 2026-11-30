@@ -1,0 +1,100 @@
+{
+  "tugas": "jatuh_tempo",
+  "sheet": "Data",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value_each",
+      "range": "F2:F21",
+      "evaluator": {
+        "jenis": "tanggal",
+        "bentuk": "gabung",
+        "kolom_tahun": "B",
+        "kolom_bulan": "C",
+        "kolom_tanggal": "D"
+      },
+      "points": 20,
+      "label": "Tanggal Terbit benar (F2:F21)"
+    },
+    {
+      "type": "value_each",
+      "range": "G2:G21",
+      "evaluator": {
+        "jenis": "tanggal",
+        "bentuk": "edate",
+        "kolom_tanggal": "F",
+        "kolom_bulan": "E"
+      },
+      "points": 20,
+      "label": "Jatuh Tempo benar (G2:G21)"
+    },
+    {
+      "type": "value_each",
+      "range": "H2:H21",
+      "evaluator": {
+        "jenis": "tanggal",
+        "bentuk": "kerja",
+        "kolom_awal": "F",
+        "kolom_akhir": "G"
+      },
+      "points": 20,
+      "label": "Hari Kerja benar (H2:H21)"
+    },
+    {
+      "type": "value",
+      "cell": "H22",
+      "evaluator": {
+        "jenis": "agregat",
+        "fungsi": "sum",
+        "range": "H2:H21"
+      },
+      "points": 10,
+      "label": "Total Hari Kerja benar (H22)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "F2:F21",
+      "functions": [
+        "DATE"
+      ],
+      "points": 5,
+      "label": "Tanggal Terbit memakai rumus DATE (F2:F21)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "G2:G21",
+      "functions": [
+        "EDATE"
+      ],
+      "points": 5,
+      "label": "Jatuh Tempo memakai rumus EDATE (G2:G21)"
+    },
+    {
+      "type": "formula_uses",
+      "range": "H2:H21",
+      "functions": [
+        "NETWORKDAYS"
+      ],
+      "points": 5,
+      "label": "Hari Kerja memakai rumus NETWORKDAYS (H2:H21)"
+    },
+    {
+      "type": "is_formula",
+      "range": "F2:H21",
+      "points": 5,
+      "label": "Jawaban diisi rumus, bukan ketikan (F2:H21)"
+    },
+    {
+      "type": "format_angka",
+      "range": "F2:G21",
+      "format": "tanggal",
+      "points": 5,
+      "label": "Tanggal berformat tanggal (F2:G21)"
+    },
+    {
+      "type": "no_errors",
+      "points": 5,
+      "label": "Tidak ada error di file"
+    }
+  ]
+}

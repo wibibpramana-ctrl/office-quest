@@ -23,6 +23,7 @@ if_bertingkat; kali dan hitung_bersyarat memakai nilai rujukan dari
 cek value_each lain bila kolomnya bukan data seed.
 """
 
+import datetime
 import io
 import json
 import math
@@ -37,6 +38,8 @@ from app.registri import ambil_jenis, jenis_dikenal
 
 TOLERANSI_NILAI = 0.01
 URUTAN_KODE = ["altered", "nocache", "err", "rowval", "urutan", "filter", "format", "sum", "hard"]
+# Epoch sistem tanggal Excel 1900: nomor seri 1 = 1900-01-01 (7.13).
+EPOCH_EXCEL = datetime.date(1899, 12, 30)
 
 _DIR_RULES = Path(__file__).resolve().parent.parent / "rules"
 
@@ -240,10 +243,54 @@ def ambil_sel(lembar, kolom, baris):
 # Helper nilai sel
 # ---------------------------------------------------------------------------
 
+def tanggal_ke_serial(tanggal):
+    """Tanggal -> nomor seri Excel (hari sejak 1899-12-30)."""
+    return (tanggal - EPOCH_EXCEL).days
+
+
+def serial_ke_tanggal(serial):
+    """Nomor seri Excel -> tanggal."""
+    return EPOCH_EXCEL + datetime.timedelta(days=int(serial))
+
+
+def tambah_bulan(tanggal, bulan):
+    """EDATE: tambah bulan, hari dijepit ke akhir bulan bila meluap."""
+    total = (tanggal.year * 12 + (tanggal.month - 1)) + bulan
+    tahun, bulan_baru = divmod(total, 12)
+    bulan_baru += 1
+    if bulan_baru == 12:
+        hari_max = 31
+    else:
+        hari_max = (datetime.date(tahun, bulan_baru + 1, 1) - datetime.date(tahun, bulan_baru, 1)).days
+    return datetime.date(tahun, bulan_baru, min(tanggal.day, hari_max))
+
+
+def hari_kerja(awal, akhir):
+    """NETWORKDAYS: hitung Senin-Jumat dari awal s.d. akhir (inklusif)."""
+    if akhir < awal:
+        return -hari_kerja(akhir, awal)
+    hitung = 0
+    d = awal
+    while d <= akhir:
+        if d.weekday() < 5:
+            hitung += 1
+        d += datetime.timedelta(days=1)
+    return hitung
+
+
 def nilai_cache_angka(sel):
-    """Nilai cache sel sebagai angka; None bila kosong/bukan angka/error."""
+    """Nilai cache sel sebagai angka; None bila kosong/bukan angka/error.
+
+    Sel tanggal dibaca openpyxl (data_only) sebagai datetime bila selnya
+    berformat tanggal (7.13) — ubah jadi nomor seri Excel supaya bisa
+    dibandingkan dengan harapan tanggal.
+    """
     if sel is None or sel.error or sel.nilai is None or sel.nilai == "":
         return None
+    if isinstance(sel.nilai, datetime.datetime):
+        return float(tanggal_ke_serial(sel.nilai.date()))
+    if isinstance(sel.nilai, datetime.date):
+        return float(tanggal_ke_serial(sel.nilai))
     if isinstance(sel.nilai, bool):
         return 1.0 if sel.nilai else 0.0
     if isinstance(sel.nilai, (int, float)):
@@ -259,13 +306,18 @@ def nilai_cache_angka(sel):
 
 
 def sel_berisi_angka(sel):
-    """Sel 'berisi angka': nilai cache berupa angka (bukan error/kosong)."""
+    """Sel 'berisi angka': nilai cache berupa angka (bukan error/kosong).
+
+    Tanggal (datetime dari openpyxl) dihitung berisi angka juga — di
+    baliknya nomor seri (7.13).
+    """
     return (
         sel is not None
         and not sel.error
-        and isinstance(sel.nilai, (int, float))
-        and not isinstance(sel.nilai, bool)
-        and math.isfinite(sel.nilai)
+        and (
+            (isinstance(sel.nilai, (int, float)) and not isinstance(sel.nilai, bool) and math.isfinite(sel.nilai))
+            or isinstance(sel.nilai, (datetime.datetime, datetime.date))
+        )
     )
 
 
@@ -671,6 +723,44 @@ def nilai_harapan(cek, aoa, kolom, baris, daftar_cek):
             return belakang
         if bentuk == "sapaan":
             return str(ev.get("awalan", "Halo, ")) + depan
+        return None
+
+    if jenis == "tanggal":
+        # Jatuh tempo (7.13): tanggal dari data seed. Param "bentuk":
+        # "gabung" (DATE dari kolom tahun/bulan/tanggal seed),
+        # "edate" (EDATE: tanggal rujukan + kolom tempo seed),
+        # "kerja" (NETWORKDAYS: hari kerja antara dua tanggal rujukan).
+        # Tanggal diwakili nomor seri Excel (hari sejak 1899-12-30),
+        # karena itulah nilai cache sel tanggal di .xlsx — dan itulah
+        # yang dikembalikan nilai_cache_angka untuk sel datetime.
+        bentuk = ev.get("bentuk", "gabung")
+        if bentuk == "gabung":
+            tahun = nilai_harapan_sel(aoa, kolom_ke_indeks(ev.get("kolom_tahun", "B")), baris)
+            bulan = nilai_harapan_sel(aoa, kolom_ke_indeks(ev.get("kolom_bulan", "C")), baris)
+            tanggal = nilai_harapan_sel(aoa, kolom_ke_indeks(ev.get("kolom_tanggal", "D")), baris)
+            if not all(isinstance(n, (int, float)) and not isinstance(n, bool) for n in (tahun, bulan, tanggal)):
+                return None
+            try:
+                tgl = datetime.date(int(tahun), int(bulan), int(tanggal))
+            except ValueError:
+                return None
+            return tanggal_ke_serial(tgl)
+        if bentuk == "edate":
+            awal = nilai_harapan_kolom_rujukan(cek, aoa, kolom_ke_indeks(ev.get("kolom_tanggal", "F")), baris, daftar_cek)
+            bulan = nilai_harapan_sel(aoa, kolom_ke_indeks(ev.get("kolom_bulan", "E")), baris)
+            if not isinstance(awal, (int, float)) or isinstance(awal, bool):
+                return None
+            if not isinstance(bulan, (int, float)) or isinstance(bulan, bool):
+                return None
+            return tanggal_ke_serial(tambah_bulan(serial_ke_tanggal(awal), int(bulan)))
+        if bentuk == "kerja":
+            awal = nilai_harapan_kolom_rujukan(cek, aoa, kolom_ke_indeks(ev.get("kolom_awal", "F")), baris, daftar_cek)
+            akhir = nilai_harapan_kolom_rujukan(cek, aoa, kolom_ke_indeks(ev.get("kolom_akhir", "G")), baris, daftar_cek)
+            if not isinstance(awal, (int, float)) or isinstance(awal, bool):
+                return None
+            if not isinstance(akhir, (int, float)) or isinstance(akhir, bool):
+                return None
+            return hari_kerja(serial_ke_tanggal(awal), serial_ke_tanggal(akhir))
         return None
 
     if jenis == "kurang":
@@ -1140,7 +1230,10 @@ def periksa_lembar(lembar, seed, aturan, batas_waktu=None, *, tier=1):
         elif tipe == "format_angka":
             # Format angka terpasang pada semua sel sasaran (7.6):
             # "mata_uang" = format mengandung "Rp", "persen" = mengandung
-            # "%". Sel yang tidak ada di file (kosong) ikut gagal.
+            # "%", "tanggal" (7.13) = format mengandung token tanggal
+            # ("y" atau "d" sesudah membuang teks dalam kutip) — mis.
+            # "yyyy-mm-dd" atau "dd/mm/yyyy". Sel yang tidak ada di file
+            # (kosong) ikut gagal.
             sasaran = alamat_sasaran(cek)
             bentuk = str(cek.get("format", "")).lower()
             cocok = 0
@@ -1151,6 +1244,9 @@ def periksa_lembar(lembar, seed, aturan, batas_waktu=None, *, tier=1):
                     ok = "Rp" in fmt
                 elif bentuk == "persen":
                     ok = "%" in fmt
+                elif bentuk == "tanggal":
+                    bersih = re.sub(r'"[^"]*"', "", fmt).lower()
+                    ok = "y" in bersih or "d" in bersih
                 else:
                     ok = False
                 if ok:
@@ -1160,10 +1256,10 @@ def periksa_lembar(lembar, seed, aturan, batas_waktu=None, *, tier=1):
                 tandai("format")
             detail = (
                 f"{cocok} dari {len(sasaran)} sel berformat "
-                + ("Rupiah." if bentuk == "mata_uang" else "persen." if bentuk == "persen" else "tidak dikenal.")
+                + ("Rupiah." if bentuk == "mata_uang" else "persen." if bentuk == "persen" else "tanggal." if bentuk == "tanggal" else "tidak dikenal.")
                 if lulus
                 else f"Hanya {cocok} dari {len(sasaran)} sel berformat "
-                + ("Rupiah." if bentuk == "mata_uang" else "persen." if bentuk == "persen" else "tidak dikenal.")
+                + ("Rupiah." if bentuk == "mata_uang" else "persen." if bentuk == "persen" else "tanggal." if bentuk == "tanggal" else "tidak dikenal.")
             )
 
         else:

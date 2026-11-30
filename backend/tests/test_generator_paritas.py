@@ -427,3 +427,38 @@ def test_rapikan_paritas_tier():
     assert t1[1:11] == t2[1:11] == t3[1:11]
     assert t2[11:16] == t3[11:16]
     assert t1 != t2 != t3
+
+
+# --- 7.13: jatuh_tempo ---
+
+def test_bentuk_jatuh_tempo():
+    """Tiap tier: header (8 kolom) + data + 1 baris ringkasan; 4 baris
+    pertama dipaksa [(1, 15, 1), (2, 28, 1), (12, 10, 2), (6, 1, 3)];
+    tahun selalu 2026, bulan 1-12, tanggal 1-28, tempo 1-3 bulan."""
+    from app.generator import PAKSA_JATUH_TEMPO
+
+    assert PAKSA_JATUH_TEMPO == [(1, 15, 1), (2, 28, 1), (12, 10, 2), (6, 1, 3)]
+    for tier, n in ((1, 10), (2, 15), (3, 20)):
+        aoa = buat_data_tugas("jatuh_tempo", "fixture-tahap2", tier)
+        assert len(aoa) == 1 + n + 1
+        assert aoa[0] == ["Tagihan", "Tahun", "Bulan", "Tanggal", "Tempo (Bulan)", "Tanggal Terbit", "Jatuh Tempo", "Hari Kerja"]
+        assert [(b[2], b[3], b[4]) for b in aoa[1:5]] == PAKSA_JATUH_TEMPO
+        assert aoa[-1][0] == "Total Hari Kerja"
+        assert aoa[-1][1:] == [None] * 7
+        for i, b in enumerate(aoa[1:1 + n]):
+            assert b[0] == f"INV-{i + 1:03d}"
+            assert b[1] == 2026
+            assert 1 <= b[2] <= 12
+            assert 1 <= b[3] <= 28
+            assert 1 <= b[4] <= 3
+            assert b[5:] == [None, None, None]
+
+
+def test_jatuh_tempo_paritas_tier():
+    """Seed sama -> 10 baris pertama sama di semua tier."""
+    t1 = buat_data_tugas("jatuh_tempo", "fixture-tahap2", 1)
+    t2 = buat_data_tugas("jatuh_tempo", "fixture-tahap2", 2)
+    t3 = buat_data_tugas("jatuh_tempo", "fixture-tahap2", 3)
+    assert t1[1:11] == t2[1:11] == t3[1:11]
+    assert t2[11:16] == t3[11:16]
+    assert t1 != t2 != t3
