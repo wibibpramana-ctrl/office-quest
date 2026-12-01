@@ -634,6 +634,64 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
             )
         return {"diambil": hasil}
 
+    @app.get("/tantangan/template")
+    def unduh_template_tantangan(tiket: str, request: Request):
+        """Template .xlsx tantangan katalog (langkah 3): periksa tiket
+        katalog (tidak sah -> 403, kedaluwarsa -> 410), lalu baca file
+        <folder tantangan>/<slug>.xlsx dari checkout repo dan kirim
+        sebagai attachment dengan nama file aslinya. Tidak ada
+        pembangkitan, tidak ada pengacakan — file yang diterima
+        pemain byte-identik dengan file di repo. Jalur diambil dari
+        katalog (data server), bukan dari permintaan, dan tetap
+        dikunci ke dalam checkout repo (tolak "..")."""
+        garam = _dapatkan_garam(request)
+        try:
+            muatan = periksa_tiket_tantangan_katalog(tiket, garam)
+        except GalatTiket as e:
+            raise _galat_tiket_http(e) from None
+        kode = muatan.get("kode", "")
+        katalog = _muat_katalog_tantangan()
+        if katalog is None:
+            raise HTTPException(
+                503,
+                detail={"kode": "katalog_tidak_tersedia", "pesan": "Katalog tantangan tidak bisa dimuat."},
+            )
+        entri = katalog.get(kode)
+        if entri is None:
+            raise HTTPException(
+                400,
+                detail={"kode": "tantangan_tidak_dikenal", "pesan": "Kode tantangan tidak dikenal."},
+            )
+        nama_folder = (entri.get("slug") or "").strip()
+        nama_file = (entri.get("xlsx") or "").strip()
+        akar = _DIR_CONTENT.parent
+        jalur = (akar / nama_folder / nama_file).resolve()
+        if (
+            not nama_folder
+            or not nama_file
+            or ".." in Path(nama_folder).parts
+            or ".." in Path(nama_file).parts
+            or not jalur.is_relative_to(akar)
+            or jalur.parent != (akar / nama_folder).resolve()
+        ):
+            raise HTTPException(
+                403,
+                detail={"kode": "jalur_tidak_sah", "pesan": "Jalur template tidak sah."},
+            )
+        try:
+            isi = jalur.read_bytes()
+        except OSError:
+            raise HTTPException(
+                503,
+                detail={"kode": "template_tidak_tersedia", "pesan": "Template tantangan tidak tersedia."},
+            ) from None
+        catat("tantangan_template", kode=kode, ukuran=len(isi), ip=_ip_klien(request))
+        return Response(
+            content=isi,
+            media_type=TIPE_XLSX,
+            headers={"Content-Disposition": f'attachment; filename="{nama_file}"'},
+        )
+
     # --- Akun & sesi (Fase 5.2) ---
 
     @contextmanager

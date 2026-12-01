@@ -1,5 +1,7 @@
-"""Tes jalur pengerjaan tantangan, langkah 2: tiket tantangan
-katalog (7 hari) + POST /tantangan/ambil + GET /tantangan/diambil.
+"""Tes jalur pengerjaan tantangan, langkah 2 + 3: tiket tantangan
+katalog (7 hari) + POST /tantangan/ambil + GET /tantangan/diambil
++ GET /tantangan/template (file .xlsx dari folder repo,
+byte-identik, attachment dengan nama file asli).
 
 Ambil pertama memotong energi server (dipulihkan dulu dari cap
 waktu, +1/5 menit seperti frontend 8.7); ambil ulang gratis
@@ -7,12 +9,15 @@ waktu, +1/5 menit seperti frontend 8.7); ambil ulang gratis
 dikenal 400; sudah selesai 409; energi kurang 403.
 """
 
+import json
 import sqlite3
 from datetime import datetime, timedelta, timezone
 
 import pytest
 from fastapi.testclient import TestClient
+from openpyxl import Workbook
 
+import app.main as main_mod
 from app.main import buat_app
 from app.tiket import (
     GalatTiket,
@@ -265,3 +270,97 @@ def test_pembatas_laju_tantangan(jalur_db):
         )
         assert jawaban.status_code == 429
         assert jawaban.json()["kode"] == "terlalu_sering"
+
+
+# --- GET /tantangan/template (langkah 3) ---
+
+
+@pytest.fixture
+def klien_template(tmp_path, monkeypatch, jalur_db):
+    """Aplikasi dengan _DIR_CONTENT palsu: katalog mini (satu entri
+    T-01) + folder tantangan berisi satu .xlsx asli. Mengembalikan
+    (klien, isi_bytes_file, jalur_file)."""
+    akar = tmp_path / "repo"
+    konten = akar / "content"
+    (konten / "tantangan").mkdir(parents=True)
+    entri = {
+        "kode": "T-01",
+        "judul": "Tes Template",
+        "pemberi": "Pak Bima",
+        "tingkat": "Mudah",
+        "hadiah_koin": 500,
+        "skor_minimum": 70,
+        "item_eksklusif": None,
+        "memerlukan_grafik": False,
+        "slug": "tantangan-tes-t-01",
+        "xlsx": "t-01-tes.xlsx",
+    }
+    (konten / "tantangan" / "katalog.json").write_text(
+        json.dumps([entri]), encoding="utf-8"
+    )
+    folder = akar / "tantangan-tes-t-01"
+    folder.mkdir(parents=True)
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Instruksi"
+    ws["A1"] = "T-01 — Tes"
+    data = wb.create_sheet("Data")
+    data["A1"] = 123
+    data["B2"] = "teks"
+    jalan = folder / "t-01-tes.xlsx"
+    wb.save(jalan)
+    isi = jalan.read_bytes()
+    monkeypatch.setattr(main_mod, "_DIR_CONTENT", konten)
+    with TestClient(buat_app(garam=GARAM_TES)) as c:
+        yield c, isi, jalan
+
+
+def test_template_tantangan_byte_identik(klien_template):
+    klien, isi, _jalan = klien_template
+    tiket = terbitkan_tiket_tantangan_katalog("T-01", GARAM_TES, sekarang=KINI)
+    jawaban = klien.get(f"/tantangan/template?tiket={tiket}")
+    assert jawaban.status_code == 200, jawaban.text
+    assert jawaban.content == isi
+    assert (
+        jawaban.headers["content-type"]
+        == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    )
+    assert (
+        jawaban.headers["content-disposition"]
+        == 'attachment; filename="t-01-tes.xlsx"'
+    )
+
+
+def test_template_tantangan_tiket_palsu_403(klien_template):
+    klien, _isi, _jalan = klien_template
+    tiket = terbitkan_tiket_tantangan_katalog("T-01", GARAM_TES, sekarang=KINI)
+    palsu = tiket[:-1] + ("A" if tiket[-1] != "A" else "B")
+    jawaban = klien.get(f"/tantangan/template?tiket={palsu}")
+    assert jawaban.status_code == 403
+    assert jawaban.json()["detail"]["kode"] in ("tiket_rusak", "tiket_tidak_sah")
+
+
+def test_template_tantangan_kedaluwarsa_410(klien_template):
+    klien, _isi, _jalan = klien_template
+    lama = KINI - timedelta(days=9)
+    tiket = terbitkan_tiket_tantangan_katalog("T-01", GARAM_TES, sekarang=lama)
+    jawaban = klien.get(f"/tantangan/template?tiket={tiket}")
+    assert jawaban.status_code == 410
+    assert jawaban.json()["detail"]["kode"] == "tiket_kedaluwarsa"
+
+
+def test_template_tantangan_kode_tidak_dikenal_400(klien_template):
+    klien, _isi, _jalan = klien_template
+    tiket = terbitkan_tiket_tantangan_katalog("ZZ-99", GARAM_TES, sekarang=KINI)
+    jawaban = klien.get(f"/tantangan/template?tiket={tiket}")
+    assert jawaban.status_code == 400
+    assert jawaban.json()["detail"]["kode"] == "tantangan_tidak_dikenal"
+
+
+def test_template_tantangan_file_hilang_503(klien_template):
+    klien, _isi, jalan = klien_template
+    jalan.unlink()
+    tiket = terbitkan_tiket_tantangan_katalog("T-01", GARAM_TES, sekarang=KINI)
+    jawaban = klien.get(f"/tantangan/template?tiket={tiket}")
+    assert jawaban.status_code == 503
+    assert jawaban.json()["detail"]["kode"] == "template_tidak_tersedia"
