@@ -1,0 +1,166 @@
+{
+  "tugas": "S-18",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Jadwal Minimarket",
+      "range": "B278:B280",
+      "nilai": [
+        8,
+        9,
+        9
+      ],
+      "points": 5,
+      "label": "Shift Pagi baris 278-280 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Jadwal Minimarket",
+      "range": "B281:B283",
+      "nilai": [
+        10,
+        10,
+        11
+      ],
+      "points": 5,
+      "label": "Shift Pagi baris 281-283 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Jadwal Minimarket",
+      "range": "B284:B286",
+      "nilai": [
+        11,
+        12,
+        12
+      ],
+      "points": 5,
+      "label": "Shift Pagi baris 284-286 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Jadwal Minimarket",
+      "range": "C278:C280",
+      "nilai": [
+        8,
+        9,
+        10
+      ],
+      "points": 5,
+      "label": "Shift Siang baris 278-280 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Jadwal Minimarket",
+      "range": "C281:C283",
+      "nilai": [
+        10,
+        11,
+        11
+      ],
+      "points": 5,
+      "label": "Shift Siang baris 281-283 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Jadwal Minimarket",
+      "range": "C284:C286",
+      "nilai": [
+        12,
+        12,
+        13
+      ],
+      "points": 5,
+      "label": "Shift Siang baris 284-286 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Jadwal Minimarket",
+      "range": "D278:D280",
+      "nilai": [
+        10,
+        8,
+        7
+      ],
+      "points": 5,
+      "label": "Shift Malam baris 278-280 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Jadwal Minimarket",
+      "range": "D281:D283",
+      "nilai": [
+        6,
+        5,
+        4
+      ],
+      "points": 5,
+      "label": "Shift Malam baris 281-283 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Jadwal Minimarket",
+      "range": "D284:D286",
+      "nilai": [
+        3,
+        2,
+        1
+      ],
+      "points": 5,
+      "label": "Shift Malam baris 284-286 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Jadwal Minimarket",
+      "range": "E278:E280",
+      "nilai": [
+        6,
+        6,
+        5
+      ],
+      "points": 5,
+      "label": "Shift Libur baris 278-280 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Jadwal Minimarket",
+      "range": "E281:E283",
+      "nilai": [
+        4,
+        4,
+        5
+      ],
+      "points": 5,
+      "label": "Shift Libur baris 281-283 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Jadwal Minimarket",
+      "range": "E284:E286",
+      "nilai": [
+        5,
+        4,
+        6
+      ],
+      "points": 5,
+      "label": "Shift Libur baris 284-286 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jadwal Minimarket",
+      "cell": "E288",
+      "nilai": "Rudi Hartono",
+      "points": 20,
+      "label": "Karyawan Shift Malam Terbanyak benar (E288)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jadwal Minimarket",
+      "cell": "E289",
+      "nilai": "Bambang Wijaya",
+      "points": 20,
+      "label": "Karyawan Shift Malam Tersedikit benar (E289)"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "tugas": "M-04",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Data Stok",
+      "cell": "D5",
+      "nilai": 25,
+      "points": 10,
+      "label": "Sisa Permen Mint benar (D5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Stok",
+      "cell": "D6",
+      "nilai": 0,
+      "points": 10,
+      "label": "Sisa Permen Jahe benar (D6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Stok",
+      "cell": "D7",
+      "nilai": 36,
+      "points": 10,
+      "label": "Sisa Kopi Tubruk benar (D7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Stok",
+      "cell": "D8",
+      "nilai": 49,
+      "points": 10,
+      "label": "Sisa Kopi Susu benar (D8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Stok",
+      "cell": "D9",
+      "nilai": 3,
+      "points": 10,
+      "label": "Sisa Gula Pasir 1 kg benar (D9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Stok",
+      "cell": "D10",
+      "nilai": 45,
+      "points": 10,
+      "label": "Sisa Teh Melati benar (D10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Stok",
+      "cell": "D11",
+      "nilai": 7,
+      "points": 10,
+      "label": "Sisa Biskuit Cokelat benar (D11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Stok",
+      "cell": "D12",
+      "nilai": 22,
+      "points": 10,
+      "label": "Sisa Permen Stroberi benar (D12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Stok",
+      "cell": "D13",
+      "nilai": 73,
+      "points": 10,
+      "label": "Sisa Kopi Hitam Sachet benar (D13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Stok",
+      "cell": "D14",
+      "nilai": 1,
+      "points": 10,
+      "label": "Sisa Air Mineral benar (D14)"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "tugas": "S-04",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Penilaian",
+      "range": "E5:E9",
+      "nilai": [
+        96,
+        94,
+        92,
+        89,
+        88
+      ],
+      "points": 12,
+      "label": "Nilai Akhir terurut baris 5-9 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Penilaian",
+      "range": "A5:A9",
+      "nilai": [
+        "Maya Anggraini",
+        "Dian Cahyono",
+        "Rizky Ananda",
+        "Dedi Supriadi",
+        "Joko Santoso"
+      ],
+      "points": 8,
+      "label": "Urutan nama baris 5-9 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian",
+      "range": "E10:E14",
+      "nilai": [
+        87,
+        86,
+        85,
+        84,
+        83
+      ],
+      "points": 12,
+      "label": "Nilai Akhir terurut baris 10-14 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Penilaian",
+      "range": "A10:A14",
+      "nilai": [
+        "Sari Melati",
+        "Ayu Lestari",
+        "Hendra Gunawan",
+        "Tono Wibowo",
+        "Fitri Amelia"
+      ],
+      "points": 8,
+      "label": "Urutan nama baris 10-14 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian",
+      "range": "E15:E19",
+      "nilai": [
+        82,
+        81,
+        80,
+        79,
+        78
+      ],
+      "points": 12,
+      "label": "Nilai Akhir terurut baris 15-19 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Penilaian",
+      "range": "A15:A19",
+      "nilai": [
+        "Dewi Sartika",
+        "Eko Saputra",
+        "Putri Maharani",
+        "Ratna Sari",
+        "Siti Rahma"
+      ],
+      "points": 8,
+      "label": "Urutan nama baris 15-19 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian",
+      "range": "E20:E24",
+      "nilai": [
+        76,
+        75,
+        74,
+        72,
+        71
+      ],
+      "points": 12,
+      "label": "Nilai Akhir terurut baris 20-24 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Penilaian",
+      "range": "A20:A24",
+      "nilai": [
+        "Rina Kartika",
+        "Nina Marlina",
+        "Agus Wijaya",
+        "Rudi Hartono",
+        "Yusuf Maulana"
+      ],
+      "points": 8,
+      "label": "Urutan nama baris 20-24 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian",
+      "range": "E25:E29",
+      "nilai": [
+        69,
+        68,
+        67,
+        65,
+        64
+      ],
+      "points": 12,
+      "label": "Nilai Akhir terurut baris 25-29 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Penilaian",
+      "range": "A25:A29",
+      "nilai": [
+        "Intan Permata",
+        "Lestari Ningsih",
+        "Fajar Ramadhan",
+        "Budi Prasetyo",
+        "Andi Firmansyah"
+      ],
+      "points": 8,
+      "label": "Urutan nama baris 25-29 benar"
+    }
+  ]
+}

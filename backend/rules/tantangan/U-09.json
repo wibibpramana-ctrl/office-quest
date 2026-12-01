@@ -1,0 +1,510 @@
+{
+  "tugas": "U-09",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "E5",
+      "nilai": 7000,
+      "points": 1,
+      "label": "Laba per Unit Sekarang Kopi Tubruk 250g benar (E5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "F5",
+      "nilai": 840000,
+      "points": 1,
+      "label": "Laba Sekarang Kopi Tubruk 250g benar (F5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "G5",
+      "nilai": 26250,
+      "points": 1,
+      "label": "Harga Usulan +5% Kopi Tubruk 250g benar (G5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "H5",
+      "nilai": 990000,
+      "points": 1,
+      "label": "Laba Usulan +5% Kopi Tubruk 250g benar (H5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "I5",
+      "nilai": 27500,
+      "points": 1,
+      "label": "Harga Usulan +10% Kopi Tubruk 250g benar (I5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "J5",
+      "nilai": 1140000,
+      "points": 1,
+      "label": "Laba Usulan +10% Kopi Tubruk 250g benar (J5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "E6",
+      "nilai": 3000,
+      "points": 1,
+      "label": "Laba per Unit Sekarang Kopi Susu Sachet benar (E6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "F6",
+      "nilai": 600000,
+      "points": 1,
+      "label": "Laba Sekarang Kopi Susu Sachet benar (F6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "G6",
+      "nilai": 15750,
+      "points": 1,
+      "label": "Harga Usulan +5% Kopi Susu Sachet benar (G6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "H6",
+      "nilai": 750000,
+      "points": 1,
+      "label": "Laba Usulan +5% Kopi Susu Sachet benar (H6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "I6",
+      "nilai": 16500,
+      "points": 1,
+      "label": "Harga Usulan +10% Kopi Susu Sachet benar (I6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "J6",
+      "nilai": 900000,
+      "points": 1,
+      "label": "Laba Usulan +10% Kopi Susu Sachet benar (J6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "E7",
+      "nilai": 3000,
+      "points": 1,
+      "label": "Laba per Unit Sekarang Gula Pasir 1 kg benar (E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "F7",
+      "nilai": 450000,
+      "points": 1,
+      "label": "Laba Sekarang Gula Pasir 1 kg benar (F7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "G7",
+      "nilai": 21000,
+      "points": 1,
+      "label": "Harga Usulan +5% Gula Pasir 1 kg benar (G7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "H7",
+      "nilai": 600000,
+      "points": 1,
+      "label": "Laba Usulan +5% Gula Pasir 1 kg benar (H7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "I7",
+      "nilai": 22000,
+      "points": 1,
+      "label": "Harga Usulan +10% Gula Pasir 1 kg benar (I7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "J7",
+      "nilai": 750000,
+      "points": 1,
+      "label": "Laba Usulan +10% Gula Pasir 1 kg benar (J7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "E8",
+      "nilai": 4000,
+      "points": 1,
+      "label": "Laba per Unit Sekarang Teh Melati benar (E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "F8",
+      "nilai": 400000,
+      "points": 1,
+      "label": "Laba Sekarang Teh Melati benar (F8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "G8",
+      "nilai": 12600,
+      "points": 1,
+      "label": "Harga Usulan +5% Teh Melati benar (G8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "H8",
+      "nilai": 460000,
+      "points": 1,
+      "label": "Laba Usulan +5% Teh Melati benar (H8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "I8",
+      "nilai": 13200,
+      "points": 1,
+      "label": "Harga Usulan +10% Teh Melati benar (I8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "J8",
+      "nilai": 520000,
+      "points": 1,
+      "label": "Laba Usulan +10% Teh Melati benar (J8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "E9",
+      "nilai": 4000,
+      "points": 1,
+      "label": "Laba per Unit Sekarang Biskuit Cokelat benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "F9",
+      "nilai": 320000,
+      "points": 1,
+      "label": "Laba Sekarang Biskuit Cokelat benar (F9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "G9",
+      "nilai": 14700,
+      "points": 1,
+      "label": "Harga Usulan +5% Biskuit Cokelat benar (G9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "H9",
+      "nilai": 376000,
+      "points": 1,
+      "label": "Laba Usulan +5% Biskuit Cokelat benar (H9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "I9",
+      "nilai": 15400,
+      "points": 1,
+      "label": "Harga Usulan +10% Biskuit Cokelat benar (I9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "J9",
+      "nilai": 432000,
+      "points": 1,
+      "label": "Laba Usulan +10% Biskuit Cokelat benar (J9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "E10",
+      "nilai": 3000,
+      "points": 1,
+      "label": "Laba per Unit Sekarang Permen Mint benar (E10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "F10",
+      "nilai": 540000,
+      "points": 1,
+      "label": "Laba Sekarang Permen Mint benar (F10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "G10",
+      "nilai": 8400,
+      "points": 1,
+      "label": "Harga Usulan +5% Permen Mint benar (G10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "H10",
+      "nilai": 612000,
+      "points": 1,
+      "label": "Laba Usulan +5% Permen Mint benar (H10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "I10",
+      "nilai": 8800,
+      "points": 1,
+      "label": "Harga Usulan +10% Permen Mint benar (I10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "J10",
+      "nilai": 684000,
+      "points": 1,
+      "label": "Laba Usulan +10% Permen Mint benar (J10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "E11",
+      "nilai": 2000,
+      "points": 1,
+      "label": "Laba per Unit Sekarang Air Mineral 600 ml benar (E11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "F11",
+      "nilai": 320000,
+      "points": 1,
+      "label": "Laba Sekarang Air Mineral 600 ml benar (F11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "G11",
+      "nilai": 5250,
+      "points": 1,
+      "label": "Harga Usulan +5% Air Mineral 600 ml benar (G11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "H11",
+      "nilai": 360000,
+      "points": 1,
+      "label": "Laba Usulan +5% Air Mineral 600 ml benar (H11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "I11",
+      "nilai": 5500,
+      "points": 1,
+      "label": "Harga Usulan +10% Air Mineral 600 ml benar (I11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "J11",
+      "nilai": 400000,
+      "points": 1,
+      "label": "Laba Usulan +10% Air Mineral 600 ml benar (J11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "E12",
+      "nilai": -3000,
+      "points": 1,
+      "label": "Laba per Unit Sekarang Kopi Bubuk Premium benar (E12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "F12",
+      "nilai": -180000,
+      "points": 1,
+      "label": "Laba Sekarang Kopi Bubuk Premium benar (F12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "G12",
+      "nilai": 42000,
+      "points": 1,
+      "label": "Harga Usulan +5% Kopi Bubuk Premium benar (G12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "H12",
+      "nilai": -60000,
+      "points": 1,
+      "label": "Laba Usulan +5% Kopi Bubuk Premium benar (H12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "I12",
+      "nilai": 44000,
+      "points": 1,
+      "label": "Harga Usulan +10% Kopi Bubuk Premium benar (I12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "J12",
+      "nilai": 60000,
+      "points": 1,
+      "label": "Laba Usulan +10% Kopi Bubuk Premium benar (J12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "E13",
+      "nilai": -5000,
+      "points": 1,
+      "label": "Laba per Unit Sekarang Teh Hijau Sachet benar (E13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "F13",
+      "nilai": -250000,
+      "points": 1,
+      "label": "Laba Sekarang Teh Hijau Sachet benar (F13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "G13",
+      "nilai": 31500,
+      "points": 1,
+      "label": "Harga Usulan +5% Teh Hijau Sachet benar (G13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "H13",
+      "nilai": -175000,
+      "points": 1,
+      "label": "Laba Usulan +5% Teh Hijau Sachet benar (H13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "I13",
+      "nilai": 33000,
+      "points": 1,
+      "label": "Harga Usulan +10% Teh Hijau Sachet benar (I13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "J13",
+      "nilai": -100000,
+      "points": 1,
+      "label": "Laba Usulan +10% Teh Hijau Sachet benar (J13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "E14",
+      "nilai": -3000,
+      "points": 1,
+      "label": "Laba per Unit Sekarang Susu UHT 1 L benar (E14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "F14",
+      "nilai": -270000,
+      "points": 1,
+      "label": "Laba Sekarang Susu UHT 1 L benar (F14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "G14",
+      "nilai": 15750,
+      "points": 1,
+      "label": "Harga Usulan +5% Susu UHT 1 L benar (G14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "H14",
+      "nilai": -202500,
+      "points": 1,
+      "label": "Laba Usulan +5% Susu UHT 1 L benar (H14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "I14",
+      "nilai": 16500,
+      "points": 1,
+      "label": "Harga Usulan +10% Susu UHT 1 L benar (I14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "J14",
+      "nilai": -135000,
+      "points": 1,
+      "label": "Laba Usulan +10% Susu UHT 1 L benar (J14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "F17",
+      "nilai": 2770000,
+      "points": 13,
+      "label": "Total Laba Sekarang benar (F17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "H18",
+      "nilai": 3710500,
+      "points": 13,
+      "label": "Total Laba Usulan +5% benar (H18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Harga",
+      "cell": "J19",
+      "nilai": 4651000,
+      "points": 14,
+      "label": "Total Laba Usulan +10% benar (J19)"
+    }
+  ]
+}

@@ -1,0 +1,478 @@
+{
+  "tugas": "U-16",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "B6",
+      "nilai": 110000000,
+      "points": 1,
+      "label": "Oktober penjualan_netto Jakarta Pusat benar (B6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "C6",
+      "nilai": 85000000,
+      "points": 1,
+      "label": "Oktober penjualan_netto Bandung benar (C6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "D6",
+      "nilai": 80000000,
+      "points": 1,
+      "label": "Oktober penjualan_netto Surabaya benar (D6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E6",
+      "nilai": 55000000,
+      "points": 1,
+      "label": "Oktober penjualan_netto Medan benar (E6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "F6",
+      "nilai": 68000000,
+      "points": 1,
+      "label": "Oktober penjualan_netto Jakarta Selatan benar (F6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "G6",
+      "nilai": 398000000,
+      "points": 1,
+      "label": "Oktober penjualan_netto Total benar (G6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "B7",
+      "nilai": 50000000,
+      "points": 1,
+      "label": "Oktober hpp Jakarta Pusat benar (B7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "C7",
+      "nilai": 38000000,
+      "points": 1,
+      "label": "Oktober hpp Bandung benar (C7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "D7",
+      "nilai": 38000000,
+      "points": 1,
+      "label": "Oktober hpp Surabaya benar (D7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E7",
+      "nilai": 36000000,
+      "points": 1,
+      "label": "Oktober hpp Medan benar (E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "F7",
+      "nilai": 40000000,
+      "points": 1,
+      "label": "Oktober hpp Jakarta Selatan benar (F7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "G7",
+      "nilai": 202000000,
+      "points": 1,
+      "label": "Oktober hpp Total benar (G7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "B8",
+      "nilai": 30000000,
+      "points": 1,
+      "label": "Oktober biaya_operasional Jakarta Pusat benar (B8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "C8",
+      "nilai": 23000000,
+      "points": 1,
+      "label": "Oktober biaya_operasional Bandung benar (C8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "D8",
+      "nilai": 24000000,
+      "points": 1,
+      "label": "Oktober biaya_operasional Surabaya benar (D8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E8",
+      "nilai": 25000000,
+      "points": 1,
+      "label": "Oktober biaya_operasional Medan benar (E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "F8",
+      "nilai": 31000000,
+      "points": 1,
+      "label": "Oktober biaya_operasional Jakarta Selatan benar (F8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "G8",
+      "nilai": 133000000,
+      "points": 1,
+      "label": "Oktober biaya_operasional Total benar (G8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "B9",
+      "nilai": 30000000,
+      "points": 2,
+      "label": "Oktober laba Jakarta Pusat benar (B9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "C9",
+      "nilai": 24000000,
+      "points": 2,
+      "label": "Oktober laba Bandung benar (C9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "D9",
+      "nilai": 18000000,
+      "points": 2,
+      "label": "Oktober laba Surabaya benar (D9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E9",
+      "nilai": -6000000,
+      "points": 2,
+      "label": "Oktober laba Medan benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "F9",
+      "nilai": -3000000,
+      "points": 2,
+      "label": "Oktober laba Jakarta Selatan benar (F9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "G9",
+      "nilai": 63000000,
+      "points": 2,
+      "label": "Oktober laba Total benar (G9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "B13",
+      "nilai": 120000000,
+      "points": 1,
+      "label": "November penjualan_netto Jakarta Pusat benar (B13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "C13",
+      "nilai": 95000000,
+      "points": 1,
+      "label": "November penjualan_netto Bandung benar (C13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "D13",
+      "nilai": 88000000,
+      "points": 1,
+      "label": "November penjualan_netto Surabaya benar (D13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E13",
+      "nilai": 60000000,
+      "points": 1,
+      "label": "November penjualan_netto Medan benar (E13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "F13",
+      "nilai": 76000000,
+      "points": 1,
+      "label": "November penjualan_netto Jakarta Selatan benar (F13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "G13",
+      "nilai": 439000000,
+      "points": 1,
+      "label": "November penjualan_netto Total benar (G13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "B14",
+      "nilai": 55000000,
+      "points": 1,
+      "label": "November hpp Jakarta Pusat benar (B14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "C14",
+      "nilai": 42000000,
+      "points": 1,
+      "label": "November hpp Bandung benar (C14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "D14",
+      "nilai": 40000000,
+      "points": 1,
+      "label": "November hpp Surabaya benar (D14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E14",
+      "nilai": 38000000,
+      "points": 1,
+      "label": "November hpp Medan benar (E14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "F14",
+      "nilai": 35000000,
+      "points": 1,
+      "label": "November hpp Jakarta Selatan benar (F14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "G14",
+      "nilai": 210000000,
+      "points": 1,
+      "label": "November hpp Total benar (G14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "B15",
+      "nilai": 30000000,
+      "points": 1,
+      "label": "November biaya_operasional Jakarta Pusat benar (B15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "C15",
+      "nilai": 25000000,
+      "points": 1,
+      "label": "November biaya_operasional Bandung benar (C15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "D15",
+      "nilai": 26000000,
+      "points": 1,
+      "label": "November biaya_operasional Surabaya benar (D15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E15",
+      "nilai": 26000000,
+      "points": 1,
+      "label": "November biaya_operasional Medan benar (E15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "F15",
+      "nilai": 22000000,
+      "points": 1,
+      "label": "November biaya_operasional Jakarta Selatan benar (F15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "G15",
+      "nilai": 129000000,
+      "points": 1,
+      "label": "November biaya_operasional Total benar (G15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "B16",
+      "nilai": 35000000,
+      "points": 2,
+      "label": "November laba Jakarta Pusat benar (B16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "C16",
+      "nilai": 28000000,
+      "points": 2,
+      "label": "November laba Bandung benar (C16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "D16",
+      "nilai": 22000000,
+      "points": 2,
+      "label": "November laba Surabaya benar (D16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E16",
+      "nilai": -4000000,
+      "points": 2,
+      "label": "November laba Medan benar (E16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "F16",
+      "nilai": 19000000,
+      "points": 2,
+      "label": "November laba Jakarta Selatan benar (F16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "G16",
+      "nilai": 100000000,
+      "points": 2,
+      "label": "November laba Total benar (G16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "B20",
+      "nilai": 35000000,
+      "points": 2,
+      "label": "Laba November Jakarta Pusat benar (B20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "C20",
+      "nilai": 0.35,
+      "points": 2,
+      "label": "Kontribusi Jakarta Pusat benar (C20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "B21",
+      "nilai": 28000000,
+      "points": 2,
+      "label": "Laba November Bandung benar (B21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "C21",
+      "nilai": 0.28,
+      "points": 2,
+      "label": "Kontribusi Bandung benar (C21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "B22",
+      "nilai": 22000000,
+      "points": 2,
+      "label": "Laba November Surabaya benar (B22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "C22",
+      "nilai": 0.22,
+      "points": 2,
+      "label": "Kontribusi Surabaya benar (C22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "B23",
+      "nilai": -4000000,
+      "points": 2,
+      "label": "Laba November Medan benar (B23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "C23",
+      "nilai": -0.04,
+      "points": 2,
+      "label": "Kontribusi Medan benar (C23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "B24",
+      "nilai": 19000000,
+      "points": 2,
+      "label": "Laba November Jakarta Selatan benar (B24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "C24",
+      "nilai": 0.19,
+      "points": 2,
+      "label": "Kontribusi Jakarta Selatan benar (C24)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Konsolidasi",
+      "cell": "B26",
+      "nilai": "Medan",
+      "points": 20,
+      "label": "Cabang yang Rugi 2 Bulan Berturut-turut benar (B26)"
+    }
+  ]
+}

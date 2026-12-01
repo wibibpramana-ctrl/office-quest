@@ -1,0 +1,381 @@
+{
+  "tugas": "U-24",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "E5",
+      "nilai": 12375,
+      "points": 2,
+      "label": "Harga Min Toko Keripik Singkong Balado benar (E5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "F5",
+      "nilai": 13750,
+      "points": 2,
+      "label": "Harga Min Marketplace Keripik Singkong Balado benar (F5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "G5",
+      "nilai": 18000,
+      "points": 2,
+      "label": "Harga Min Reseller Keripik Singkong Balado benar (G5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "E6",
+      "nilai": 24750,
+      "points": 2,
+      "label": "Harga Min Toko Kopi Bubuk Robusta 250g benar (E6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "F6",
+      "nilai": 27500,
+      "points": 2,
+      "label": "Harga Min Marketplace Kopi Bubuk Robusta 250g benar (F6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "G6",
+      "nilai": 36000,
+      "points": 2,
+      "label": "Harga Min Reseller Kopi Bubuk Robusta 250g benar (G6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "E7",
+      "nilai": 37125,
+      "points": 2,
+      "label": "Harga Min Toko Teh Melati Sachet benar (E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "F7",
+      "nilai": 41250,
+      "points": 2,
+      "label": "Harga Min Marketplace Teh Melati Sachet benar (F7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "G7",
+      "nilai": 54000,
+      "points": 2,
+      "label": "Harga Min Reseller Teh Melati Sachet benar (G7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "E8",
+      "nilai": 49500,
+      "points": 2,
+      "label": "Harga Min Toko Gula Aren Cair 500 ml benar (E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "F8",
+      "nilai": 55000,
+      "points": 2,
+      "label": "Harga Min Marketplace Gula Aren Cair 500 ml benar (F8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "G8",
+      "nilai": 72000,
+      "points": 2,
+      "label": "Harga Min Reseller Gula Aren Cair 500 ml benar (G8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "E9",
+      "nilai": 61875,
+      "points": 2,
+      "label": "Harga Min Toko Biskuit Kelapa benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "F9",
+      "nilai": 68750,
+      "points": 2,
+      "label": "Harga Min Marketplace Biskuit Kelapa benar (F9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "G9",
+      "nilai": 90000,
+      "points": 2,
+      "label": "Harga Min Reseller Biskuit Kelapa benar (G9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "E10",
+      "nilai": 74250,
+      "points": 2,
+      "label": "Harga Min Toko Sambal Terasi Botol benar (E10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "F10",
+      "nilai": 82500,
+      "points": 2,
+      "label": "Harga Min Marketplace Sambal Terasi Botol benar (F10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "G10",
+      "nilai": 108000,
+      "points": 2,
+      "label": "Harga Min Reseller Sambal Terasi Botol benar (G10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "E11",
+      "nilai": 86625,
+      "points": 2,
+      "label": "Harga Min Toko Kerupuk Udang benar (E11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "F11",
+      "nilai": 96250,
+      "points": 2,
+      "label": "Harga Min Marketplace Kerupuk Udang benar (F11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "G11",
+      "nilai": 126000,
+      "points": 2,
+      "label": "Harga Min Reseller Kerupuk Udang benar (G11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "E12",
+      "nilai": 99000,
+      "points": 2,
+      "label": "Harga Min Toko Cokelat Batangan benar (E12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "F12",
+      "nilai": 110000,
+      "points": 2,
+      "label": "Harga Min Marketplace Cokelat Batangan benar (F12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "G12",
+      "nilai": 144000,
+      "points": 2,
+      "label": "Harga Min Reseller Cokelat Batangan benar (G12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "E13",
+      "nilai": 111375,
+      "points": 2,
+      "label": "Harga Min Toko Mie Instan Goreng benar (E13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "F13",
+      "nilai": 123750,
+      "points": 2,
+      "label": "Harga Min Marketplace Mie Instan Goreng benar (F13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "G13",
+      "nilai": 162000,
+      "points": 2,
+      "label": "Harga Min Reseller Mie Instan Goreng benar (G13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "E14",
+      "nilai": 123750,
+      "points": 2,
+      "label": "Harga Min Toko Minyak Goreng 1 L benar (E14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "F14",
+      "nilai": 137500,
+      "points": 2,
+      "label": "Harga Min Marketplace Minyak Goreng 1 L benar (F14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "G14",
+      "nilai": 180000,
+      "points": 2,
+      "label": "Harga Min Reseller Minyak Goreng 1 L benar (G14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "E15",
+      "nilai": 136125,
+      "points": 2,
+      "label": "Harga Min Toko Sirup Cocopandan benar (E15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "F15",
+      "nilai": 151250,
+      "points": 2,
+      "label": "Harga Min Marketplace Sirup Cocopandan benar (F15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "G15",
+      "nilai": 198000,
+      "points": 2,
+      "label": "Harga Min Reseller Sirup Cocopandan benar (G15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "E16",
+      "nilai": 148500,
+      "points": 2,
+      "label": "Harga Min Toko Abon Sapi benar (E16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "F16",
+      "nilai": 165000,
+      "points": 2,
+      "label": "Harga Min Marketplace Abon Sapi benar (F16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "G16",
+      "nilai": 216000,
+      "points": 2,
+      "label": "Harga Min Reseller Abon Sapi benar (G16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Harga per Kanal",
+      "range": "H5:H16",
+      "nilai": [
+        "OK",
+        "OK",
+        "Di bawah minimum",
+        "OK",
+        "OK",
+        "OK",
+        "Di bawah minimum",
+        "OK",
+        "OK",
+        "OK",
+        "OK",
+        "Di bawah minimum"
+      ],
+      "points": 6,
+      "label": "Status Toko semua produk benar (H5:H16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Harga per Kanal",
+      "range": "I5:I16",
+      "nilai": [
+        "OK",
+        "Di bawah minimum",
+        "Di bawah minimum",
+        "OK",
+        "Di bawah minimum",
+        "OK",
+        "Di bawah minimum",
+        "OK",
+        "Di bawah minimum",
+        "OK",
+        "OK",
+        "Di bawah minimum"
+      ],
+      "points": 6,
+      "label": "Status Marketplace semua produk benar (I5:I16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Harga per Kanal",
+      "range": "J5:J16",
+      "nilai": [
+        "OK",
+        "Di bawah minimum",
+        "Di bawah minimum",
+        "Di bawah minimum",
+        "Di bawah minimum",
+        "Di bawah minimum",
+        "Di bawah minimum",
+        "Di bawah minimum",
+        "Di bawah minimum",
+        "Di bawah minimum",
+        "OK",
+        "Di bawah minimum"
+      ],
+      "points": 6,
+      "label": "Status Reseller semua produk benar (J5:J16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "H19",
+      "nilai": 3,
+      "points": 3,
+      "label": "Jml di bawah minimum Toko benar (H19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "I20",
+      "nilai": 6,
+      "points": 3,
+      "label": "Jml di bawah minimum Marketplace benar (I20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Harga per Kanal",
+      "cell": "J21",
+      "nilai": 10,
+      "points": 4,
+      "label": "Jml di bawah minimum Reseller benar (J21)"
+    }
+  ]
+}

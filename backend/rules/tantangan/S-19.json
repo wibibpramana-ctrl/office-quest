@@ -1,0 +1,118 @@
+{
+  "tugas": "S-19",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Retur",
+      "range": "C128:C131",
+      "nilai": [
+        20,
+        20,
+        10,
+        20
+      ],
+      "points": 10,
+      "label": "Total Penjualan baris 128-131 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Retur",
+      "range": "D128:D131",
+      "nilai": [
+        1,
+        4,
+        0,
+        3
+      ],
+      "points": 10,
+      "label": "Jumlah Retur baris 128-131 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Retur",
+      "range": "E128:E131",
+      "nilai": [
+        0.05,
+        0.2,
+        0.0,
+        0.15
+      ],
+      "points": 10,
+      "label": "% Retur baris 128-131 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Retur",
+      "range": "F128:F131",
+      "nilai": [
+        "Aman",
+        "Periksa",
+        "Aman",
+        "Periksa"
+      ],
+      "points": 10,
+      "label": "Status baris 128-131 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Retur",
+      "range": "C132:C135",
+      "nilai": [
+        15,
+        15,
+        10,
+        10
+      ],
+      "points": 10,
+      "label": "Total Penjualan baris 132-135 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Retur",
+      "range": "D132:D135",
+      "nilai": [
+        3,
+        0,
+        1,
+        2
+      ],
+      "points": 10,
+      "label": "Jumlah Retur baris 132-135 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Retur",
+      "range": "E132:E135",
+      "nilai": [
+        0.2,
+        0.0,
+        0.1,
+        0.2
+      ],
+      "points": 10,
+      "label": "% Retur baris 132-135 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Retur",
+      "range": "F132:F135",
+      "nilai": [
+        "Periksa",
+        "Aman",
+        "Aman",
+        "Periksa"
+      ],
+      "points": 10,
+      "label": "Status baris 132-135 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Retur",
+      "cell": "F136",
+      "nilai": "Salah ukuran",
+      "points": 20,
+      "label": "Alasan Retur Terbanyak benar (F136)"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "tugas": "X-08",
+  "pass": 85,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B8",
+      "nilai": 264000000,
+      "points": 8,
+      "label": "PPN Keluaran benar (B8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B11",
+      "nilai": 3400000000,
+      "points": 8,
+      "label": "Total Penjualan benar (B11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B13",
+      "nilai": 0,
+      "points": 5,
+      "label": "Selisih Penjualan 0 (B13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B16",
+      "nilai": 110000000,
+      "points": 8,
+      "label": "PPN Kurang Bayar benar (B16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B18",
+      "nilai": 10000000,
+      "points": 6,
+      "label": "Selisih Kurang Setor benar (B18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B24",
+      "nilai": 30000000,
+      "points": 6,
+      "label": "Koreksi Biaya Entertainment benar (B24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B25",
+      "nilai": 40000000,
+      "points": 6,
+      "label": "Koreksi Sumbangan benar (B25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B26",
+      "nilai": 25000000,
+      "points": 6,
+      "label": "Koreksi Denda Pajak benar (B26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B27",
+      "nilai": 0,
+      "points": 5,
+      "label": "Koreksi Gaji Karyawan 0 (B27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B28",
+      "nilai": 95000000,
+      "points": 8,
+      "label": "Total Koreksi Fiskal Positif benar (B28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B30",
+      "nilai": -30000000,
+      "points": 6,
+      "label": "Koreksi Penyusutan benar (B30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B31",
+      "nilai": -50000000,
+      "points": 6,
+      "label": "Koreksi Dividen benar (B31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B32",
+      "nilai": -80000000,
+      "points": 7,
+      "label": "Total Koreksi Fiskal Negatif benar (B32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B33",
+      "nilai": 815000000,
+      "points": 10,
+      "label": "Laba Fiskal benar (B33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B35",
+      "nilai": 0,
+      "points": 5,
+      "label": "Selisih ekualisasi 0 (B35)"
+    }
+  ]
+}

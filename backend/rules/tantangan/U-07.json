@@ -1,0 +1,70 @@
+{
+  "tugas": "U-07",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B6",
+      "nilai": 90000000,
+      "points": 12,
+      "label": "Total Penjualan benar (B6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B7",
+      "nilai": 54000000,
+      "points": 12,
+      "label": "Total Biaya benar (B7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B8",
+      "nilai": 36000000,
+      "points": 12,
+      "label": "Laba benar (B8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B9",
+      "nilai": 960,
+      "points": 12,
+      "label": "Total Transaksi benar (B9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B10",
+      "nilai": 3000000,
+      "points": 12,
+      "label": "Rata-Rata Harian benar (B10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B14",
+      "nilai": 0.2,
+      "points": 13,
+      "label": "Perubahan Penjualan benar (B14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B15",
+      "nilai": -0.1,
+      "points": 13,
+      "label": "Perubahan Biaya benar (B15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B16",
+      "nilai": 1.4,
+      "points": 14,
+      "label": "Perubahan Laba benar (B16)"
+    }
+  ]
+}

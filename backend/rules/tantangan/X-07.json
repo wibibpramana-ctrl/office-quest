@@ -1,0 +1,1778 @@
+{
+  "tugas": "X-07",
+  "pass": 90,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B5:M5",
+      "nilai": [
+        4000000,
+        0,
+        0,
+        0,
+        4500000,
+        45000,
+        135000,
+        225000,
+        4500000,
+        0,
+        4320000,
+        0
+      ],
+      "points": 1,
+      "label": "Agus Setiawan: 12 kolom hitung benar (B5:M5)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N5",
+      "nilai": "Benar",
+      "points": 0.5,
+      "label": "Agus Setiawan: Penyebab benar (N5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B6:M6",
+      "nilai": [
+        6500000,
+        338148,
+        0,
+        500000,
+        8088148,
+        72500,
+        217500,
+        404407,
+        4875000,
+        125937,
+        7672211,
+        0
+      ],
+      "points": 1,
+      "label": "Budi Santoso: 12 kolom hitung benar (B6:M6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N6",
+      "nilai": "Benar",
+      "points": 0.5,
+      "label": "Budi Santoso: Penyebab benar (N6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B7:M7",
+      "nilai": [
+        5000000,
+        173412,
+        115608,
+        250000,
+        6139020,
+        56000,
+        168000,
+        306951,
+        4500000,
+        55403,
+        5859617,
+        0
+      ],
+      "points": 1,
+      "label": "Citra Lestari: 12 kolom hitung benar (B7:M7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N7",
+      "nilai": "Benar",
+      "points": 0.5,
+      "label": "Citra Lestari: Penyebab benar (N7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B8:M8",
+      "nilai": [
+        8000000,
+        554916,
+        0,
+        750000,
+        10304916,
+        90000,
+        270000,
+        500000,
+        5250000,
+        209746,
+        9735170,
+        0
+      ],
+      "points": 1,
+      "label": "Dewi Anggraini: 12 kolom hitung benar (B8:M8)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N8",
+      "nilai": "Benar",
+      "points": 0.5,
+      "label": "Dewi Anggraini: Penyebab benar (N8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B9:M9",
+      "nilai": [
+        7500000,
+        0,
+        346824,
+        0,
+        8646824,
+        83000,
+        249000,
+        432341,
+        4500000,
+        169124,
+        8145700,
+        0
+      ],
+      "points": 1,
+      "label": "Eko Prasetyo: 12 kolom hitung benar (B9:M9)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N9",
+      "nilai": "Benar",
+      "points": 0.5,
+      "label": "Eko Prasetyo: Penyebab benar (N9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B10:M10",
+      "nilai": [
+        9000000,
+        780345,
+        208092,
+        1000000,
+        12188437,
+        102000,
+        306000,
+        500000,
+        4875000,
+        320272,
+        11460165,
+        0
+      ],
+      "points": 1,
+      "label": "Fitri Handayani: 12 kolom hitung benar (B10:M10)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N10",
+      "nilai": "Benar",
+      "points": 0.5,
+      "label": "Fitri Handayani: Penyebab benar (N10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B11:M11",
+      "nilai": [
+        12000000,
+        520230,
+        0,
+        500000,
+        14520230,
+        120000,
+        405000,
+        500000,
+        4500000,
+        449762,
+        13545468,
+        0
+      ],
+      "points": 1,
+      "label": "Hadi Gunawan: 12 kolom hitung benar (B11:M11)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N11",
+      "nilai": "Benar",
+      "points": 0.5,
+      "label": "Hadi Gunawan: Penyebab benar (N11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B12:M12",
+      "nilai": [
+        4500000,
+        0,
+        0,
+        0,
+        5000000,
+        50000,
+        150000,
+        250000,
+        5250000,
+        0,
+        4800000,
+        0
+      ],
+      "points": 1,
+      "label": "Indra Lesmana: 12 kolom hitung benar (B12:M12)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N12",
+      "nilai": "Benar",
+      "points": 0.5,
+      "label": "Indra Lesmana: Penyebab benar (N12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B13:M13",
+      "nilai": [
+        10000000,
+        1040454,
+        0,
+        0,
+        12040454,
+        110000,
+        330000,
+        500000,
+        4500000,
+        330023,
+        11270431,
+        0
+      ],
+      "points": 1,
+      "label": "Joko Susilo: 12 kolom hitung benar (B13:M13)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N13",
+      "nilai": "Benar",
+      "points": 0.5,
+      "label": "Joko Susilo: Penyebab benar (N13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B14:M14",
+      "nilai": [
+        5500000,
+        143064,
+        190752,
+        300000,
+        6833816,
+        62000,
+        186000,
+        341691,
+        4875000,
+        68456,
+        6517360,
+        0
+      ],
+      "points": 1,
+      "label": "Kartika Sari: 12 kolom hitung benar (B14:M14)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N14",
+      "nilai": "Benar",
+      "points": 0.5,
+      "label": "Kartika Sari: Penyebab benar (N14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B15:M15",
+      "nilai": [
+        6000000,
+        416184,
+        0,
+        400000,
+        7616184,
+        68000,
+        204000,
+        380809,
+        4500000,
+        123169,
+        7221015,
+        396415
+      ],
+      "points": 1,
+      "label": "Lina Marlina: 12 kolom hitung benar (B15:M15)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N15",
+      "nilai": "Lembur tidak terbayar",
+      "points": 0.5,
+      "label": "Lina Marlina: Penyebab benar (N15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B16:M16",
+      "nilai": [
+        7000000,
+        0,
+        485544,
+        0,
+        8385544,
+        79000,
+        237000,
+        419277,
+        4875000,
+        138763,
+        7930781,
+        462481
+      ],
+      "points": 1,
+      "label": "Maya Kusuma: 12 kolom hitung benar (B16:M16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N16",
+      "nilai": "Lembur tidak terbayar",
+      "points": 0.5,
+      "label": "Maya Kusuma: Penyebab benar (N16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B17:M17",
+      "nilai": [
+        5500000,
+        476880,
+        254336,
+        500000,
+        7331216,
+        61000,
+        183000,
+        366561,
+        4500000,
+        111033,
+        6976183,
+        696483
+      ],
+      "points": 1,
+      "label": "Nadia Putri: 12 kolom hitung benar (B17:M17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N17",
+      "nilai": "Lembur tidak terbayar",
+      "points": 0.5,
+      "label": "Nadia Putri: Penyebab benar (N17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B18:M18",
+      "nilai": [
+        9500000,
+        494217,
+        219652,
+        600000,
+        11913869,
+        106000,
+        318000,
+        500000,
+        5250000,
+        286993,
+        11202876,
+        678176
+      ],
+      "points": 1,
+      "label": "Putri Ayu Lestari: 12 kolom hitung benar (B18:M18)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N18",
+      "nilai": "Lembur tidak terbayar",
+      "points": 0.5,
+      "label": "Putri Ayu Lestari: Penyebab benar (N18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B19:M19",
+      "nilai": [
+        8500000,
+        1031793,
+        0,
+        0,
+        10531793,
+        95000,
+        285000,
+        500000,
+        4500000,
+        257590,
+        9894203,
+        981453
+      ],
+      "points": 1,
+      "label": "Ratna Dewi: 12 kolom hitung benar (B19:M19)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N19",
+      "nilai": "Lembur tidak terbayar",
+      "points": 0.5,
+      "label": "Ratna Dewi: Penyebab benar (N19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B20:M20",
+      "nilai": [
+        4500000,
+        195090,
+        260120,
+        250000,
+        5705210,
+        50000,
+        150000,
+        285261,
+        4875000,
+        17247,
+        5487963,
+        437963
+      ],
+      "points": 1,
+      "label": "Rizky Ananda: 12 kolom hitung benar (B20:M20)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N20",
+      "nilai": "Lembur tidak terbayar",
+      "points": 0.5,
+      "label": "Rizky Ananda: Penyebab benar (N20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B21:M21",
+      "nilai": [
+        11000000,
+        667632,
+        381504,
+        800000,
+        14249136,
+        120000,
+        372000,
+        500000,
+        4500000,
+        437857,
+        13319279,
+        996679
+      ],
+      "points": 1,
+      "label": "Sinta Maharani: 12 kolom hitung benar (B21:M21)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N21",
+      "nilai": "Lembur tidak terbayar",
+      "points": 0.5,
+      "label": "Sinta Maharani: Penyebab benar (N21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B22:M22",
+      "nilai": [
+        6500000,
+        507222,
+        75144,
+        0,
+        7832366,
+        72500,
+        217500,
+        391618,
+        5250000,
+        95037,
+        7447329,
+        554704
+      ],
+      "points": 1,
+      "label": "Tono Saputra: 12 kolom hitung benar (B22:M22)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N22",
+      "nilai": "Lembur tidak terbayar",
+      "points": 0.5,
+      "label": "Tono Saputra: Penyebab benar (N22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B23:M23",
+      "nilai": [
+        5000000,
+        173412,
+        346824,
+        350000,
+        6420236,
+        55500,
+        166500,
+        321012,
+        4500000,
+        68861,
+        6129375,
+        495525
+      ],
+      "points": 1,
+      "label": "Wulan Sari: 12 kolom hitung benar (B23:M23)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N23",
+      "nilai": "Lembur tidak terbayar",
+      "points": 0.5,
+      "label": "Wulan Sari: Penyebab benar (N23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B24:M24",
+      "nilai": [
+        3000000,
+        0,
+        0,
+        300000,
+        4000000,
+        37000,
+        111000,
+        200000,
+        4500000,
+        0,
+        3852000,
+        -3071650
+      ],
+      "points": 1,
+      "label": "Andi Wijaya: 12 kolom hitung benar (B24:M24)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N24",
+      "nilai": "Resign digaji penuh",
+      "points": 0.5,
+      "label": "Andi Wijaya: Penyebab benar (N24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B25:M25",
+      "nilai": [
+        4727273,
+        277458,
+        0,
+        295455,
+        6200186,
+        56273,
+        168818,
+        310009,
+        4875000,
+        39504,
+        5935591,
+        -3187738
+      ],
+      "points": 1,
+      "label": "Bambang Sutrisno: 12 kolom hitung benar (B25:M25)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N25",
+      "nilai": "Resign digaji penuh",
+      "points": 0.5,
+      "label": "Bambang Sutrisno: Penyebab benar (N25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B26:M26",
+      "nilai": [
+        1363636,
+        0,
+        115608,
+        0,
+        2079244,
+        19636,
+        58909,
+        103962,
+        4500000,
+        0,
+        2000699,
+        -3455618
+      ],
+      "points": 1,
+      "label": "Dedi Supriadi: 12 kolom hitung benar (B26:M26)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N26",
+      "nilai": "Resign digaji penuh",
+      "points": 0.5,
+      "label": "Dedi Supriadi: Penyebab benar (N26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B27:M27",
+      "nilai": [
+        6818182,
+        260114,
+        0,
+        681818,
+        8960114,
+        80182,
+        240545,
+        448006,
+        5250000,
+        147069,
+        8492318,
+        -3206690
+      ],
+      "points": 1,
+      "label": "Dian Cahyono: 12 kolom hitung benar (B27:M27)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N27",
+      "nilai": "Resign digaji penuh",
+      "points": 0.5,
+      "label": "Dian Cahyono: Penyebab benar (N27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B28:M28",
+      "nilai": [
+        3068182,
+        0,
+        0,
+        306818,
+        4175000,
+        38682,
+        116045,
+        208750,
+        4500000,
+        0,
+        4020273,
+        -4509452
+      ],
+      "points": 1,
+      "label": "Fajar Nugroho: 12 kolom hitung benar (B28:M28)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N28",
+      "nilai": "Resign digaji penuh",
+      "points": 0.5,
+      "label": "Fajar Nugroho: Penyebab benar (N28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B29:M29",
+      "nilai": [
+        1431818,
+        78036,
+        0,
+        79545,
+        2089399,
+        19318,
+        57955,
+        104470,
+        4875000,
+        0,
+        2012126,
+        -3115910
+      ],
+      "points": 1,
+      "label": "Gita Permata: 12 kolom hitung benar (B29:M29)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N29",
+      "nilai": "Resign digaji penuh",
+      "points": 0.5,
+      "label": "Gita Permata: Penyebab benar (N29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B30:M30",
+      "nilai": [
+        4909091,
+        0,
+        416184,
+        272727,
+        6598002,
+        59091,
+        177273,
+        329900,
+        4500000,
+        76587,
+        6285051,
+        -3955324
+      ],
+      "points": 1,
+      "label": "Hana Wijayanti: 12 kolom hitung benar (B30:M30)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N30",
+      "nilai": "Resign digaji penuh",
+      "points": 0.5,
+      "label": "Hana Wijayanti: Penyebab benar (N30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B31:M31",
+      "nilai": [
+        3500000,
+        0,
+        0,
+        254545,
+        4404545,
+        41500,
+        124500,
+        220227,
+        4875000,
+        0,
+        4238545,
+        -2010380
+      ],
+      "points": 1,
+      "label": "Hendra Saputra: 12 kolom hitung benar (B31:M31)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N31",
+      "nilai": "Karyawan baru digaji penuh",
+      "points": 0.5,
+      "label": "Hendra Saputra: Penyebab benar (N31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B32:M32",
+      "nilai": [
+        2659091,
+        281790,
+        0,
+        0,
+        3640881,
+        33591,
+        100773,
+        182044,
+        4500000,
+        0,
+        3506517,
+        -3571288
+      ],
+      "points": 1,
+      "label": "Irfan Hakim: 12 kolom hitung benar (B32:M32)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N32",
+      "nilai": "Karyawan baru digaji penuh",
+      "points": 0.5,
+      "label": "Irfan Hakim: Penyebab benar (N32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B33:M33",
+      "nilai": [
+        6181818,
+        0,
+        196532,
+        436364,
+        7764714,
+        71318,
+        213955,
+        388236,
+        5250000,
+        92060,
+        7387381,
+        -2275224
+      ],
+      "points": 1,
+      "label": "Joko Prasetyo: 12 kolom hitung benar (B33:M33)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N33",
+      "nilai": "Karyawan baru digaji penuh",
+      "points": 0.5,
+      "label": "Joko Prasetyo: Penyebab benar (N33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B34:M34",
+      "nilai": [
+        2000000,
+        0,
+        0,
+        150000,
+        2650000,
+        25000,
+        75000,
+        132500,
+        4500000,
+        0,
+        2550000,
+        -2070000
+      ],
+      "points": 1,
+      "label": "Kusuma Wardani: 12 kolom hitung benar (B34:M34)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N34",
+      "nilai": "Karyawan baru digaji penuh",
+      "points": 0.5,
+      "label": "Kusuma Wardani: Penyebab benar (N34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B35:M35",
+      "nilai": [
+        2545455,
+        182079,
+        0,
+        181818,
+        3759352,
+        33955,
+        101864,
+        187968,
+        4875000,
+        0,
+        3623533,
+        -4448722
+      ],
+      "points": 1,
+      "label": "Lukman Hakim: 12 kolom hitung benar (B35:M35)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N35",
+      "nilai": "Karyawan baru digaji penuh",
+      "points": 0.5,
+      "label": "Lukman Hakim: Penyebab benar (N35)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B36:M36",
+      "nilai": [
+        8590909,
+        0,
+        0,
+        613636,
+        10504545,
+        98909,
+        296727,
+        500000,
+        4500000,
+        255445,
+        9853464,
+        -1870636
+      ],
+      "points": 1,
+      "label": "Muhammad Rizky: 12 kolom hitung benar (B36:M36)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N36",
+      "nilai": "Karyawan baru digaji penuh",
+      "points": 0.5,
+      "label": "Muhammad Rizky: Penyebab benar (N36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B37:M37",
+      "nilai": [
+        2954545,
+        0,
+        173412,
+        0,
+        3727957,
+        35545,
+        106636,
+        186398,
+        5250000,
+        0,
+        3585776,
+        -1963099
+      ],
+      "points": 1,
+      "label": "Nina Zatul: 12 kolom hitung benar (B37:M37)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N37",
+      "nilai": "Karyawan baru digaji penuh",
+      "points": 0.5,
+      "label": "Nina Zatul: Penyebab benar (N37)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B38:M38",
+      "nilai": [
+        7000000,
+        364158,
+        0,
+        500000,
+        8664158,
+        78000,
+        234000,
+        433208,
+        4500000,
+        170948,
+        8181210,
+        222300
+      ],
+      "points": 1,
+      "label": "Agus Salim: 12 kolom hitung benar (B38:M38)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N38",
+      "nilai": "BPJS salah tarif",
+      "points": 0.5,
+      "label": "Agus Salim: Penyebab benar (N38)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B39:M39",
+      "nilai": [
+        9000000,
+        0,
+        520230,
+        0,
+        10620230,
+        101000,
+        303000,
+        500000,
+        4875000,
+        242062,
+        9974168,
+        287850
+      ],
+      "points": 1,
+      "label": "Bambang Riyanto: 12 kolom hitung benar (B39:M39)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N39",
+      "nilai": "BPJS salah tarif",
+      "points": 0.5,
+      "label": "Bambang Riyanto: Penyebab benar (N39)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B40:M40",
+      "nilai": [
+        12000000,
+        416184,
+        0,
+        1000000,
+        15416184,
+        120000,
+        420000,
+        500000,
+        4500000,
+        493809,
+        14382375,
+        380000
+      ],
+      "points": 1,
+      "label": "Dewi Sartika: 12 kolom hitung benar (B40:M40)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N40",
+      "nilai": "BPJS salah tarif",
+      "points": 0.5,
+      "label": "Dewi Sartika: Penyebab benar (N40)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B41:M41",
+      "nilai": [
+        6000000,
+        416184,
+        138728,
+        250000,
+        7554912,
+        67500,
+        202500,
+        377746,
+        5250000,
+        82858,
+        7202054,
+        192375
+      ],
+      "points": 1,
+      "label": "Eko Saputra: 12 kolom hitung benar (B41:M41)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N41",
+      "nilai": "BPJS salah tarif",
+      "points": 0.5,
+      "label": "Eko Saputra: Penyebab benar (N41)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B42:M42",
+      "nilai": [
+        5000000,
+        0,
+        0,
+        0,
+        5600000,
+        56000,
+        168000,
+        280000,
+        4500000,
+        29800,
+        5346200,
+        159600
+      ],
+      "points": 1,
+      "label": "Fitri Rahmawati: 12 kolom hitung benar (B42:M42)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N42",
+      "nilai": "BPJS salah tarif",
+      "points": 0.5,
+      "label": "Fitri Rahmawati: Penyebab benar (N42)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B43:M43",
+      "nilai": [
+        8000000,
+        693645,
+        0,
+        750000,
+        10343645,
+        89000,
+        267000,
+        500000,
+        4875000,
+        230632,
+        9757013,
+        253650
+      ],
+      "points": 1,
+      "label": "Gunawan Setiawan: 12 kolom hitung benar (B43:M43)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N43",
+      "nilai": "BPJS salah tarif",
+      "points": 0.5,
+      "label": "Gunawan Setiawan: Penyebab benar (N43)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B44:M44",
+      "nilai": [
+        11500000,
+        498555,
+        664740,
+        500000,
+        14563295,
+        120000,
+        387000,
+        500000,
+        4500000,
+        452815,
+        13603480,
+        359100
+      ],
+      "points": 1,
+      "label": "Hartono Wijaya: 12 kolom hitung benar (B44:M44)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N44",
+      "nilai": "BPJS salah tarif",
+      "points": 0.5,
+      "label": "Hartono Wijaya: Penyebab benar (N44)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B45:M45",
+      "nilai": [
+        4500000,
+        78036,
+        0,
+        300000,
+        5428036,
+        50500,
+        151500,
+        271402,
+        5250000,
+        0,
+        5226036,
+        151500
+      ],
+      "points": 1,
+      "label": "Intan Permata: 12 kolom hitung benar (B45:M45)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N45",
+      "nilai": "BPJS salah tarif",
+      "points": 0.5,
+      "label": "Intan Permata: Penyebab benar (N45)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B46:M46",
+      "nilai": [
+        10000000,
+        0,
+        924848,
+        0,
+        12174848,
+        112500,
+        337500,
+        500000,
+        4500000,
+        336242,
+        11388606,
+        320625
+      ],
+      "points": 1,
+      "label": "Jaka Santoso: 12 kolom hitung benar (B46:M46)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N46",
+      "nilai": "BPJS salah tarif",
+      "points": 0.5,
+      "label": "Jaka Santoso: Penyebab benar (N46)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B47:M47",
+      "nilai": [
+        6500000,
+        394506,
+        0,
+        400000,
+        7994506,
+        72000,
+        216000,
+        399725,
+        4500000,
+        140339,
+        7566167,
+        259386
+      ],
+      "points": 1,
+      "label": "Kurniawan Adi: 12 kolom hitung benar (B47:M47)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N47",
+      "nilai": "PPh 21 salah hitung",
+      "points": 0.5,
+      "label": "Kurniawan Adi: Penyebab benar (N47)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B48:M48",
+      "nilai": [
+        8500000,
+        0,
+        393064,
+        600000,
+        10493064,
+        95000,
+        285000,
+        500000,
+        4875000,
+        236903,
+        9876161,
+        287750
+      ],
+      "points": 1,
+      "label": "Lestari Ningsih: 12 kolom hitung benar (B48:M48)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N48",
+      "nilai": "PPh 21 salah hitung",
+      "points": 0.5,
+      "label": "Lestari Ningsih: Penyebab benar (N48)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B49:M49",
+      "nilai": [
+        5500000,
+        429192,
+        63584,
+        0,
+        6642776,
+        61500,
+        184500,
+        332139,
+        4500000,
+        78232,
+        6318544,
+        253907
+      ],
+      "points": 1,
+      "label": "Mahmud Hidayat: 12 kolom hitung benar (B49:M49)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N49",
+      "nilai": "PPh 21 salah hitung",
+      "points": 0.5,
+      "label": "Mahmud Hidayat: Penyebab benar (N49)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B50:M50",
+      "nilai": [
+        12000000,
+        624276,
+        0,
+        900000,
+        15124276,
+        120000,
+        408000,
+        500000,
+        5250000,
+        442314,
+        14153962,
+        313900
+      ],
+      "points": 1,
+      "label": "Nurul Hidayah: 12 kolom hitung benar (B50:M50)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N50",
+      "nilai": "PPh 21 salah hitung",
+      "points": 0.5,
+      "label": "Nurul Hidayah: Penyebab benar (N50)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B51:M51",
+      "nilai": [
+        7500000,
+        0,
+        520236,
+        500000,
+        9370236,
+        83500,
+        250500,
+        468512,
+        4500000,
+        203386,
+        8832850,
+        265126
+      ],
+      "points": 1,
+      "label": "Oktavia Rani: 12 kolom hitung benar (B51:M51)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N51",
+      "nilai": "PPh 21 salah hitung",
+      "points": 0.5,
+      "label": "Oktavia Rani: Penyebab benar (N51)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B52:M52",
+      "nilai": [
+        9500000,
+        906065,
+        219652,
+        0,
+        11775717,
+        106500,
+        319500,
+        500000,
+        4875000,
+        298736,
+        11050981,
+        290050
+      ],
+      "points": 1,
+      "label": "Prasetyo Nugroho: 12 kolom hitung benar (B52:M52)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N52",
+      "nilai": "PPh 21 salah hitung",
+      "points": 0.5,
+      "label": "Prasetyo Nugroho: Penyebab benar (N52)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B53:M53",
+      "nilai": [
+        4000000,
+        104045,
+        0,
+        250000,
+        4854045,
+        45000,
+        135000,
+        242702,
+        4500000,
+        0,
+        4674045,
+        242702
+      ],
+      "points": 1,
+      "label": "Queena Salsabila: 12 kolom hitung benar (B53:M53)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N53",
+      "nilai": "PPh 21 salah hitung",
+      "points": 0.5,
+      "label": "Queena Salsabila: Penyebab benar (N53)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B54:M54",
+      "nilai": [
+        2727273,
+        0,
+        0,
+        363636,
+        3790909,
+        34273,
+        102818,
+        189545,
+        4500000,
+        0,
+        3653818,
+        -436364
+      ],
+      "points": 1,
+      "label": "Rudi Hartono: 12 kolom hitung benar (B54:M54)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N54",
+      "nilai": "Tunjangan tidak tetap tidak diprorata",
+      "points": 0.5,
+      "label": "Rudi Hartono: Penyebab benar (N54)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B55:M55",
+      "nilai": [
+        4363636,
+        138729,
+        0,
+        545455,
+        5947820,
+        52636,
+        157909,
+        297391,
+        4875000,
+        28244,
+        5709031,
+        -432954
+      ],
+      "points": 1,
+      "label": "Sari Wulandari: 12 kolom hitung benar (B55:M55)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N55",
+      "nilai": "Tunjangan tidak tetap tidak diprorata",
+      "points": 0.5,
+      "label": "Sari Wulandari: Penyebab benar (N55)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B56:M56",
+      "nilai": [
+        1818182,
+        0,
+        0,
+        181818,
+        2600000,
+        24182,
+        72545,
+        130000,
+        4500000,
+        0,
+        2503273,
+        -318182
+      ],
+      "points": 1,
+      "label": "Taufik Hidayat: 12 kolom hitung benar (B56:M56)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N56",
+      "nilai": "Tunjangan tidak tetap tidak diprorata",
+      "points": 0.5,
+      "label": "Taufik Hidayat: Penyebab benar (N56)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B57:M57",
+      "nilai": [
+        6136364,
+        0,
+        312138,
+        511364,
+        8009866,
+        71864,
+        215591,
+        400493,
+        5250000,
+        103596,
+        7618815,
+        -227301
+      ],
+      "points": 1,
+      "label": "Ulfa Khairunnisa: 12 kolom hitung benar (B57:M57)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N57",
+      "nilai": "Tunjangan tidak tetap tidak diprorata",
+      "points": 0.5,
+      "label": "Ulfa Khairunnisa: Penyebab benar (N57)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B58:M58",
+      "nilai": [
+        3500000,
+        242772,
+        0,
+        300000,
+        4842772,
+        43000,
+        129000,
+        242139,
+        4500000,
+        0,
+        4670772,
+        -289318
+      ],
+      "points": 1,
+      "label": "Vera Anggraini: 12 kolom hitung benar (B58:M58)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N58",
+      "nilai": "Tunjangan tidak tetap tidak diprorata",
+      "points": 0.5,
+      "label": "Vera Anggraini: Penyebab benar (N58)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B59:M59",
+      "nilai": [
+        4431818,
+        325148,
+        0,
+        354545,
+        5961511,
+        52818,
+        158455,
+        298076,
+        4500000,
+        47608,
+        5702630,
+        -2801673
+      ],
+      "points": 1,
+      "label": "Wawan Setiawan: 12 kolom hitung benar (B59:M59)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N59",
+      "nilai": "Campuran (2 penyebab)",
+      "points": 0.5,
+      "label": "Wawan Setiawan: Penyebab benar (N59)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B60:M60",
+      "nilai": [
+        6000000,
+        416184,
+        138728,
+        0,
+        7254912,
+        67000,
+        201000,
+        362746,
+        4875000,
+        87458,
+        6899454,
+        802454
+      ],
+      "points": 1,
+      "label": "Yanti Susanti: 12 kolom hitung benar (B60:M60)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N60",
+      "nilai": "Campuran (2 penyebab)",
+      "points": 0.5,
+      "label": "Yanti Susanti: Penyebab benar (N60)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B61:M61",
+      "nilai": [
+        4090909,
+        0,
+        0,
+        327273,
+        5618182,
+        52909,
+        158727,
+        280909,
+        4500000,
+        31282,
+        5375264,
+        -5576736
+      ],
+      "points": 1,
+      "label": "Zainal Abidin: 12 kolom hitung benar (B61:M61)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N61",
+      "nilai": "Campuran (2 penyebab)",
+      "points": 0.5,
+      "label": "Zainal Abidin: Penyebab benar (N61)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B62:M62",
+      "nilai": [
+        5500000,
+        286128,
+        254336,
+        400000,
+        7090464,
+        61500,
+        184500,
+        354523,
+        5250000,
+        61997,
+        6782467,
+        690067
+      ],
+      "points": 1,
+      "label": "Ani Rahmawati: 12 kolom hitung benar (B62:M62)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N62",
+      "nilai": "Campuran (2 penyebab)",
+      "points": 0.5,
+      "label": "Ani Rahmawati: Penyebab benar (N62)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B63:M63",
+      "nilai": [
+        5409091,
+        0,
+        0,
+        318182,
+        6677273,
+        63591,
+        190773,
+        333864,
+        4500000,
+        79452,
+        6343457,
+        -2731043
+      ],
+      "points": 1,
+      "label": "Budi Hartono: 12 kolom hitung benar (B63:M63)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N63",
+      "nilai": "Campuran (2 penyebab)",
+      "points": 0.5,
+      "label": "Budi Hartono: Penyebab benar (N63)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "range": "B64:M64",
+      "nilai": [
+        4500000,
+        234104,
+        0,
+        375000,
+        6109104,
+        55000,
+        165000,
+        305455,
+        4875000,
+        35432,
+        5853672,
+        -4184977
+      ],
+      "points": 1,
+      "label": "Candra Kirana: 12 kolom hitung benar (B64:M64)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hitung Gaji",
+      "cell": "N64",
+      "nilai": "Campuran (2 penyebab)",
+      "points": 0.5,
+      "label": "Candra Kirana: Penyebab benar (N64)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "cell": "B67",
+      "nilai": 50,
+      "points": 2.5,
+      "label": "Jumlah karyawan yang sistemnya salah benar (B67)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "cell": "B68",
+      "nilai": -48278058,
+      "points": 2.5,
+      "label": "Total Selisih benar (B68)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "cell": "B69",
+      "nilai": 11432221,
+      "points": 2.5,
+      "label": "Total Kurang Bayar benar (B69)"
+    },
+    {
+      "type": "value",
+      "sheet": "Hitung Gaji",
+      "cell": "B70",
+      "nilai": 59710279,
+      "points": 2.5,
+      "label": "Total Lebih Bayar benar (B70)"
+    }
+  ]
+}

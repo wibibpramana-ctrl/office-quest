@@ -1,0 +1,30 @@
+{
+  "tugas": "M-10",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Kas Kecil",
+      "cell": "C23",
+      "nilai": 1195000,
+      "points": 34,
+      "label": "Total Masuk benar (C23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Kas Kecil",
+      "cell": "C24",
+      "nilai": 478000,
+      "points": 33,
+      "label": "Total Keluar benar (C24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Kas Kecil",
+      "cell": "C25",
+      "nilai": 1217000,
+      "points": 33,
+      "label": "Saldo Akhir benar (C25)"
+    }
+  ]
+}

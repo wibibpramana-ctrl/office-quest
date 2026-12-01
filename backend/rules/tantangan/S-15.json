@@ -1,0 +1,204 @@
+{
+  "tugas": "S-15",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Opname",
+      "range": "E5:E14",
+      "nilai": [
+        0,
+        0,
+        -12,
+        0,
+        0,
+        8,
+        0,
+        0,
+        -5,
+        0
+      ],
+      "points": 8,
+      "label": "Selisih baris 5-14 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Opname",
+      "range": "F5:F14",
+      "nilai": [
+        "Cocok",
+        "Cocok",
+        "Selisih",
+        "Cocok",
+        "Cocok",
+        "Selisih",
+        "Cocok",
+        "Cocok",
+        "Selisih",
+        "Cocok"
+      ],
+      "points": 8,
+      "label": "Status baris 5-14 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Opname",
+      "range": "E15:E24",
+      "nilai": [
+        0,
+        15,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      "points": 8,
+      "label": "Selisih baris 15-24 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Opname",
+      "range": "F15:F24",
+      "nilai": [
+        "Cocok",
+        "Selisih",
+        "Cocok",
+        "Cocok",
+        "Selisih",
+        "Cocok",
+        "Cocok",
+        "Selisih",
+        "Cocok",
+        "Cocok"
+      ],
+      "points": 8,
+      "label": "Status baris 15-24 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Opname",
+      "range": "E25:E34",
+      "nilai": [
+        -9,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -7,
+        0,
+        0,
+        10
+      ],
+      "points": 8,
+      "label": "Selisih baris 25-34 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Opname",
+      "range": "F25:F34",
+      "nilai": [
+        "Selisih",
+        "Cocok",
+        "Cocok",
+        "Selisih",
+        "Cocok",
+        "Cocok",
+        "Selisih",
+        "Cocok",
+        "Cocok",
+        "Selisih"
+      ],
+      "points": 8,
+      "label": "Status baris 25-34 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Opname",
+      "range": "E35:E44",
+      "nilai": [
+        0,
+        0,
+        -3,
+        0,
+        0,
+        6,
+        0,
+        0,
+        -1,
+        0
+      ],
+      "points": 8,
+      "label": "Selisih baris 35-44 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Opname",
+      "range": "F35:F44",
+      "nilai": [
+        "Cocok",
+        "Cocok",
+        "Selisih",
+        "Cocok",
+        "Cocok",
+        "Selisih",
+        "Cocok",
+        "Cocok",
+        "Selisih",
+        "Cocok"
+      ],
+      "points": 8,
+      "label": "Status baris 35-44 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Opname",
+      "range": "E45:E54",
+      "nilai": [
+        0,
+        13,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": 8,
+      "label": "Selisih baris 45-54 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Opname",
+      "range": "F45:F54",
+      "nilai": [
+        "Cocok",
+        "Selisih",
+        "Cocok",
+        "Cocok",
+        "Selisih",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok"
+      ],
+      "points": 8,
+      "label": "Status baris 45-54 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Opname",
+      "cell": "F57",
+      "nilai": 15,
+      "points": 20,
+      "label": "Jumlah Barang Selisih benar (F57)"
+    }
+  ]
+}

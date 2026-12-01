@@ -1,0 +1,1583 @@
+{
+  "tugas": "X-23",
+  "pass": 90,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E7:E16",
+      "nilai": [
+        0,
+        0,
+        90000,
+        120000,
+        0,
+        0,
+        0,
+        0,
+        3000,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E7:E16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H7:H16",
+      "nilai": [
+        0,
+        0,
+        6,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H7:H16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I7:I16",
+      "nilai": [
+        "Tidak Ada",
+        "Tidak Ada",
+        "Keduanya",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Volume Digembungkan",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Tidak Ada"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I7:I16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J7:J16",
+      "nilai": [
+        0,
+        0,
+        11340000,
+        5400000,
+        0,
+        11200000,
+        0,
+        0,
+        37500000,
+        0
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J7:J16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K7:K16",
+      "nilai": [
+        9600000,
+        4800000,
+        65340000,
+        59400000,
+        84000000,
+        116200000,
+        117000000,
+        48000000,
+        287500000,
+        164000000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K7:K16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E17:E26",
+      "nilai": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        120000,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E17:E26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H17:H26",
+      "nilai": [
+        600,
+        0,
+        0,
+        112,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H17:H26)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I17:I26",
+      "nilai": [
+        "Fiktif",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Volume Digembungkan",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Tidak Ada"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I17:I26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J17:J26",
+      "nilai": [
+        72000000,
+        0,
+        0,
+        17920000,
+        0,
+        0,
+        0,
+        21600000,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J17:J26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K17:K26",
+      "nilai": [
+        72000000,
+        86400000,
+        93600000,
+        137920000,
+        22500000,
+        96000000,
+        45500000,
+        129600000,
+        60000000,
+        71500000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K17:K26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E27:E36",
+      "nilai": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        375000,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E27:E36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H27:H36",
+      "nilai": [
+        0,
+        64,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H27:H36)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I27:I36",
+      "nilai": [
+        "Tidak Ada",
+        "Volume Digembungkan",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Tidak Ada"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I27:I36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J27:J36",
+      "nilai": [
+        0,
+        7680000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        41250000,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J27:J36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K27:K36",
+      "nilai": [
+        16800000,
+        46080000,
+        33600000,
+        16000000,
+        52800000,
+        14000000,
+        26000000,
+        206250000,
+        6400000,
+        44000000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K27:K36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E37:E46",
+      "nilai": [
+        18000,
+        0,
+        18000,
+        0,
+        0,
+        0,
+        0,
+        20000,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E37:E46)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H37:H46",
+      "nilai": [
+        128,
+        0,
+        0,
+        0,
+        0,
+        0,
+        38,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H37:H46)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I37:I46",
+      "nilai": [
+        "Keduanya",
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Volume Digembungkan",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Tidak Ada"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I37:I46)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J37:J46",
+      "nilai": [
+        32964000,
+        0,
+        27000000,
+        0,
+        0,
+        0,
+        6080000,
+        8400000,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J37:J46)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K37:K46",
+      "nilai": [
+        134964000,
+        100800000,
+        117000000,
+        60000000,
+        48000000,
+        36000000,
+        66880000,
+        92400000,
+        104000000,
+        76800000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K37:K46)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E47:E56",
+      "nilai": [
+        0,
+        12000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        40000,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E47:E56)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H47:H56",
+      "nilai": [
+        180,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H47:H56)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I47:I56",
+      "nilai": [
+        "Fiktif",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Volume Digembungkan",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Tidak Ada"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I47:I56)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J47:J56",
+      "nilai": [
+        18000000,
+        7680000,
+        0,
+        3600000,
+        0,
+        0,
+        0,
+        12800000,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J47:J56)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K47:K56",
+      "nilai": [
+        18000000,
+        58880000,
+        28800000,
+        25200000,
+        36000000,
+        48000000,
+        18000000,
+        76800000,
+        57600000,
+        4800000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K47:K56)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E57:E66",
+      "nilai": [
+        0,
+        0,
+        0,
+        0,
+        400000,
+        0,
+        0,
+        0,
+        0,
+        480000
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E57:E66)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H57:H66",
+      "nilai": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H57:H66)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I57:I66",
+      "nilai": [
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Volume Digembungkan",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Keduanya"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I57:I66)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J57:J66",
+      "nilai": [
+        0,
+        0,
+        0,
+        2400000,
+        3200000,
+        0,
+        0,
+        0,
+        0,
+        5760000
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J57:J66)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K57:K66",
+      "nilai": [
+        4800000,
+        14400000,
+        19200000,
+        12000000,
+        16000000,
+        4000000,
+        1920000,
+        15000000,
+        36000000,
+        20160000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K57:K66)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E67:E76",
+      "nilai": [
+        0,
+        0,
+        12000,
+        0,
+        0,
+        0,
+        400000,
+        0,
+        0,
+        30000
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E67:E76)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H67:H76",
+      "nilai": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H67:H76)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I67:I76",
+      "nilai": [
+        "Tidak Ada",
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Volume Digembungkan",
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Mark-Up Harga"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I67:I76)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J67:J76",
+      "nilai": [
+        0,
+        0,
+        7200000,
+        0,
+        240000,
+        0,
+        800000,
+        0,
+        0,
+        2700000
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J67:J76)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K67:K76",
+      "nilai": [
+        24000000,
+        16000000,
+        31200000,
+        32000000,
+        3120000,
+        2160000,
+        8800000,
+        4800000,
+        4000000,
+        20700000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K67:K76)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E77:E86",
+      "nilai": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        720000,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E77:E86)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H77:H86",
+      "nilai": [
+        0,
+        240,
+        0,
+        18,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H77:H86)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I77:I86",
+      "nilai": [
+        "Tidak Ada",
+        "Fiktif",
+        "Tidak Ada",
+        "Volume Digembungkan",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Volume Digembungkan"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I77:I86)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J77:J86",
+      "nilai": [
+        0,
+        14400000,
+        0,
+        2160000,
+        0,
+        0,
+        7200000,
+        0,
+        0,
+        800000
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J77:J86)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K77:K86",
+      "nilai": [
+        9000000,
+        14400000,
+        18000000,
+        16560000,
+        4800000,
+        3600000,
+        43200000,
+        20000000,
+        10800000,
+        4000000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K77:K86)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E87:E96",
+      "nilai": [
+        0,
+        250000,
+        0,
+        0,
+        75000,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E87:E96)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H87:H96",
+      "nilai": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H87:H96)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I87:I96",
+      "nilai": [
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Keduanya",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Volume Digembungkan",
+        "Tidak Ada"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I87:I96)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J87:J96",
+      "nilai": [
+        0,
+        3000000,
+        0,
+        0,
+        825000,
+        0,
+        0,
+        0,
+        800000,
+        0
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J87:J96)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K87:K96",
+      "nilai": [
+        4800000,
+        15000000,
+        4800000,
+        4000000,
+        2625000,
+        4000000,
+        6000000,
+        4200000,
+        8800000,
+        3600000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K87:K96)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E97:E106",
+      "nilai": [
+        0,
+        0,
+        120000,
+        0,
+        0,
+        0,
+        100000,
+        0,
+        120000,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E97:E106)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H97:H106",
+      "nilai": [
+        0,
+        0,
+        0,
+        16,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H97:H106)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I97:I106",
+      "nilai": [
+        "Tidak Ada",
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Volume Digembungkan",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Keduanya",
+        "Tidak Ada"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I97:I106)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J97:J106",
+      "nilai": [
+        0,
+        0,
+        18000000,
+        3200000,
+        0,
+        0,
+        1200000,
+        0,
+        1480000,
+        0
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J97:J106)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K97:K106",
+      "nilai": [
+        7200000,
+        7200000,
+        78000000,
+        25200000,
+        21600000,
+        24000000,
+        13200000,
+        3600000,
+        4680000,
+        4800000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K97:K106)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E107:E116",
+      "nilai": [
+        0,
+        0,
+        15000,
+        0,
+        0,
+        0,
+        60000,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E107:E116)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H107:H116",
+      "nilai": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        24,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H107:H116)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I107:I116",
+      "nilai": [
+        "Volume Digembungkan",
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Fiktif",
+        "Tidak Ada",
+        "Tidak Ada"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I107:I116)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J107:J116",
+      "nilai": [
+        240000,
+        0,
+        540000,
+        0,
+        0,
+        0,
+        3600000,
+        9600000,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J107:J116)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K107:K116",
+      "nilai": [
+        1680000,
+        1600000,
+        4140000,
+        2880000,
+        7200000,
+        2160000,
+        21600000,
+        9600000,
+        32000000,
+        6000000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K107:K116)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E117:E126",
+      "nilai": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E117:E126)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H117:H126",
+      "nilai": [
+        0,
+        32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H117:H126)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I117:I126",
+      "nilai": [
+        "Tidak Ada",
+        "Volume Digembungkan",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I117:I126)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J117:J126",
+      "nilai": [
+        0,
+        1280000,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J117:J126)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K117:K126",
+      "nilai": [
+        3840000,
+        14080000,
+        11200000,
+        8000000,
+        9000000,
+        9000000,
+        12000000,
+        38400000,
+        9600000,
+        24000000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K117:K126)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E127:E136",
+      "nilai": [
+        0,
+        0,
+        75000,
+        0,
+        0,
+        0,
+        360000,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E127:E136)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H127:H136",
+      "nilai": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H127:H136)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I127:I136",
+      "nilai": [
+        "Tidak Ada",
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Volume Digembungkan",
+        "Tidak Ada",
+        "Mark-Up Harga",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I127:I136)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J127:J136",
+      "nilai": [
+        0,
+        0,
+        9000000,
+        0,
+        1200000,
+        0,
+        2160000,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J127:J136)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K127:K136",
+      "nilai": [
+        48000000,
+        18000000,
+        45000000,
+        14400000,
+        7200000,
+        6400000,
+        9360000,
+        32000000,
+        7200000,
+        24000000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K127:K136)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E137:E146",
+      "nilai": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E137:E146)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H137:H146",
+      "nilai": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H137:H146)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I137:I146",
+      "nilai": [
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I137:I146)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J137:J146",
+      "nilai": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J137:J146)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K137:K146",
+      "nilai": [
+        12000000,
+        4000000,
+        2880000,
+        9600000,
+        45000000,
+        3200000,
+        2400000,
+        4800000,
+        8000000,
+        8000000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K137:K146)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "E147:E156",
+      "nilai": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6000,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Harga benar (E147:E156)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "H147:H156",
+      "nilai": [
+        0,
+        10,
+        18,
+        0,
+        0,
+        0,
+        40,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Selisih Volume benar (H147:H156)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Investigasi Mark-Up",
+      "range": "I147:I156",
+      "nilai": [
+        "Tidak Ada",
+        "Fiktif",
+        "Volume Digembungkan",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Keduanya",
+        "Tidak Ada",
+        "Tidak Ada",
+        "Tidak Ada"
+      ],
+      "points": 1,
+      "label": "Kategori Temuan benar (I147:I156)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "J147:J156",
+      "nilai": [
+        0,
+        2000000,
+        2160000,
+        0,
+        0,
+        0,
+        3840000,
+        0,
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "Kelebihan Bayar benar (J147:J156)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "range": "K147:K156",
+      "nilai": [
+        4800000,
+        2000000,
+        12960000,
+        16000000,
+        5000000,
+        8000000,
+        15840000,
+        3600000,
+        7200000,
+        1600000
+      ],
+      "points": 1,
+      "label": "Jumlah Dibayar benar (K147:K156)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "B160",
+      "nilai": 20,
+      "points": 1,
+      "label": "Jumlah Item Mark-Up Harga benar (B160)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "C160",
+      "nilai": 220230000,
+      "points": 2,
+      "label": "Total Kelebihan Bayar Mark-Up Harga benar (C160)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "D160",
+      "nilai": 1334030000,
+      "points": 1,
+      "label": "Total Dibayar Mark-Up Harga benar (D160)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "B161",
+      "nilai": 15,
+      "points": 1,
+      "label": "Jumlah Item Volume Digembungkan benar (B161)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "C161",
+      "nilai": 60960000,
+      "points": 2,
+      "label": "Total Kelebihan Bayar Volume Digembungkan benar (C161)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "D161",
+      "nilai": 497880000,
+      "points": 1,
+      "label": "Total Dibayar Volume Digembungkan benar (D161)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "B162",
+      "nilai": 5,
+      "points": 1,
+      "label": "Jumlah Item Fiktif benar (B162)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "C162",
+      "nilai": 116000000,
+      "points": 2,
+      "label": "Total Kelebihan Bayar Fiktif benar (C162)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "D162",
+      "nilai": 116000000,
+      "points": 1,
+      "label": "Total Dibayar Fiktif benar (D162)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "B163",
+      "nilai": 6,
+      "points": 1,
+      "label": "Jumlah Item Keduanya benar (B163)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "C163",
+      "nilai": 56209000,
+      "points": 2,
+      "label": "Total Kelebihan Bayar Keduanya benar (C163)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "D163",
+      "nilai": 243609000,
+      "points": 1,
+      "label": "Total Dibayar Keduanya benar (D163)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "B164",
+      "nilai": 104,
+      "points": 1,
+      "label": "Jumlah Item Tidak Ada benar (B164)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "C164",
+      "nilai": 0,
+      "points": 2,
+      "label": "Total Kelebihan Bayar Tidak Ada benar (C164)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "D164",
+      "nilai": 2548540000,
+      "points": 1,
+      "label": "Total Dibayar Tidak Ada benar (D164)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "B165",
+      "nilai": 150,
+      "points": 1,
+      "label": "Total Item benar (B165)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "C165",
+      "nilai": 453399000,
+      "points": 2,
+      "label": "Total Kelebihan Bayar benar (C165)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "D165",
+      "nilai": 4740059000,
+      "points": 1,
+      "label": "Total Dibayar benar (D165)"
+    },
+    {
+      "type": "value",
+      "sheet": "Investigasi Mark-Up",
+      "cell": "C166",
+      "nilai": 0.0957,
+      "points": 1,
+      "label": "Kelebihan Bayar % dari Total Dibayar benar (C166)"
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "tugas": "U-15",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "C5",
+      "nilai": 120000000,
+      "points": 4,
+      "label": "Total Biaya Sewa crane benar (C5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "D5",
+      "nilai": 48000000,
+      "points": 2,
+      "label": "Alokasi Sewa crane Blok A benar (D5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "E5",
+      "nilai": 42000000,
+      "points": 2,
+      "label": "Alokasi Sewa crane Blok B benar (E5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "F5",
+      "nilai": 30000000,
+      "points": 2,
+      "label": "Alokasi Sewa crane Blok C benar (F5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "C6",
+      "nilai": 90000000,
+      "points": 4,
+      "label": "Total Biaya Upah mandor benar (C6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "D6",
+      "nilai": 36000000,
+      "points": 2,
+      "label": "Alokasi Upah mandor Blok A benar (D6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "E6",
+      "nilai": 27000000,
+      "points": 2,
+      "label": "Alokasi Upah mandor Blok B benar (E6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "F6",
+      "nilai": 27000000,
+      "points": 2,
+      "label": "Alokasi Upah mandor Blok C benar (F6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "C7",
+      "nilai": 60000000,
+      "points": 4,
+      "label": "Total Biaya Listrik proyek benar (C7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "D7",
+      "nilai": 24000000,
+      "points": 2,
+      "label": "Alokasi Listrik proyek Blok A benar (D7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "E7",
+      "nilai": 21000000,
+      "points": 2,
+      "label": "Alokasi Listrik proyek Blok B benar (E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "F7",
+      "nilai": 15000000,
+      "points": 2,
+      "label": "Alokasi Listrik proyek Blok C benar (F7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "C8",
+      "nilai": 150000000,
+      "points": 4,
+      "label": "Total Biaya Material bersama benar (C8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "D8",
+      "nilai": 60000000,
+      "points": 2,
+      "label": "Alokasi Material bersama Blok A benar (D8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "E8",
+      "nilai": 52500000,
+      "points": 2,
+      "label": "Alokasi Material bersama Blok B benar (E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "F8",
+      "nilai": 37500000,
+      "points": 2,
+      "label": "Alokasi Material bersama Blok C benar (F8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "C9",
+      "nilai": 48000000,
+      "points": 4,
+      "label": "Total Biaya Biaya keamanan benar (C9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "D9",
+      "nilai": 19200000,
+      "points": 2,
+      "label": "Alokasi Biaya keamanan Blok A benar (D9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "E9",
+      "nilai": 14400000,
+      "points": 2,
+      "label": "Alokasi Biaya keamanan Blok B benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "F9",
+      "nilai": 14400000,
+      "points": 2,
+      "label": "Alokasi Biaya keamanan Blok C benar (F9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "C10",
+      "nilai": 72000000,
+      "points": 4,
+      "label": "Total Biaya Sewa alat berat benar (C10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "D10",
+      "nilai": 28800000,
+      "points": 2,
+      "label": "Alokasi Sewa alat berat Blok A benar (D10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "E10",
+      "nilai": 25200000,
+      "points": 2,
+      "label": "Alokasi Sewa alat berat Blok B benar (E10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "F10",
+      "nilai": 18000000,
+      "points": 2,
+      "label": "Alokasi Sewa alat berat Blok C benar (F10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "B14",
+      "nilai": 216000000,
+      "points": 5,
+      "label": "Total Biaya Blok A benar (B14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "D14",
+      "nilai": 234000000,
+      "points": 5,
+      "label": "Laba Blok A benar (D14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "B15",
+      "nilai": 182100000,
+      "points": 5,
+      "label": "Total Biaya Blok B benar (B15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "D15",
+      "nilai": 197900000,
+      "points": 5,
+      "label": "Laba Blok B benar (D15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "B16",
+      "nilai": 141900000,
+      "points": 5,
+      "label": "Total Biaya Blok C benar (B16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Alokasi per Blok",
+      "cell": "D16",
+      "nilai": 158100000,
+      "points": 5,
+      "label": "Laba Blok C benar (D16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Alokasi per Blok",
+      "cell": "D19",
+      "nilai": "Blok A",
+      "points": 10,
+      "label": "Blok dengan Laba Terbesar benar (D19)"
+    }
+  ]
+}

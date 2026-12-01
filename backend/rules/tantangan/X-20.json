@@ -1,0 +1,422 @@
+{
+  "tugas": "X-20",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E7",
+      "nilai": 39600000,
+      "points": 2,
+      "label": "Tagihan Januari benar (E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F7",
+      "nilai": 2.4,
+      "points": 2,
+      "label": "kWh per Unit Januari benar (F7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E8",
+      "nilai": 39996000,
+      "points": 2,
+      "label": "Tagihan Februari benar (E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F8",
+      "nilai": 2.4,
+      "points": 2,
+      "label": "kWh per Unit Februari benar (F8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E9",
+      "nilai": 42712500,
+      "points": 2,
+      "label": "Tagihan Maret benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F9",
+      "nilai": 2.5,
+      "points": 2,
+      "label": "kWh per Unit Maret benar (F9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E10",
+      "nilai": 43131250,
+      "points": 2,
+      "label": "Tagihan April benar (E10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F10",
+      "nilai": 2.5,
+      "points": 2,
+      "label": "kWh per Unit April benar (F10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E11",
+      "nilai": 45968000,
+      "points": 2,
+      "label": "Tagihan Mei benar (E11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F11",
+      "nilai": 2.6,
+      "points": 2,
+      "label": "kWh per Unit Mei benar (F11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E12",
+      "nilai": 46410000,
+      "points": 2,
+      "label": "Tagihan Juni benar (E12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F12",
+      "nilai": 2.6,
+      "points": 2,
+      "label": "kWh per Unit Juni benar (F12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E13",
+      "nilai": 47541000,
+      "points": 2,
+      "label": "Tagihan Juli benar (E13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F13",
+      "nilai": 2.6,
+      "points": 2,
+      "label": "kWh per Unit Juli benar (F13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E14",
+      "nilai": 49835250,
+      "points": 2,
+      "label": "Tagihan Agustus benar (E14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F14",
+      "nilai": 2.7,
+      "points": 2,
+      "label": "kWh per Unit Agustus benar (F14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E15",
+      "nilai": 51030000,
+      "points": 2,
+      "label": "Tagihan September benar (E15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F15",
+      "nilai": 2.7,
+      "points": 2,
+      "label": "kWh per Unit September benar (F15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E16",
+      "nilai": 51502500,
+      "points": 2,
+      "label": "Tagihan Oktober benar (E16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F16",
+      "nilai": 2.7,
+      "points": 2,
+      "label": "kWh per Unit Oktober benar (F16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E17",
+      "nilai": 54670000,
+      "points": 2,
+      "label": "Tagihan November benar (E17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F17",
+      "nilai": 2.8,
+      "points": 2,
+      "label": "kWh per Unit November benar (F17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E18",
+      "nilai": 55440000,
+      "points": 2,
+      "label": "Tagihan Desember benar (E18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F18",
+      "nilai": 2.8,
+      "points": 2,
+      "label": "kWh per Unit Desember benar (F18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E21",
+      "nilai": 39600000,
+      "points": 3,
+      "label": "Tagihan Januari benar (E21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E22",
+      "nilai": 55440000,
+      "points": 3,
+      "label": "Tagihan Desember benar (E22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E23",
+      "nilai": 15840000,
+      "points": 4,
+      "label": "Kenaikan Tagihan benar (E23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E24",
+      "nilai": 0.4,
+      "points": 4,
+      "label": "Kenaikan Tagihan (%) benar (E24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E25",
+      "nilai": 3960000,
+      "points": 4,
+      "label": "Efek Volume benar (E25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E26",
+      "nilai": 4620000,
+      "points": 4,
+      "label": "Efek Tarif benar (E26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E27",
+      "nilai": 7260000,
+      "points": 4,
+      "label": "Efek Efisiensi benar (E27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E28",
+      "nilai": 15840000,
+      "points": 4,
+      "label": "Pembuktian jumlah ketiga efek benar (E28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "D32",
+      "nilai": 0.1,
+      "points": 1,
+      "label": "Kenaikan kWh per Unit Lini Potong benar (D32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E32",
+      "nilai": 0.125,
+      "points": 1,
+      "label": "Kenaikan (%) Lini Potong benar (E32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "G32",
+      "nilai": 3200,
+      "points": 1,
+      "label": "Kelebihan kWh per Tahun Lini Potong benar (G32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "H32",
+      "nilai": 5760000,
+      "points": 1,
+      "label": "Potensi Hemat per Tahun Lini Potong benar (H32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "D33",
+      "nilai": 0.1,
+      "points": 1,
+      "label": "Kenaikan kWh per Unit Lini Cetak benar (D33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E33",
+      "nilai": 0.2,
+      "points": 1,
+      "label": "Kenaikan (%) Lini Cetak benar (E33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "G33",
+      "nilai": 2800,
+      "points": 1,
+      "label": "Kelebihan kWh per Tahun Lini Cetak benar (G33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "H33",
+      "nilai": 5040000,
+      "points": 1,
+      "label": "Potensi Hemat per Tahun Lini Cetak benar (H33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "D34",
+      "nilai": 0.0,
+      "points": 1,
+      "label": "Kenaikan kWh per Unit Lini Kemas benar (D34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E34",
+      "nilai": 0.0,
+      "points": 1,
+      "label": "Kenaikan (%) Lini Kemas benar (E34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "G34",
+      "nilai": 0,
+      "points": 1,
+      "label": "Kelebihan kWh per Tahun Lini Kemas benar (G34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "H34",
+      "nilai": 0,
+      "points": 1,
+      "label": "Potensi Hemat per Tahun Lini Kemas benar (H34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "D35",
+      "nilai": 0.2,
+      "points": 1,
+      "label": "Kenaikan kWh per Unit Lini Perakitan benar (D35)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "E35",
+      "nilai": 0.6667,
+      "points": 1,
+      "label": "Kenaikan (%) Lini Perakitan benar (E35)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "G35",
+      "nilai": 8000,
+      "points": 1,
+      "label": "Kelebihan kWh per Tahun Lini Perakitan benar (G35)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "H35",
+      "nilai": 14400000,
+      "points": 1,
+      "label": "Potensi Hemat per Tahun Lini Perakitan benar (H35)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Audit Energi",
+      "cell": "F38",
+      "nilai": "Lini Perakitan",
+      "points": 2,
+      "label": "Lini Terburuk benar (F38)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F39",
+      "nilai": 14400000,
+      "points": 2,
+      "label": "Potensi Penghematan Tahunan benar (F39)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F40",
+      "nilai": 0.4,
+      "points": 1,
+      "label": "Kenaikan Tagihan (%) benar (F40)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit Energi",
+      "cell": "F41",
+      "nilai": 0.1,
+      "points": 1,
+      "label": "Kenaikan Volume (%) benar (F41)"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "tugas": "M-19",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Belanja Acara",
+      "cell": "D7",
+      "nilai": 45000,
+      "points": 7,
+      "label": "Subtotal Kue kering 1 kg benar (D7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Belanja Acara",
+      "cell": "D8",
+      "nilai": 40000,
+      "points": 7,
+      "label": "Subtotal Air mineral gelas (1 dus) benar (D8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Belanja Acara",
+      "cell": "D9",
+      "nilai": 24000,
+      "points": 7,
+      "label": "Subtotal Kopi bubuk 250 g benar (D9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Belanja Acara",
+      "cell": "D10",
+      "nilai": 15000,
+      "points": 7,
+      "label": "Subtotal Gula pasir 1 kg benar (D10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Belanja Acara",
+      "cell": "D11",
+      "nilai": 20000,
+      "points": 7,
+      "label": "Subtotal Teh celup (1 kotak) benar (D11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Belanja Acara",
+      "cell": "D12",
+      "nilai": 25000,
+      "points": 7,
+      "label": "Subtotal Snack bungkus benar (D12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Belanja Acara",
+      "cell": "D13",
+      "nilai": 32000,
+      "points": 7,
+      "label": "Subtotal Piring kertas (1 pak) benar (D13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Belanja Acara",
+      "cell": "D14",
+      "nilai": 18000,
+      "points": 7,
+      "label": "Subtotal Gelas plastik (1 pak) benar (D14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Belanja Acara",
+      "cell": "D15",
+      "nilai": 18000,
+      "points": 7,
+      "label": "Subtotal Tisu gulung benar (D15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Belanja Acara",
+      "cell": "D16",
+      "nilai": 25000,
+      "points": 7,
+      "label": "Subtotal Balon dekorasi (1 pak) benar (D16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Belanja Acara",
+      "cell": "D19",
+      "nilai": 262000,
+      "points": 15,
+      "label": "Total Belanja benar (D19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Belanja Acara",
+      "cell": "D20",
+      "nilai": 38000,
+      "points": 15,
+      "label": "Sisa Anggaran benar (D20)"
+    }
+  ]
+}

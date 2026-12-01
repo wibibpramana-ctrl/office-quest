@@ -1,0 +1,46 @@
+{
+  "tugas": "S-01",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Rekap",
+      "cell": "B5",
+      "nilai": 5972000,
+      "points": 25,
+      "label": "Total Penjualan Jakarta benar (B5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap",
+      "cell": "B6",
+      "nilai": 3616000,
+      "points": 25,
+      "label": "Total Penjualan Bandung benar (B6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap",
+      "cell": "B7",
+      "nilai": 4822000,
+      "points": 20,
+      "label": "Total Penjualan Surabaya benar (B7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap",
+      "cell": "B8",
+      "nilai": 14410000,
+      "points": 20,
+      "label": "Total Keseluruhan benar (B8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap",
+      "cell": "B9",
+      "nilai": 0,
+      "points": 10,
+      "label": "Selisih Cek = 0 (B9)"
+    }
+  ]
+}

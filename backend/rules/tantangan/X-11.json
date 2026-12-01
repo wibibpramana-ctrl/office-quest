@@ -1,0 +1,236 @@
+{
+  "tugas": "X-11",
+  "pass": 85,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "cell": "C6",
+      "nilai": 500,
+      "points": 2,
+      "label": "Total Pemicu Setup Mesin benar (C6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "cell": "E6",
+      "nilai": 300000,
+      "points": 3,
+      "label": "Tarif per Pemicu Setup Mesin benar (E6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "cell": "C7",
+      "nilai": 600,
+      "points": 2,
+      "label": "Total Pemicu Inspeksi benar (C7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "cell": "E7",
+      "nilai": 200000,
+      "points": 3,
+      "label": "Tarif per Pemicu Inspeksi benar (E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "cell": "C8",
+      "nilai": 60000,
+      "points": 2,
+      "label": "Total Pemicu Pengemasan benar (C8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "cell": "E8",
+      "nilai": 3000,
+      "points": 3,
+      "label": "Tarif per Pemicu Pengemasan benar (E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "cell": "C9",
+      "nilai": 150000,
+      "points": 2,
+      "label": "Total Pemicu Penanganan Material benar (C9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "cell": "E9",
+      "nilai": 1000,
+      "points": 3,
+      "label": "Tarif per Pemicu Penanganan Material benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "range": "E13:L13",
+      "nilai": [
+        12000000,
+        8000000,
+        60000000,
+        25000000,
+        105000000,
+        12250,
+        14500,
+        -2250
+      ],
+      "points": 8,
+      "label": "Kopi Sachet: overhead, HPP ABC/Lama, selisih benar (E13:L13)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perhitungan ABC",
+      "cell": "N13",
+      "nilai": "Untung",
+      "points": 2,
+      "label": "Kopi Sachet: Status Untung (N13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "range": "E14:L14",
+      "nilai": [
+        48000000,
+        40000000,
+        6000000,
+        6000000,
+        100000000,
+        85000,
+        65000,
+        20000
+      ],
+      "points": 8,
+      "label": "Kopi Premium Kaleng: overhead, HPP ABC/Lama, selisih benar (E14:L14)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perhitungan ABC",
+      "cell": "N14",
+      "nilai": "Rugi",
+      "points": 2,
+      "label": "Kopi Premium Kaleng: Status Rugi (N14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "range": "E15:L15",
+      "nilai": [
+        18000000,
+        18000000,
+        45000000,
+        30000000,
+        111000000,
+        13900,
+        15500,
+        -1600
+      ],
+      "points": 8,
+      "label": "Teh Celup Kotak: overhead, HPP ABC/Lama, selisih benar (E15:L15)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perhitungan ABC",
+      "cell": "N15",
+      "nilai": "Rugi",
+      "points": 2,
+      "label": "Teh Celup Kotak: Status Rugi (N15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "range": "E16:L16",
+      "nilai": [
+        36000000,
+        24000000,
+        15000000,
+        25000000,
+        100000000,
+        46000,
+        41000,
+        5000
+      ],
+      "points": 8,
+      "label": "Biskuit Kaleng Premium: overhead, HPP ABC/Lama, selisih benar (E16:L16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perhitungan ABC",
+      "cell": "N16",
+      "nilai": "Untung",
+      "points": 2,
+      "label": "Biskuit Kaleng Premium: Status Untung (N16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "range": "E17:L17",
+      "nilai": [
+        12000000,
+        10000000,
+        30000000,
+        40000000,
+        92000000,
+        17200,
+        14000,
+        3200
+      ],
+      "points": 8,
+      "label": "Gula Pasir 1 kg: overhead, HPP ABC/Lama, selisih benar (E17:L17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perhitungan ABC",
+      "cell": "N17",
+      "nilai": "Rugi",
+      "points": 2,
+      "label": "Gula Pasir 1 kg: Status Rugi (N17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "range": "E18:L18",
+      "nilai": [
+        24000000,
+        20000000,
+        24000000,
+        24000000,
+        92000000,
+        28500,
+        32000,
+        -3500
+      ],
+      "points": 8,
+      "label": "Susu UHT 1 L: overhead, HPP ABC/Lama, selisih benar (E18:L18)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perhitungan ABC",
+      "cell": "N18",
+      "nilai": "Untung",
+      "points": 2,
+      "label": "Susu UHT 1 L: Status Untung (N18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "cell": "B21",
+      "nilai": 600000000,
+      "points": 10,
+      "label": "Total Overhead ABC yang dialokasikan benar (B21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan ABC",
+      "cell": "B23",
+      "nilai": 0,
+      "points": 10,
+      "label": "Selisih pembuktian 0 (B23)"
+    }
+  ]
+}

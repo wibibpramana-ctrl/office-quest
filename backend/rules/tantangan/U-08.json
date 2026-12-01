@@ -1,0 +1,30 @@
+{
+  "tugas": "U-08",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Arsip Paket",
+      "cell": "A486",
+      "nilai": "Rekap Migrasi",
+      "points": 20,
+      "label": "Blok Rekap bergeser ke baris 486 = tepat 20 baris duplikat dihapus (A486)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arsip Paket",
+      "cell": "D488",
+      "nilai": 193,
+      "points": 35,
+      "label": "Jumlah Baris yang Diperbaiki benar (D488, sesudah 20 baris dihapus)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arsip Paket",
+      "cell": "D489",
+      "nilai": 480,
+      "points": 45,
+      "label": "Jumlah Baris Bersih Akhir benar (D489, sesudah 20 baris dihapus)"
+    }
+  ]
+}

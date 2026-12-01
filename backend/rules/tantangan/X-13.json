@@ -1,0 +1,248 @@
+{
+  "tugas": "X-13",
+  "pass": 85,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "range": "D7:E7",
+      "nilai": [
+        16000,
+        960000000
+      ],
+      "points": 4,
+      "label": "Kas: kurs dan nilai Rp benar (D7:E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "range": "D8:E8",
+      "nilai": [
+        16000,
+        1600000000
+      ],
+      "points": 4,
+      "label": "Piutang: kurs dan nilai Rp benar (D8:E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "range": "D9:E9",
+      "nilai": [
+        16000,
+        1280000000
+      ],
+      "points": 4,
+      "label": "Persediaan: kurs dan nilai Rp benar (D9:E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "range": "D10:E10",
+      "nilai": [
+        16000,
+        4160000000
+      ],
+      "points": 4,
+      "label": "Aset Tetap: kurs dan nilai Rp benar (D10:E10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "range": "D11:E11",
+      "nilai": [
+        16000,
+        8000000000
+      ],
+      "points": 4,
+      "label": "Total Aktiva: kurs dan nilai Rp benar (D11:E11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "range": "D12:E12",
+      "nilai": [
+        16000,
+        1120000000
+      ],
+      "points": 4,
+      "label": "Utang Usaha: kurs dan nilai Rp benar (D12:E12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "range": "D13:E13",
+      "nilai": [
+        16000,
+        2080000000
+      ],
+      "points": 4,
+      "label": "Utang Bank: kurs dan nilai Rp benar (D13:E13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "range": "D14:E14",
+      "nilai": [
+        16000,
+        3200000000
+      ],
+      "points": 4,
+      "label": "Total Utang: kurs dan nilai Rp benar (D14:E14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "range": "D15:E15",
+      "nilai": [
+        15000,
+        2700000000
+      ],
+      "points": 4,
+      "label": "Modal Saham: kurs dan nilai Rp benar (D15:E15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "range": "D19:E19",
+      "nilai": [
+        15500,
+        9300000000
+      ],
+      "points": 4,
+      "label": "Penjualan: kurs dan nilai Rp benar (D19:E19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "range": "D20:E20",
+      "nilai": [
+        15500,
+        5580000000
+      ],
+      "points": 4,
+      "label": "HPP: kurs dan nilai Rp benar (D20:E20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "range": "D21:E21",
+      "nilai": [
+        15500,
+        3720000000
+      ],
+      "points": 4,
+      "label": "Laba Kotor: kurs dan nilai Rp benar (D21:E21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "range": "D22:E22",
+      "nilai": [
+        15500,
+        3100000000
+      ],
+      "points": 4,
+      "label": "Beban Operasi: kurs dan nilai Rp benar (D22:E22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "range": "D23:E23",
+      "nilai": [
+        15500,
+        620000000
+      ],
+      "points": 4,
+      "label": "Laba Bersih: kurs dan nilai Rp benar (D23:E23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E27",
+      "nilai": 1200000000,
+      "points": 3,
+      "label": "Laba Ditahan Awal benar (E27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E28",
+      "nilai": 620000000,
+      "points": 3,
+      "label": "Laba Bersih Tahun Berjalan benar (E28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E29",
+      "nilai": 1820000000,
+      "points": 4,
+      "label": "Laba Ditahan Akhir benar (E29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E30",
+      "nilai": 2700000000,
+      "points": 3,
+      "label": "Modal Saham benar (E30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E31",
+      "nilai": 280000000,
+      "points": 5,
+      "label": "Selisih Kurs Penjabaran benar (E31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E32",
+      "nilai": 4800000000,
+      "points": 5,
+      "label": "Total Modal Anak benar (E32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E33",
+      "nilai": 0,
+      "points": 3,
+      "label": "Pembuktian Neraca Anak 0 (E33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E35",
+      "nilai": 17300000000,
+      "points": 5,
+      "label": "Total Aktiva Gabungan benar (E35)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E36",
+      "nilai": 8200000000,
+      "points": 5,
+      "label": "Total Utang Gabungan benar (E36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E37",
+      "nilai": 9100000000,
+      "points": 5,
+      "label": "Total Modal Gabungan benar (E37)"
+    },
+    {
+      "type": "value",
+      "sheet": "Konsolidasi",
+      "cell": "E38",
+      "nilai": 0,
+      "points": 3,
+      "label": "Pembuktian Gabungan 0 (E38)"
+    }
+  ]
+}

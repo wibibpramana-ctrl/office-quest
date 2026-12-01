@@ -1,0 +1,94 @@
+{
+  "tugas": "S-23",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Penjualan Outlet",
+      "range": "B68:B70",
+      "nilai": [
+        9690000,
+        12730000,
+        16830000
+      ],
+      "points": 15,
+      "label": "Penjualan Kotor baris 68-70 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Penjualan Outlet",
+      "range": "C68:C70",
+      "nilai": [
+        387600,
+        509200,
+        673200
+      ],
+      "points": 10,
+      "label": "Royalti 4% baris 68-70 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Penjualan Outlet",
+      "range": "E68:E70",
+      "nilai": [
+        6502400,
+        8820800,
+        12356800
+      ],
+      "points": 15,
+      "label": "Laba Bersih baris 68-70 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Penjualan Outlet",
+      "range": "B71:B73",
+      "nilai": [
+        25420000,
+        5070000,
+        21190000
+      ],
+      "points": 15,
+      "label": "Penjualan Kotor baris 71-73 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Penjualan Outlet",
+      "range": "C71:C73",
+      "nilai": [
+        1016800,
+        202800,
+        847600
+      ],
+      "points": 10,
+      "label": "Royalti 4% baris 71-73 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Penjualan Outlet",
+      "range": "E71:E73",
+      "nilai": [
+        19803200,
+        -132800,
+        16142400
+      ],
+      "points": 15,
+      "label": "Laba Bersih baris 71-73 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Penjualan Outlet",
+      "cell": "D75",
+      "nilai": "Outlet Sudirman",
+      "points": 10,
+      "label": "Outlet Laba Tertinggi benar (D75)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Penjualan Outlet",
+      "cell": "D76",
+      "nilai": "Outlet Tebet",
+      "points": 10,
+      "label": "Outlet Laba Terendah benar (D76)"
+    }
+  ]
+}

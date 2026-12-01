@@ -1,0 +1,302 @@
+{
+  "tugas": "X-10",
+  "pass": 85,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Restrukturisasi",
+      "cell": "C7",
+      "nilai": 6.0,
+      "points": 5,
+      "label": "Rasio Utang/EBITDA benar (C7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "C9",
+      "nilai": "Melanggar",
+      "points": 5,
+      "label": "Status Melanggar benar (C9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Restrukturisasi",
+      "range": "C13:F13",
+      "nilai": [
+        720000000,
+        750000000,
+        1470000000,
+        5250000000
+      ],
+      "points": 5,
+      "label": "Skenario A Tahun 1: angka amortisasi benar (C13:F13)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "H13",
+      "nilai": "Ya",
+      "points": 1,
+      "label": "Skenario A Tahun 1: Mampu Ya (H13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Restrukturisasi",
+      "range": "B14:F14",
+      "nilai": [
+        5250000000,
+        630000000,
+        750000000,
+        1380000000,
+        4500000000
+      ],
+      "points": 5,
+      "label": "Skenario A Tahun 2: angka amortisasi benar (B14:F14)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "H14",
+      "nilai": "Ya",
+      "points": 1,
+      "label": "Skenario A Tahun 2: Mampu Ya (H14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Restrukturisasi",
+      "range": "B15:F15",
+      "nilai": [
+        4500000000,
+        540000000,
+        750000000,
+        1290000000,
+        3750000000
+      ],
+      "points": 5,
+      "label": "Skenario A Tahun 3: angka amortisasi benar (B15:F15)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "H15",
+      "nilai": "Ya",
+      "points": 1,
+      "label": "Skenario A Tahun 3: Mampu Ya (H15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Restrukturisasi",
+      "range": "B16:F16",
+      "nilai": [
+        3750000000,
+        450000000,
+        750000000,
+        1200000000,
+        3000000000
+      ],
+      "points": 5,
+      "label": "Skenario A Tahun 4: angka amortisasi benar (B16:F16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "H16",
+      "nilai": "Ya",
+      "points": 1,
+      "label": "Skenario A Tahun 4: Mampu Ya (H16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Restrukturisasi",
+      "range": "B17:F17",
+      "nilai": [
+        3000000000,
+        360000000,
+        750000000,
+        1110000000,
+        2250000000
+      ],
+      "points": 5,
+      "label": "Skenario A Tahun 5: angka amortisasi benar (B17:F17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "H17",
+      "nilai": "Ya",
+      "points": 1,
+      "label": "Skenario A Tahun 5: Mampu Ya (H17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Restrukturisasi",
+      "range": "B18:F18",
+      "nilai": [
+        2250000000,
+        270000000,
+        750000000,
+        1020000000,
+        1500000000
+      ],
+      "points": 5,
+      "label": "Skenario A Tahun 6: angka amortisasi benar (B18:F18)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "H18",
+      "nilai": "Tidak diuji",
+      "points": 1,
+      "label": "Skenario A Tahun 6: Mampu Tidak diuji (H18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Restrukturisasi",
+      "range": "B19:F19",
+      "nilai": [
+        1500000000,
+        180000000,
+        750000000,
+        930000000,
+        750000000
+      ],
+      "points": 5,
+      "label": "Skenario A Tahun 7: angka amortisasi benar (B19:F19)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "H19",
+      "nilai": "Tidak diuji",
+      "points": 1,
+      "label": "Skenario A Tahun 7: Mampu Tidak diuji (H19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Restrukturisasi",
+      "range": "B20:F20",
+      "nilai": [
+        750000000,
+        90000000,
+        750000000,
+        840000000,
+        0
+      ],
+      "points": 5,
+      "label": "Skenario A Tahun 8: angka amortisasi benar (B20:F20)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "H20",
+      "nilai": "Tidak diuji",
+      "points": 1,
+      "label": "Skenario A Tahun 8: Mampu Tidak diuji (H20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Restrukturisasi",
+      "range": "C24:F24",
+      "nilai": [
+        360000000,
+        2000000000,
+        2360000000,
+        4000000000
+      ],
+      "points": 5,
+      "label": "Skenario B Tahun 1: angka amortisasi benar (C24:F24)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "H24",
+      "nilai": "Tidak",
+      "points": 1,
+      "label": "Skenario B Tahun 1: Mampu Tidak (H24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Restrukturisasi",
+      "range": "B25:F25",
+      "nilai": [
+        4000000000,
+        240000000,
+        2000000000,
+        2240000000,
+        2000000000
+      ],
+      "points": 5,
+      "label": "Skenario B Tahun 2: angka amortisasi benar (B25:F25)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "H25",
+      "nilai": "Tidak",
+      "points": 1,
+      "label": "Skenario B Tahun 2: Mampu Tidak (H25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Restrukturisasi",
+      "range": "B26:F26",
+      "nilai": [
+        2000000000,
+        120000000,
+        2000000000,
+        2120000000,
+        0
+      ],
+      "points": 5,
+      "label": "Skenario B Tahun 3: angka amortisasi benar (B26:F26)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "H26",
+      "nilai": "Ya",
+      "points": 1,
+      "label": "Skenario B Tahun 3: Mampu Ya (H26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Restrukturisasi",
+      "cell": "C29",
+      "nilai": 3240000000,
+      "points": 6,
+      "label": "Total Bunga Skenario A benar (C29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Restrukturisasi",
+      "cell": "C30",
+      "nilai": 720000000,
+      "points": 6,
+      "label": "Total Bunga Skenario B benar (C30)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "C31",
+      "nilai": "Ya",
+      "points": 4,
+      "label": "Skenario A lolos uji kemampuan benar (C31)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "C32",
+      "nilai": "Tidak",
+      "points": 4,
+      "label": "Skenario B lolos uji kemampuan benar (C32)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Restrukturisasi",
+      "cell": "C33",
+      "nilai": "A",
+      "points": 4,
+      "label": "Skenario yang diajukan ke bank benar (C33)"
+    }
+  ]
+}

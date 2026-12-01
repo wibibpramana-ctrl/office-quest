@@ -1,0 +1,102 @@
+{
+  "tugas": "M-06",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Data Nilai",
+      "cell": "E5",
+      "nilai": 85,
+      "points": 9,
+      "label": "Rata-rata Dewi Anggraini benar (E5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Nilai",
+      "cell": "E6",
+      "nilai": 75,
+      "points": 9,
+      "label": "Rata-rata Bambang Sutrisno benar (E6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Nilai",
+      "cell": "E7",
+      "nilai": 92,
+      "points": 9,
+      "label": "Rata-rata Sinta Maharani benar (E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Nilai",
+      "cell": "E8",
+      "nilai": 70,
+      "points": 9,
+      "label": "Rata-rata Rizal Ramadhan benar (E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Nilai",
+      "cell": "E9",
+      "nilai": 90,
+      "points": 8,
+      "label": "Rata-rata Lina Marlina benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Nilai",
+      "cell": "E10",
+      "nilai": 80,
+      "points": 8,
+      "label": "Rata-rata Yoga Pratama benar (E10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Nilai",
+      "cell": "E11",
+      "nilai": 94,
+      "points": 8,
+      "label": "Rata-rata Fitri Handayani benar (E11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Nilai",
+      "cell": "E12",
+      "nilai": 68,
+      "points": 8,
+      "label": "Rata-rata Eko Prasetyo benar (E12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Nilai",
+      "cell": "E13",
+      "nilai": 88,
+      "points": 8,
+      "label": "Rata-rata Gita Permata benar (E13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Nilai",
+      "cell": "E14",
+      "nilai": 78,
+      "points": 8,
+      "label": "Rata-rata Hendra Saputra benar (E14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Nilai",
+      "cell": "E15",
+      "nilai": 83,
+      "points": 8,
+      "label": "Rata-rata Kartika Sari benar (E15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Nilai",
+      "cell": "E16",
+      "nilai": 96,
+      "points": 8,
+      "label": "Rata-rata Putri Ayu Lestari benar (E16)"
+    }
+  ]
+}

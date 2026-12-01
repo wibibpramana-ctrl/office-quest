@@ -1,0 +1,98 @@
+{
+  "tugas": "S-13",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Sales",
+      "range": "D5:D9",
+      "nilai": [
+        0.65,
+        0.8,
+        0.92,
+        1.1,
+        1.0
+      ],
+      "points": 13,
+      "label": "% Pencapaian baris 5-9 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Sales",
+      "range": "E5:E9",
+      "nilai": [
+        0,
+        600000,
+        1104000,
+        2310000,
+        450000
+      ],
+      "points": 13,
+      "label": "Komisi baris 5-9 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Sales",
+      "range": "D10:D14",
+      "nilai": [
+        0.75,
+        1.25,
+        0.88,
+        0.95,
+        0.6
+      ],
+      "points": 13,
+      "label": "% Pencapaian baris 10-14 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Sales",
+      "range": "E10:E14",
+      "nilai": [
+        0,
+        875000,
+        924000,
+        570000,
+        0
+      ],
+      "points": 13,
+      "label": "Komisi baris 10-14 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Sales",
+      "range": "D15:D19",
+      "nilai": [
+        1.05,
+        0.84,
+        0.7,
+        1.18,
+        0.9
+      ],
+      "points": 13,
+      "label": "% Pencapaian baris 15-19 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Sales",
+      "range": "E15:E19",
+      "nilai": [
+        2205000,
+        630000,
+        0,
+        3304000,
+        486000
+      ],
+      "points": 13,
+      "label": "Komisi baris 15-19 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Sales",
+      "cell": "E22",
+      "nilai": 13458000,
+      "points": 22,
+      "label": "Total Komisi benar (E22)"
+    }
+  ]
+}

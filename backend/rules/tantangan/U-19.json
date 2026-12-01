@@ -1,0 +1,630 @@
+{
+  "tugas": "U-19",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H5",
+      "nilai": 36000000,
+      "points": 1,
+      "label": "Depresiasi/thn Truk Box B 1234 ABC benar (H5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I5",
+      "nilai": 12,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Truk Box B 1234 ABC benar (I5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J5",
+      "nilai": 36000000,
+      "points": 1,
+      "label": "Beban 2026 Truk Box B 1234 ABC benar (J5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K5",
+      "nilai": 252000000,
+      "points": 1,
+      "label": "Akumulasi Truk Box B 1234 ABC benar (K5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L5",
+      "nilai": 108000000,
+      "points": 1,
+      "label": "Nilai Buku Truk Box B 1234 ABC benar (L5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H6",
+      "nilai": 24000000,
+      "points": 1,
+      "label": "Depresiasi/thn Truk Engkel B 2345 BCD benar (H6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I6",
+      "nilai": 12,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Truk Engkel B 2345 BCD benar (I6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J6",
+      "nilai": 24000000,
+      "points": 1,
+      "label": "Beban 2026 Truk Engkel B 2345 BCD benar (J6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K6",
+      "nilai": 144000000,
+      "points": 1,
+      "label": "Akumulasi Truk Engkel B 2345 BCD benar (K6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L6",
+      "nilai": 36000000,
+      "points": 1,
+      "label": "Nilai Buku Truk Engkel B 2345 BCD benar (L6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H7",
+      "nilai": 12000000,
+      "points": 1,
+      "label": "Depresiasi/thn Mobil Box B 3456 CDE benar (H7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I7",
+      "nilai": 12,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Mobil Box B 3456 CDE benar (I7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J7",
+      "nilai": 12000000,
+      "points": 1,
+      "label": "Beban 2026 Mobil Box B 3456 CDE benar (J7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K7",
+      "nilai": 60000000,
+      "points": 1,
+      "label": "Akumulasi Mobil Box B 3456 CDE benar (K7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L7",
+      "nilai": 30000000,
+      "points": 1,
+      "label": "Nilai Buku Mobil Box B 3456 CDE benar (L7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H8",
+      "nilai": 4000000,
+      "points": 1,
+      "label": "Depresiasi/thn Motor Kurir B 4567 DEF benar (H8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I8",
+      "nilai": 12,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Motor Kurir B 4567 DEF benar (I8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J8",
+      "nilai": 4000000,
+      "points": 1,
+      "label": "Beban 2026 Motor Kurir B 4567 DEF benar (J8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K8",
+      "nilai": 16000000,
+      "points": 1,
+      "label": "Akumulasi Motor Kurir B 4567 DEF benar (K8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L8",
+      "nilai": 8000000,
+      "points": 1,
+      "label": "Nilai Buku Motor Kurir B 4567 DEF benar (L8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H9",
+      "nilai": 60000000,
+      "points": 1,
+      "label": "Depresiasi/thn Truk Wing Box B 5678 EFG benar (H9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I9",
+      "nilai": 12,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Truk Wing Box B 5678 EFG benar (I9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J9",
+      "nilai": 60000000,
+      "points": 1,
+      "label": "Beban 2026 Truk Wing Box B 5678 EFG benar (J9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K9",
+      "nilai": 420000000,
+      "points": 1,
+      "label": "Akumulasi Truk Wing Box B 5678 EFG benar (K9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L9",
+      "nilai": 60000000,
+      "points": 1,
+      "label": "Nilai Buku Truk Wing Box B 5678 EFG benar (L9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H10",
+      "nilai": 12000000,
+      "points": 1,
+      "label": "Depresiasi/thn Mobil Box B 6789 FGH benar (H10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I10",
+      "nilai": 12,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Mobil Box B 6789 FGH benar (I10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J10",
+      "nilai": 12000000,
+      "points": 1,
+      "label": "Beban 2026 Mobil Box B 6789 FGH benar (J10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K10",
+      "nilai": 36000000,
+      "points": 1,
+      "label": "Akumulasi Mobil Box B 6789 FGH benar (K10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L10",
+      "nilai": 84000000,
+      "points": 1,
+      "label": "Nilai Buku Mobil Box B 6789 FGH benar (L10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H11",
+      "nilai": 24000000,
+      "points": 1,
+      "label": "Depresiasi/thn Truk Box B 7890 GHI benar (H11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I11",
+      "nilai": 12,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Truk Box B 7890 GHI benar (I11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J11",
+      "nilai": 24000000,
+      "points": 1,
+      "label": "Beban 2026 Truk Box B 7890 GHI benar (J11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K11",
+      "nilai": 48000000,
+      "points": 1,
+      "label": "Akumulasi Truk Box B 7890 GHI benar (K11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L11",
+      "nilai": 252000000,
+      "points": 1,
+      "label": "Nilai Buku Truk Box B 7890 GHI benar (L11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H12",
+      "nilai": 6000000,
+      "points": 1,
+      "label": "Depresiasi/thn Motor Kurir B 8901 HIJ benar (H12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I12",
+      "nilai": 12,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Motor Kurir B 8901 HIJ benar (I12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J12",
+      "nilai": 6000000,
+      "points": 1,
+      "label": "Beban 2026 Motor Kurir B 8901 HIJ benar (J12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K12",
+      "nilai": 12000000,
+      "points": 1,
+      "label": "Akumulasi Motor Kurir B 8901 HIJ benar (K12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L12",
+      "nilai": 18000000,
+      "points": 1,
+      "label": "Nilai Buku Motor Kurir B 8901 HIJ benar (L12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H13",
+      "nilai": 24000000,
+      "points": 1,
+      "label": "Depresiasi/thn Truk Engkel B 9012 IJK benar (H13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I13",
+      "nilai": 11,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Truk Engkel B 9012 IJK benar (I13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J13",
+      "nilai": 22000000,
+      "points": 1,
+      "label": "Beban 2026 Truk Engkel B 9012 IJK benar (J13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K13",
+      "nilai": 22000000,
+      "points": 1,
+      "label": "Akumulasi Truk Engkel B 9012 IJK benar (K13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L13",
+      "nilai": 218000000,
+      "points": 1,
+      "label": "Nilai Buku Truk Engkel B 9012 IJK benar (L13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H14",
+      "nilai": 24000000,
+      "points": 1,
+      "label": "Depresiasi/thn Mobil Box B 1123 JKL benar (H14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I14",
+      "nilai": 7,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Mobil Box B 1123 JKL benar (I14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J14",
+      "nilai": 14000000,
+      "points": 1,
+      "label": "Beban 2026 Mobil Box B 1123 JKL benar (J14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K14",
+      "nilai": 14000000,
+      "points": 1,
+      "label": "Akumulasi Mobil Box B 1123 JKL benar (K14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L14",
+      "nilai": 136000000,
+      "points": 1,
+      "label": "Nilai Buku Mobil Box B 1123 JKL benar (L14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H15",
+      "nilai": 48000000,
+      "points": 1,
+      "label": "Depresiasi/thn Truk Box B 2234 KLM benar (H15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I15",
+      "nilai": 4,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Truk Box B 2234 KLM benar (I15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J15",
+      "nilai": 16000000,
+      "points": 1,
+      "label": "Beban 2026 Truk Box B 2234 KLM benar (J15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K15",
+      "nilai": 16000000,
+      "points": 1,
+      "label": "Akumulasi Truk Box B 2234 KLM benar (K15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L15",
+      "nilai": 404000000,
+      "points": 1,
+      "label": "Nilai Buku Truk Box B 2234 KLM benar (L15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H16",
+      "nilai": 6000000,
+      "points": 1,
+      "label": "Depresiasi/thn Motor Kurir B 3345 LMN benar (H16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I16",
+      "nilai": 2,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Motor Kurir B 3345 LMN benar (I16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J16",
+      "nilai": 1000000,
+      "points": 1,
+      "label": "Beban 2026 Motor Kurir B 3345 LMN benar (J16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K16",
+      "nilai": 1000000,
+      "points": 1,
+      "label": "Akumulasi Motor Kurir B 3345 LMN benar (K16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L16",
+      "nilai": 35000000,
+      "points": 1,
+      "label": "Nilai Buku Motor Kurir B 3345 LMN benar (L16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H17",
+      "nilai": 48000000,
+      "points": 1,
+      "label": "Depresiasi/thn Truk Fuso B 4456 MNO benar (H17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I17",
+      "nilai": 12,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Truk Fuso B 4456 MNO benar (I17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J17",
+      "nilai": 48000000,
+      "points": 1,
+      "label": "Beban 2026 Truk Fuso B 4456 MNO benar (J17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K17",
+      "nilai": 192000000,
+      "points": 1,
+      "label": "Akumulasi Truk Fuso B 4456 MNO benar (K17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L17",
+      "nilai": 408000000,
+      "points": 1,
+      "label": "Nilai Buku Truk Fuso B 4456 MNO benar (L17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H18",
+      "nilai": 15000000,
+      "points": 1,
+      "label": "Depresiasi/thn Mobil Box B 5567 NOP benar (H18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I18",
+      "nilai": 12,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Mobil Box B 5567 NOP benar (I18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J18",
+      "nilai": 15000000,
+      "points": 1,
+      "label": "Beban 2026 Mobil Box B 5567 NOP benar (J18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K18",
+      "nilai": 75000000,
+      "points": 1,
+      "label": "Akumulasi Mobil Box B 5567 NOP benar (K18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L18",
+      "nilai": 40000000,
+      "points": 1,
+      "label": "Nilai Buku Mobil Box B 5567 NOP benar (L18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "H19",
+      "nilai": 20000000,
+      "points": 1,
+      "label": "Depresiasi/thn Truk Engkel B 6678 OPQ benar (H19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "I19",
+      "nilai": 12,
+      "points": 1,
+      "label": "Bulan Dipakai 2026 Truk Engkel B 6678 OPQ benar (I19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J19",
+      "nilai": 20000000,
+      "points": 1,
+      "label": "Beban 2026 Truk Engkel B 6678 OPQ benar (J19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "K19",
+      "nilai": 60000000,
+      "points": 1,
+      "label": "Akumulasi Truk Engkel B 6678 OPQ benar (K19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L19",
+      "nilai": 140000000,
+      "points": 1,
+      "label": "Nilai Buku Truk Engkel B 6678 OPQ benar (L19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "E22",
+      "nilai": 3345000000,
+      "points": 8,
+      "label": "Total Harga Perolehan benar (E22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "J23",
+      "nilai": 314000000,
+      "points": 8,
+      "label": "Total Beban Depresiasi 2026 benar (J23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Depresiasi Armada",
+      "cell": "L24",
+      "nilai": 1977000000,
+      "points": 9,
+      "label": "Total Nilai Buku Armada benar (L24)"
+    }
+  ]
+}

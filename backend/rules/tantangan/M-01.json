@@ -1,0 +1,14 @@
+{
+  "tugas": "M-01",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Data Penjualan",
+      "cell": "E27",
+      "nilai": 961500,
+      "points": 100,
+      "label": "Total Penjualan Hari Ini benar (E27)"
+    }
+  ]
+}

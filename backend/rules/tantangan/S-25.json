@@ -1,0 +1,326 @@
+{
+  "tugas": "S-25",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G5",
+      "nilai": 200000,
+      "points": 2,
+      "label": "Gaji Budi Hartono baris 5 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G6",
+      "nilai": 300000,
+      "points": 2,
+      "label": "Gaji Dedi Prasetyo baris 6 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G8",
+      "nilai": 350000,
+      "points": 2,
+      "label": "Gaji Joko Purnomo baris 8 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G9",
+      "nilai": 200000,
+      "points": 2,
+      "label": "Gaji Budi Hartono baris 9 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G10",
+      "nilai": 200000,
+      "points": 2,
+      "label": "Gaji Budi Hartono baris 10 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G12",
+      "nilai": 350000,
+      "points": 2,
+      "label": "Gaji Joko Purnomo baris 12 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G15",
+      "nilai": 250000,
+      "points": 2,
+      "label": "Gaji Agus Santoso baris 15 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G16",
+      "nilai": 350000,
+      "points": 2,
+      "label": "Gaji Joko Purnomo baris 16 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G18",
+      "nilai": 250000,
+      "points": 2,
+      "label": "Gaji Agus Santoso baris 18 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G19",
+      "nilai": 300000,
+      "points": 2,
+      "label": "Gaji Dedi Prasetyo baris 19 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G20",
+      "nilai": 250000,
+      "points": 2,
+      "label": "Gaji Agus Santoso baris 20 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G22",
+      "nilai": 350000,
+      "points": 2,
+      "label": "Gaji Joko Purnomo baris 22 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G23",
+      "nilai": 300000,
+      "points": 2,
+      "label": "Gaji Dedi Prasetyo baris 23 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G26",
+      "nilai": 250000,
+      "points": 2,
+      "label": "Gaji Agus Santoso baris 26 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G27",
+      "nilai": 250000,
+      "points": 2,
+      "label": "Gaji Agus Santoso baris 27 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G31",
+      "nilai": 300000,
+      "points": 2,
+      "label": "Gaji Dedi Prasetyo baris 31 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G34",
+      "nilai": 250000,
+      "points": 2,
+      "label": "Gaji Agus Santoso baris 34 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G36",
+      "nilai": 200000,
+      "points": 2,
+      "label": "Gaji Budi Hartono baris 36 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G38",
+      "nilai": 250000,
+      "points": 2,
+      "label": "Gaji Agus Santoso baris 38 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G39",
+      "nilai": 250000,
+      "points": 2,
+      "label": "Gaji Agus Santoso baris 39 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G40",
+      "nilai": 350000,
+      "points": 2,
+      "label": "Gaji Joko Purnomo baris 40 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G41",
+      "nilai": 300000,
+      "points": 2,
+      "label": "Gaji Dedi Prasetyo baris 41 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G42",
+      "nilai": 200000,
+      "points": 2,
+      "label": "Gaji Budi Hartono baris 42 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G45",
+      "nilai": 300000,
+      "points": 2,
+      "label": "Gaji Dedi Prasetyo baris 45 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G47",
+      "nilai": 200000,
+      "points": 1,
+      "label": "Gaji Budi Hartono baris 47 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G48",
+      "nilai": 300000,
+      "points": 1,
+      "label": "Gaji Dedi Prasetyo baris 48 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G50",
+      "nilai": 350000,
+      "points": 1,
+      "label": "Gaji Joko Purnomo baris 50 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G51",
+      "nilai": 200000,
+      "points": 1,
+      "label": "Gaji Budi Hartono baris 51 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G53",
+      "nilai": 200000,
+      "points": 1,
+      "label": "Gaji Budi Hartono baris 53 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G54",
+      "nilai": 350000,
+      "points": 1,
+      "label": "Gaji Joko Purnomo baris 54 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G56",
+      "nilai": 350000,
+      "points": 1,
+      "label": "Gaji Joko Purnomo baris 56 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G57",
+      "nilai": 350000,
+      "points": 1,
+      "label": "Gaji Joko Purnomo baris 57 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G58",
+      "nilai": 300000,
+      "points": 1,
+      "label": "Gaji Dedi Prasetyo baris 58 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G60",
+      "nilai": 300000,
+      "points": 1,
+      "label": "Gaji Dedi Prasetyo baris 60 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G62",
+      "nilai": 250000,
+      "points": 1,
+      "label": "Gaji Agus Santoso baris 62 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G64",
+      "nilai": 200000,
+      "points": 1,
+      "label": "Gaji Budi Hartono baris 64 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G67",
+      "nilai": 37910000,
+      "points": 10,
+      "label": "Total Pendapatan Jasa benar (G67)"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G68",
+      "nilai": 21450000,
+      "points": 10,
+      "label": "Total Pendapatan Sparepart benar (G68)"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G69",
+      "nilai": 9900000,
+      "points": 10,
+      "label": "Total Gaji Mekanik benar (G69)"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Bengkel",
+      "cell": "G70",
+      "nilai": 49460000,
+      "points": 10,
+      "label": "Laba Bulanan benar (G70)"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "tugas": "M-25",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Checklist Onboarding",
+      "cell": "B6",
+      "nilai": "Sudah",
+      "points": 6,
+      "label": "Akun Andi Kurniawan benar (B6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Checklist Onboarding",
+      "cell": "B7",
+      "nilai": "Sudah",
+      "points": 6,
+      "label": "Akun Sari Handayani benar (B7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Checklist Onboarding",
+      "cell": "B8",
+      "nilai": "Sudah",
+      "points": 6,
+      "label": "Akun Budi Santosa benar (B8)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Checklist Onboarding",
+      "cell": "C5",
+      "nilai": "Sudah",
+      "points": 6,
+      "label": "Meja Dewi Lestari benar (C5)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Checklist Onboarding",
+      "cell": "C9",
+      "nilai": "Sudah",
+      "points": 6,
+      "label": "Meja Maya Putri benar (C9)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Checklist Onboarding",
+      "cell": "D7",
+      "nilai": "Belum",
+      "points": 6,
+      "label": "Perlengkapan Sari Handayani benar (D7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Checklist Onboarding",
+      "cell": "E5",
+      "nilai": "Siap",
+      "points": 10,
+      "label": "Status Dewi Lestari benar (E5)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Checklist Onboarding",
+      "cell": "E6",
+      "nilai": "Belum",
+      "points": 10,
+      "label": "Status Andi Kurniawan benar (E6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Checklist Onboarding",
+      "cell": "E7",
+      "nilai": "Belum",
+      "points": 10,
+      "label": "Status Sari Handayani benar (E7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Checklist Onboarding",
+      "cell": "E8",
+      "nilai": "Siap",
+      "points": 10,
+      "label": "Status Budi Santosa benar (E8)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Checklist Onboarding",
+      "cell": "E9",
+      "nilai": "Belum",
+      "points": 10,
+      "label": "Status Maya Putri benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Checklist Onboarding",
+      "cell": "E12",
+      "nilai": 2,
+      "points": 14,
+      "label": "Jumlah Siap 100% benar (E12)"
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "tugas": "X-12",
+  "pass": 85,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B9:D9",
+      "nilai": [
+        500000000,
+        750000000,
+        1000000000
+      ],
+      "points": 4,
+      "label": "Penjualan Jan-Mar benar (B9:D9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B13:D13",
+      "nilai": [
+        10000,
+        15000,
+        20000
+      ],
+      "points": 4,
+      "label": "Unit Terjual benar (B13:D13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B14:D14",
+      "nilai": [
+        3000,
+        4000,
+        5000
+      ],
+      "points": 4,
+      "label": "Persediaan Akhir benar (B14:D14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "C15:D15",
+      "nilai": [
+        3000,
+        4000
+      ],
+      "points": 2,
+      "label": "Persediaan Awal Feb-Mar benar (C15:D15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B16:D16",
+      "nilai": [
+        11000,
+        16000,
+        21000
+      ],
+      "points": 4,
+      "label": "Unit Diproduksi benar (B16:D16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B20:D20",
+      "nilai": [
+        11000,
+        16000,
+        21000
+      ],
+      "points": 4,
+      "label": "Unit Diproduksi (pembelian) benar (B20:D20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B22:D22",
+      "nilai": [
+        22000,
+        32000,
+        42000
+      ],
+      "points": 4,
+      "label": "Kebutuhan Bahan benar (B22:D22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B23:D23",
+      "nilai": [
+        3200,
+        4200,
+        5000
+      ],
+      "points": 4,
+      "label": "Persediaan Akhir Bahan benar (B23:D23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "C24:D24",
+      "nilai": [
+        3200,
+        4200
+      ],
+      "points": 2,
+      "label": "Persediaan Awal Bahan Feb-Mar benar (C24:D24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B25:D25",
+      "nilai": [
+        23000,
+        33000,
+        42800
+      ],
+      "points": 4,
+      "label": "Pembelian Bahan benar (B25:D25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B27:D27",
+      "nilai": [
+        230000000,
+        330000000,
+        428000000
+      ],
+      "points": 4,
+      "label": "Biaya Pembelian benar (B27:D27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B31:D31",
+      "nilai": [
+        11000,
+        16000,
+        21000
+      ],
+      "points": 4,
+      "label": "Unit Diproduksi (tenaga kerja) benar (B31:D31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B33:D33",
+      "nilai": [
+        55000000,
+        80000000,
+        105000000
+      ],
+      "points": 4,
+      "label": "Biaya Tenaga Kerja benar (B33:D33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B37:D37",
+      "nilai": [
+        11000,
+        16000,
+        21000
+      ],
+      "points": 4,
+      "label": "Unit Diproduksi (overhead) benar (B37:D37)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B38:D38",
+      "nilai": [
+        55000000,
+        80000000,
+        105000000
+      ],
+      "points": 4,
+      "label": "Overhead Variabel benar (B38:D38)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B40:D40",
+      "nilai": [
+        103000000,
+        128000000,
+        153000000
+      ],
+      "points": 4,
+      "label": "Total Overhead benar (B40:D40)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "C44:D44",
+      "nilai": [
+        237000000,
+        239000000
+      ],
+      "points": 2,
+      "label": "Saldo Awal Kas Feb-Mar benar (C44:D44)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B45:D45",
+      "nilai": [
+        500000000,
+        650000000,
+        900000000
+      ],
+      "points": 4,
+      "label": "Penerimaan Penjualan benar (B45:D45)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B46:D46",
+      "nilai": [
+        215000000,
+        280000000,
+        379000000
+      ],
+      "points": 4,
+      "label": "Pembayaran Pembelian benar (B46:D46)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B47:D47",
+      "nilai": [
+        55000000,
+        80000000,
+        105000000
+      ],
+      "points": 4,
+      "label": "Biaya Tenaga Kerja (kas) benar (B47:D47)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B48:D48",
+      "nilai": [
+        103000000,
+        128000000,
+        153000000
+      ],
+      "points": 4,
+      "label": "Total Overhead (kas) benar (B48:D48)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B51:D51",
+      "nilai": [
+        237000000,
+        239000000,
+        462000000
+      ],
+      "points": 4,
+      "label": "Saldo Akhir Kas benar (B51:D51)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B53:D53",
+      "nilai": [
+        137000000,
+        139000000,
+        362000000
+      ],
+      "points": 4,
+      "label": "Surplus/(Defisit) benar (B53:D53)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B57:E57",
+      "nilai": [
+        500000000,
+        750000000,
+        1000000000,
+        2250000000
+      ],
+      "points": 2,
+      "label": "Laba Rugi penjualan benar (B57:E57)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B58:E58",
+      "nilai": [
+        33000,
+        33000,
+        33000,
+        33000
+      ],
+      "points": 2,
+      "label": "Laba Rugi hpp_per_unit benar (B58:E58)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B59:E59",
+      "nilai": [
+        10000,
+        15000,
+        20000,
+        45000
+      ],
+      "points": 2,
+      "label": "Laba Rugi unit_terjual benar (B59:E59)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B60:E60",
+      "nilai": [
+        330000000,
+        495000000,
+        660000000,
+        1485000000
+      ],
+      "points": 2,
+      "label": "Laba Rugi hpp benar (B60:E60)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B61:E61",
+      "nilai": [
+        170000000,
+        255000000,
+        340000000,
+        765000000
+      ],
+      "points": 2,
+      "label": "Laba Rugi laba_kotor benar (B61:E61)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B62:E62",
+      "nilai": [
+        40000000,
+        40000000,
+        40000000,
+        120000000
+      ],
+      "points": 2,
+      "label": "Laba Rugi beban_administrasi benar (B62:E62)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Induk",
+      "range": "B63:E63",
+      "nilai": [
+        130000000,
+        215000000,
+        300000000,
+        645000000
+      ],
+      "points": 2,
+      "label": "Laba Rugi laba_bersih benar (B63:E63)"
+    }
+  ]
+}

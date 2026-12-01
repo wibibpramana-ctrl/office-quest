@@ -1,0 +1,364 @@
+{
+  "tugas": "U-21",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "G5",
+      "nilai": 46000000,
+      "points": 2,
+      "label": "Total Kas Keluar Minggu 1 benar (G5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "H5",
+      "nilai": -36000000,
+      "points": 2,
+      "label": "Arus Kas Bersih Minggu 1 benar (H5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I5",
+      "nilai": 14000000,
+      "points": 2,
+      "label": "Saldo Kas Minggu 1 benar (I5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "G6",
+      "nilai": 45000000,
+      "points": 2,
+      "label": "Total Kas Keluar Minggu 2 benar (G6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "H6",
+      "nilai": -33000000,
+      "points": 2,
+      "label": "Arus Kas Bersih Minggu 2 benar (H6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I6",
+      "nilai": -19000000,
+      "points": 2,
+      "label": "Saldo Kas Minggu 2 benar (I6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "G7",
+      "nilai": 36000000,
+      "points": 2,
+      "label": "Total Kas Keluar Minggu 3 benar (G7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "H7",
+      "nilai": -21000000,
+      "points": 2,
+      "label": "Arus Kas Bersih Minggu 3 benar (H7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I7",
+      "nilai": -40000000,
+      "points": 2,
+      "label": "Saldo Kas Minggu 3 benar (I7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "G8",
+      "nilai": 33000000,
+      "points": 2,
+      "label": "Total Kas Keluar Minggu 4 benar (G8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "H8",
+      "nilai": -15000000,
+      "points": 2,
+      "label": "Arus Kas Bersih Minggu 4 benar (H8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I8",
+      "nilai": -55000000,
+      "points": 2,
+      "label": "Saldo Kas Minggu 4 benar (I8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "G9",
+      "nilai": 25000000,
+      "points": 2,
+      "label": "Total Kas Keluar Minggu 5 benar (G9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "H9",
+      "nilai": -3000000,
+      "points": 2,
+      "label": "Arus Kas Bersih Minggu 5 benar (H9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I9",
+      "nilai": -58000000,
+      "points": 2,
+      "label": "Saldo Kas Minggu 5 benar (I9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "G10",
+      "nilai": 25000000,
+      "points": 2,
+      "label": "Total Kas Keluar Minggu 6 benar (G10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "H10",
+      "nilai": 3000000,
+      "points": 2,
+      "label": "Arus Kas Bersih Minggu 6 benar (H10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I10",
+      "nilai": -55000000,
+      "points": 2,
+      "label": "Saldo Kas Minggu 6 benar (I10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "G11",
+      "nilai": 22000000,
+      "points": 2,
+      "label": "Total Kas Keluar Minggu 7 benar (G11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "H11",
+      "nilai": 13000000,
+      "points": 2,
+      "label": "Arus Kas Bersih Minggu 7 benar (H11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I11",
+      "nilai": -42000000,
+      "points": 2,
+      "label": "Saldo Kas Minggu 7 benar (I11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "G12",
+      "nilai": 23000000,
+      "points": 2,
+      "label": "Total Kas Keluar Minggu 8 benar (G12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "H12",
+      "nilai": 22000000,
+      "points": 2,
+      "label": "Arus Kas Bersih Minggu 8 benar (H12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I12",
+      "nilai": -20000000,
+      "points": 2,
+      "label": "Saldo Kas Minggu 8 benar (I12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "G13",
+      "nilai": 21000000,
+      "points": 2,
+      "label": "Total Kas Keluar Minggu 9 benar (G13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "H13",
+      "nilai": 39000000,
+      "points": 2,
+      "label": "Arus Kas Bersih Minggu 9 benar (H13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I13",
+      "nilai": 19000000,
+      "points": 2,
+      "label": "Saldo Kas Minggu 9 benar (I13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "G14",
+      "nilai": 23000000,
+      "points": 2,
+      "label": "Total Kas Keluar Minggu 10 benar (G14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "H14",
+      "nilai": 47000000,
+      "points": 2,
+      "label": "Arus Kas Bersih Minggu 10 benar (H14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I14",
+      "nilai": 66000000,
+      "points": 2,
+      "label": "Saldo Kas Minggu 10 benar (I14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "G15",
+      "nilai": 21000000,
+      "points": 2,
+      "label": "Total Kas Keluar Minggu 11 benar (G15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "H15",
+      "nilai": 59000000,
+      "points": 2,
+      "label": "Arus Kas Bersih Minggu 11 benar (H15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I15",
+      "nilai": 125000000,
+      "points": 2,
+      "label": "Saldo Kas Minggu 11 benar (I15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "G16",
+      "nilai": 21000000,
+      "points": 2,
+      "label": "Total Kas Keluar Minggu 12 benar (G16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "H16",
+      "nilai": 64000000,
+      "points": 2,
+      "label": "Arus Kas Bersih Minggu 12 benar (H16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I16",
+      "nilai": 189000000,
+      "points": 2,
+      "label": "Saldo Kas Minggu 12 benar (I16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "G17",
+      "nilai": 20000000,
+      "points": 2,
+      "label": "Total Kas Keluar Minggu 13 benar (G17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "H17",
+      "nilai": 70000000,
+      "points": 2,
+      "label": "Arus Kas Bersih Minggu 13 benar (H17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I17",
+      "nilai": 259000000,
+      "points": 2,
+      "label": "Saldo Kas Minggu 13 benar (I17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Arus Kas",
+      "range": "J5:J17",
+      "nilai": [
+        "Aman",
+        "Butuh Talangan",
+        "Butuh Talangan",
+        "Butuh Talangan",
+        "Butuh Talangan",
+        "Butuh Talangan",
+        "Butuh Talangan",
+        "Butuh Talangan",
+        "Aman",
+        "Aman",
+        "Aman",
+        "Aman",
+        "Aman"
+      ],
+      "points": 6,
+      "label": "Status semua minggu benar (J5:J17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Arus Kas",
+      "cell": "I20",
+      "nilai": "Minggu 5",
+      "points": 5,
+      "label": "Minggu dengan Saldo Terendah benar (I20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I21",
+      "nilai": 58000000,
+      "points": 6,
+      "label": "Besar Dana Talangan benar (I21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Arus Kas",
+      "cell": "I22",
+      "nilai": 7,
+      "points": 5,
+      "label": "Jumlah Minggu Butuh Talangan benar (I22)"
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "tugas": "X-14",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "range": "O6:Z6",
+      "nilai": [
+        0.7,
+        0.55,
+        0.45,
+        0.38,
+        0.32,
+        0.28,
+        0.25,
+        0.22,
+        0.2,
+        0.18,
+        0.16,
+        0.15
+      ],
+      "points": 8,
+      "label": "Retensi Januari 2026 benar (O6:Z6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "range": "B13:M13",
+      "nilai": [
+        0.3,
+        0.2143,
+        0.1818,
+        0.15560000000000002,
+        0.15789999999999998,
+        0.125,
+        0.10710000000000001,
+        0.12,
+        0.0909,
+        0.1,
+        0.11109999999999999,
+        0.0625
+      ],
+      "points": 8,
+      "label": "Churn Januari 2026 benar (B13:M13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "cell": "D20",
+      "nilai": 3.84,
+      "points": 2,
+      "label": "Jumlah Retensi Januari 2026 benar (D20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "cell": "F20",
+      "nilai": 768000,
+      "points": 2,
+      "label": "LTV Januari 2026 benar (F20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "cell": "H20",
+      "nilai": 0.51,
+      "points": 2,
+      "label": "LTV/CAC Januari 2026 benar (H20)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Analisis Cohort",
+      "cell": "I20",
+      "nilai": "Hentikan",
+      "points": 2,
+      "label": "Keputusan Januari 2026 benar (I20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "range": "O7:Z7",
+      "nilai": [
+        0.92,
+        0.86,
+        0.81,
+        0.77,
+        0.74,
+        0.71,
+        0.69,
+        0.67,
+        0.65,
+        0.63,
+        0.61,
+        0.6
+      ],
+      "points": 8,
+      "label": "Retensi Februari 2026 benar (O7:Z7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "range": "B14:M14",
+      "nilai": [
+        0.08,
+        0.0652,
+        0.0581,
+        0.049400000000000006,
+        0.039,
+        0.0405,
+        0.0282,
+        0.028999999999999998,
+        0.029900000000000003,
+        0.0308,
+        0.0317,
+        0.016399999999999998
+      ],
+      "points": 8,
+      "label": "Churn Februari 2026 benar (B14:M14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "cell": "D21",
+      "nilai": 8.66,
+      "points": 2,
+      "label": "Jumlah Retensi Februari 2026 benar (D21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "cell": "F21",
+      "nilai": 1732000,
+      "points": 2,
+      "label": "LTV Februari 2026 benar (F21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "cell": "H21",
+      "nilai": 4.33,
+      "points": 2,
+      "label": "LTV/CAC Februari 2026 benar (H21)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Analisis Cohort",
+      "cell": "I21",
+      "nilai": "Lanjutkan",
+      "points": 2,
+      "label": "Keputusan Februari 2026 benar (I21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "range": "O8:Z8",
+      "nilai": [
+        0.85,
+        0.74,
+        0.66,
+        0.6,
+        0.55,
+        0.51,
+        0.48,
+        0.45,
+        0.43,
+        0.41,
+        0.39,
+        0.38
+      ],
+      "points": 8,
+      "label": "Retensi Maret 2026 benar (O8:Z8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "range": "B15:M15",
+      "nilai": [
+        0.15,
+        0.1294,
+        0.1081,
+        0.0909,
+        0.0833,
+        0.0727,
+        0.0588,
+        0.0625,
+        0.0444,
+        0.04650000000000001,
+        0.048799999999999996,
+        0.0256
+      ],
+      "points": 8,
+      "label": "Churn Maret 2026 benar (B15:M15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "cell": "D22",
+      "nilai": 6.45,
+      "points": 2,
+      "label": "Jumlah Retensi Maret 2026 benar (D22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "cell": "F22",
+      "nilai": 1290000,
+      "points": 2,
+      "label": "LTV Maret 2026 benar (F22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "cell": "H22",
+      "nilai": 2.15,
+      "points": 2,
+      "label": "LTV/CAC Maret 2026 benar (H22)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Analisis Cohort",
+      "cell": "I22",
+      "nilai": "Lanjutkan",
+      "points": 2,
+      "label": "Keputusan Maret 2026 benar (I22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "range": "O9:Z9",
+      "nilai": [
+        0.88,
+        0.8,
+        0.74,
+        0.69,
+        0.65,
+        0.62,
+        0.59,
+        0.57,
+        0.55,
+        0.53,
+        0.51,
+        0.5
+      ],
+      "points": 8,
+      "label": "Retensi April 2026 benar (O9:Z9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "range": "B16:M16",
+      "nilai": [
+        0.12,
+        0.0909,
+        0.075,
+        0.0676,
+        0.057999999999999996,
+        0.0462,
+        0.0484,
+        0.0339,
+        0.0351,
+        0.0364,
+        0.0377,
+        0.0196
+      ],
+      "points": 8,
+      "label": "Churn April 2026 benar (B16:M16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "cell": "D23",
+      "nilai": 7.63,
+      "points": 2,
+      "label": "Jumlah Retensi April 2026 benar (D23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "cell": "F23",
+      "nilai": 1526000,
+      "points": 2,
+      "label": "LTV April 2026 benar (F23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "cell": "H23",
+      "nilai": 3.05,
+      "points": 2,
+      "label": "LTV/CAC April 2026 benar (H23)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Analisis Cohort",
+      "cell": "I23",
+      "nilai": "Lanjutkan",
+      "points": 2,
+      "label": "Keputusan April 2026 benar (I23)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Analisis Cohort",
+      "cell": "B26",
+      "nilai": "Iklan Berbayar",
+      "points": 1,
+      "label": "Kanal yang Dihentikan benar (B26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "cell": "B27",
+      "nilai": 0.51,
+      "points": 2,
+      "label": "LTV/CAC Terendah benar (B27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Cohort",
+      "cell": "B28",
+      "nilai": 400,
+      "points": 1,
+      "label": "Total Pelanggan benar (B28)"
+    }
+  ]
+}

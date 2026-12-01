@@ -1,0 +1,166 @@
+{
+  "tugas": "M-11",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C5",
+      "nilai": "Rina Wijaya",
+      "points": 5,
+      "label": "Nama Rapi Rina Wijaya benar (C5)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C6",
+      "nilai": "Agus Setiawan",
+      "points": 5,
+      "label": "Nama Rapi Agus Setiawan benar (C6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C7",
+      "nilai": "Hendra Saputra",
+      "points": 5,
+      "label": "Nama Rapi Hendra Saputra benar (C7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C8",
+      "nilai": "Putri Ayu Lestari",
+      "points": 5,
+      "label": "Nama Rapi Putri Ayu Lestari benar (C8)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C9",
+      "nilai": "Eko Prasetyo",
+      "points": 5,
+      "label": "Nama Rapi Eko Prasetyo benar (C9)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C10",
+      "nilai": "Siti Rahmawati",
+      "points": 5,
+      "label": "Nama Rapi Siti Rahmawati benar (C10)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C11",
+      "nilai": "Bambang Sutrisno",
+      "points": 5,
+      "label": "Nama Rapi Bambang Sutrisno benar (C11)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C12",
+      "nilai": "Maya Kusuma",
+      "points": 5,
+      "label": "Nama Rapi Maya Kusuma benar (C12)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C13",
+      "nilai": "Fajar Nugroho",
+      "points": 5,
+      "label": "Nama Rapi Fajar Nugroho benar (C13)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C14",
+      "nilai": "Citra Lestari",
+      "points": 5,
+      "label": "Nama Rapi Citra Lestari benar (C14)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C15",
+      "nilai": "Slamet Riyadi",
+      "points": 5,
+      "label": "Nama Rapi Slamet Riyadi benar (C15)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C16",
+      "nilai": "Ratna Dewi",
+      "points": 5,
+      "label": "Nama Rapi Ratna Dewi benar (C16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C17",
+      "nilai": "Joko Susilo",
+      "points": 5,
+      "label": "Nama Rapi Joko Susilo benar (C17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C18",
+      "nilai": "Dian Puspita",
+      "points": 5,
+      "label": "Nama Rapi Dian Puspita benar (C18)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C19",
+      "nilai": "Lukman Hakim",
+      "points": 5,
+      "label": "Nama Rapi Lukman Hakim benar (C19)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C20",
+      "nilai": "Anisa Rahmawati",
+      "points": 5,
+      "label": "Nama Rapi Anisa Rahmawati benar (C20)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C21",
+      "nilai": "Dewi Anggraini",
+      "points": 5,
+      "label": "Nama Rapi Dewi Anggraini benar (C21)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C22",
+      "nilai": "Hana Wijayanti",
+      "points": 5,
+      "label": "Nama Rapi Hana Wijayanti benar (C22)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C23",
+      "nilai": "Andi Pratama",
+      "points": 5,
+      "label": "Nama Rapi Andi Pratama benar (C23)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Buku Tamu",
+      "cell": "C24",
+      "nilai": "Budi Santoso",
+      "points": 5,
+      "label": "Nama Rapi Budi Santoso benar (C24)"
+    }
+  ]
+}

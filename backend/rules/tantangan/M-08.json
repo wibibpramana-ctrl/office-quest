@@ -1,0 +1,54 @@
+{
+  "tugas": "M-08",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Jadwal Piket",
+      "cell": "C6",
+      "nilai": "Bima",
+      "points": 17,
+      "label": "Selasa sore = Bima (C6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jadwal Piket",
+      "cell": "B9",
+      "nilai": "Tono",
+      "points": 17,
+      "label": "Jumat pagi = Tono (B9)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jadwal Piket",
+      "cell": "C13",
+      "nilai": "Dito",
+      "points": 17,
+      "label": "Selasa sore minggu 2 = Dito (C13)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jadwal Piket",
+      "cell": "B16",
+      "nilai": "Bima",
+      "points": 17,
+      "label": "Jumat pagi minggu 2 = Bima (B16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jadwal Piket",
+      "cell": "C10",
+      "nilai": "Bima",
+      "points": 16,
+      "label": "Sabtu sore dibetulkan = Bima (C10)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jadwal Piket",
+      "cell": "C15",
+      "nilai": "Tono",
+      "points": 16,
+      "label": "Kamis sore minggu 2 dibetulkan = Tono (C15)"
+    }
+  ]
+}

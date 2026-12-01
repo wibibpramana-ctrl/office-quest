@@ -1,0 +1,126 @@
+{
+  "tugas": "M-05",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Daftar Harga",
+      "range": "A5:A7",
+      "nilai": [
+        "Permen Kopi",
+        "Pensil 2B",
+        "Teh Melati"
+      ],
+      "points": 10,
+      "label": "Nama barang baris 5-7 terurut harga termurah-termahal"
+    },
+    {
+      "type": "value",
+      "sheet": "Daftar Harga",
+      "range": "B5:B7",
+      "nilai": [
+        1000,
+        2500,
+        3000
+      ],
+      "points": 10,
+      "label": "Harga baris 5-7 benar sebagai angka, termurah-termahal"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar Harga",
+      "range": "A8:A10",
+      "nilai": [
+        "Penghapus",
+        "Biskuit Cokelat",
+        "Penggaris 30 cm"
+      ],
+      "points": 10,
+      "label": "Nama barang baris 8-10 terurut harga termurah-termahal"
+    },
+    {
+      "type": "value",
+      "sheet": "Daftar Harga",
+      "range": "B8:B10",
+      "nilai": [
+        4500,
+        5000,
+        6500
+      ],
+      "points": 10,
+      "label": "Harga baris 8-10 benar sebagai angka, termurah-termahal"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar Harga",
+      "range": "A11:A13",
+      "nilai": [
+        "Kopi Sachet",
+        "Buku Tulis",
+        "Pulpen Gel"
+      ],
+      "points": 10,
+      "label": "Nama barang baris 11-13 terurut harga termurah-termahal"
+    },
+    {
+      "type": "value",
+      "sheet": "Daftar Harga",
+      "range": "B11:B13",
+      "nilai": [
+        7500,
+        10000,
+        12500
+      ],
+      "points": 10,
+      "label": "Harga baris 11-13 benar sebagai angka, termurah-termahal"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar Harga",
+      "range": "A14:A16",
+      "nilai": [
+        "Gula 1 kg",
+        "Teh Botol",
+        "Cokelat Batang"
+      ],
+      "points": 10,
+      "label": "Nama barang baris 14-16 terurut harga termurah-termahal"
+    },
+    {
+      "type": "value",
+      "sheet": "Daftar Harga",
+      "range": "B14:B16",
+      "nilai": [
+        15000,
+        17500,
+        20000
+      ],
+      "points": 10,
+      "label": "Harga baris 14-16 benar sebagai angka, termurah-termahal"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar Harga",
+      "range": "A17:A19",
+      "nilai": [
+        "Sabun Cuci",
+        "Susu Kotak",
+        "Kopi Bubuk 250 g"
+      ],
+      "points": 10,
+      "label": "Nama barang baris 17-19 terurut harga termurah-termahal"
+    },
+    {
+      "type": "value",
+      "sheet": "Daftar Harga",
+      "range": "B17:B19",
+      "nilai": [
+        22500,
+        25000,
+        35000
+      ],
+      "points": 10,
+      "label": "Harga baris 17-19 benar sebagai angka, termurah-termahal"
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "tugas": "M-14",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Laporan",
+      "range": "B5:B6",
+      "nilai": [
+        "Jasa fotokopi",
+        "Penjualan air mineral"
+      ],
+      "points": 3,
+      "label": "Keterangan baris 5-6 terurut tanggal"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan",
+      "range": "C5:C6",
+      "nilai": [
+        95000,
+        80000
+      ],
+      "points": 3,
+      "label": "Jumlah baris 5-6 terurut tanggal"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan",
+      "range": "B7:B8",
+      "nilai": [
+        "Penjualan kopi tubruk",
+        "Penjualan penghapus"
+      ],
+      "points": 3,
+      "label": "Keterangan baris 7-8 terurut tanggal"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan",
+      "range": "C7:C8",
+      "nilai": [
+        185000,
+        60000
+      ],
+      "points": 3,
+      "label": "Jumlah baris 7-8 terurut tanggal"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan",
+      "range": "B9:B10",
+      "nilai": [
+        "Penjualan teh melati",
+        "Penjualan teh botol"
+      ],
+      "points": 3,
+      "label": "Keterangan baris 9-10 terurut tanggal"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan",
+      "range": "C9:C10",
+      "nilai": [
+        175000,
+        160000
+      ],
+      "points": 3,
+      "label": "Jumlah baris 9-10 terurut tanggal"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan",
+      "range": "B11:B12",
+      "nilai": [
+        "Penjualan buku tulis",
+        "Penjualan sabun cuci"
+      ],
+      "points": 3,
+      "label": "Keterangan baris 11-12 terurut tanggal"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan",
+      "range": "C11:C12",
+      "nilai": [
+        240000,
+        145000
+      ],
+      "points": 3,
+      "label": "Jumlah baris 11-12 terurut tanggal"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan",
+      "range": "B13:B14",
+      "nilai": [
+        "Penjualan pulpen gel",
+        "Penjualan pensil 2B"
+      ],
+      "points": 3,
+      "label": "Keterangan baris 13-14 terurut tanggal"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan",
+      "range": "C13:C14",
+      "nilai": [
+        135000,
+        75000
+      ],
+      "points": 3,
+      "label": "Jumlah baris 13-14 terurut tanggal"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan",
+      "range": "B15:B16",
+      "nilai": [
+        "Penjualan susu kotak",
+        "Penjualan permen mint"
+      ],
+      "points": 3,
+      "label": "Keterangan baris 15-16 terurut tanggal"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan",
+      "range": "C15:C16",
+      "nilai": [
+        230000,
+        120000
+      ],
+      "points": 3,
+      "label": "Jumlah baris 15-16 terurut tanggal"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan",
+      "range": "B17:B18",
+      "nilai": [
+        "Penjualan gula pasir",
+        "Penjualan cokelat batang"
+      ],
+      "points": 3,
+      "label": "Keterangan baris 17-18 terurut tanggal"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan",
+      "range": "C17:C18",
+      "nilai": [
+        275000,
+        265000
+      ],
+      "points": 3,
+      "label": "Jumlah baris 17-18 terurut tanggal"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan",
+      "range": "B19:B20",
+      "nilai": [
+        "Penjualan buku bekas",
+        "Penjualan biskuit cokelat"
+      ],
+      "points": 3,
+      "label": "Keterangan baris 19-20 terurut tanggal"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan",
+      "range": "C19:C20",
+      "nilai": [
+        290000,
+        210000
+      ],
+      "points": 3,
+      "label": "Jumlah baris 19-20 terurut tanggal"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan",
+      "range": "B21:B22",
+      "nilai": [
+        "Jasa penjilidan",
+        "Jasa antar paket"
+      ],
+      "points": 3,
+      "label": "Keterangan baris 21-22 terurut tanggal"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan",
+      "range": "C21:C22",
+      "nilai": [
+        195000,
+        350000
+      ],
+      "points": 3,
+      "label": "Jumlah baris 21-22 terurut tanggal"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan",
+      "range": "B23:B24",
+      "nilai": [
+        "Jasa cetak kartu nama",
+        "Penjualan penggaris"
+      ],
+      "points": 3,
+      "label": "Keterangan baris 23-24 terurut tanggal"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan",
+      "range": "C23:C24",
+      "nilai": [
+        320000,
+        110000
+      ],
+      "points": 3,
+      "label": "Jumlah baris 23-24 terurut tanggal"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan",
+      "range": "B25:B26",
+      "nilai": [
+        "Penjualan kopi susu",
+        "Penjualan kopi sachet"
+      ],
+      "points": 3,
+      "label": "Keterangan baris 25-26 terurut tanggal"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan",
+      "range": "C25:C26",
+      "nilai": [
+        310000,
+        205000
+      ],
+      "points": 3,
+      "label": "Jumlah baris 25-26 terurut tanggal"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan",
+      "cell": "C27",
+      "nilai": 4230000,
+      "points": 34,
+      "label": "Total benar setelah 3 baris kosong dihapus (C27)"
+    }
+  ]
+}

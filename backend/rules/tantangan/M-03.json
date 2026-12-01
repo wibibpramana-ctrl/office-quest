@@ -1,0 +1,70 @@
+{
+  "tugas": "M-03",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Data Absensi",
+      "cell": "G5",
+      "nilai": 5,
+      "points": 13,
+      "label": "Jumlah Hadir Ratna Dewi benar (G5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Absensi",
+      "cell": "G6",
+      "nilai": 4,
+      "points": 13,
+      "label": "Jumlah Hadir Rizal Ramadhan benar (G6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Absensi",
+      "cell": "G7",
+      "nilai": 3,
+      "points": 13,
+      "label": "Jumlah Hadir Maya Kusuma benar (G7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Absensi",
+      "cell": "G8",
+      "nilai": 2,
+      "points": 13,
+      "label": "Jumlah Hadir Yoga Pratama benar (G8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Absensi",
+      "cell": "G9",
+      "nilai": 1,
+      "points": 12,
+      "label": "Jumlah Hadir Anisa Rahmawati benar (G9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Absensi",
+      "cell": "G10",
+      "nilai": 0,
+      "points": 12,
+      "label": "Jumlah Hadir Lina Marlina benar (G10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Absensi",
+      "cell": "G11",
+      "nilai": 4,
+      "points": 12,
+      "label": "Jumlah Hadir Sinta Maharani benar (G11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Absensi",
+      "cell": "G12",
+      "nilai": 3,
+      "points": 12,
+      "label": "Jumlah Hadir Agus Setiawan benar (G12)"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "tugas": "S-24",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "B138",
+      "nilai": 1818000,
+      "points": 6,
+      "label": "Total Ongkir Bandung benar (B138)"
+    },
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "C138",
+      "nilai": 202.0,
+      "points": 4,
+      "label": "Total Berat Bandung benar (C138)"
+    },
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "D138",
+      "nilai": 9000,
+      "points": 6,
+      "label": "Ongkir per Kg Bandung benar (D138)"
+    },
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "B139",
+      "nilai": 2760000,
+      "points": 6,
+      "label": "Total Ongkir Jakarta benar (B139)"
+    },
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "C139",
+      "nilai": 230.0,
+      "points": 4,
+      "label": "Total Berat Jakarta benar (C139)"
+    },
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "D139",
+      "nilai": 12000,
+      "points": 6,
+      "label": "Ongkir per Kg Jakarta benar (D139)"
+    },
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "B140",
+      "nilai": 1561000,
+      "points": 6,
+      "label": "Total Ongkir Makassar benar (B140)"
+    },
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "C140",
+      "nilai": 223.0,
+      "points": 4,
+      "label": "Total Berat Makassar benar (C140)"
+    },
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "D140",
+      "nilai": 7000,
+      "points": 6,
+      "label": "Ongkir per Kg Makassar benar (D140)"
+    },
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "B141",
+      "nilai": 2324000,
+      "points": 6,
+      "label": "Total Ongkir Medan benar (B141)"
+    },
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "C141",
+      "nilai": 166.0,
+      "points": 4,
+      "label": "Total Berat Medan benar (C141)"
+    },
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "D141",
+      "nilai": 14000,
+      "points": 6,
+      "label": "Ongkir per Kg Medan benar (D141)"
+    },
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "B142",
+      "nilai": 2040000,
+      "points": 6,
+      "label": "Total Ongkir Surabaya benar (B142)"
+    },
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "C142",
+      "nilai": 204.0,
+      "points": 4,
+      "label": "Total Berat Surabaya benar (C142)"
+    },
+    {
+      "type": "value",
+      "sheet": "Pengiriman",
+      "cell": "D142",
+      "nilai": 10000,
+      "points": 6,
+      "label": "Ongkir per Kg Surabaya benar (D142)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Pengiriman",
+      "cell": "D143",
+      "nilai": "Medan",
+      "points": 10,
+      "label": "Wilayah Termahal per Kg benar (D143)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Pengiriman",
+      "cell": "D144",
+      "nilai": "Makassar",
+      "points": 10,
+      "label": "Wilayah Termurah per Kg benar (D144)"
+    }
+  ]
+}

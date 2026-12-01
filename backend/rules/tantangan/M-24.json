@@ -1,0 +1,62 @@
+{
+  "tugas": "M-24",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Donasi",
+      "cell": "D37",
+      "nilai": 270000,
+      "points": 12,
+      "label": "Total Minggu 1 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Donasi",
+      "cell": "D38",
+      "nilai": 410000,
+      "points": 12,
+      "label": "Total Minggu 2 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Donasi",
+      "cell": "D39",
+      "nilai": 265000,
+      "points": 12,
+      "label": "Total Minggu 3 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Donasi",
+      "cell": "D40",
+      "nilai": 315000,
+      "points": 12,
+      "label": "Total Minggu 4 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Donasi",
+      "cell": "D41",
+      "nilai": 1260000,
+      "points": 20,
+      "label": "Total Bulan benar (D41)"
+    },
+    {
+      "type": "value",
+      "sheet": "Donasi",
+      "cell": "D42",
+      "nilai": 315000,
+      "points": 16,
+      "label": "Rata-rata per Minggu benar (D42)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Donasi",
+      "cell": "D43",
+      "nilai": "Minggu 2",
+      "points": 16,
+      "label": "Minggu Terbesar benar (D43)"
+    }
+  ]
+}

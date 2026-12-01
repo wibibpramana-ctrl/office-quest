@@ -1,0 +1,102 @@
+{
+  "tugas": "S-17",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "HPP Kopi",
+      "cell": "E5",
+      "nilai": 3000,
+      "points": 6,
+      "label": "Biaya per Cangkir Biji Kopi benar (E5)"
+    },
+    {
+      "type": "value",
+      "sheet": "HPP Kopi",
+      "cell": "E6",
+      "nilai": 2500,
+      "points": 6,
+      "label": "Biaya per Cangkir Susu benar (E6)"
+    },
+    {
+      "type": "value",
+      "sheet": "HPP Kopi",
+      "cell": "E7",
+      "nilai": 150,
+      "points": 6,
+      "label": "Biaya per Cangkir Gula benar (E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "HPP Kopi",
+      "cell": "E8",
+      "nilai": 1500,
+      "points": 6,
+      "label": "Biaya per Cangkir Cup benar (E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "HPP Kopi",
+      "cell": "E9",
+      "nilai": 200,
+      "points": 6,
+      "label": "Biaya per Cangkir Sedotan benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "HPP Kopi",
+      "cell": "E12",
+      "nilai": 7350,
+      "points": 20,
+      "label": "HPP per Cangkir benar (E12)"
+    },
+    {
+      "type": "value",
+      "sheet": "HPP Kopi",
+      "cell": "B16",
+      "nilai": 3150,
+      "points": 9,
+      "label": "Margin per Cangkir harga 10500 benar (B16)"
+    },
+    {
+      "type": "value",
+      "sheet": "HPP Kopi",
+      "cell": "C16",
+      "nilai": 0.3,
+      "points": 9,
+      "label": "Margin % harga 10500 benar (C16)"
+    },
+    {
+      "type": "value",
+      "sheet": "HPP Kopi",
+      "cell": "B17",
+      "nilai": 4900,
+      "points": 8,
+      "label": "Margin per Cangkir harga 12250 benar (B17)"
+    },
+    {
+      "type": "value",
+      "sheet": "HPP Kopi",
+      "cell": "C17",
+      "nilai": 0.4,
+      "points": 8,
+      "label": "Margin % harga 12250 benar (C17)"
+    },
+    {
+      "type": "value",
+      "sheet": "HPP Kopi",
+      "cell": "B18",
+      "nilai": 7350,
+      "points": 8,
+      "label": "Margin per Cangkir harga 14700 benar (B18)"
+    },
+    {
+      "type": "value",
+      "sheet": "HPP Kopi",
+      "cell": "C18",
+      "nilai": 0.5,
+      "points": 8,
+      "label": "Margin % harga 14700 benar (C18)"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "tugas": "M-09",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Data Paket",
+      "cell": "D36",
+      "nilai": 19,
+      "points": 50,
+      "label": "Jumlah Terkirim benar (D36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Paket",
+      "cell": "D37",
+      "nilai": 5,
+      "points": 50,
+      "label": "Jumlah Gagal benar (D37)"
+    }
+  ]
+}

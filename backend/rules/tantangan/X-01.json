@@ -1,0 +1,1022 @@
+{
+  "tugas": "X-01",
+  "pass": 90,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E4:G4",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-002: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E4:G4)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H4:I4",
+      "nilai": [
+        20,
+        20
+      ],
+      "points": 1,
+      "label": "INV-002: Qty Diterima dan Qty Faktur benar (H4:I4)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J4",
+      "nilai": 2,
+      "points": 0.5,
+      "label": "INV-002: Jumlah Kali Dibayar benar (J4)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K4",
+      "nilai": "Pembayaran Ganda",
+      "points": 1,
+      "label": "INV-002: Jenis Temuan benar (K4)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L4",
+      "nilai": 17000000,
+      "points": 1,
+      "label": "INV-002: Nilai Bermasalah benar (L4)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E5:G5",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Tidak"
+      ],
+      "points": 1,
+      "label": "INV-003: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E5:G5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H5:I5",
+      "nilai": [
+        500,
+        500
+      ],
+      "points": 1,
+      "label": "INV-003: Qty Diterima dan Qty Faktur benar (H5:I5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J5",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-003: Jumlah Kali Dibayar benar (J5)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K5",
+      "nilai": "Harga Berbeda dari PO",
+      "points": 1,
+      "label": "INV-003: Jenis Temuan benar (K5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L5",
+      "nilai": 3000000,
+      "points": 1,
+      "label": "INV-003: Nilai Bermasalah benar (L5)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E6:G6",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-004: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E6:G6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H6:I6",
+      "nilai": [
+        1000,
+        1000
+      ],
+      "points": 1,
+      "label": "INV-004: Qty Diterima dan Qty Faktur benar (H6:I6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J6",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-004: Jumlah Kali Dibayar benar (J6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K6",
+      "nilai": "Sesuai — Tidak Ada Temuan",
+      "points": 1,
+      "label": "INV-004: Jenis Temuan benar (K6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L6",
+      "nilai": 0,
+      "points": 1,
+      "label": "INV-004: Nilai Bermasalah benar (L6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E7:G7",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-005: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E7:G7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H7:I7",
+      "nilai": [
+        200,
+        200
+      ],
+      "points": 1,
+      "label": "INV-005: Qty Diterima dan Qty Faktur benar (H7:I7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J7",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-005: Jumlah Kali Dibayar benar (J7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K7",
+      "nilai": "Sesuai — Tidak Ada Temuan",
+      "points": 1,
+      "label": "INV-005: Jenis Temuan benar (K7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L7",
+      "nilai": 0,
+      "points": 1,
+      "label": "INV-005: Nilai Bermasalah benar (L7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E8:G8",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-006: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E8:G8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H8:I8",
+      "nilai": [
+        120,
+        150
+      ],
+      "points": 1,
+      "label": "INV-006: Qty Diterima dan Qty Faktur benar (H8:I8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J8",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-006: Jumlah Kali Dibayar benar (J8)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K8",
+      "nilai": "Qty Dibayar Melebihi Qty Diterima",
+      "points": 1,
+      "label": "INV-006: Jenis Temuan benar (K8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L8",
+      "nilai": 1860000,
+      "points": 1,
+      "label": "INV-006: Nilai Bermasalah benar (L8)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E9:G9",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-007: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E9:G9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H9:I9",
+      "nilai": [
+        50,
+        50
+      ],
+      "points": 1,
+      "label": "INV-007: Qty Diterima dan Qty Faktur benar (H9:I9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J9",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-007: Jumlah Kali Dibayar benar (J9)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K9",
+      "nilai": "Sesuai — Tidak Ada Temuan",
+      "points": 1,
+      "label": "INV-007: Jenis Temuan benar (K9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L9",
+      "nilai": 0,
+      "points": 1,
+      "label": "INV-007: Nilai Bermasalah benar (L9)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E10:G10",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Tidak"
+      ],
+      "points": 1,
+      "label": "INV-008: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E10:G10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H10:I10",
+      "nilai": [
+        300,
+        300
+      ],
+      "points": 1,
+      "label": "INV-008: Qty Diterima dan Qty Faktur benar (H10:I10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J10",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-008: Jumlah Kali Dibayar benar (J10)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K10",
+      "nilai": "Harga Berbeda dari PO",
+      "points": 1,
+      "label": "INV-008: Jenis Temuan benar (K10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L10",
+      "nilai": 2100000,
+      "points": 1,
+      "label": "INV-008: Nilai Bermasalah benar (L10)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E11:G11",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-009: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E11:G11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H11:I11",
+      "nilai": [
+        2000,
+        2000
+      ],
+      "points": 1,
+      "label": "INV-009: Qty Diterima dan Qty Faktur benar (H11:I11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J11",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-009: Jumlah Kali Dibayar benar (J11)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K11",
+      "nilai": "Sesuai — Tidak Ada Temuan",
+      "points": 1,
+      "label": "INV-009: Jenis Temuan benar (K11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L11",
+      "nilai": 0,
+      "points": 1,
+      "label": "INV-009: Nilai Bermasalah benar (L11)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E12:G12",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Tidak"
+      ],
+      "points": 1,
+      "label": "INV-010: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E12:G12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H12:I12",
+      "nilai": [
+        40,
+        40
+      ],
+      "points": 1,
+      "label": "INV-010: Qty Diterima dan Qty Faktur benar (H12:I12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J12",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-010: Jumlah Kali Dibayar benar (J12)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K12",
+      "nilai": "Harga Berbeda dari PO",
+      "points": 1,
+      "label": "INV-010: Jenis Temuan benar (K12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L12",
+      "nilai": 1800000,
+      "points": 1,
+      "label": "INV-010: Nilai Bermasalah benar (L12)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E13:G13",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-011: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E13:G13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H13:I13",
+      "nilai": [
+        80,
+        80
+      ],
+      "points": 1,
+      "label": "INV-011: Qty Diterima dan Qty Faktur benar (H13:I13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J13",
+      "nilai": 2,
+      "points": 0.5,
+      "label": "INV-011: Jumlah Kali Dibayar benar (J13)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K13",
+      "nilai": "Pembayaran Ganda",
+      "points": 1,
+      "label": "INV-011: Jenis Temuan benar (K13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L13",
+      "nilai": 4000000,
+      "points": 1,
+      "label": "INV-011: Nilai Bermasalah benar (L13)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E14:G14",
+      "nilai": [
+        "Ya",
+        "Tidak",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-012: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E14:G14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H14:I14",
+      "nilai": [
+        0,
+        10
+      ],
+      "points": 1,
+      "label": "INV-012: Qty Diterima dan Qty Faktur benar (H14:I14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J14",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-012: Jumlah Kali Dibayar benar (J14)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K14",
+      "nilai": "Tanpa Penerimaan",
+      "points": 1,
+      "label": "INV-012: Jenis Temuan benar (K14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L14",
+      "nilai": 25000000,
+      "points": 1,
+      "label": "INV-012: Nilai Bermasalah benar (L14)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E15:G15",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-013: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E15:G15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H15:I15",
+      "nilai": [
+        100,
+        100
+      ],
+      "points": 1,
+      "label": "INV-013: Qty Diterima dan Qty Faktur benar (H15:I15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J15",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-013: Jumlah Kali Dibayar benar (J15)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K15",
+      "nilai": "Sesuai — Tidak Ada Temuan",
+      "points": 1,
+      "label": "INV-013: Jenis Temuan benar (K15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L15",
+      "nilai": 0,
+      "points": 1,
+      "label": "INV-013: Nilai Bermasalah benar (L15)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E16:G16",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-014: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E16:G16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H16:I16",
+      "nilai": [
+        800,
+        800
+      ],
+      "points": 1,
+      "label": "INV-014: Qty Diterima dan Qty Faktur benar (H16:I16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J16",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-014: Jumlah Kali Dibayar benar (J16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K16",
+      "nilai": "Sesuai — Tidak Ada Temuan",
+      "points": 1,
+      "label": "INV-014: Jenis Temuan benar (K16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L16",
+      "nilai": 0,
+      "points": 1,
+      "label": "INV-014: Nilai Bermasalah benar (L16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E17:G17",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-015: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E17:G17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H17:I17",
+      "nilai": [
+        50,
+        60
+      ],
+      "points": 1,
+      "label": "INV-015: Qty Diterima dan Qty Faktur benar (H17:I17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J17",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-015: Jumlah Kali Dibayar benar (J17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K17",
+      "nilai": "Qty Dibayar Melebihi Qty Diterima",
+      "points": 1,
+      "label": "INV-015: Jenis Temuan benar (K17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L17",
+      "nilai": 3800000,
+      "points": 1,
+      "label": "INV-015: Nilai Bermasalah benar (L17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E18:G18",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-016: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E18:G18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H18:I18",
+      "nilai": [
+        5000,
+        5000
+      ],
+      "points": 1,
+      "label": "INV-016: Qty Diterima dan Qty Faktur benar (H18:I18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J18",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-016: Jumlah Kali Dibayar benar (J18)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K18",
+      "nilai": "Sesuai — Tidak Ada Temuan",
+      "points": 1,
+      "label": "INV-016: Jenis Temuan benar (K18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L18",
+      "nilai": 0,
+      "points": 1,
+      "label": "INV-016: Nilai Bermasalah benar (L18)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E19:G19",
+      "nilai": [
+        "Ya",
+        "Tidak",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-017: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E19:G19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H19:I19",
+      "nilai": [
+        0,
+        5
+      ],
+      "points": 1,
+      "label": "INV-017: Qty Diterima dan Qty Faktur benar (H19:I19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J19",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-017: Jumlah Kali Dibayar benar (J19)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K19",
+      "nilai": "Tanpa Penerimaan",
+      "points": 1,
+      "label": "INV-017: Jenis Temuan benar (K19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L19",
+      "nilai": 24000000,
+      "points": 1,
+      "label": "INV-017: Nilai Bermasalah benar (L19)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E20:G20",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-018: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E20:G20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H20:I20",
+      "nilai": [
+        400,
+        400
+      ],
+      "points": 1,
+      "label": "INV-018: Qty Diterima dan Qty Faktur benar (H20:I20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J20",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-018: Jumlah Kali Dibayar benar (J20)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K20",
+      "nilai": "Sesuai — Tidak Ada Temuan",
+      "points": 1,
+      "label": "INV-018: Jenis Temuan benar (K20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L20",
+      "nilai": 0,
+      "points": 1,
+      "label": "INV-018: Nilai Bermasalah benar (L20)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E21:G21",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Tidak"
+      ],
+      "points": 1,
+      "label": "INV-019: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E21:G21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H21:I21",
+      "nilai": [
+        1200,
+        1200
+      ],
+      "points": 1,
+      "label": "INV-019: Qty Diterima dan Qty Faktur benar (H21:I21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J21",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-019: Jumlah Kali Dibayar benar (J21)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K21",
+      "nilai": "Harga Berbeda dari PO",
+      "points": 1,
+      "label": "INV-019: Jenis Temuan benar (K21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L21",
+      "nilai": 3600000,
+      "points": 1,
+      "label": "INV-019: Nilai Bermasalah benar (L21)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E22:G22",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-020: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E22:G22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H22:I22",
+      "nilai": [
+        15,
+        15
+      ],
+      "points": 1,
+      "label": "INV-020: Qty Diterima dan Qty Faktur benar (H22:I22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J22",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-020: Jumlah Kali Dibayar benar (J22)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K22",
+      "nilai": "Sesuai — Tidak Ada Temuan",
+      "points": 1,
+      "label": "INV-020: Jenis Temuan benar (K22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L22",
+      "nilai": 0,
+      "points": 1,
+      "label": "INV-020: Nilai Bermasalah benar (L22)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E23:G23",
+      "nilai": [
+        "Ya",
+        "Ya",
+        "Ya"
+      ],
+      "points": 1,
+      "label": "INV-005B: Ada PO? / Ada Penerimaan? / Harga Cocok? benar (E23:G23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "H23:I23",
+      "nilai": [
+        200,
+        200
+      ],
+      "points": 1,
+      "label": "INV-005B: Qty Diterima dan Qty Faktur benar (H23:I23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "J23",
+      "nilai": 1,
+      "points": 0.5,
+      "label": "INV-005B: Jumlah Kali Dibayar benar (J23)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K23",
+      "nilai": "Pembayaran Ganda",
+      "points": 1,
+      "label": "INV-005B: Jenis Temuan benar (K23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "L23",
+      "nilai": 15000000,
+      "points": 1,
+      "label": "INV-005B: Nilai Bermasalah benar (L23)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E25:F25",
+      "nilai": [
+        "Tidak",
+        "Ya"
+      ],
+      "points": 1.5,
+      "label": "GR-021: Ada PO? / Ada Penerimaan? benar (E25:F25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "H25",
+      "nilai": 45,
+      "points": 1,
+      "label": "GR-021: Qty Diterima benar (H25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "I25:J25",
+      "nilai": [
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "GR-021: Qty Faktur dan Kali Dibayar benar (I25:J25)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K25",
+      "nilai": "Tanpa PO",
+      "points": 1.5,
+      "label": "GR-021: Jenis Temuan benar (K25)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "E26:F26",
+      "nilai": [
+        "Tidak",
+        "Ya"
+      ],
+      "points": 1.5,
+      "label": "GR-022: Ada PO? / Ada Penerimaan? benar (E26:F26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "H26",
+      "nilai": 12,
+      "points": 1,
+      "label": "GR-022: Qty Diterima benar (H26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jawaban_Pencocokan",
+      "range": "I26:J26",
+      "nilai": [
+        0,
+        0
+      ],
+      "points": 1,
+      "label": "GR-022: Qty Faktur dan Kali Dibayar benar (I26:J26)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Jawaban_Pencocokan",
+      "cell": "K26",
+      "nilai": "Tanpa PO",
+      "points": 1.5,
+      "label": "GR-022: Jenis Temuan benar (K26)"
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "tugas": "X-15",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "E7:E9",
+      "nilai": [
+        10200000,
+        16800000,
+        22200000
+      ],
+      "points": 3,
+      "label": "Biaya kombinasi Jabodetabek benar (E7:E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "E10:E12",
+      "nilai": [
+        11700000,
+        8550000,
+        15750000
+      ],
+      "points": 3,
+      "label": "Biaya kombinasi Jawa Barat benar (E10:E12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "E13:E15",
+      "nilai": [
+        7200000,
+        9600000,
+        13200000
+      ],
+      "points": 3,
+      "label": "Biaya kombinasi Jawa Tengah benar (E13:E15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "E16:E18",
+      "nilai": [
+        15400000,
+        9350000,
+        17600000
+      ],
+      "points": 3,
+      "label": "Biaya kombinasi Jawa Timur benar (E16:E18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "E19:E21",
+      "nilai": [
+        4400000,
+        5800000,
+        7200000
+      ],
+      "points": 3,
+      "label": "Biaya kombinasi Bali benar (E19:E21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "E22:E24",
+      "nilai": [
+        12250000,
+        14000000,
+        7350000
+      ],
+      "points": 3,
+      "label": "Biaya kombinasi Sumatera Utara benar (E22:E24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "E25:E27",
+      "nilai": [
+        8250000,
+        9250000,
+        5750000
+      ],
+      "points": 3,
+      "label": "Biaya kombinasi Sumatera Barat benar (E25:E27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "E28:E30",
+      "nilai": [
+        8100000,
+        6600000,
+        9000000
+      ],
+      "points": 3,
+      "label": "Biaya kombinasi Kalimantan benar (E28:E30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "C34:C41",
+      "nilai": [
+        10200000,
+        11700000,
+        9600000,
+        9350000,
+        5800000,
+        7350000,
+        5750000,
+        9000000
+      ],
+      "points": 8,
+      "label": "Biaya Saat Ini per wilayah benar (C34:C41)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "cell": "C42",
+      "nilai": 68750000,
+      "points": 4,
+      "label": "Total Biaya Saat Ini benar (C42)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "B45:B47",
+      "nilai": [
+        2100,
+        2300,
+        1800
+      ],
+      "points": 4,
+      "label": "Volume per gudang saat ini benar (B45:B47)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Optimasi",
+      "range": "D45:D47",
+      "nilai": [
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "points": 2,
+      "label": "Status kapasitas saat ini benar (D45:D47)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Optimasi",
+      "cell": "B51",
+      "nilai": "Jakarta",
+      "points": 1,
+      "label": "Gudang Usulan Jabodetabek benar (B51)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "C51:E51",
+      "nilai": [
+        10200000,
+        16800000,
+        22200000
+      ],
+      "points": 2,
+      "label": "Biaya per gudang Jabodetabek benar (C51:E51)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "cell": "F51",
+      "nilai": 10200000,
+      "points": 1,
+      "label": "Biaya yang Dipilih Jabodetabek benar (F51)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Optimasi",
+      "cell": "B52",
+      "nilai": "Surabaya",
+      "points": 1,
+      "label": "Gudang Usulan Jawa Barat benar (B52)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "C52:E52",
+      "nilai": [
+        11700000,
+        8550000,
+        15750000
+      ],
+      "points": 2,
+      "label": "Biaya per gudang Jawa Barat benar (C52:E52)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "cell": "F52",
+      "nilai": 8550000,
+      "points": 1,
+      "label": "Biaya yang Dipilih Jawa Barat benar (F52)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Optimasi",
+      "cell": "B53",
+      "nilai": "Jakarta",
+      "points": 1,
+      "label": "Gudang Usulan Jawa Tengah benar (B53)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "C53:E53",
+      "nilai": [
+        7200000,
+        9600000,
+        13200000
+      ],
+      "points": 2,
+      "label": "Biaya per gudang Jawa Tengah benar (C53:E53)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "cell": "F53",
+      "nilai": 7200000,
+      "points": 1,
+      "label": "Biaya yang Dipilih Jawa Tengah benar (F53)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Optimasi",
+      "cell": "B54",
+      "nilai": "Surabaya",
+      "points": 1,
+      "label": "Gudang Usulan Jawa Timur benar (B54)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "C54:E54",
+      "nilai": [
+        15400000,
+        9350000,
+        17600000
+      ],
+      "points": 2,
+      "label": "Biaya per gudang Jawa Timur benar (C54:E54)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "cell": "F54",
+      "nilai": 9350000,
+      "points": 1,
+      "label": "Biaya yang Dipilih Jawa Timur benar (F54)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Optimasi",
+      "cell": "B55",
+      "nilai": "Jakarta",
+      "points": 1,
+      "label": "Gudang Usulan Bali benar (B55)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "C55:E55",
+      "nilai": [
+        4400000,
+        5800000,
+        7200000
+      ],
+      "points": 2,
+      "label": "Biaya per gudang Bali benar (C55:E55)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "cell": "F55",
+      "nilai": 4400000,
+      "points": 1,
+      "label": "Biaya yang Dipilih Bali benar (F55)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Optimasi",
+      "cell": "B56",
+      "nilai": "Medan",
+      "points": 1,
+      "label": "Gudang Usulan Sumatera Utara benar (B56)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "C56:E56",
+      "nilai": [
+        12250000,
+        14000000,
+        7350000
+      ],
+      "points": 2,
+      "label": "Biaya per gudang Sumatera Utara benar (C56:E56)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "cell": "F56",
+      "nilai": 7350000,
+      "points": 1,
+      "label": "Biaya yang Dipilih Sumatera Utara benar (F56)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Optimasi",
+      "cell": "B57",
+      "nilai": "Medan",
+      "points": 1,
+      "label": "Gudang Usulan Sumatera Barat benar (B57)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "C57:E57",
+      "nilai": [
+        8250000,
+        9250000,
+        5750000
+      ],
+      "points": 2,
+      "label": "Biaya per gudang Sumatera Barat benar (C57:E57)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "cell": "F57",
+      "nilai": 5750000,
+      "points": 1,
+      "label": "Biaya yang Dipilih Sumatera Barat benar (F57)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Optimasi",
+      "cell": "B58",
+      "nilai": "Surabaya",
+      "points": 1,
+      "label": "Gudang Usulan Kalimantan benar (B58)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "C58:E58",
+      "nilai": [
+        8100000,
+        6600000,
+        9000000
+      ],
+      "points": 2,
+      "label": "Biaya per gudang Kalimantan benar (C58:E58)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "cell": "F58",
+      "nilai": 6600000,
+      "points": 1,
+      "label": "Biaya yang Dipilih Kalimantan benar (F58)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "cell": "F59",
+      "nilai": 59400000,
+      "points": 8,
+      "label": "Total Biaya Usulan benar (F59)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "range": "B62:B64",
+      "nilai": [
+        2400,
+        2600,
+        1200
+      ],
+      "points": 4,
+      "label": "Volume per gudang usulan benar (B62:B64)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Optimasi",
+      "range": "D62:D64",
+      "nilai": [
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "points": 2,
+      "label": "Status kapasitas usulan benar (D62:D64)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "cell": "C67",
+      "nilai": 68750000,
+      "points": 2,
+      "label": "Total Biaya Saat Ini (pembuktian) benar (C67)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "cell": "C68",
+      "nilai": 59400000,
+      "points": 4,
+      "label": "Total Biaya Usulan (pembuktian) benar (C68)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "cell": "C69",
+      "nilai": 9350000,
+      "points": 3,
+      "label": "Penghematan benar (C69)"
+    },
+    {
+      "type": "value",
+      "sheet": "Optimasi",
+      "cell": "C70",
+      "nilai": 0.136,
+      "points": 3,
+      "label": "Penghematan (%) benar (C70)"
+    }
+  ]
+}

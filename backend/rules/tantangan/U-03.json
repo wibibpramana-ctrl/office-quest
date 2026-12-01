@@ -1,0 +1,110 @@
+{
+  "tugas": "U-03",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Anggaran Proyek",
+      "cell": "D5",
+      "nilai": 28000000,
+      "points": 7,
+      "label": "Sisa Tahap 1 — Perencanaan benar (D5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Proyek",
+      "cell": "E5",
+      "nilai": 0.65,
+      "points": 7,
+      "label": "Serapan Tahap 1 — Perencanaan benar (E5)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Anggaran Proyek",
+      "cell": "F5",
+      "nilai": "Aman",
+      "points": 7,
+      "label": "Status Tahap 1 — Perencanaan benar (F5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Proyek",
+      "cell": "D6",
+      "nilai": 24000000,
+      "points": 7,
+      "label": "Sisa Tahap 2 — Pengadaan benar (D6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Proyek",
+      "cell": "E6",
+      "nilai": 0.8,
+      "points": 7,
+      "label": "Serapan Tahap 2 — Pengadaan benar (E6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Anggaran Proyek",
+      "cell": "F6",
+      "nilai": "Aman",
+      "points": 7,
+      "label": "Status Tahap 2 — Pengadaan benar (F6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Proyek",
+      "cell": "D7",
+      "nilai": 0,
+      "points": 7,
+      "label": "Sisa Tahap 3 — Pelaksanaan benar (D7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Proyek",
+      "cell": "E7",
+      "nilai": 1.0,
+      "points": 7,
+      "label": "Serapan Tahap 3 — Pelaksanaan benar (E7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Anggaran Proyek",
+      "cell": "F7",
+      "nilai": "Waspada",
+      "points": 7,
+      "label": "Status Tahap 3 — Pelaksanaan benar (F7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Proyek",
+      "cell": "D8",
+      "nilai": -7500000,
+      "points": 7,
+      "label": "Sisa Tahap 4 — Penutupan benar (D8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Proyek",
+      "cell": "E8",
+      "nilai": 1.15,
+      "points": 7,
+      "label": "Serapan Tahap 4 — Penutupan benar (E8)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Anggaran Proyek",
+      "cell": "F8",
+      "nilai": "Lewat",
+      "points": 7,
+      "label": "Status Tahap 4 — Penutupan benar (F8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran Proyek",
+      "cell": "F11",
+      "nilai": 44500000,
+      "points": 16,
+      "label": "Sisa Dana Keseluruhan Proyek benar (F11)"
+    }
+  ]
+}

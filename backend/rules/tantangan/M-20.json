@@ -1,0 +1,98 @@
+{
+ "tugas": "M-20",
+ "pass": 70,
+ "checks": [
+  {
+   "type": "teks",
+   "sheet": "Tim Kantor",
+   "range": "A5:C7",
+   "nilai": [
+    "Putri Ayu Lestari",
+    "Direktur",
+    "Manajemen",
+    "Budi Santoso",
+    "Manager",
+    "Operasional",
+    "Ratna Dewi",
+    "Manager",
+    "Keuangan"
+   ],
+   "points": 20,
+   "label": "Baris 5-7 terurut tingkat jabatan"
+  },
+  {
+   "type": "teks",
+   "sheet": "Tim Kantor",
+   "range": "A8:C10",
+   "nilai": [
+    "Bambang Sutrisno",
+    "Supervisor",
+    "Operasional",
+    "Dewi Anggraini",
+    "Supervisor",
+    "SDM",
+    "Agus Prasetyo",
+    "Senior Staff",
+    "Produksi"
+   ],
+   "points": 20,
+   "label": "Baris 8-10 terurut tingkat jabatan"
+  },
+  {
+   "type": "teks",
+   "sheet": "Tim Kantor",
+   "range": "A11:C13",
+   "nilai": [
+    "Sari Wulandari",
+    "Senior Staff",
+    "SDM",
+    "Andi Wijaya",
+    "Staff",
+    "IT",
+    "Fajar Nugroho",
+    "Staff",
+    "Keuangan"
+   ],
+   "points": 20,
+   "label": "Baris 11-13 terurut tingkat jabatan"
+  },
+  {
+   "type": "teks",
+   "sheet": "Tim Kantor",
+   "range": "A14:C16",
+   "nilai": [
+    "Maya Kusuma",
+    "Staff",
+    "Pemasaran",
+    "Andika Pratama",
+    "Magang",
+    "Operasional",
+    "Dian Puspita",
+    "Magang",
+    "Pemasaran"
+   ],
+   "points": 20,
+   "label": "Baris 14-16 terurut tingkat jabatan"
+  },
+  {
+   "type": "value",
+   "sheet": "Tim Kantor",
+   "cell": "B17",
+   "nilai": 12,
+   "points": 10,
+   "label": "Total Anggota benar (B17)"
+  },
+  {
+   "type": "teks_tepat",
+   "sheet": "Tim Kantor",
+   "range": "A4:C4",
+   "nilai": [
+    "Nama",
+    "Jabatan",
+    "Divisi"
+   ],
+   "points": 10,
+   "label": "Judul kolom dibetulkan (A4:C4)"
+  }
+ ]
+}

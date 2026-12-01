@@ -1,0 +1,414 @@
+{
+  "tugas": "U-22",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B208",
+      "nilai": 370000,
+      "points": 2,
+      "label": "Tunai Diharapkan 2026-11-23 benar (B208)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "D208",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih Tunai 2026-11-23 benar (D208)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "E208",
+      "nilai": 0,
+      "points": 2,
+      "label": "QRIS Diharapkan 2026-11-23 benar (E208)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "G208",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih QRIS 2026-11-23 benar (G208)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "H208",
+      "nilai": 226550,
+      "points": 2,
+      "label": "E-Wallet Diharapkan 2026-11-23 benar (H208)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "J208",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih E-Wallet 2026-11-23 benar (J208)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "K208",
+      "nilai": 0,
+      "points": 1,
+      "label": "Selisih Bersih 2026-11-23 benar (K208)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B209",
+      "nilai": 110000,
+      "points": 2,
+      "label": "Tunai Diharapkan 2026-11-24 benar (B209)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "D209",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih Tunai 2026-11-24 benar (D209)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "E209",
+      "nilai": 258180,
+      "points": 2,
+      "label": "QRIS Diharapkan 2026-11-24 benar (E209)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "G209",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih QRIS 2026-11-24 benar (G209)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "H209",
+      "nilai": 128050,
+      "points": 2,
+      "label": "E-Wallet Diharapkan 2026-11-24 benar (H209)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "J209",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih E-Wallet 2026-11-24 benar (J209)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "K209",
+      "nilai": 0,
+      "points": 1,
+      "label": "Selisih Bersih 2026-11-24 benar (K209)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B210",
+      "nilai": 270000,
+      "points": 2,
+      "label": "Tunai Diharapkan 2026-11-25 benar (B210)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "D210",
+      "nilai": -150000,
+      "points": 2,
+      "label": "Selisih Tunai 2026-11-25 benar (D210)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "E210",
+      "nilai": 521325,
+      "points": 2,
+      "label": "QRIS Diharapkan 2026-11-25 benar (E210)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "G210",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih QRIS 2026-11-25 benar (G210)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "H210",
+      "nilai": 113275,
+      "points": 2,
+      "label": "E-Wallet Diharapkan 2026-11-25 benar (H210)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "J210",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih E-Wallet 2026-11-25 benar (J210)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "K210",
+      "nilai": -150000,
+      "points": 1,
+      "label": "Selisih Bersih 2026-11-25 benar (K210)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B211",
+      "nilai": 275000,
+      "points": 2,
+      "label": "Tunai Diharapkan 2026-11-26 benar (B211)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "D211",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih Tunai 2026-11-26 benar (D211)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "E211",
+      "nilai": 233355,
+      "points": 2,
+      "label": "QRIS Diharapkan 2026-11-26 benar (E211)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "G211",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih QRIS 2026-11-26 benar (G211)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "H211",
+      "nilai": 206850,
+      "points": 2,
+      "label": "E-Wallet Diharapkan 2026-11-26 benar (H211)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "J211",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih E-Wallet 2026-11-26 benar (J211)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "K211",
+      "nilai": 0,
+      "points": 1,
+      "label": "Selisih Bersih 2026-11-26 benar (K211)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B212",
+      "nilai": 280000,
+      "points": 2,
+      "label": "Tunai Diharapkan 2026-11-27 benar (B212)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "D212",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih Tunai 2026-11-27 benar (D212)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "E212",
+      "nilai": 441885,
+      "points": 2,
+      "label": "QRIS Diharapkan 2026-11-27 benar (E212)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "G212",
+      "nilai": -75000,
+      "points": 2,
+      "label": "Selisih QRIS 2026-11-27 benar (G212)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "H212",
+      "nilai": 157600,
+      "points": 2,
+      "label": "E-Wallet Diharapkan 2026-11-27 benar (H212)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "J212",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih E-Wallet 2026-11-27 benar (J212)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "K212",
+      "nilai": -75000,
+      "points": 1,
+      "label": "Selisih Bersih 2026-11-27 benar (K212)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B213",
+      "nilai": 345000,
+      "points": 2,
+      "label": "Tunai Diharapkan 2026-11-28 benar (B213)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "D213",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih Tunai 2026-11-28 benar (D213)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "E213",
+      "nilai": 332655,
+      "points": 2,
+      "label": "QRIS Diharapkan 2026-11-28 benar (E213)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "G213",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih QRIS 2026-11-28 benar (G213)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "H213",
+      "nilai": 9850,
+      "points": 2,
+      "label": "E-Wallet Diharapkan 2026-11-28 benar (H213)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "J213",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih E-Wallet 2026-11-28 benar (J213)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "K213",
+      "nilai": 0,
+      "points": 1,
+      "label": "Selisih Bersih 2026-11-28 benar (K213)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B214",
+      "nilai": 495000,
+      "points": 2,
+      "label": "Tunai Diharapkan 2026-11-29 benar (B214)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "D214",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih Tunai 2026-11-29 benar (D214)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "E214",
+      "nilai": 521325,
+      "points": 2,
+      "label": "QRIS Diharapkan 2026-11-29 benar (E214)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "G214",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih QRIS 2026-11-29 benar (G214)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "H214",
+      "nilai": 128050,
+      "points": 2,
+      "label": "E-Wallet Diharapkan 2026-11-29 benar (H214)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "J214",
+      "nilai": 0,
+      "points": 2,
+      "label": "Selisih E-Wallet 2026-11-29 benar (J214)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "K214",
+      "nilai": 0,
+      "points": 1,
+      "label": "Selisih Bersih 2026-11-29 benar (K214)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Rekonsiliasi",
+      "range": "L208:L214",
+      "nilai": [
+        "Wajar",
+        "Wajar",
+        "Selidiki",
+        "Wajar",
+        "Selidiki",
+        "Wajar",
+        "Wajar"
+      ],
+      "points": 9,
+      "label": "Status semua hari benar (L208:L214)"
+    }
+  ]
+}

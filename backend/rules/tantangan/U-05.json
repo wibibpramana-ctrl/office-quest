@@ -1,0 +1,734 @@
+{
+  "tugas": "U-05",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E5",
+      "nilai": 60,
+      "points": 1,
+      "label": "Rata-Rata Kopi Tubruk benar (E5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F5",
+      "nilai": 72,
+      "points": 1,
+      "label": "Stok Usulan Kopi Tubruk benar (F5)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H5",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Kopi Tubruk benar (H5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E6",
+      "nilai": 85,
+      "points": 1,
+      "label": "Rata-Rata Kopi Susu benar (E6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F6",
+      "nilai": 102,
+      "points": 1,
+      "label": "Stok Usulan Kopi Susu benar (F6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H6",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Kopi Susu benar (H6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E7",
+      "nilai": 120,
+      "points": 1,
+      "label": "Rata-Rata Gula Pasir 1 kg benar (E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F7",
+      "nilai": 144,
+      "points": 1,
+      "label": "Stok Usulan Gula Pasir 1 kg benar (F7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H7",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Gula Pasir 1 kg benar (H7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E8",
+      "nilai": 45,
+      "points": 1,
+      "label": "Rata-Rata Teh Melati benar (E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F8",
+      "nilai": 54,
+      "points": 1,
+      "label": "Stok Usulan Teh Melati benar (F8)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H8",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Teh Melati benar (H8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E9",
+      "nilai": 70,
+      "points": 1,
+      "label": "Rata-Rata Biskuit Cokelat benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F9",
+      "nilai": 84,
+      "points": 1,
+      "label": "Stok Usulan Biskuit Cokelat benar (F9)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H9",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Biskuit Cokelat benar (H9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E10",
+      "nilai": 150,
+      "points": 1,
+      "label": "Rata-Rata Permen Mint benar (E10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F10",
+      "nilai": 180,
+      "points": 1,
+      "label": "Stok Usulan Permen Mint benar (F10)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H10",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Permen Mint benar (H10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E11",
+      "nilai": 40,
+      "points": 1,
+      "label": "Rata-Rata Permen Jahe benar (E11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F11",
+      "nilai": 48,
+      "points": 1,
+      "label": "Stok Usulan Permen Jahe benar (F11)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H11",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Permen Jahe benar (H11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E12",
+      "nilai": 95,
+      "points": 1,
+      "label": "Rata-Rata Permen Stroberi benar (E12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F12",
+      "nilai": 114,
+      "points": 1,
+      "label": "Stok Usulan Permen Stroberi benar (F12)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H12",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Permen Stroberi benar (H12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E13",
+      "nilai": 110,
+      "points": 1,
+      "label": "Rata-Rata Kopi Hitam Sachet benar (E13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F13",
+      "nilai": 132,
+      "points": 1,
+      "label": "Stok Usulan Kopi Hitam Sachet benar (F13)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H13",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Kopi Hitam Sachet benar (H13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E14",
+      "nilai": 130,
+      "points": 1,
+      "label": "Rata-Rata Air Mineral 600 ml benar (E14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F14",
+      "nilai": 156,
+      "points": 1,
+      "label": "Stok Usulan Air Mineral 600 ml benar (F14)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H14",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Air Mineral 600 ml benar (H14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E15",
+      "nilai": 75,
+      "points": 1,
+      "label": "Rata-Rata Mie Instan Goreng benar (E15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F15",
+      "nilai": 90,
+      "points": 1,
+      "label": "Stok Usulan Mie Instan Goreng benar (F15)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H15",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Mie Instan Goreng benar (H15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E16",
+      "nilai": 65,
+      "points": 1,
+      "label": "Rata-Rata Mie Instan Kuah benar (E16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F16",
+      "nilai": 78,
+      "points": 1,
+      "label": "Stok Usulan Mie Instan Kuah benar (F16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H16",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Mie Instan Kuah benar (H16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E17",
+      "nilai": 25,
+      "points": 1,
+      "label": "Rata-Rata Beras 5 kg benar (E17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F17",
+      "nilai": 30,
+      "points": 1,
+      "label": "Stok Usulan Beras 5 kg benar (F17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H17",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Beras 5 kg benar (H17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E18",
+      "nilai": 55,
+      "points": 1,
+      "label": "Rata-Rata Minyak Goreng 1 L benar (E18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F18",
+      "nilai": 66,
+      "points": 1,
+      "label": "Stok Usulan Minyak Goreng 1 L benar (F18)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H18",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Minyak Goreng 1 L benar (H18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E19",
+      "nilai": 90,
+      "points": 1,
+      "label": "Rata-Rata Susu UHT 1 L benar (E19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F19",
+      "nilai": 108,
+      "points": 1,
+      "label": "Stok Usulan Susu UHT 1 L benar (F19)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H19",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Susu UHT 1 L benar (H19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E20",
+      "nilai": 100,
+      "points": 1,
+      "label": "Rata-Rata Roti Tawar benar (E20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F20",
+      "nilai": 120,
+      "points": 1,
+      "label": "Stok Usulan Roti Tawar benar (F20)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H20",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Roti Tawar benar (H20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E21",
+      "nilai": 35,
+      "points": 1,
+      "label": "Rata-Rata Telur Ayam (kg) benar (E21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F21",
+      "nilai": 42,
+      "points": 1,
+      "label": "Stok Usulan Telur Ayam (kg) benar (F21)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H21",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Telur Ayam (kg) benar (H21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E22",
+      "nilai": 50,
+      "points": 1,
+      "label": "Rata-Rata Sabun Mandi benar (E22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F22",
+      "nilai": 60,
+      "points": 1,
+      "label": "Stok Usulan Sabun Mandi benar (F22)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H22",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Sabun Mandi benar (H22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E23",
+      "nilai": 80,
+      "points": 1,
+      "label": "Rata-Rata Sampo Sachet benar (E23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F23",
+      "nilai": 96,
+      "points": 1,
+      "label": "Stok Usulan Sampo Sachet benar (F23)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H23",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Sampo Sachet benar (H23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E24",
+      "nilai": 30,
+      "points": 1,
+      "label": "Rata-Rata Pasta Gigi benar (E24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F24",
+      "nilai": 36,
+      "points": 1,
+      "label": "Stok Usulan Pasta Gigi benar (F24)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H24",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Pasta Gigi benar (H24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E25",
+      "nilai": 105,
+      "points": 1,
+      "label": "Rata-Rata Tisu Wajah benar (E25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F25",
+      "nilai": 126,
+      "points": 1,
+      "label": "Stok Usulan Tisu Wajah benar (F25)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H25",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Tisu Wajah benar (H25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E26",
+      "nilai": 140,
+      "points": 1,
+      "label": "Rata-Rata Kopi Gula Aren benar (E26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F26",
+      "nilai": 168,
+      "points": 1,
+      "label": "Stok Usulan Kopi Gula Aren benar (F26)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H26",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Kopi Gula Aren benar (H26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E27",
+      "nilai": 20,
+      "points": 1,
+      "label": "Rata-Rata Cokelat Batang benar (E27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F27",
+      "nilai": 24,
+      "points": 1,
+      "label": "Stok Usulan Cokelat Batang benar (F27)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H27",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Cokelat Batang benar (H27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E28",
+      "nilai": 115,
+      "points": 1,
+      "label": "Rata-Rata Kerupuk benar (E28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F28",
+      "nilai": 138,
+      "points": 1,
+      "label": "Stok Usulan Kerupuk benar (F28)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H28",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Kerupuk benar (H28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E29",
+      "nilai": 160,
+      "points": 1,
+      "label": "Rata-Rata Kacang Tanah benar (E29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F29",
+      "nilai": 192,
+      "points": 1,
+      "label": "Stok Usulan Kacang Tanah benar (F29)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H29",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Kacang Tanah benar (H29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E30",
+      "nilai": 125,
+      "points": 1,
+      "label": "Rata-Rata Teh Celup benar (E30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F30",
+      "nilai": 150,
+      "points": 1,
+      "label": "Stok Usulan Teh Celup benar (F30)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H30",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Teh Celup benar (H30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E31",
+      "nilai": 15,
+      "points": 1,
+      "label": "Rata-Rata Susu Kental Manis benar (E31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F31",
+      "nilai": 18,
+      "points": 1,
+      "label": "Stok Usulan Susu Kental Manis benar (F31)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H31",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Susu Kental Manis benar (H31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E32",
+      "nilai": 170,
+      "points": 1,
+      "label": "Rata-Rata Kecap Manis benar (E32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F32",
+      "nilai": 204,
+      "points": 1,
+      "label": "Stok Usulan Kecap Manis benar (F32)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H32",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Kecap Manis benar (H32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E33",
+      "nilai": 135,
+      "points": 1,
+      "label": "Rata-Rata Saus Sambal benar (E33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F33",
+      "nilai": 162,
+      "points": 1,
+      "label": "Stok Usulan Saus Sambal benar (F33)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H33",
+      "nilai": "Cukup",
+      "points": 1,
+      "label": "Status Saus Sambal benar (H33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "E34",
+      "nilai": 145,
+      "points": 1,
+      "label": "Rata-Rata Garam Dapur benar (E34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "F34",
+      "nilai": 174,
+      "points": 1,
+      "label": "Stok Usulan Garam Dapur benar (F34)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Prediksi Stok",
+      "cell": "H34",
+      "nilai": "Pesan",
+      "points": 1,
+      "label": "Status Garam Dapur benar (H34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Prediksi Stok",
+      "cell": "H37",
+      "nilai": 15,
+      "points": 10,
+      "label": "Jumlah Barang yang Perlu Dipesan benar (H37)"
+    }
+  ]
+}

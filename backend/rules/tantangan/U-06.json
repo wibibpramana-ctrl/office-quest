@@ -1,0 +1,765 @@
+{
+  "tugas": "U-06",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E5",
+      "nilai": 100,
+      "points": 1,
+      "label": "Skor Masa Kerja Maya Anggraini benar (E5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F5",
+      "nilai": 99.0,
+      "points": 1,
+      "label": "Skor Akhir Maya Anggraini benar (F5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G5",
+      "nilai": 1,
+      "points": 1,
+      "label": "Peringkat Maya Anggraini benar (G5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E6",
+      "nilai": 100,
+      "points": 1,
+      "label": "Skor Masa Kerja Dian Cahyono benar (E6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F6",
+      "nilai": 97.4,
+      "points": 1,
+      "label": "Skor Akhir Dian Cahyono benar (F6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G6",
+      "nilai": 2,
+      "points": 1,
+      "label": "Peringkat Dian Cahyono benar (G6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E7",
+      "nilai": 100,
+      "points": 1,
+      "label": "Skor Masa Kerja Rizky Ananda benar (E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F7",
+      "nilai": 96.6,
+      "points": 1,
+      "label": "Skor Akhir Rizky Ananda benar (F7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G7",
+      "nilai": 3,
+      "points": 1,
+      "label": "Peringkat Rizky Ananda benar (G7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E8",
+      "nilai": 90,
+      "points": 1,
+      "label": "Skor Masa Kerja Dedi Supriadi benar (E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F8",
+      "nilai": 93.8,
+      "points": 1,
+      "label": "Skor Akhir Dedi Supriadi benar (F8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G8",
+      "nilai": 4,
+      "points": 1,
+      "label": "Peringkat Dedi Supriadi benar (G8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E9",
+      "nilai": 80,
+      "points": 1,
+      "label": "Skor Masa Kerja Joko Santoso benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F9",
+      "nilai": 91.5,
+      "points": 1,
+      "label": "Skor Akhir Joko Santoso benar (F9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G9",
+      "nilai": 5,
+      "points": 1,
+      "label": "Peringkat Joko Santoso benar (G9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E10",
+      "nilai": 70,
+      "points": 1,
+      "label": "Skor Masa Kerja Sari Melati benar (E10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F10",
+      "nilai": 86.2,
+      "points": 1,
+      "label": "Skor Akhir Sari Melati benar (F10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G10",
+      "nilai": 7,
+      "points": 1,
+      "label": "Peringkat Sari Melati benar (G10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E11",
+      "nilai": 60,
+      "points": 1,
+      "label": "Skor Masa Kerja Ayu Lestari benar (E11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F11",
+      "nilai": 83.4,
+      "points": 1,
+      "label": "Skor Akhir Ayu Lestari benar (F11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G11",
+      "nilai": 10,
+      "points": 1,
+      "label": "Peringkat Ayu Lestari benar (G11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E12",
+      "nilai": 50,
+      "points": 1,
+      "label": "Skor Masa Kerja Hendra Gunawan benar (E12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F12",
+      "nilai": 82.1,
+      "points": 1,
+      "label": "Skor Akhir Hendra Gunawan benar (F12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G12",
+      "nilai": 12,
+      "points": 1,
+      "label": "Peringkat Hendra Gunawan benar (G12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E13",
+      "nilai": 80,
+      "points": 1,
+      "label": "Skor Masa Kerja Tono Wibowo benar (E13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F13",
+      "nilai": 85.0,
+      "points": 1,
+      "label": "Skor Akhir Tono Wibowo benar (F13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G13",
+      "nilai": 9,
+      "points": 1,
+      "label": "Peringkat Tono Wibowo benar (G13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E14",
+      "nilai": 40,
+      "points": 1,
+      "label": "Skor Masa Kerja Fitri Amelia benar (E14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F14",
+      "nilai": 78.3,
+      "points": 1,
+      "label": "Skor Akhir Fitri Amelia benar (F14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G14",
+      "nilai": 17,
+      "points": 1,
+      "label": "Peringkat Fitri Amelia benar (G14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E15",
+      "nilai": 100,
+      "points": 1,
+      "label": "Skor Masa Kerja Dewi Sartika benar (E15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F15",
+      "nilai": 86.5,
+      "points": 1,
+      "label": "Skor Akhir Dewi Sartika benar (F15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G15",
+      "nilai": 6,
+      "points": 1,
+      "label": "Peringkat Dewi Sartika benar (G15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E16",
+      "nilai": 30,
+      "points": 1,
+      "label": "Skor Masa Kerja Eko Saputra benar (E16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F16",
+      "nilai": 76.2,
+      "points": 1,
+      "label": "Skor Akhir Eko Saputra benar (F16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G16",
+      "nilai": 22,
+      "points": 1,
+      "label": "Peringkat Eko Saputra benar (G16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E17",
+      "nilai": 100,
+      "points": 1,
+      "label": "Skor Masa Kerja Putri Maharani benar (E17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F17",
+      "nilai": 86.1,
+      "points": 1,
+      "label": "Skor Akhir Putri Maharani benar (F17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G17",
+      "nilai": 8,
+      "points": 1,
+      "label": "Peringkat Putri Maharani benar (G17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E18",
+      "nilai": 60,
+      "points": 1,
+      "label": "Skor Masa Kerja Andi Firmansyah benar (E18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F18",
+      "nilai": 80.0,
+      "points": 1,
+      "label": "Skor Akhir Andi Firmansyah benar (F18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G18",
+      "nilai": 14,
+      "points": 1,
+      "label": "Peringkat Andi Firmansyah benar (G18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E19",
+      "nilai": 20,
+      "points": 1,
+      "label": "Skor Masa Kerja Rina Wijaya benar (E19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F19",
+      "nilai": 73.3,
+      "points": 1,
+      "label": "Skor Akhir Rina Wijaya benar (F19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G19",
+      "nilai": 25,
+      "points": 1,
+      "label": "Peringkat Rina Wijaya benar (G19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E20",
+      "nilai": 100,
+      "points": 1,
+      "label": "Skor Masa Kerja Budi Santosa benar (E20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F20",
+      "nilai": 83.1,
+      "points": 1,
+      "label": "Skor Akhir Budi Santosa benar (F20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G20",
+      "nilai": 11,
+      "points": 1,
+      "label": "Peringkat Budi Santosa benar (G20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E21",
+      "nilai": 70,
+      "points": 1,
+      "label": "Skor Masa Kerja Agus Setiawan benar (E21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F21",
+      "nilai": 78.7,
+      "points": 1,
+      "label": "Skor Akhir Agus Setiawan benar (F21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G21",
+      "nilai": 16,
+      "points": 1,
+      "label": "Peringkat Agus Setiawan benar (G21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E22",
+      "nilai": 10,
+      "points": 1,
+      "label": "Skor Masa Kerja Lina Marlina benar (E22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F22",
+      "nilai": 70.7,
+      "points": 1,
+      "label": "Skor Akhir Lina Marlina benar (F22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G22",
+      "nilai": 27,
+      "points": 1,
+      "label": "Peringkat Lina Marlina benar (G22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E23",
+      "nilai": 90,
+      "points": 1,
+      "label": "Skor Masa Kerja Rizal Ramadhan benar (E23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F23",
+      "nilai": 79.3,
+      "points": 1,
+      "label": "Skor Akhir Rizal Ramadhan benar (F23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G23",
+      "nilai": 15,
+      "points": 1,
+      "label": "Peringkat Rizal Ramadhan benar (G23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E24",
+      "nilai": 50,
+      "points": 1,
+      "label": "Skor Masa Kerja Anisa Rahmawati benar (E24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F24",
+      "nilai": 74.4,
+      "points": 1,
+      "label": "Skor Akhir Anisa Rahmawati benar (F24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G24",
+      "nilai": 23,
+      "points": 1,
+      "label": "Peringkat Anisa Rahmawati benar (G24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E25",
+      "nilai": 40,
+      "points": 1,
+      "label": "Skor Masa Kerja Yoga Pratama benar (E25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F25",
+      "nilai": 73.1,
+      "points": 1,
+      "label": "Skor Akhir Yoga Pratama benar (F25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G25",
+      "nilai": 26,
+      "points": 1,
+      "label": "Peringkat Yoga Pratama benar (G25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E26",
+      "nilai": 100,
+      "points": 1,
+      "label": "Skor Masa Kerja Ratna Dewi benar (E26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F26",
+      "nilai": 80.7,
+      "points": 1,
+      "label": "Skor Akhir Ratna Dewi benar (F26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G26",
+      "nilai": 13,
+      "points": 1,
+      "label": "Peringkat Ratna Dewi benar (G26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E27",
+      "nilai": 60,
+      "points": 1,
+      "label": "Skor Masa Kerja Dedi Kurniawan benar (E27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F27",
+      "nilai": 73.4,
+      "points": 1,
+      "label": "Skor Akhir Dedi Kurniawan benar (F27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G27",
+      "nilai": 24,
+      "points": 1,
+      "label": "Peringkat Dedi Kurniawan benar (G27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E28",
+      "nilai": 80,
+      "points": 1,
+      "label": "Skor Masa Kerja Sinta Maharani benar (E28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F28",
+      "nilai": 77.8,
+      "points": 1,
+      "label": "Skor Akhir Sinta Maharani benar (F28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G28",
+      "nilai": 19,
+      "points": 1,
+      "label": "Peringkat Sinta Maharani benar (G28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E29",
+      "nilai": 100,
+      "points": 1,
+      "label": "Skor Masa Kerja Kartika Sari benar (E29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F29",
+      "nilai": 78.0,
+      "points": 1,
+      "label": "Skor Akhir Kartika Sari benar (F29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G29",
+      "nilai": 18,
+      "points": 1,
+      "label": "Peringkat Kartika Sari benar (G29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E30",
+      "nilai": 90,
+      "points": 1,
+      "label": "Skor Masa Kerja Fajar Ramadhan benar (E30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F30",
+      "nilai": 77.3,
+      "points": 1,
+      "label": "Skor Akhir Fajar Ramadhan benar (F30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G30",
+      "nilai": 21,
+      "points": 1,
+      "label": "Peringkat Fajar Ramadhan benar (G30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E31",
+      "nilai": 100,
+      "points": 1,
+      "label": "Skor Masa Kerja Wulan Sari benar (E31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F31",
+      "nilai": 77.6,
+      "points": 1,
+      "label": "Skor Akhir Wulan Sari benar (F31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G31",
+      "nilai": 20,
+      "points": 1,
+      "label": "Peringkat Wulan Sari benar (G31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E32",
+      "nilai": 30,
+      "points": 1,
+      "label": "Skor Masa Kerja Bambang Sutrisno benar (E32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F32",
+      "nilai": 66.7,
+      "points": 1,
+      "label": "Skor Akhir Bambang Sutrisno benar (F32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G32",
+      "nilai": 29,
+      "points": 1,
+      "label": "Peringkat Bambang Sutrisno benar (G32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E33",
+      "nilai": 20,
+      "points": 1,
+      "label": "Skor Masa Kerja Citra Lestari benar (E33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F33",
+      "nilai": 65.4,
+      "points": 1,
+      "label": "Skor Akhir Citra Lestari benar (F33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G33",
+      "nilai": 30,
+      "points": 1,
+      "label": "Peringkat Citra Lestari benar (G33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "E34",
+      "nilai": 50,
+      "points": 1,
+      "label": "Skor Masa Kerja Gita Permata benar (E34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "F34",
+      "nilai": 67.0,
+      "points": 1,
+      "label": "Skor Akhir Gita Permata benar (F34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian Promosi",
+      "cell": "G34",
+      "nilai": 28,
+      "points": 1,
+      "label": "Peringkat Gita Permata benar (G34)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Penilaian Promosi",
+      "range": "H5:H34",
+      "nilai": [
+        "Diusulkan",
+        "Diusulkan",
+        "Diusulkan",
+        "Diusulkan",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum",
+        "Belum"
+      ],
+      "points": 10,
+      "label": "Rekomendasi semua karyawan benar (H5:H34)"
+    }
+  ]
+}

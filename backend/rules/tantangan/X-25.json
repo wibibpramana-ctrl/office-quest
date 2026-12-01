@@ -1,0 +1,111 @@
+{
+  "tugas": "X-25",
+  "pass": 85,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Laporan dan Analisis",
+      "range": "C7:C12",
+      "nilai": [
+        260000000,
+        360000000,
+        480000000,
+        100000000,
+        400000000,
+        300000000
+      ],
+      "points": 15,
+      "label": "Jurnal Penyesuaian P-1 s.d. P-6: jumlah debit benar (C7:C12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan dan Analisis",
+      "range": "E7:E12",
+      "nilai": [
+        260000000,
+        360000000,
+        480000000,
+        100000000,
+        400000000,
+        300000000
+      ],
+      "points": 15,
+      "label": "Jurnal Penyesuaian P-1 s.d. P-6: jumlah kredit benar (E7:E12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan dan Analisis",
+      "range": "C16:C20",
+      "nilai": [
+        15000000000,
+        8400000000,
+        6600000000,
+        4800000000,
+        1800000000
+      ],
+      "points": 12,
+      "label": "Laporan Laba Rugi benar (C16:C20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan dan Analisis",
+      "range": "C24:C29",
+      "nilai": [
+        8060000000,
+        3120000000,
+        11180000000,
+        2760000000,
+        3000000000,
+        5760000000
+      ],
+      "points": 12,
+      "label": "Neraca benar (C24:C29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan dan Analisis",
+      "cell": "C33",
+      "nilai": 5420000000,
+      "points": 6,
+      "label": "Modal + Laba Ditahan Akhir benar (C33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan dan Analisis",
+      "cell": "C34",
+      "nilai": 11180000000,
+      "points": 6,
+      "label": "Total Pasiva benar (C34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan dan Analisis",
+      "cell": "C35",
+      "nilai": 0,
+      "points": 4,
+      "label": "Pembuktian Selisih 0 (C35)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan dan Analisis",
+      "range": "C39:C43",
+      "nilai": [
+        2.92,
+        0.12,
+        9.38,
+        2.8,
+        0.52
+      ],
+      "points": 15,
+      "label": "Rasio kunci benar (C39:C43)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan dan Analisis",
+      "cell": "B49",
+      "nilai": 1800000000,
+      "points": 15,
+      "label": "Laba Bersih 2026 (tren) benar (B49)"
+    }
+  ]
+}

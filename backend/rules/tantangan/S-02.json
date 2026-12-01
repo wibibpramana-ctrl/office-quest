@@ -1,0 +1,230 @@
+{
+  "tugas": "S-02",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E21",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 3,
+      "label": "Tandai baris 21 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E27",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 3,
+      "label": "Tandai baris 27 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E32",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 3,
+      "label": "Tandai baris 32 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E35",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 3,
+      "label": "Tandai baris 35 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E39",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 3,
+      "label": "Tandai baris 39 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E43",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 3,
+      "label": "Tandai baris 43 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E46",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 3,
+      "label": "Tandai baris 46 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E48",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 3,
+      "label": "Tandai baris 48 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E51",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 3,
+      "label": "Tandai baris 51 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E54",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 3,
+      "label": "Tandai baris 54 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E59",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 3,
+      "label": "Tandai baris 59 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E70",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 3,
+      "label": "Tandai baris 70 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E74",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 3,
+      "label": "Tandai baris 74 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E87",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 3,
+      "label": "Tandai baris 87 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E90",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 2,
+      "label": "Tandai baris 90 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E93",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 2,
+      "label": "Tandai baris 93 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E98",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 2,
+      "label": "Tandai baris 98 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "teks",
+      "sheet": "Absensi",
+      "cell": "E101",
+      "nilai": "Bolos tanpa keterangan",
+      "points": 2,
+      "label": "Tandai baris 101 = Bolos tanpa keterangan"
+    },
+    {
+      "type": "value",
+      "sheet": "Absensi",
+      "cell": "E107",
+      "nilai": 0,
+      "points": 5,
+      "label": "Rekap bolos Ratna Dewi = 0 (E107)"
+    },
+    {
+      "type": "value",
+      "sheet": "Absensi",
+      "cell": "E108",
+      "nilai": 1,
+      "points": 5,
+      "label": "Rekap bolos Rizal Ramadhan = 1 (E108)"
+    },
+    {
+      "type": "value",
+      "sheet": "Absensi",
+      "cell": "E109",
+      "nilai": 2,
+      "points": 5,
+      "label": "Rekap bolos Maya Kusuma = 2 (E109)"
+    },
+    {
+      "type": "value",
+      "sheet": "Absensi",
+      "cell": "E110",
+      "nilai": 3,
+      "points": 5,
+      "label": "Rekap bolos Yoga Pratama = 3 (E110)"
+    },
+    {
+      "type": "value",
+      "sheet": "Absensi",
+      "cell": "E111",
+      "nilai": 4,
+      "points": 5,
+      "label": "Rekap bolos Anisa Rahmawati = 4 (E111)"
+    },
+    {
+      "type": "value",
+      "sheet": "Absensi",
+      "cell": "E112",
+      "nilai": 1,
+      "points": 5,
+      "label": "Rekap bolos Lina Marlina = 1 (E112)"
+    },
+    {
+      "type": "value",
+      "sheet": "Absensi",
+      "cell": "E113",
+      "nilai": 2,
+      "points": 5,
+      "label": "Rekap bolos Sinta Maharani = 2 (E113)"
+    },
+    {
+      "type": "value",
+      "sheet": "Absensi",
+      "cell": "E114",
+      "nilai": 0,
+      "points": 5,
+      "label": "Rekap bolos Agus Setiawan = 0 (E114)"
+    },
+    {
+      "type": "value",
+      "sheet": "Absensi",
+      "cell": "E115",
+      "nilai": 3,
+      "points": 5,
+      "label": "Rekap bolos Dedi Kurniawan = 3 (E115)"
+    },
+    {
+      "type": "value",
+      "sheet": "Absensi",
+      "cell": "E116",
+      "nilai": 2,
+      "points": 5,
+      "label": "Rekap bolos Fitri Handayani = 2 (E116)"
+    }
+  ]
+}

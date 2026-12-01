@@ -1,0 +1,62 @@
+{
+  "tugas": "M-15",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Jam Kerja",
+      "cell": "D5",
+      "nilai": 4,
+      "points": 13,
+      "label": "Lama Senin benar (D5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jam Kerja",
+      "cell": "D6",
+      "nilai": 4,
+      "points": 13,
+      "label": "Lama Selasa benar (D6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jam Kerja",
+      "cell": "D7",
+      "nilai": 3.5,
+      "points": 13,
+      "label": "Lama Rabu benar (D7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jam Kerja",
+      "cell": "D8",
+      "nilai": 4.5,
+      "points": 13,
+      "label": "Lama Kamis benar (D8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jam Kerja",
+      "cell": "D9",
+      "nilai": 3.5,
+      "points": 13,
+      "label": "Lama Jumat benar (D9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jam Kerja",
+      "cell": "D10",
+      "nilai": 2.5,
+      "points": 13,
+      "label": "Lama Sabtu benar (D10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Jam Kerja",
+      "cell": "D13",
+      "nilai": 22,
+      "points": 22,
+      "label": "Total Jam benar (D13)"
+    }
+  ]
+}

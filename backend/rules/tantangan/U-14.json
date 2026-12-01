@@ -1,0 +1,262 @@
+{
+  "tugas": "U-14",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E5",
+      "nilai": "Tetap",
+      "points": 1,
+      "label": "Jenis Sewa tempat lama benar (E5)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E6",
+      "nilai": "Variabel",
+      "points": 1,
+      "label": "Jenis Tepung terigu benar (E6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E7",
+      "nilai": "Tetap",
+      "points": 1,
+      "label": "Jenis Gaji karyawan benar (E7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E8",
+      "nilai": "Variabel",
+      "points": 1,
+      "label": "Jenis Ragi benar (E8)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E9",
+      "nilai": "Tetap",
+      "points": 1,
+      "label": "Jenis Listrik & air benar (E9)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E10",
+      "nilai": "Variabel",
+      "points": 1,
+      "label": "Jenis Mentega benar (E10)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E11",
+      "nilai": "Tetap",
+      "points": 1,
+      "label": "Jenis Depresiasi oven benar (E11)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E12",
+      "nilai": "Variabel",
+      "points": 1,
+      "label": "Jenis Gula pasir benar (E12)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E13",
+      "nilai": "Tetap",
+      "points": 1,
+      "label": "Jenis Iuran kebersihan benar (E13)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E14",
+      "nilai": "Variabel",
+      "points": 1,
+      "label": "Jenis Susu cair benar (E14)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E15",
+      "nilai": "Tetap",
+      "points": 1,
+      "label": "Jenis Biaya internet & telepon benar (E15)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E16",
+      "nilai": "Variabel",
+      "points": 1,
+      "label": "Jenis Telur benar (E16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E17",
+      "nilai": "Tetap",
+      "points": 1,
+      "label": "Jenis Asuransi tempat benar (E17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E18",
+      "nilai": "Variabel",
+      "points": 1,
+      "label": "Jenis Dus kemasan benar (E18)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E19",
+      "nilai": "Tetap",
+      "points": 1,
+      "label": "Jenis Iuran keamanan benar (E19)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E20",
+      "nilai": "Variabel",
+      "points": 1,
+      "label": "Jenis Gas oven benar (E20)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E21",
+      "nilai": "Variabel",
+      "points": 1,
+      "label": "Jenis Cokelat meses benar (E21)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E22",
+      "nilai": "Variabel",
+      "points": 1,
+      "label": "Jenis Keju parut benar (E22)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E23",
+      "nilai": "Variabel",
+      "points": 1,
+      "label": "Jenis Plastik pembungkus benar (E23)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Titik Impas",
+      "cell": "E24",
+      "nilai": "Variabel",
+      "points": 1,
+      "label": "Jenis Stiker label benar (E24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Titik Impas",
+      "cell": "E31",
+      "nilai": 18000000,
+      "points": 6,
+      "label": "sebelum: Biaya Tetap per Bulan benar (E31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Titik Impas",
+      "cell": "E32",
+      "nilai": 7500,
+      "points": 6,
+      "label": "sebelum: Biaya Variabel per Roti benar (E32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Titik Impas",
+      "cell": "E33",
+      "nilai": 7500,
+      "points": 7,
+      "label": "sebelum: Margin Kontribusi per Roti benar (E33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Titik Impas",
+      "cell": "E34",
+      "nilai": 2400,
+      "points": 7,
+      "label": "sebelum: Titik Impas (unit) benar (E34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Titik Impas",
+      "cell": "E35",
+      "nilai": 36000000,
+      "points": 7,
+      "label": "sebelum: Titik Impas (Rp) benar (E35)"
+    },
+    {
+      "type": "value",
+      "sheet": "Titik Impas",
+      "cell": "E36",
+      "nilai": 4400,
+      "points": 7,
+      "label": "sebelum: Target Penjualan untuk Laba 15.000.000 (unit) benar (E36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Titik Impas",
+      "cell": "E39",
+      "nilai": 24000000,
+      "points": 6,
+      "label": "sesudah: Biaya Tetap per Bulan benar (E39)"
+    },
+    {
+      "type": "value",
+      "sheet": "Titik Impas",
+      "cell": "E40",
+      "nilai": 7500,
+      "points": 6,
+      "label": "sesudah: Biaya Variabel per Roti benar (E40)"
+    },
+    {
+      "type": "value",
+      "sheet": "Titik Impas",
+      "cell": "E41",
+      "nilai": 7500,
+      "points": 7,
+      "label": "sesudah: Margin Kontribusi per Roti benar (E41)"
+    },
+    {
+      "type": "value",
+      "sheet": "Titik Impas",
+      "cell": "E42",
+      "nilai": 3200,
+      "points": 7,
+      "label": "sesudah: Titik Impas (unit) benar (E42)"
+    },
+    {
+      "type": "value",
+      "sheet": "Titik Impas",
+      "cell": "E43",
+      "nilai": 48000000,
+      "points": 7,
+      "label": "sesudah: Titik Impas (Rp) benar (E43)"
+    },
+    {
+      "type": "value",
+      "sheet": "Titik Impas",
+      "cell": "E44",
+      "nilai": 5200,
+      "points": 7,
+      "label": "sesudah: Target Penjualan untuk Laba 15.000.000 (unit) benar (E44)"
+    }
+  ]
+}

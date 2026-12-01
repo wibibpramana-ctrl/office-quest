@@ -1,0 +1,106 @@
+{
+  "tugas": "S-10",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Transaksi Kas",
+      "range": "E5:E14",
+      "nilai": [
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada"
+      ],
+      "points": 15,
+      "label": "Ada Bon? baris 5-14 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Transaksi Kas",
+      "range": "E15:E24",
+      "nilai": [
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada"
+      ],
+      "points": 15,
+      "label": "Ada Bon? baris 15-24 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Transaksi Kas",
+      "range": "E25:E34",
+      "nilai": [
+        "Ada",
+        "Ada",
+        "Hilang",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada"
+      ],
+      "points": 15,
+      "label": "Ada Bon? baris 25-34 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Transaksi Kas",
+      "range": "E35:E44",
+      "nilai": [
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada",
+        "Ada"
+      ],
+      "points": 15,
+      "label": "Ada Bon? baris 35-44 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Kas",
+      "cell": "E47",
+      "nilai": 5598000,
+      "points": 15,
+      "label": "Total Kas benar (E47)"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Kas",
+      "cell": "E48",
+      "nilai": 5273000,
+      "points": 15,
+      "label": "Total Bon benar (E48)"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi Kas",
+      "cell": "E49",
+      "nilai": 325000,
+      "points": 10,
+      "label": "Nilai Transaksi yang Hilang benar (E49)"
+    }
+  ]
+}

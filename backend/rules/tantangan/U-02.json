@@ -1,0 +1,399 @@
+{
+  "tugas": "U-02",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G5",
+      "nilai": 6200000,
+      "points": 2,
+      "label": "Gaji Total Agus Setiawan benar (G5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G6",
+      "nilai": 5925000,
+      "points": 2,
+      "label": "Gaji Total Ratna Dewi benar (G6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G7",
+      "nilai": 4925000,
+      "points": 2,
+      "label": "Gaji Total Budi Santoso benar (G7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G8",
+      "nilai": 4900000,
+      "points": 2,
+      "label": "Gaji Total Maya Kusuma benar (G8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G9",
+      "nilai": 4700000,
+      "points": 2,
+      "label": "Gaji Total Rizal Ramadhan benar (G9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G10",
+      "nilai": 4525000,
+      "points": 2,
+      "label": "Gaji Total Sinta Maharani benar (G10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G11",
+      "nilai": 4450000,
+      "points": 2,
+      "label": "Gaji Total Dedi Kurniawan benar (G11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G12",
+      "nilai": 4850000,
+      "points": 2,
+      "label": "Gaji Total Fitri Handayani benar (G12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G13",
+      "nilai": 6125000,
+      "points": 2,
+      "label": "Gaji Total Andi Wijaya benar (G13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G14",
+      "nilai": 5075000,
+      "points": 2,
+      "label": "Gaji Total Dewi Anggraini benar (G14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G15",
+      "nilai": 4950000,
+      "points": 2,
+      "label": "Gaji Total Joko Susilo benar (G15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G16",
+      "nilai": 5475000,
+      "points": 2,
+      "label": "Gaji Total Lina Marlina benar (G16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G17",
+      "nilai": 8400000,
+      "points": 2,
+      "label": "Gaji Total Bambang Sutrisno benar (G17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G18",
+      "nilai": 7860000,
+      "points": 2,
+      "label": "Gaji Total Citra Lestari benar (G18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G19",
+      "nilai": 8420000,
+      "points": 2,
+      "label": "Gaji Total Eko Prasetyo benar (G19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G20",
+      "nilai": 7780000,
+      "points": 2,
+      "label": "Gaji Total Fajar Nugroho benar (G20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G21",
+      "nilai": 8740000,
+      "points": 2,
+      "label": "Gaji Total Hana Wijayanti benar (G21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G22",
+      "nilai": 7240000,
+      "points": 2,
+      "label": "Gaji Total Indra Lesmana benar (G22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G23",
+      "nilai": 9000000,
+      "points": 2,
+      "label": "Gaji Total Kartika Sari benar (G23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G24",
+      "nilai": 9400000,
+      "points": 2,
+      "label": "Gaji Total Lukman Hakim benar (G24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G25",
+      "nilai": 9200000,
+      "points": 2,
+      "label": "Gaji Total Nadia Putri benar (G25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G26",
+      "nilai": 7680000,
+      "points": 2,
+      "label": "Gaji Total Putri Ayu Lestari benar (G26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G27",
+      "nilai": 9660000,
+      "points": 2,
+      "label": "Gaji Total Rina Wijaya benar (G27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G28",
+      "nilai": 9060000,
+      "points": 2,
+      "label": "Gaji Total Slamet Riyadi benar (G28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G29",
+      "nilai": 13240000,
+      "points": 2,
+      "label": "Gaji Total Chandra Gunawan benar (G29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G30",
+      "nilai": 11480000,
+      "points": 2,
+      "label": "Gaji Total Dian Puspita benar (G30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G31",
+      "nilai": 12900000,
+      "points": 2,
+      "label": "Gaji Total Endang Sulistiani benar (G31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G32",
+      "nilai": 11000000,
+      "points": 2,
+      "label": "Gaji Total Gita Permata benar (G32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G33",
+      "nilai": 12100000,
+      "points": 2,
+      "label": "Gaji Total Hendra Saputra benar (G33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G34",
+      "nilai": 12300000,
+      "points": 2,
+      "label": "Gaji Total Muhammad Rizky benar (G34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G35",
+      "nilai": 11820000,
+      "points": 2,
+      "label": "Gaji Total Anisa Rahmawati benar (G35)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G36",
+      "nilai": 10060000,
+      "points": 2,
+      "label": "Gaji Total Yoga Pratama benar (G36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G37",
+      "nilai": 20060000,
+      "points": 2,
+      "label": "Gaji Total Sari Handayani benar (G37)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G38",
+      "nilai": 18480000,
+      "points": 2,
+      "label": "Gaji Total Anton Wijaya benar (G38)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G39",
+      "nilai": 17320000,
+      "points": 2,
+      "label": "Gaji Total Dewi Lestari benar (G39)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G40",
+      "nilai": 16280000,
+      "points": 2,
+      "label": "Gaji Total Rudi Hartono benar (G40)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G41",
+      "nilai": 20180000,
+      "points": 2,
+      "label": "Gaji Total Sinta Wijaya benar (G41)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G42",
+      "nilai": 18060000,
+      "points": 2,
+      "label": "Gaji Total Agus Prasetyo benar (G42)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G43",
+      "nilai": 20260000,
+      "points": 2,
+      "label": "Gaji Total Lina Sari benar (G43)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "G44",
+      "nilai": 19260000,
+      "points": 2,
+      "label": "Gaji Total Bambang Wijaya benar (G44)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Rekap Gaji",
+      "nilai": [
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Data lembur tidak ditemukan",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Data lembur tidak ditemukan",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Data lembur tidak ditemukan",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap",
+        "Lengkap"
+      ],
+      "points": 6,
+      "label": "Status semua karyawan benar (H5:H44)",
+      "range": "H5:H44"
+    },
+    {
+      "type": "teks",
+      "sheet": "Rekap Gaji",
+      "cell": "D47",
+      "nilai": "Tono Saputra",
+      "points": 2,
+      "label": "Nama ekstra Jam Lembur (1) benar (D47)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Rekap Gaji",
+      "cell": "D48",
+      "nilai": "Wulan Sari",
+      "points": 2,
+      "label": "Nama ekstra Jam Lembur (2) benar (D48)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Gaji",
+      "cell": "D49",
+      "nilai": 409340000,
+      "points": 10,
+      "label": "Total Gaji Se-Kantor benar (D49)"
+    }
+  ]
+}

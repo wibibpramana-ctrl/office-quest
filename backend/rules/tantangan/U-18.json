@@ -1,0 +1,643 @@
+{
+  "tugas": "U-18",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B6",
+      "nilai": 19980000,
+      "points": 2,
+      "label": "Total Penjualan Jakarta benar (B6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C6",
+      "nilai": 22200000,
+      "points": 2,
+      "label": "Total Target Jakarta benar (C6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D6",
+      "nilai": 0.9,
+      "points": 3,
+      "label": "Pencapaian Jakarta benar (D6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B7",
+      "nilai": 20400000,
+      "points": 2,
+      "label": "Total Penjualan Bandung benar (B7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C7",
+      "nilai": 20400000,
+      "points": 2,
+      "label": "Total Target Bandung benar (C7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D7",
+      "nilai": 1.0,
+      "points": 3,
+      "label": "Pencapaian Bandung benar (D7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B8",
+      "nilai": 22320000,
+      "points": 2,
+      "label": "Total Penjualan Surabaya benar (B8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C8",
+      "nilai": 18600000,
+      "points": 2,
+      "label": "Total Target Surabaya benar (C8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D8",
+      "nilai": 1.2,
+      "points": 3,
+      "label": "Pencapaian Surabaya benar (D8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B9",
+      "nilai": 18480000,
+      "points": 2,
+      "label": "Total Penjualan Medan benar (B9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C9",
+      "nilai": 16800000,
+      "points": 2,
+      "label": "Total Target Medan benar (C9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D9",
+      "nilai": 1.1,
+      "points": 3,
+      "label": "Pencapaian Medan benar (D9)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Dashboard",
+      "range": "E6:E9",
+      "nilai": [
+        "Di bawah target",
+        "Di atas target",
+        "Di atas target",
+        "Di atas target"
+      ],
+      "points": 6,
+      "label": "Status per wilayah benar (E6:E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B13",
+      "nilai": 2990000,
+      "points": 1,
+      "label": "Tren Juni 2026 Jakarta benar (B13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C13",
+      "nilai": 3570000,
+      "points": 1,
+      "label": "Tren Juni 2026 Bandung benar (C13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D13",
+      "nilai": 3530000,
+      "points": 1,
+      "label": "Tren Juni 2026 Surabaya benar (D13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E13",
+      "nilai": 3320000,
+      "points": 1,
+      "label": "Tren Juni 2026 Medan benar (E13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "F13",
+      "nilai": 13410000,
+      "points": 1,
+      "label": "Tren Total Juni 2026 benar (F13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B14",
+      "nilai": 3530000,
+      "points": 1,
+      "label": "Tren Juli 2026 Jakarta benar (B14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C14",
+      "nilai": 3170000,
+      "points": 1,
+      "label": "Tren Juli 2026 Bandung benar (C14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D14",
+      "nilai": 3790000,
+      "points": 1,
+      "label": "Tren Juli 2026 Surabaya benar (D14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E14",
+      "nilai": 2990000,
+      "points": 1,
+      "label": "Tren Juli 2026 Medan benar (E14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "F14",
+      "nilai": 13480000,
+      "points": 1,
+      "label": "Tren Total Juli 2026 benar (F14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B15",
+      "nilai": 3230000,
+      "points": 1,
+      "label": "Tren Agustus 2026 Jakarta benar (B15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C15",
+      "nilai": 3680000,
+      "points": 1,
+      "label": "Tren Agustus 2026 Bandung benar (C15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D15",
+      "nilai": 3430000,
+      "points": 1,
+      "label": "Tren Agustus 2026 Surabaya benar (D15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E15",
+      "nilai": 3240000,
+      "points": 1,
+      "label": "Tren Agustus 2026 Medan benar (E15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "F15",
+      "nilai": 13580000,
+      "points": 1,
+      "label": "Tren Total Agustus 2026 benar (F15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B16",
+      "nilai": 3640000,
+      "points": 1,
+      "label": "Tren September 2026 Jakarta benar (B16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C16",
+      "nilai": 3260000,
+      "points": 1,
+      "label": "Tren September 2026 Bandung benar (C16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D16",
+      "nilai": 3980000,
+      "points": 1,
+      "label": "Tren September 2026 Surabaya benar (D16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E16",
+      "nilai": 2870000,
+      "points": 1,
+      "label": "Tren September 2026 Medan benar (E16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "F16",
+      "nilai": 13750000,
+      "points": 1,
+      "label": "Tren Total September 2026 benar (F16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B17",
+      "nilai": 3130000,
+      "points": 1,
+      "label": "Tren Oktober 2026 Jakarta benar (B17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C17",
+      "nilai": 3500000,
+      "points": 1,
+      "label": "Tren Oktober 2026 Bandung benar (C17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D17",
+      "nilai": 3720000,
+      "points": 1,
+      "label": "Tren Oktober 2026 Surabaya benar (D17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E17",
+      "nilai": 3270000,
+      "points": 1,
+      "label": "Tren Oktober 2026 Medan benar (E17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "F17",
+      "nilai": 13620000,
+      "points": 1,
+      "label": "Tren Total Oktober 2026 benar (F17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B18",
+      "nilai": 3460000,
+      "points": 1,
+      "label": "Tren November 2026 Jakarta benar (B18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C18",
+      "nilai": 3220000,
+      "points": 1,
+      "label": "Tren November 2026 Bandung benar (C18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D18",
+      "nilai": 3870000,
+      "points": 1,
+      "label": "Tren November 2026 Surabaya benar (D18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E18",
+      "nilai": 2790000,
+      "points": 1,
+      "label": "Tren November 2026 Medan benar (E18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "F18",
+      "nilai": 13340000,
+      "points": 1,
+      "label": "Tren Total November 2026 benar (F18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C22",
+      "nilai": 7740000,
+      "points": 1,
+      "label": "Total Penjualan Budi Santoso benar (C22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D22",
+      "nilai": 0.86,
+      "points": 1,
+      "label": "Pencapaian Budi Santoso benar (D22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E22",
+      "nilai": 11,
+      "points": 1,
+      "label": "Peringkat Budi Santoso benar (E22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C23",
+      "nilai": 6480000,
+      "points": 1,
+      "label": "Total Penjualan Maya Kusuma benar (C23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D23",
+      "nilai": 0.9,
+      "points": 1,
+      "label": "Pencapaian Maya Kusuma benar (D23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E23",
+      "nilai": 10,
+      "points": 1,
+      "label": "Peringkat Maya Kusuma benar (E23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C24",
+      "nilai": 5760000,
+      "points": 1,
+      "label": "Total Penjualan Andi Wijaya benar (C24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D24",
+      "nilai": 0.96,
+      "points": 1,
+      "label": "Pencapaian Andi Wijaya benar (D24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E24",
+      "nilai": 8,
+      "points": 1,
+      "label": "Peringkat Andi Wijaya benar (E24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C25",
+      "nilai": 7140000,
+      "points": 1,
+      "label": "Total Penjualan Dewi Anggraini benar (C25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D25",
+      "nilai": 0.85,
+      "points": 1,
+      "label": "Pencapaian Dewi Anggraini benar (D25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E25",
+      "nilai": 12,
+      "points": 1,
+      "label": "Peringkat Dewi Anggraini benar (E25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C26",
+      "nilai": 7590000,
+      "points": 1,
+      "label": "Total Penjualan Rizal Ramadhan benar (C26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D26",
+      "nilai": 1.15,
+      "points": 1,
+      "label": "Pencapaian Rizal Ramadhan benar (D26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E26",
+      "nilai": 5,
+      "points": 1,
+      "label": "Peringkat Rizal Ramadhan benar (E26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C27",
+      "nilai": 5670000,
+      "points": 1,
+      "label": "Total Penjualan Sari Handayani benar (C27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D27",
+      "nilai": 1.05,
+      "points": 1,
+      "label": "Pencapaian Sari Handayani benar (D27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E27",
+      "nilai": 7,
+      "points": 1,
+      "label": "Peringkat Sari Handayani benar (E27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C28",
+      "nilai": 9360000,
+      "points": 1,
+      "label": "Total Penjualan Eko Prasetyo benar (C28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D28",
+      "nilai": 1.2,
+      "points": 1,
+      "label": "Pencapaian Eko Prasetyo benar (D28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E28",
+      "nilai": 3,
+      "points": 1,
+      "label": "Peringkat Eko Prasetyo benar (E28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C29",
+      "nilai": 6960000,
+      "points": 1,
+      "label": "Total Penjualan Ratna Dewi benar (C29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D29",
+      "nilai": 1.16,
+      "points": 1,
+      "label": "Pencapaian Ratna Dewi benar (D29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E29",
+      "nilai": 4,
+      "points": 1,
+      "label": "Peringkat Ratna Dewi benar (E29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C30",
+      "nilai": 6000000,
+      "points": 1,
+      "label": "Total Penjualan Fajar Nugroho benar (C30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D30",
+      "nilai": 1.25,
+      "points": 1,
+      "label": "Pencapaian Fajar Nugroho benar (D30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E30",
+      "nilai": 2,
+      "points": 1,
+      "label": "Peringkat Fajar Nugroho benar (E30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C31",
+      "nilai": 6840000,
+      "points": 1,
+      "label": "Total Penjualan Dedi Kurniawan benar (C31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D31",
+      "nilai": 0.95,
+      "points": 1,
+      "label": "Pencapaian Dedi Kurniawan benar (D31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E31",
+      "nilai": 9,
+      "points": 1,
+      "label": "Peringkat Dedi Kurniawan benar (E31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C32",
+      "nilai": 7020000,
+      "points": 1,
+      "label": "Total Penjualan Lina Marlina benar (C32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D32",
+      "nilai": 1.3,
+      "points": 1,
+      "label": "Pencapaian Lina Marlina benar (D32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E32",
+      "nilai": 1,
+      "points": 1,
+      "label": "Peringkat Lina Marlina benar (E32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "C33",
+      "nilai": 4620000,
+      "points": 1,
+      "label": "Total Penjualan Agus Setiawan benar (C33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "D33",
+      "nilai": 1.1,
+      "points": 1,
+      "label": "Pencapaian Agus Setiawan benar (D33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "E33",
+      "nilai": 6,
+      "points": 1,
+      "label": "Peringkat Agus Setiawan benar (E33)"
+    }
+  ]
+}

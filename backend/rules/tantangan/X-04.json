@@ -1,0 +1,404 @@
+{
+  "tugas": "X-04",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "C26:C30",
+      "nilai": [
+        2000000000,
+        2000000000,
+        2000000000,
+        2000000000,
+        2000000000
+      ],
+      "points": 3,
+      "label": "Penjualan Pesimis tahun 1-5 benar (C26:C30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "C32:C36",
+      "nilai": [
+        2560000000,
+        3200000000,
+        4000000000,
+        5000000000,
+        6250000000
+      ],
+      "points": 3,
+      "label": "Penjualan Normal tahun 1-5 benar (C32:C36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "C38:C42",
+      "nilai": [
+        2640000000,
+        3960000000,
+        5940000000,
+        8910000000,
+        13365000000
+      ],
+      "points": 3,
+      "label": "Penjualan Optimis tahun 1-5 benar (C38:C42)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "D26:D30",
+      "nilai": [
+        800000000,
+        800000000,
+        800000000,
+        800000000,
+        800000000
+      ],
+      "points": 3,
+      "label": "HPP Pesimis tahun 1-5 benar (D26:D30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "D32:D36",
+      "nilai": [
+        1024000000,
+        1280000000,
+        1600000000,
+        2000000000,
+        2500000000
+      ],
+      "points": 3,
+      "label": "HPP Normal tahun 1-5 benar (D32:D36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "D38:D42",
+      "nilai": [
+        1056000000,
+        1584000000,
+        2376000000,
+        3564000000,
+        5346000000
+      ],
+      "points": 3,
+      "label": "HPP Optimis tahun 1-5 benar (D38:D42)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "G26:G30",
+      "nilai": [
+        240000000,
+        240000000,
+        240000000,
+        240000000,
+        240000000
+      ],
+      "points": 3,
+      "label": "Arus Kas Operasi Pesimis tahun 1-5 benar (G26:G30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "G32:G36",
+      "nilai": [
+        576000000,
+        960000000,
+        1440000000,
+        2040000000,
+        2790000000
+      ],
+      "points": 3,
+      "label": "Arus Kas Operasi Normal tahun 1-5 benar (G32:G36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "G38:G42",
+      "nilai": [
+        624000000,
+        1416000000,
+        2604000000,
+        4386000000,
+        7059000000
+      ],
+      "points": 3,
+      "label": "Arus Kas Operasi Optimis tahun 1-5 benar (G38:G42)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "H26:H30",
+      "nilai": [
+        180000000,
+        144000000,
+        108000000,
+        72000000,
+        36000000
+      ],
+      "points": 3,
+      "label": "Bunga Pinjaman Pesimis tahun 1-5 benar (H26:H30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "H32:H36",
+      "nilai": [
+        180000000,
+        144000000,
+        108000000,
+        72000000,
+        36000000
+      ],
+      "points": 3,
+      "label": "Bunga Pinjaman Normal tahun 1-5 benar (H32:H36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "H38:H42",
+      "nilai": [
+        180000000,
+        144000000,
+        108000000,
+        72000000,
+        36000000
+      ],
+      "points": 3,
+      "label": "Bunga Pinjaman Optimis tahun 1-5 benar (H38:H42)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "I26:I30",
+      "nilai": [
+        300000000,
+        300000000,
+        300000000,
+        300000000,
+        300000000
+      ],
+      "points": 3,
+      "label": "Cicilan Pokok Pesimis tahun 1-5 benar (I26:I30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "I32:I36",
+      "nilai": [
+        300000000,
+        300000000,
+        300000000,
+        300000000,
+        300000000
+      ],
+      "points": 3,
+      "label": "Cicilan Pokok Normal tahun 1-5 benar (I32:I36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "I38:I42",
+      "nilai": [
+        300000000,
+        300000000,
+        300000000,
+        300000000,
+        300000000
+      ],
+      "points": 3,
+      "label": "Cicilan Pokok Optimis tahun 1-5 benar (I38:I42)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "J26:J30",
+      "nilai": [
+        480000000,
+        444000000,
+        408000000,
+        372000000,
+        336000000
+      ],
+      "points": 3,
+      "label": "Total Cicilan Pesimis tahun 1-5 benar (J26:J30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "J32:J36",
+      "nilai": [
+        480000000,
+        444000000,
+        408000000,
+        372000000,
+        336000000
+      ],
+      "points": 3,
+      "label": "Total Cicilan Normal tahun 1-5 benar (J32:J36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "J38:J42",
+      "nilai": [
+        480000000,
+        444000000,
+        408000000,
+        372000000,
+        336000000
+      ],
+      "points": 3,
+      "label": "Total Cicilan Optimis tahun 1-5 benar (J38:J42)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "K26:K30",
+      "nilai": [
+        -240000000,
+        -204000000,
+        -168000000,
+        -132000000,
+        -96000000
+      ],
+      "points": 3,
+      "label": "Arus Kas Setelah Cicilan Pesimis tahun 1-5 benar (K26:K30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "K32:K36",
+      "nilai": [
+        96000000,
+        516000000,
+        1032000000,
+        1668000000,
+        2454000000
+      ],
+      "points": 3,
+      "label": "Arus Kas Setelah Cicilan Normal tahun 1-5 benar (K32:K36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Asumsi & Proyeksi",
+      "range": "K38:K42",
+      "nilai": [
+        144000000,
+        972000000,
+        2196000000,
+        4014000000,
+        6723000000
+      ],
+      "points": 3,
+      "label": "Arus Kas Setelah Cicilan Optimis tahun 1-5 benar (K38:K42)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian",
+      "cell": "C5",
+      "nilai": -840000000,
+      "points": 3,
+      "label": "Total Arus Kas Setelah Cicilan Pesimis benar (C5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian",
+      "cell": "C6",
+      "nilai": 5766000000,
+      "points": 3,
+      "label": "Total Arus Kas Setelah Cicilan Normal benar (C6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian",
+      "cell": "C7",
+      "nilai": 14049000000,
+      "points": 3,
+      "label": "Total Arus Kas Setelah Cicilan Optimis benar (C7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian",
+      "cell": "D5",
+      "nilai": -3974763969.18,
+      "points": 4,
+      "label": "NPV Pesimis benar (D5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian",
+      "cell": "D6",
+      "nilai": 640083253.13,
+      "points": 4,
+      "label": "NPV Normal benar (D6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian",
+      "cell": "D7",
+      "nilai": 6188172243.58,
+      "points": 4,
+      "label": "NPV Optimis benar (D7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Penilaian",
+      "cell": "E5",
+      "nilai": "Tidak kembali dalam 5 tahun",
+      "points": 3,
+      "label": "Payback Pesimis benar (E5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian",
+      "cell": "E6",
+      "nilai": 4,
+      "points": 2,
+      "label": "Payback Normal tahun ke-4 benar (E6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penilaian",
+      "cell": "E7",
+      "nilai": 3,
+      "points": 2,
+      "label": "Payback Optimis tahun ke-3 benar (E7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Penilaian",
+      "cell": "F5",
+      "nilai": "Tidak layak",
+      "points": 1,
+      "label": "Status Pesimis benar (F5)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Penilaian",
+      "cell": "F6",
+      "nilai": "Layak",
+      "points": 1,
+      "label": "Status Normal benar (F6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Penilaian",
+      "cell": "F7",
+      "nilai": "Layak",
+      "points": 1,
+      "label": "Status Optimis benar (F7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Penilaian",
+      "cell": "C10",
+      "nilai": "Ambil",
+      "points": 6,
+      "label": "Keputusan Ambil benar (C10)"
+    }
+  ]
+}

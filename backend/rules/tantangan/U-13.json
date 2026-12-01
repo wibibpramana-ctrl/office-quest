@@ -1,0 +1,631 @@
+{
+  "tugas": "U-13",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F5",
+      "nilai": 30,
+      "points": 1,
+      "label": "Umur INV-001 benar (F5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F6",
+      "nilai": -16,
+      "points": 1,
+      "label": "Umur INV-002 benar (F6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F7",
+      "nilai": 94,
+      "points": 1,
+      "label": "Umur INV-003 benar (F7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F8",
+      "nilai": 14,
+      "points": 1,
+      "label": "Umur INV-004 benar (F8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F9",
+      "nilai": 146,
+      "points": 1,
+      "label": "Umur INV-005 benar (F9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F10",
+      "nilai": 75,
+      "points": 1,
+      "label": "Umur INV-006 benar (F10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F11",
+      "nilai": 3,
+      "points": 1,
+      "label": "Umur INV-007 benar (F11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F12",
+      "nilai": 90,
+      "points": 1,
+      "label": "Umur INV-008 benar (F12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F13",
+      "nilai": 85,
+      "points": 1,
+      "label": "Umur INV-009 benar (F13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F14",
+      "nilai": 14,
+      "points": 1,
+      "label": "Umur INV-010 benar (F14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F15",
+      "nilai": 38,
+      "points": 1,
+      "label": "Umur INV-011 benar (F15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F16",
+      "nilai": -19,
+      "points": 1,
+      "label": "Umur INV-012 benar (F16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F17",
+      "nilai": 55,
+      "points": 1,
+      "label": "Umur INV-013 benar (F17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F18",
+      "nilai": 36,
+      "points": 1,
+      "label": "Umur INV-014 benar (F18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F19",
+      "nilai": 6,
+      "points": 1,
+      "label": "Umur INV-015 benar (F19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F20",
+      "nilai": 82,
+      "points": 1,
+      "label": "Umur INV-016 benar (F20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F21",
+      "nilai": 137,
+      "points": 1,
+      "label": "Umur INV-017 benar (F21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F22",
+      "nilai": 42,
+      "points": 1,
+      "label": "Umur INV-018 benar (F22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F23",
+      "nilai": 120,
+      "points": 1,
+      "label": "Umur INV-019 benar (F23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F24",
+      "nilai": 170,
+      "points": 1,
+      "label": "Umur INV-020 benar (F24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F25",
+      "nilai": -10,
+      "points": 1,
+      "label": "Umur INV-021 benar (F25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F26",
+      "nilai": 71,
+      "points": 1,
+      "label": "Umur INV-022 benar (F26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F27",
+      "nilai": -17,
+      "points": 1,
+      "label": "Umur INV-023 benar (F27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F28",
+      "nilai": -15,
+      "points": 1,
+      "label": "Umur INV-024 benar (F28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F29",
+      "nilai": 100,
+      "points": 1,
+      "label": "Umur INV-025 benar (F29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F30",
+      "nilai": -23,
+      "points": 1,
+      "label": "Umur INV-026 benar (F30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F31",
+      "nilai": -17,
+      "points": 1,
+      "label": "Umur INV-027 benar (F31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F32",
+      "nilai": 18,
+      "points": 1,
+      "label": "Umur INV-028 benar (F32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F33",
+      "nilai": 65,
+      "points": 1,
+      "label": "Umur INV-029 benar (F33)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F34",
+      "nilai": 25,
+      "points": 1,
+      "label": "Umur INV-030 benar (F34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F35",
+      "nilai": 109,
+      "points": 1,
+      "label": "Umur INV-031 benar (F35)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F36",
+      "nilai": 63,
+      "points": 1,
+      "label": "Umur INV-032 benar (F36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F37",
+      "nilai": 53,
+      "points": 1,
+      "label": "Umur INV-033 benar (F37)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F38",
+      "nilai": -7,
+      "points": 1,
+      "label": "Umur INV-034 benar (F38)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F39",
+      "nilai": 107,
+      "points": 1,
+      "label": "Umur INV-035 benar (F39)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F40",
+      "nilai": -13,
+      "points": 1,
+      "label": "Umur INV-036 benar (F40)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F41",
+      "nilai": 45,
+      "points": 1,
+      "label": "Umur INV-037 benar (F41)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F42",
+      "nilai": 81,
+      "points": 1,
+      "label": "Umur INV-038 benar (F42)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F43",
+      "nilai": 39,
+      "points": 1,
+      "label": "Umur INV-039 benar (F43)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F44",
+      "nilai": -14,
+      "points": 1,
+      "label": "Umur INV-040 benar (F44)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F45",
+      "nilai": -10,
+      "points": 1,
+      "label": "Umur INV-041 benar (F45)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F46",
+      "nilai": 34,
+      "points": 1,
+      "label": "Umur INV-042 benar (F46)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F47",
+      "nilai": 14,
+      "points": 1,
+      "label": "Umur INV-043 benar (F47)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F48",
+      "nilai": 70,
+      "points": 1,
+      "label": "Umur INV-044 benar (F48)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F49",
+      "nilai": 150,
+      "points": 1,
+      "label": "Umur INV-045 benar (F49)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F50",
+      "nilai": 150,
+      "points": 1,
+      "label": "Umur INV-046 benar (F50)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F51",
+      "nilai": 27,
+      "points": 1,
+      "label": "Umur INV-047 benar (F51)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F52",
+      "nilai": 56,
+      "points": 1,
+      "label": "Umur INV-048 benar (F52)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F53",
+      "nilai": 63,
+      "points": 1,
+      "label": "Umur INV-049 benar (F53)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F54",
+      "nilai": 0,
+      "points": 1,
+      "label": "Umur INV-050 benar (F54)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F55",
+      "nilai": 10,
+      "points": 1,
+      "label": "Umur INV-051 benar (F55)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F56",
+      "nilai": 15,
+      "points": 1,
+      "label": "Umur INV-052 benar (F56)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F57",
+      "nilai": 60,
+      "points": 1,
+      "label": "Umur INV-053 benar (F57)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F58",
+      "nilai": 16,
+      "points": 1,
+      "label": "Umur INV-054 benar (F58)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F59",
+      "nilai": 9,
+      "points": 1,
+      "label": "Umur INV-055 benar (F59)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F60",
+      "nilai": 54,
+      "points": 1,
+      "label": "Umur INV-056 benar (F60)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F61",
+      "nilai": 55,
+      "points": 1,
+      "label": "Umur INV-057 benar (F61)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F62",
+      "nilai": 118,
+      "points": 1,
+      "label": "Umur INV-058 benar (F62)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F63",
+      "nilai": 13,
+      "points": 1,
+      "label": "Umur INV-059 benar (F63)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F64",
+      "nilai": 132,
+      "points": 1,
+      "label": "Umur INV-060 benar (F64)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Umur Piutang",
+      "range": "G5:G64",
+      "nilai": [
+        "1–30 hari",
+        "Lancar",
+        ">90 hari",
+        "1–30 hari",
+        ">90 hari",
+        "61–90 hari",
+        "1–30 hari",
+        "61–90 hari",
+        "61–90 hari",
+        "1–30 hari",
+        "31–60 hari",
+        "Lancar",
+        "31–60 hari",
+        "31–60 hari",
+        "1–30 hari",
+        "61–90 hari",
+        ">90 hari",
+        "31–60 hari",
+        ">90 hari",
+        ">90 hari",
+        "Lancar",
+        "61–90 hari",
+        "Lancar",
+        "Lancar",
+        ">90 hari",
+        "Lancar",
+        "Lancar",
+        "1–30 hari",
+        "61–90 hari",
+        "1–30 hari",
+        ">90 hari",
+        "61–90 hari",
+        "31–60 hari",
+        "Lancar",
+        ">90 hari",
+        "Lancar",
+        "31–60 hari",
+        "61–90 hari",
+        "31–60 hari",
+        "Lancar",
+        "Lancar",
+        "31–60 hari",
+        "1–30 hari",
+        "61–90 hari",
+        ">90 hari",
+        ">90 hari",
+        "1–30 hari",
+        "31–60 hari",
+        "61–90 hari",
+        "Lancar",
+        "1–30 hari",
+        "1–30 hari",
+        "31–60 hari",
+        "1–30 hari",
+        "1–30 hari",
+        "31–60 hari",
+        "31–60 hari",
+        ">90 hari",
+        "1–30 hari",
+        ">90 hari"
+      ],
+      "points": 10,
+      "label": "Bucket semua faktur benar (G5:G64)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F67",
+      "nilai": 92860000,
+      "points": 3,
+      "label": "Total Piutang Lancar benar (F67)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F68",
+      "nilai": 175900000,
+      "points": 3,
+      "label": "Total Piutang 1–30 hari benar (F68)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F69",
+      "nilai": 102860000,
+      "points": 3,
+      "label": "Total Piutang 31–60 hari benar (F69)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F70",
+      "nilai": 96460000,
+      "points": 3,
+      "label": "Total Piutang 61–90 hari benar (F70)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F71",
+      "nilai": 139110000,
+      "points": 3,
+      "label": "Total Piutang >90 hari benar (F71)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "cell": "F72",
+      "nilai": 607190000,
+      "points": 3,
+      "label": "Total Piutang benar (F72)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Umur Piutang",
+      "range": "B76:B80",
+      "nilai": [
+        "Toko Berkah Jaya",
+        "Toko Sinar Abadi",
+        "Toko Makmur Sentosa",
+        "Toko Cahaya Baru",
+        "Toko Rezeki Lancar"
+      ],
+      "points": 6,
+      "label": "5 pelanggan tunggakan terbesar benar (B76:B80)"
+    },
+    {
+      "type": "value",
+      "sheet": "Umur Piutang",
+      "range": "E76:E80",
+      "nilai": [
+        46000000,
+        38000000,
+        33000000,
+        29000000,
+        25000000
+      ],
+      "points": 6,
+      "label": "Total tunggakan 5 pelanggan terbesar benar (E76:E80)"
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "tugas": "X-16",
+  "pass": 85,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "range": "E6:F6",
+      "nilai": [
+        500000,
+        14500000
+      ],
+      "points": 4,
+      "label": "Job 101: overhead dan total biaya benar (E6:F6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "range": "E7:F7",
+      "nilai": [
+        800000,
+        21800000
+      ],
+      "points": 4,
+      "label": "Job 102: overhead dan total biaya benar (E7:F7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "range": "E8:F8",
+      "nilai": [
+        400000,
+        9400000
+      ],
+      "points": 4,
+      "label": "Job 103: overhead dan total biaya benar (E8:F8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "range": "E9:F9",
+      "nilai": [
+        1000000,
+        26000000
+      ],
+      "points": 4,
+      "label": "Job 104: overhead dan total biaya benar (E9:F9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "range": "E10:F10",
+      "nilai": [
+        600000,
+        12600000
+      ],
+      "points": 4,
+      "label": "Job 105: overhead dan total biaya benar (E10:F10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "range": "E11:F11",
+      "nilai": [
+        700000,
+        17700000
+      ],
+      "points": 4,
+      "label": "Job 106: overhead dan total biaya benar (E11:F11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "range": "E12:F12",
+      "nilai": [
+        300000,
+        10800000
+      ],
+      "points": 4,
+      "label": "Job 107: overhead dan total biaya benar (E12:F12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "range": "E13:F13",
+      "nilai": [
+        900000,
+        15900000
+      ],
+      "points": 4,
+      "label": "Job 108: overhead dan total biaya benar (E13:F13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "range": "E14:F14",
+      "nilai": [
+        800000,
+        19800000
+      ],
+      "points": 4,
+      "label": "Job 109: overhead dan total biaya benar (E14:F14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "range": "E15:F15",
+      "nilai": [
+        200000,
+        7200000
+      ],
+      "points": 4,
+      "label": "Job 110: overhead dan total biaya benar (E15:F15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "range": "E16:F16",
+      "nilai": [
+        600000,
+        22600000
+      ],
+      "points": 4,
+      "label": "Job 111: overhead dan total biaya benar (E16:F16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "range": "E17:F17",
+      "nilai": [
+        500000,
+        12000000
+      ],
+      "points": 4,
+      "label": "Job 112: overhead dan total biaya benar (E17:F17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "cell": "E21",
+      "nilai": 84300000,
+      "points": 6,
+      "label": "Total Biaya Job Selesai - Terjual benar (E21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "cell": "E22",
+      "nilai": 44400000,
+      "points": 6,
+      "label": "Total Biaya Job Selesai - Belum Terjual benar (E22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "cell": "E23",
+      "nilai": 61600000,
+      "points": 6,
+      "label": "Total Biaya WIP Benar benar (E23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "cell": "E24",
+      "nilai": 190300000,
+      "points": 6,
+      "label": "Total Biaya Semua Job benar (E24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "cell": "E26",
+      "nilai": 92200000,
+      "points": 8,
+      "label": "Selisih WIP benar (E26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "cell": "E28",
+      "nilai": 84300000,
+      "points": 6,
+      "label": "HPP Benar benar (E28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "cell": "E29",
+      "nilai": 47800000,
+      "points": 6,
+      "label": "Selisih HPP benar (E29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "cell": "E31",
+      "nilai": 452200000,
+      "points": 4,
+      "label": "Laba Benar benar (E31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Audit WIP",
+      "cell": "E32",
+      "nilai": 47800000,
+      "points": 4,
+      "label": "Penurunan Laba benar (E32)"
+    }
+  ]
+}

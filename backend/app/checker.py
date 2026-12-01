@@ -1390,3 +1390,224 @@ def muat_aturan(tugas_id, tier=1):
     path = _DIR_RULES / nama_file
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+# ---------------------------------------------------------------------------
+# Penilaian tantangan katalog (jalur pengerjaan langkah 4)
+# ---------------------------------------------------------------------------
+# Rule file tantangan: backend/rules/tantangan/<kode>.json
+#   {"tugas": "<kode>", "pass": <skor_minimum>, "checks": [
+#     {"type": "value"|"teks", "sheet": "<nama sheet>",
+#      "cell": "D12", "nilai": <harapan literal>,
+#      "points": <poin>, "label": "..."},
+#     {"type": "value"|"teks", "sheet": "...",
+#      "range": "D2:D11",
+#      "nilai": [<harapan per sel, urutan baris-mayor>], ...},
+#     {"type": "teks_tepat", "sheet": "...", "cell": "A4",
+#      "nilai": "<harapan persis, peka huruf/spasi>", ...},
+#     {"type": "kosong", "sheet": "...", "range": "A75:C84", ...},
+#   ]}
+# Berbeda dari tugas harian: harapan berupa nilai literal dari
+# meta.json (bukan dihitung dari seed), tiap cek membawa sheet-nya
+# sendiri (jawaban tantangan tersebar di beberapa sheet), dan tidak
+# ada regenerasi data. Anti-ubah-data (bandingkan sel bukan-jawaban
+# dengan template) dikerjakan endpoint /tantangan/periksa (langkah 5)
+# karena template-nya ada di server. Tipe "teks" membandingkan isi
+# sel sebagai teks (abaikan spasi ujung + besar-kecil huruf);
+# "teks_tepat" membandingkan persis (peka huruf + spasi) — untuk
+# jawaban yang memang soal ketepatan penulisan (mis. judul kolom
+# M-20); "kosong" menuntut sel kosong — untuk baris duplikat yang
+# harus dihapus (mis. S-12).
+
+
+def _teks_sama(aktual, harapan):
+    """Bandingkan sebagai teks: abaikan spasi ujung + besar-kecil."""
+    if aktual is None or harapan is None:
+        return False
+    return str(aktual).strip().lower() == str(harapan).strip().lower()
+
+
+def muat_aturan_tantangan(kode):
+    """Muat rule file satu tantangan katalog. ValueError bila kode
+    tidak dikenal (bukan huruf/angka/-/_) atau file tidak ada."""
+    kode = (kode or "").strip()
+    if not kode or not re.fullmatch(r"[A-Za-z0-9_-]+", kode):
+        raise ValueError(f"Kode tantangan tidak dikenal: {kode!r}")
+    path = _DIR_RULES / "tantangan" / f"{kode}.json"
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def periksa_tantangan_bytes(data, aturan):
+    """Periksa bytes file .xlsx jawaban tantangan dengan rule file.
+    Bentuk hasil sama seperti periksa_lembar: {skor, lulus, centang,
+    kode}. "value" memakai toleransi angka yang sama (angka_sama,
+    0,01; harapan string diurai jadi angka bila bisa — sebagian
+    meta.json menyimpan angka sebagai string); "teks" memakai
+    _teks_sama; "teks_tepat" membandingkan string persis; "kosong"
+    menuntut sel kosong (tanpa nilai maupun rumus). Range: semua sel
+    harus cocok (seperti value_each).
+    Sheet yang tidak ada di file membuat ceknya gagal, bukan error.
+    """
+    daftar_cek = (aturan or {}).get("checks")
+    if not isinstance(daftar_cek, list):
+        daftar_cek = []
+    batas_lulus = aturan.get("pass")
+    if not isinstance(batas_lulus, (int, float)):
+        batas_lulus = 70
+    lembar_per_sheet = {}
+    kode_ada = set()
+
+    def nilai_sel(nama_sheet, alamat):
+        if nama_sheet not in lembar_per_sheet:
+            lembar_per_sheet[nama_sheet] = muat_lembar(data, nama_sheet)
+        lembar = lembar_per_sheet[nama_sheet]
+        if lembar is None:
+            return None
+        return ambil_sel(lembar, alamat["kolom"], alamat["baris"])
+
+    skor = 0
+    centang = []
+    for cek in daftar_cek:
+        poin_maks = cek.get("points") or 0
+        tipe = cek.get("type")
+        nama_sheet = cek.get("sheet") or "Data"
+        sasaran = alamat_sasaran(cek)
+        harapan = cek.get("nilai")
+        if isinstance(harapan, list):
+            harapan_per_sel = harapan
+        elif sasaran:
+            harapan_per_sel = [harapan] * len(sasaran)
+        else:
+            harapan_per_sel = []
+        lulus = False
+        if (
+            tipe not in ("value", "teks", "teks_tepat", "kosong")
+            or not sasaran
+            or len(harapan_per_sel) != len(sasaran)
+        ):
+            detail = "Jenis cek belum didukung: " + str(tipe) + "."
+        else:
+            benar = 0
+            for a, h in zip(sasaran, harapan_per_sel):
+                sel = nilai_sel(nama_sheet, a)
+                if sel_punya_rumus(sel) and cache_kosong(sel):
+                    kode_ada.add("nocache")
+                if tipe == "value":
+                    aktual = nilai_cache_angka(sel)
+                    if isinstance(h, str):
+                        try:
+                            h = float(h)
+                        except ValueError:
+                            h = None
+                    if h is not None and aktual is not None and angka_sama(aktual, h):
+                        benar += 1
+                elif tipe == "teks":
+                    if (
+                        sel is not None
+                        and not sel.error
+                        and sel.nilai not in (None, "")
+                        and _teks_sama(sel.nilai, h)
+                    ):
+                        benar += 1
+                elif tipe == "teks_tepat":
+                    if (
+                        sel is not None
+                        and not sel.error
+                        and sel.nilai not in (None, "")
+                        and str(sel.nilai) == str(h)
+                    ):
+                        benar += 1
+                else:  # kosong
+                    if sel is None or (
+                        sel.nilai in (None, "") and not sel_punya_rumus(sel)
+                    ):
+                        benar += 1
+            lulus = len(sasaran) > 0 and benar == len(sasaran)
+            detail = f"{benar} dari {len(sasaran)} sel benar."
+        poin = poin_maks if lulus else 0
+        skor += poin
+        centang.append(
+            {
+                "label": label_cek(cek, nama_sheet),
+                "lulus": lulus,
+                "poin": poin,
+                "poinMaks": poin_maks,
+                "detail": detail,
+            }
+        )
+
+    return {
+        "skor": skor,
+        "lulus": skor >= batas_lulus,
+        "centang": centang,
+        "kode": [k for k in URUTAN_KODE if k in kode_ada],
+    }
+
+
+def data_tantangan_diubah(template_bytes, data, aturan):
+    """Sel sumber di template tantangan diubah pemain? Bandingkan
+    tiap sel tak-kosong di template yang BUKAN sel jawaban (menurut
+    rule file) dengan sel yang sama di file pemain. Sel berumus
+    dibandingkan rumusnya saja (dinormalisasi: tanpa spasi +
+    huruf besar — nilai cache boleh berbeda karena file pemain
+    disimpan Excel/Sheets yang menghitung ulang); sel literal
+    dibandingkan nilainya (angka pakai toleransi 0,01 lewat
+    nilai_cache_angka, teks persis). Sel template yang dihapus
+    pemain ikut terhitung; sheet yang hilang di file pemain juga.
+    Sheet tambahan di file pemain diabaikan (tidak memengaruhi
+    penilaian). Template yang tidak bisa dibaca -> False (jangan
+    memblokir penilaian karena berkas pembanding rusak)."""
+    jawaban = {}
+    for cek in (aturan or {}).get("checks") or []:
+        sheet = cek.get("sheet") or "Data"
+        jawaban.setdefault(sheet, set())
+        for a in alamat_sasaran(cek):
+            jawaban[sheet].add((a["kolom"], a["baris"]))
+    try:
+        wb = load_workbook(io.BytesIO(template_bytes), data_only=False, read_only=True)
+        nama_sheet = list(wb.sheetnames)
+        wb.close()
+    except Exception:
+        return False
+    for nama in nama_sheet:
+        lembar_template = muat_lembar(template_bytes, nama)
+        if lembar_template is None:
+            continue
+        lembar_pemain = muat_lembar(data, nama)
+        if lembar_pemain is None:
+            return True
+        for (kolom, baris), sel_t in lembar_template.sel.items():
+            if (kolom, baris) in jawaban.get(nama, set()):
+                continue
+            if (
+                sel_t.rumus is None
+                and (sel_t.nilai is None or sel_t.nilai == "")
+                and not sel_t.error
+            ):
+                continue
+            sel_p = ambil_sel(lembar_pemain, kolom, baris)
+            if sel_t.rumus is not None:
+                rumus_t = "".join(str(sel_t.rumus).split()).upper()
+                rumus_p = (
+                    "".join(str(sel_p.rumus).split()).upper()
+                    if sel_p is not None and sel_p.rumus is not None
+                    else None
+                )
+                if rumus_p != rumus_t:
+                    return True
+                continue
+            if sel_p is None or sel_p.error != sel_t.error:
+                return True
+            angka_t = nilai_cache_angka(sel_t)
+            angka_p = nilai_cache_angka(sel_p)
+            if angka_t is not None or angka_p is not None:
+                if angka_t is None or angka_p is None or not angka_sama(angka_t, angka_p):
+                    return True
+            else:
+                teks_t = "" if sel_t.nilai is None else str(sel_t.nilai)
+                teks_p = "" if sel_p.nilai is None else str(sel_p.nilai)
+                if teks_t != teks_p:
+                    return True
+    return False
+

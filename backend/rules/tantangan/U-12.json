@@ -1,0 +1,384 @@
+{
+  "tugas": "U-12",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I5",
+      "nilai": 0,
+      "points": 2,
+      "label": "PPh 21 Agus Setiawan benar (I5)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I6",
+      "nilai": 720000,
+      "points": 2,
+      "label": "PPh 21 Ratna Dewi benar (I6)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I7",
+      "nilai": 2145000,
+      "points": 2,
+      "label": "PPh 21 Budi Santoso benar (I7)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I8",
+      "nilai": 6600000,
+      "points": 2,
+      "label": "PPh 21 Maya Kusuma benar (I8)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I9",
+      "nilai": 89000000,
+      "points": 2,
+      "label": "PPh 21 Rizal Ramadhan benar (I9)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I10",
+      "nilai": 0,
+      "points": 2,
+      "label": "PPh 21 Sinta Maharani benar (I10)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I11",
+      "nilai": 1065000,
+      "points": 2,
+      "label": "PPh 21 Dedi Kurniawan benar (I11)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I12",
+      "nilai": 2205000,
+      "points": 2,
+      "label": "PPh 21 Fitri Handayani benar (I12)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I13",
+      "nilai": 11325000,
+      "points": 2,
+      "label": "PPh 21 Andi Wijaya benar (I13)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I14",
+      "nilai": 29325000,
+      "points": 2,
+      "label": "PPh 21 Dewi Anggraini benar (I14)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I15",
+      "nilai": 0,
+      "points": 2,
+      "label": "PPh 21 Joko Susilo benar (I15)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I16",
+      "nilai": 2550000,
+      "points": 2,
+      "label": "PPh 21 Lina Marlina benar (I16)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I17",
+      "nilai": 3450000,
+      "points": 2,
+      "label": "PPh 21 Bambang Sutrisno benar (I17)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I18",
+      "nilai": 19650000,
+      "points": 2,
+      "label": "PPh 21 Citra Lestari benar (I18)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I19",
+      "nilai": 56750000,
+      "points": 2,
+      "label": "PPh 21 Eko Prasetyo benar (I19)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I20",
+      "nilai": 0,
+      "points": 2,
+      "label": "PPh 21 Fajar Nugroho benar (I20)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I21",
+      "nilai": 1185000,
+      "points": 2,
+      "label": "PPh 21 Hana Wijayanti benar (I21)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I22",
+      "nilai": 6375000,
+      "points": 2,
+      "label": "PPh 21 Indra Lesmana benar (I22)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I23",
+      "nilai": 15375000,
+      "points": 2,
+      "label": "PPh 21 Kartika Sari benar (I23)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I24",
+      "nilai": 40625000,
+      "points": 2,
+      "label": "PPh 21 Lukman Hakim benar (I24)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I25",
+      "nilai": 105000,
+      "points": 2,
+      "label": "PPh 21 Nadia Putri benar (I25)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I26",
+      "nilai": 1815000,
+      "points": 2,
+      "label": "PPh 21 Putri Ayu Lestari benar (I26)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I27",
+      "nilai": 7500000,
+      "points": 2,
+      "label": "PPh 21 Rina Wijaya benar (I27)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I28",
+      "nilai": 21900000,
+      "points": 2,
+      "label": "PPh 21 Slamet Riyadi benar (I28)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I29",
+      "nilai": 69500000,
+      "points": 2,
+      "label": "PPh 21 Chandra Gunawan benar (I29)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "range": "D5:D29",
+      "nilai": [
+        48000000,
+        72000000,
+        102000000,
+        144000000,
+        540000000,
+        54000000,
+        84000000,
+        108000000,
+        180000000,
+        300000000,
+        60000000,
+        120000000,
+        132000000,
+        240000000,
+        420000000,
+        66000000,
+        96000000,
+        156000000,
+        216000000,
+        360000000,
+        78000000,
+        114000000,
+        168000000,
+        264000000,
+        480000000
+      ],
+      "points": 8,
+      "label": "Bruto Setahun semua karyawan benar (D5:D29)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "range": "E5:E29",
+      "nilai": [
+        2400000,
+        3600000,
+        5100000,
+        6000000,
+        6000000,
+        2700000,
+        4200000,
+        5400000,
+        6000000,
+        6000000,
+        3000000,
+        6000000,
+        6000000,
+        6000000,
+        6000000,
+        3300000,
+        4800000,
+        6000000,
+        6000000,
+        6000000,
+        3900000,
+        5700000,
+        6000000,
+        6000000,
+        6000000
+      ],
+      "points": 8,
+      "label": "Biaya Jabatan semua karyawan benar (E5:E29)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "range": "F5:F29",
+      "nilai": [
+        45600000,
+        68400000,
+        96900000,
+        138000000,
+        534000000,
+        51300000,
+        79800000,
+        102600000,
+        174000000,
+        294000000,
+        57000000,
+        114000000,
+        126000000,
+        234000000,
+        414000000,
+        62700000,
+        91200000,
+        150000000,
+        210000000,
+        354000000,
+        74100000,
+        108300000,
+        162000000,
+        258000000,
+        474000000
+      ],
+      "points": 8,
+      "label": "Neto semua karyawan benar (F5:F29)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "range": "G5:G29",
+      "nilai": [
+        54000000,
+        54000000,
+        54000000,
+        54000000,
+        54000000,
+        58500000,
+        58500000,
+        58500000,
+        58500000,
+        58500000,
+        63000000,
+        63000000,
+        63000000,
+        63000000,
+        63000000,
+        67500000,
+        67500000,
+        67500000,
+        67500000,
+        67500000,
+        72000000,
+        72000000,
+        72000000,
+        72000000,
+        72000000
+      ],
+      "points": 8,
+      "label": "PTKP semua karyawan benar (G5:G29)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "range": "H5:H29",
+      "nilai": [
+        0,
+        14400000,
+        42900000,
+        84000000,
+        480000000,
+        0,
+        21300000,
+        44100000,
+        115500000,
+        235500000,
+        0,
+        51000000,
+        63000000,
+        171000000,
+        351000000,
+        0,
+        23700000,
+        82500000,
+        142500000,
+        286500000,
+        2100000,
+        36300000,
+        90000000,
+        186000000,
+        402000000
+      ],
+      "points": 8,
+      "label": "PKP semua karyawan benar (H5:H29)"
+    },
+    {
+      "type": "value",
+      "sheet": "PPh 21",
+      "cell": "I32",
+      "nilai": 389165000,
+      "points": 10,
+      "label": "Total PPh 21 Terutang benar (I32)"
+    }
+  ]
+}

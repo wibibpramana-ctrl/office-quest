@@ -1,0 +1,438 @@
+{
+  "tugas": "U-10",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B6",
+      "nilai": 113900000,
+      "points": 3,
+      "label": "Total Penjualan Jakarta Pusat benar (B6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C6",
+      "nilai": 53900000,
+      "points": 3,
+      "label": "Total Biaya Jakarta Pusat benar (C6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D6",
+      "nilai": 60000000,
+      "points": 3,
+      "label": "Laba Jakarta Pusat benar (D6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B7",
+      "nilai": 98100000,
+      "points": 3,
+      "label": "Total Penjualan Jakarta Selatan benar (B7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C7",
+      "nilai": 48100000,
+      "points": 3,
+      "label": "Total Biaya Jakarta Selatan benar (C7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D7",
+      "nilai": 50000000,
+      "points": 3,
+      "label": "Laba Jakarta Selatan benar (D7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B8",
+      "nilai": 96200000,
+      "points": 3,
+      "label": "Total Penjualan Bandung benar (B8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C8",
+      "nilai": 52200000,
+      "points": 3,
+      "label": "Total Biaya Bandung benar (C8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D8",
+      "nilai": 44000000,
+      "points": 3,
+      "label": "Laba Bandung benar (D8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B9",
+      "nilai": 84300000,
+      "points": 3,
+      "label": "Total Penjualan Surabaya benar (B9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C9",
+      "nilai": 46300000,
+      "points": 3,
+      "label": "Total Biaya Surabaya benar (C9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D9",
+      "nilai": 38000000,
+      "points": 3,
+      "label": "Laba Surabaya benar (D9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B10",
+      "nilai": 85500000,
+      "points": 3,
+      "label": "Total Penjualan Medan benar (B10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C10",
+      "nilai": 57500000,
+      "points": 3,
+      "label": "Total Biaya Medan benar (C10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D10",
+      "nilai": 28000000,
+      "points": 3,
+      "label": "Laba Medan benar (D10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B14",
+      "nilai": 30000000,
+      "points": 1,
+      "label": "Total Penjualan Januari benar (B14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C14",
+      "nilai": 18000000,
+      "points": 1,
+      "label": "Total Biaya Januari benar (C14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D14",
+      "nilai": 12000000,
+      "points": 1,
+      "label": "Laba Januari benar (D14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B15",
+      "nilai": 33000000,
+      "points": 1,
+      "label": "Total Penjualan Februari benar (B15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C15",
+      "nilai": 19000000,
+      "points": 1,
+      "label": "Total Biaya Februari benar (C15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D15",
+      "nilai": 14000000,
+      "points": 1,
+      "label": "Laba Februari benar (D15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B16",
+      "nilai": 36000000,
+      "points": 1,
+      "label": "Total Penjualan Maret benar (B16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C16",
+      "nilai": 20000000,
+      "points": 1,
+      "label": "Total Biaya Maret benar (C16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D16",
+      "nilai": 16000000,
+      "points": 1,
+      "label": "Laba Maret benar (D16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B17",
+      "nilai": 39000000,
+      "points": 1,
+      "label": "Total Penjualan April benar (B17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C17",
+      "nilai": 21000000,
+      "points": 1,
+      "label": "Total Biaya April benar (C17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D17",
+      "nilai": 18000000,
+      "points": 1,
+      "label": "Laba April benar (D17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B18",
+      "nilai": 42000000,
+      "points": 1,
+      "label": "Total Penjualan Mei benar (B18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C18",
+      "nilai": 23000000,
+      "points": 1,
+      "label": "Total Biaya Mei benar (C18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D18",
+      "nilai": 19000000,
+      "points": 1,
+      "label": "Laba Mei benar (D18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B19",
+      "nilai": 45000000,
+      "points": 1,
+      "label": "Total Penjualan Juni benar (B19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C19",
+      "nilai": 24000000,
+      "points": 1,
+      "label": "Total Biaya Juni benar (C19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D19",
+      "nilai": 21000000,
+      "points": 1,
+      "label": "Laba Juni benar (D19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B20",
+      "nilai": 34000000,
+      "points": 1,
+      "label": "Total Penjualan Juli benar (B20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C20",
+      "nilai": 21000000,
+      "points": 1,
+      "label": "Total Biaya Juli benar (C20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D20",
+      "nilai": 13000000,
+      "points": 1,
+      "label": "Laba Juli benar (D20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B21",
+      "nilai": 36000000,
+      "points": 1,
+      "label": "Total Penjualan Agustus benar (B21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C21",
+      "nilai": 21000000,
+      "points": 1,
+      "label": "Total Biaya Agustus benar (C21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D21",
+      "nilai": 15000000,
+      "points": 1,
+      "label": "Laba Agustus benar (D21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B22",
+      "nilai": 38000000,
+      "points": 1,
+      "label": "Total Penjualan September benar (B22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C22",
+      "nilai": 21000000,
+      "points": 1,
+      "label": "Total Biaya September benar (C22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D22",
+      "nilai": 17000000,
+      "points": 1,
+      "label": "Laba September benar (D22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B23",
+      "nilai": 42000000,
+      "points": 1,
+      "label": "Total Penjualan Oktober benar (B23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C23",
+      "nilai": 22000000,
+      "points": 1,
+      "label": "Total Biaya Oktober benar (C23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D23",
+      "nilai": 20000000,
+      "points": 1,
+      "label": "Laba Oktober benar (D23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B24",
+      "nilai": 48000000,
+      "points": 1,
+      "label": "Total Penjualan November benar (B24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C24",
+      "nilai": 23000000,
+      "points": 1,
+      "label": "Total Biaya November benar (C24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D24",
+      "nilai": 25000000,
+      "points": 1,
+      "label": "Laba November benar (D24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B25",
+      "nilai": 55000000,
+      "points": 1,
+      "label": "Total Penjualan Desember benar (B25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "C25",
+      "nilai": 25000000,
+      "points": 1,
+      "label": "Total Biaya Desember benar (C25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "D25",
+      "nilai": 30000000,
+      "points": 1,
+      "label": "Laba Desember benar (D25)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan Tahunan",
+      "cell": "B28",
+      "nilai": "Desember",
+      "points": 5,
+      "label": "Bulan Terbaik benar (B28)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan Tahunan",
+      "cell": "B29",
+      "nilai": "Januari",
+      "points": 5,
+      "label": "Bulan Terburuk benar (B29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Tahunan",
+      "cell": "B30",
+      "nilai": 0.2,
+      "points": 9,
+      "label": "Pertumbuhan Paruh Kedua benar (B30)"
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "tugas": "X-18",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "E7",
+      "nilai": 180000000,
+      "points": 4,
+      "label": "Laba Kontribusi Jakarta Pusat benar (E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "G7",
+      "nilai": 50000000,
+      "points": 3,
+      "label": "Laba Setelah Alokasi Jakarta Pusat benar (G7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "H7",
+      "nilai": 1,
+      "points": 2,
+      "label": "Peringkat Jakarta Pusat benar (H7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "B18",
+      "nilai": 180000000,
+      "points": 1,
+      "label": "Laba Kontribusi Jakarta Pusat (Blok 2) benar (B18)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Analisis Turnaround",
+      "cell": "C18",
+      "nilai": "Pertahankan",
+      "points": 1,
+      "label": "Rekomendasi Jakarta Pusat benar (C18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "E8",
+      "nilai": 110000000,
+      "points": 4,
+      "label": "Laba Kontribusi Bandung benar (E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "G8",
+      "nilai": 25000000,
+      "points": 3,
+      "label": "Laba Setelah Alokasi Bandung benar (G8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "H8",
+      "nilai": 3,
+      "points": 2,
+      "label": "Peringkat Bandung benar (H8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "B19",
+      "nilai": 110000000,
+      "points": 1,
+      "label": "Laba Kontribusi Bandung (Blok 2) benar (B19)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Analisis Turnaround",
+      "cell": "C19",
+      "nilai": "Pertahankan",
+      "points": 1,
+      "label": "Rekomendasi Bandung benar (C19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "E9",
+      "nilai": 140000000,
+      "points": 4,
+      "label": "Laba Kontribusi Surabaya benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "G9",
+      "nilai": 30000000,
+      "points": 3,
+      "label": "Laba Setelah Alokasi Surabaya benar (G9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "H9",
+      "nilai": 2,
+      "points": 2,
+      "label": "Peringkat Surabaya benar (H9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "B20",
+      "nilai": 140000000,
+      "points": 1,
+      "label": "Laba Kontribusi Surabaya (Blok 2) benar (B20)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Analisis Turnaround",
+      "cell": "C20",
+      "nilai": "Pertahankan",
+      "points": 1,
+      "label": "Rekomendasi Surabaya benar (C20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "E10",
+      "nilai": -30000000,
+      "points": 4,
+      "label": "Laba Kontribusi Medan benar (E10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "G10",
+      "nilai": -70000000,
+      "points": 3,
+      "label": "Laba Setelah Alokasi Medan benar (G10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "H10",
+      "nilai": 7,
+      "points": 2,
+      "label": "Peringkat Medan benar (H10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "B21",
+      "nilai": -30000000,
+      "points": 1,
+      "label": "Laba Kontribusi Medan (Blok 2) benar (B21)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Analisis Turnaround",
+      "cell": "C21",
+      "nilai": "Tutup",
+      "points": 1,
+      "label": "Rekomendasi Medan benar (C21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "E11",
+      "nilai": 70000000,
+      "points": 4,
+      "label": "Laba Kontribusi Semarang benar (E11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "G11",
+      "nilai": 10000000,
+      "points": 3,
+      "label": "Laba Setelah Alokasi Semarang benar (G11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "H11",
+      "nilai": 4,
+      "points": 2,
+      "label": "Peringkat Semarang benar (H11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "B22",
+      "nilai": 70000000,
+      "points": 1,
+      "label": "Laba Kontribusi Semarang (Blok 2) benar (B22)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Analisis Turnaround",
+      "cell": "C22",
+      "nilai": "Pertahankan",
+      "points": 1,
+      "label": "Rekomendasi Semarang benar (C22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "E12",
+      "nilai": 45000000,
+      "points": 4,
+      "label": "Laba Kontribusi Yogyakarta benar (E12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "G12",
+      "nilai": -15000000,
+      "points": 3,
+      "label": "Laba Setelah Alokasi Yogyakarta benar (G12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "H12",
+      "nilai": 5,
+      "points": 2,
+      "label": "Peringkat Yogyakarta benar (H12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "B23",
+      "nilai": 45000000,
+      "points": 1,
+      "label": "Laba Kontribusi Yogyakarta (Blok 2) benar (B23)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Analisis Turnaround",
+      "cell": "C23",
+      "nilai": "Pertahankan",
+      "points": 1,
+      "label": "Rekomendasi Yogyakarta benar (C23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "E13",
+      "nilai": 25000000,
+      "points": 4,
+      "label": "Laba Kontribusi Makassar benar (E13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "G13",
+      "nilai": -15000000,
+      "points": 3,
+      "label": "Laba Setelah Alokasi Makassar benar (G13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "H13",
+      "nilai": 6,
+      "points": 2,
+      "label": "Peringkat Makassar benar (H13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "B24",
+      "nilai": 25000000,
+      "points": 1,
+      "label": "Laba Kontribusi Makassar (Blok 2) benar (B24)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Analisis Turnaround",
+      "cell": "C24",
+      "nilai": "Pertahankan",
+      "points": 1,
+      "label": "Rekomendasi Makassar benar (C24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "E14",
+      "nilai": -55000000,
+      "points": 4,
+      "label": "Laba Kontribusi Palembang benar (E14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "G14",
+      "nilai": -90000000,
+      "points": 3,
+      "label": "Laba Setelah Alokasi Palembang benar (G14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "H14",
+      "nilai": 8,
+      "points": 2,
+      "label": "Peringkat Palembang benar (H14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "B25",
+      "nilai": -55000000,
+      "points": 1,
+      "label": "Laba Kontribusi Palembang (Blok 2) benar (B25)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Analisis Turnaround",
+      "cell": "C25",
+      "nilai": "Tutup",
+      "points": 1,
+      "label": "Rekomendasi Palembang benar (C25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "E28",
+      "nilai": 485000000,
+      "points": 3,
+      "label": "Total Laba Kontribusi Semua Cabang benar (E28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "E30",
+      "nilai": -75000000,
+      "points": 3,
+      "label": "Laba Perusahaan Saat Ini benar (E30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "E31",
+      "nilai": 570000000,
+      "points": 2,
+      "label": "Total Laba Kontribusi Cabang yang Dipertahankan benar (E31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "E32",
+      "nilai": 10000000,
+      "points": 2,
+      "label": "Laba Perusahaan Sesudah Rekomendasi benar (E32)"
+    },
+    {
+      "type": "value",
+      "sheet": "Analisis Turnaround",
+      "cell": "E33",
+      "nilai": 85000000,
+      "points": 2,
+      "label": "Dampak ke Laba benar (E33)"
+    }
+  ]
+}

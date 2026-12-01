@@ -1,0 +1,166 @@
+{
+  "tugas": "M-18",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C5",
+      "nilai": "Lulus",
+      "points": 5,
+      "label": "Keterangan Agus Setiawan benar (C5)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C6",
+      "nilai": "Lulus",
+      "points": 5,
+      "label": "Keterangan Rina Wijaya benar (C6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C7",
+      "nilai": "Belum Lulus",
+      "points": 5,
+      "label": "Keterangan Budi Santoso benar (C7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C8",
+      "nilai": "Lulus",
+      "points": 5,
+      "label": "Keterangan Siti Rahmawati benar (C8)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C9",
+      "nilai": "Lulus",
+      "points": 5,
+      "label": "Keterangan Andi Pratama benar (C9)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C10",
+      "nilai": "Belum Lulus",
+      "points": 5,
+      "label": "Keterangan Dewi Lestari benar (C10)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C11",
+      "nilai": "Lulus",
+      "points": 5,
+      "label": "Keterangan Joko Susilo benar (C11)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C12",
+      "nilai": "Belum Lulus",
+      "points": 5,
+      "label": "Keterangan Maya Putri benar (C12)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C13",
+      "nilai": "Lulus",
+      "points": 5,
+      "label": "Keterangan Rizky Ramadhan benar (C13)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C14",
+      "nilai": "Belum Lulus",
+      "points": 5,
+      "label": "Keterangan Nur Halimah benar (C14)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C15",
+      "nilai": "Lulus",
+      "points": 5,
+      "label": "Keterangan Hendra Gunawan benar (C15)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C16",
+      "nilai": "Lulus",
+      "points": 5,
+      "label": "Keterangan Fitri Handayani benar (C16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C17",
+      "nilai": "Belum Lulus",
+      "points": 5,
+      "label": "Keterangan Eko Prasetyo benar (C17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C18",
+      "nilai": "Lulus",
+      "points": 5,
+      "label": "Keterangan Lina Marlina benar (C18)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C19",
+      "nilai": "Belum Lulus",
+      "points": 5,
+      "label": "Keterangan Dedi Kurniawan benar (C19)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C20",
+      "nilai": "Lulus",
+      "points": 5,
+      "label": "Keterangan Sari Puspita benar (C20)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C21",
+      "nilai": "Lulus",
+      "points": 5,
+      "label": "Keterangan Bambang Wijaya benar (C21)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C22",
+      "nilai": "Belum Lulus",
+      "points": 5,
+      "label": "Keterangan Yuni Astuti benar (C22)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C23",
+      "nilai": "Lulus",
+      "points": 5,
+      "label": "Keterangan Fajar Nugroho benar (C23)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Hasil Kuis",
+      "cell": "C24",
+      "nilai": "Belum Lulus",
+      "points": 5,
+      "label": "Keterangan Ratna Sari benar (C24)"
+    }
+  ]
+}

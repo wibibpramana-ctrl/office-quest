@@ -1,0 +1,894 @@
+{
+  "tugas": "X-19",
+  "pass": 85,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B7",
+      "nilai": 0,
+      "points": 0.5,
+      "label": "Bulan 1: Saldo Pinjaman Awal benar (B7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D7",
+      "nilai": 20000000,
+      "points": 0.5,
+      "label": "Bulan 1: Bunga benar (D7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F7",
+      "nilai": 2000000000,
+      "points": 0.5,
+      "label": "Bulan 1: Saldo Pinjaman Akhir benar (F7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K7:L7",
+      "nilai": [
+        -2220000000,
+        -2220000000
+      ],
+      "points": 2,
+      "label": "Bulan 1: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K7:L7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B8",
+      "nilai": 2000000000,
+      "points": 0.5,
+      "label": "Bulan 2: Saldo Pinjaman Awal benar (B8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D8",
+      "nilai": 20000000,
+      "points": 0.5,
+      "label": "Bulan 2: Bunga benar (D8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F8",
+      "nilai": 2000000000,
+      "points": 0.5,
+      "label": "Bulan 2: Saldo Pinjaman Akhir benar (F8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K8:L8",
+      "nilai": [
+        -320000000,
+        -2540000000
+      ],
+      "points": 2,
+      "label": "Bulan 2: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K8:L8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B9",
+      "nilai": 2000000000,
+      "points": 0.5,
+      "label": "Bulan 3: Saldo Pinjaman Awal benar (B9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D9",
+      "nilai": 20000000,
+      "points": 0.5,
+      "label": "Bulan 3: Bunga benar (D9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F9",
+      "nilai": 2000000000,
+      "points": 0.5,
+      "label": "Bulan 3: Saldo Pinjaman Akhir benar (F9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K9:L9",
+      "nilai": [
+        -320000000,
+        -2860000000
+      ],
+      "points": 2,
+      "label": "Bulan 3: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K9:L9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B10",
+      "nilai": 2000000000,
+      "points": 0.5,
+      "label": "Bulan 4: Saldo Pinjaman Awal benar (B10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D10",
+      "nilai": 40000000,
+      "points": 0.5,
+      "label": "Bulan 4: Bunga benar (D10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F10",
+      "nilai": 4000000000,
+      "points": 0.5,
+      "label": "Bulan 4: Saldo Pinjaman Akhir benar (F10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K10:L10",
+      "nilai": [
+        1660000000,
+        -1200000000
+      ],
+      "points": 2,
+      "label": "Bulan 4: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K10:L10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B11",
+      "nilai": 4000000000,
+      "points": 0.5,
+      "label": "Bulan 5: Saldo Pinjaman Awal benar (B11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D11",
+      "nilai": 40000000,
+      "points": 0.5,
+      "label": "Bulan 5: Bunga benar (D11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F11",
+      "nilai": 4000000000,
+      "points": 0.5,
+      "label": "Bulan 5: Saldo Pinjaman Akhir benar (F11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K11:L11",
+      "nilai": [
+        -340000000,
+        -1540000000
+      ],
+      "points": 2,
+      "label": "Bulan 5: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K11:L11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B12",
+      "nilai": 4000000000,
+      "points": 0.5,
+      "label": "Bulan 6: Saldo Pinjaman Awal benar (B12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D12",
+      "nilai": 40000000,
+      "points": 0.5,
+      "label": "Bulan 6: Bunga benar (D12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F12",
+      "nilai": 4000000000,
+      "points": 0.5,
+      "label": "Bulan 6: Saldo Pinjaman Akhir benar (F12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K12:L12",
+      "nilai": [
+        -340000000,
+        -1880000000
+      ],
+      "points": 2,
+      "label": "Bulan 6: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K12:L12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B13",
+      "nilai": 4000000000,
+      "points": 0.5,
+      "label": "Bulan 7: Saldo Pinjaman Awal benar (B13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D13",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 7: Bunga benar (D13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F13",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 7: Saldo Pinjaman Akhir benar (F13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K13:L13",
+      "nilai": [
+        1640000000,
+        -240000000
+      ],
+      "points": 2,
+      "label": "Bulan 7: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K13:L13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B14",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 8: Saldo Pinjaman Awal benar (B14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D14",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 8: Bunga benar (D14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F14",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 8: Saldo Pinjaman Akhir benar (F14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K14:L14",
+      "nilai": [
+        -360000000,
+        -600000000
+      ],
+      "points": 2,
+      "label": "Bulan 8: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K14:L14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B15",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 9: Saldo Pinjaman Awal benar (B15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D15",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 9: Bunga benar (D15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F15",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 9: Saldo Pinjaman Akhir benar (F15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K15:L15",
+      "nilai": [
+        -360000000,
+        -960000000
+      ],
+      "points": 2,
+      "label": "Bulan 9: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K15:L15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B16",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 10: Saldo Pinjaman Awal benar (B16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D16",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 10: Bunga benar (D16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F16",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 10: Saldo Pinjaman Akhir benar (F16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K16:L16",
+      "nilai": [
+        640000000,
+        -320000000
+      ],
+      "points": 2,
+      "label": "Bulan 10: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K16:L16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B17",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 11: Saldo Pinjaman Awal benar (B17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D17",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 11: Bunga benar (D17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F17",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 11: Saldo Pinjaman Akhir benar (F17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K17:L17",
+      "nilai": [
+        640000000,
+        320000000
+      ],
+      "points": 2,
+      "label": "Bulan 11: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K17:L17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B18",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 12: Saldo Pinjaman Awal benar (B18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D18",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 12: Bunga benar (D18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F18",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 12: Saldo Pinjaman Akhir benar (F18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K18:L18",
+      "nilai": [
+        640000000,
+        960000000
+      ],
+      "points": 2,
+      "label": "Bulan 12: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K18:L18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B19",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 13: Saldo Pinjaman Awal benar (B19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D19",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 13: Bunga benar (D19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F19",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 13: Saldo Pinjaman Akhir benar (F19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K19:L19",
+      "nilai": [
+        640000000,
+        1600000000
+      ],
+      "points": 2,
+      "label": "Bulan 13: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K19:L19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B20",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 14: Saldo Pinjaman Awal benar (B20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D20",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 14: Bunga benar (D20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F20",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 14: Saldo Pinjaman Akhir benar (F20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K20:L20",
+      "nilai": [
+        940000000,
+        2540000000
+      ],
+      "points": 2,
+      "label": "Bulan 14: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K20:L20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B21",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 15: Saldo Pinjaman Awal benar (B21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D21",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 15: Bunga benar (D21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F21",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 15: Saldo Pinjaman Akhir benar (F21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K21:L21",
+      "nilai": [
+        940000000,
+        3480000000
+      ],
+      "points": 2,
+      "label": "Bulan 15: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K21:L21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B22",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 16: Saldo Pinjaman Awal benar (B22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D22",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 16: Bunga benar (D22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F22",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 16: Saldo Pinjaman Akhir benar (F22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K22:L22",
+      "nilai": [
+        940000000,
+        4420000000
+      ],
+      "points": 2,
+      "label": "Bulan 16: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K22:L22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B23",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 17: Saldo Pinjaman Awal benar (B23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D23",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 17: Bunga benar (D23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F23",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 17: Saldo Pinjaman Akhir benar (F23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K23:L23",
+      "nilai": [
+        940000000,
+        5360000000
+      ],
+      "points": 2,
+      "label": "Bulan 17: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K23:L23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B24",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 18: Saldo Pinjaman Awal benar (B24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D24",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 18: Bunga benar (D24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F24",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 18: Saldo Pinjaman Akhir benar (F24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K24:L24",
+      "nilai": [
+        940000000,
+        6300000000
+      ],
+      "points": 2,
+      "label": "Bulan 18: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K24:L24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B25",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 19: Saldo Pinjaman Awal benar (B25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D25",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 19: Bunga benar (D25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F25",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 19: Saldo Pinjaman Akhir benar (F25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K25:L25",
+      "nilai": [
+        940000000,
+        7240000000
+      ],
+      "points": 2,
+      "label": "Bulan 19: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K25:L25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B26",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 20: Saldo Pinjaman Awal benar (B26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D26",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 20: Bunga benar (D26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F26",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 20: Saldo Pinjaman Akhir benar (F26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K26:L26",
+      "nilai": [
+        1940000000,
+        9180000000
+      ],
+      "points": 2,
+      "label": "Bulan 20: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K26:L26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B27",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 21: Saldo Pinjaman Awal benar (B27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D27",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 21: Bunga benar (D27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F27",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 21: Saldo Pinjaman Akhir benar (F27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K27:L27",
+      "nilai": [
+        1940000000,
+        11120000000
+      ],
+      "points": 2,
+      "label": "Bulan 21: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K27:L27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B28",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 22: Saldo Pinjaman Awal benar (B28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D28",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 22: Bunga benar (D28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F28",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 22: Saldo Pinjaman Akhir benar (F28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K28:L28",
+      "nilai": [
+        1940000000,
+        13060000000
+      ],
+      "points": 2,
+      "label": "Bulan 22: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K28:L28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B29",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 23: Saldo Pinjaman Awal benar (B29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D29",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 23: Bunga benar (D29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F29",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 23: Saldo Pinjaman Akhir benar (F29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K29:L29",
+      "nilai": [
+        1940000000,
+        15000000000
+      ],
+      "points": 2,
+      "label": "Bulan 23: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K29:L29)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "B30",
+      "nilai": 6000000000,
+      "points": 0.5,
+      "label": "Bulan 24: Saldo Pinjaman Awal benar (B30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "D30",
+      "nilai": 60000000,
+      "points": 0.5,
+      "label": "Bulan 24: Bunga benar (D30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F30",
+      "nilai": 0,
+      "points": 0.5,
+      "label": "Bulan 24: Saldo Pinjaman Akhir benar (F30)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "range": "K30:L30",
+      "nilai": [
+        -4060000000,
+        10940000000
+      ],
+      "points": 2,
+      "label": "Bulan 24: Arus Kas Bersih dan Saldo Kas Kumulatif benar (K30:L30)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Model Arus Kas",
+      "cell": "F34",
+      "nilai": "Bulan 3",
+      "points": 2,
+      "label": "Bulan Kebutuhan Kas Terbesar benar (F34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F35",
+      "nilai": 2860000000,
+      "points": 3,
+      "label": "Kebutuhan Kas Terbesar benar (F35)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F36",
+      "nilai": 20000000000,
+      "points": 2,
+      "label": "Total Penerimaan benar (F36)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F37",
+      "nilai": 7800000000,
+      "points": 2,
+      "label": "Total Biaya benar (F37)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F38",
+      "nilai": 1260000000,
+      "points": 3,
+      "label": "Total Bunga benar (F38)"
+    },
+    {
+      "type": "value",
+      "sheet": "Model Arus Kas",
+      "cell": "F39",
+      "nilai": 10940000000,
+      "points": 4,
+      "label": "Laba Proyek benar (F39)"
+    }
+  ]
+}

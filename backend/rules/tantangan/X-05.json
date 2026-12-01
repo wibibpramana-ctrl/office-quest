@@ -1,0 +1,99 @@
+{
+  "tugas": "X-05",
+  "pass": 85,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Normalisasi",
+      "range": "B7:C7",
+      "nilai": [
+        60000000,
+        90000000
+      ],
+      "points": 10,
+      "label": "Penjualan Tak Terbukti benar (B7:C7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Normalisasi",
+      "range": "B8:C8",
+      "nilai": [
+        840000000,
+        990000000
+      ],
+      "points": 10,
+      "label": "Pendapatan Ternormalisasi benar (B8:C8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Normalisasi",
+      "range": "B10:C10",
+      "nilai": [
+        420000000,
+        510000000
+      ],
+      "points": 10,
+      "label": "Laba Kotor Ternormalisasi benar (B10:C10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Normalisasi",
+      "range": "B12:C12",
+      "nilai": [
+        84000000,
+        96000000
+      ],
+      "points": 10,
+      "label": "Gaji Pemilik Harga Pasar benar (B12:C12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Normalisasi",
+      "range": "B14:C14",
+      "nilai": [
+        24000000,
+        36000000
+      ],
+      "points": 10,
+      "label": "Tambahan Sewa ke Harga Pasar benar (B14:C14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Normalisasi",
+      "range": "B16:C16",
+      "nilai": [
+        132000000,
+        178000000
+      ],
+      "points": 10,
+      "label": "Laba Bersih Ternormalisasi benar (B16:C16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Normalisasi",
+      "range": "B18:C18",
+      "nilai": [
+        162000000,
+        208000000
+      ],
+      "points": 10,
+      "label": "EBITDA Ternormalisasi benar (B18:C18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Normalisasi",
+      "cell": "C23",
+      "nilai": 624000000,
+      "points": 15,
+      "label": "Harga Beli Wajar Bawah benar (C23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Normalisasi",
+      "cell": "C25",
+      "nilai": 1040000000,
+      "points": 15,
+      "label": "Harga Beli Wajar Atas benar (C25)"
+    }
+  ]
+}

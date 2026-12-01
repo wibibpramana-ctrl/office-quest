@@ -1,0 +1,22 @@
+{
+  "tugas": "M-12",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Data Penjualan",
+      "cell": "B14",
+      "nilai": 2950000,
+      "points": 50,
+      "label": "Penjualan Tertinggi benar (B14)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Penjualan",
+      "cell": "B15",
+      "nilai": "Jumat",
+      "points": 50,
+      "label": "Hari Terlaris benar (B15)"
+    }
+  ]
+}

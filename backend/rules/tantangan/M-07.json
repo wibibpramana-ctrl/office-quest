@@ -1,0 +1,30 @@
+{
+  "tugas": "M-07",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Data Pengeluaran",
+      "cell": "D34",
+      "nilai": 269000,
+      "points": 34,
+      "label": "Total Alat Tulis benar (D34)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Pengeluaran",
+      "cell": "D35",
+      "nilai": 227500,
+      "points": 33,
+      "label": "Total Konsumsi benar (D35)"
+    },
+    {
+      "type": "value",
+      "sheet": "Data Pengeluaran",
+      "cell": "D36",
+      "nilai": 297000,
+      "points": 33,
+      "label": "Total Transport benar (D36)"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "tugas": "U-04",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Laporan Direktur",
+      "cell": "B5",
+      "nilai": "Maya Putri",
+      "points": 5,
+      "label": "Manajer Surabaya benar (B5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "C5",
+      "nilai": 52000000,
+      "points": 5,
+      "label": "Total Penjualan Surabaya benar (C5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "D5",
+      "nilai": 30000000,
+      "points": 5,
+      "label": "Total Biaya Surabaya benar (D5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "E5",
+      "nilai": 22000000,
+      "points": 5,
+      "label": "Laba Surabaya benar (E5)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan Direktur",
+      "cell": "B6",
+      "nilai": "Andi Kurniawan",
+      "points": 5,
+      "label": "Manajer Jakarta Pusat benar (B6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "C6",
+      "nilai": 45000000,
+      "points": 5,
+      "label": "Total Penjualan Jakarta Pusat benar (C6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "D6",
+      "nilai": 28000000,
+      "points": 5,
+      "label": "Total Biaya Jakarta Pusat benar (D6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "E6",
+      "nilai": 17000000,
+      "points": 5,
+      "label": "Laba Jakarta Pusat benar (E6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan Direktur",
+      "cell": "B7",
+      "nilai": "Dewi Lestari",
+      "points": 5,
+      "label": "Manajer Bandung benar (B7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "C7",
+      "nilai": 38000000,
+      "points": 5,
+      "label": "Total Penjualan Bandung benar (C7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "D7",
+      "nilai": 25000000,
+      "points": 5,
+      "label": "Total Biaya Bandung benar (D7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "E7",
+      "nilai": 13000000,
+      "points": 5,
+      "label": "Laba Bandung benar (E7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan Direktur",
+      "cell": "B8",
+      "nilai": "Budi Santosa",
+      "points": 5,
+      "label": "Manajer Medan benar (B8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "C8",
+      "nilai": 25000000,
+      "points": 5,
+      "label": "Total Penjualan Medan benar (C8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "D8",
+      "nilai": 18000000,
+      "points": 5,
+      "label": "Total Biaya Medan benar (D8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "E8",
+      "nilai": 7000000,
+      "points": 5,
+      "label": "Laba Medan benar (E8)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Laporan Direktur",
+      "cell": "B9",
+      "nilai": "Sari Handayani",
+      "points": 5,
+      "label": "Manajer Jakarta Selatan benar (B9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "C9",
+      "nilai": 30000000,
+      "points": 5,
+      "label": "Total Penjualan Jakarta Selatan benar (C9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "D9",
+      "nilai": 33000000,
+      "points": 5,
+      "label": "Total Biaya Jakarta Selatan benar (D9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Laporan Direktur",
+      "cell": "E9",
+      "nilai": -3000000,
+      "points": 5,
+      "label": "Laba Jakarta Selatan benar (E9)"
+    }
+  ]
+}

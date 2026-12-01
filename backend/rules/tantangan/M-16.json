@@ -1,0 +1,70 @@
+{
+  "tugas": "M-16",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Kontak Darurat",
+      "cell": "C6",
+      "nilai": "0813-9876-5432",
+      "points": 13,
+      "label": "Nomor Darurat Rina Wijaya benar (C6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kontak Darurat",
+      "cell": "C8",
+      "nilai": "0815-6789-0123",
+      "points": 13,
+      "label": "Nomor Darurat Dewi Anggraini benar (C8)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kontak Darurat",
+      "cell": "C10",
+      "nilai": "0819-8765-4321",
+      "points": 13,
+      "label": "Nomor Darurat Maya Kusuma benar (C10)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kontak Darurat",
+      "cell": "C12",
+      "nilai": "0812-5678-9012",
+      "points": 13,
+      "label": "Nomor Darurat Sinta Maharani benar (C12)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kontak Darurat",
+      "cell": "C14",
+      "nilai": "0813-2345-6789",
+      "points": 12,
+      "label": "Nomor Darurat Lina Marlina benar (C14)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kontak Darurat",
+      "cell": "C16",
+      "nilai": "0818-3456-7890",
+      "points": 12,
+      "label": "Nomor Darurat Putri Ayu Lestari benar (C16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kontak Darurat",
+      "cell": "C18",
+      "nilai": "0853-6789-0123",
+      "points": 12,
+      "label": "Nomor Darurat Rizal Ramadhan benar (C18)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kontak Darurat",
+      "cell": "C19",
+      "nilai": "0821-9876-5432",
+      "points": 12,
+      "label": "Nomor Darurat Ratna Dewi benar (C19)"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "tugas": "M-21",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Uang Makan",
+      "range": "E7:E9",
+      "nilai": [
+        75000,
+        60000,
+        75000
+      ],
+      "points": 6,
+      "label": "Tagihan Hitungan baris 7-9 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Uang Makan",
+      "range": "F7:F9",
+      "nilai": [
+        "Sesuai",
+        "Sesuai",
+        "Sesuai"
+      ],
+      "points": 6,
+      "label": "Keterangan baris 7-9 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Uang Makan",
+      "range": "E10:E12",
+      "nilai": [
+        45000,
+        75000,
+        30000
+      ],
+      "points": 6,
+      "label": "Tagihan Hitungan baris 10-12 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Uang Makan",
+      "range": "F10:F12",
+      "nilai": [
+        "Sesuai",
+        "Sesuai",
+        "Sesuai"
+      ],
+      "points": 6,
+      "label": "Keterangan baris 10-12 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Uang Makan",
+      "range": "E13:E15",
+      "nilai": [
+        60000,
+        0,
+        75000
+      ],
+      "points": 6,
+      "label": "Tagihan Hitungan baris 13-15 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Uang Makan",
+      "range": "F13:F15",
+      "nilai": [
+        "Sesuai",
+        "Selisih",
+        "Sesuai"
+      ],
+      "points": 6,
+      "label": "Keterangan baris 13-15 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Uang Makan",
+      "range": "E16:E18",
+      "nilai": [
+        45000,
+        60000,
+        75000
+      ],
+      "points": 6,
+      "label": "Tagihan Hitungan baris 16-18 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Uang Makan",
+      "range": "F16:F18",
+      "nilai": [
+        "Selisih",
+        "Sesuai",
+        "Sesuai"
+      ],
+      "points": 6,
+      "label": "Keterangan baris 16-18 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Uang Makan",
+      "range": "E19:E21",
+      "nilai": [
+        15000,
+        30000,
+        45000
+      ],
+      "points": 6,
+      "label": "Tagihan Hitungan baris 19-21 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Uang Makan",
+      "range": "F19:F21",
+      "nilai": [
+        "Sesuai",
+        "Sesuai",
+        "Sesuai"
+      ],
+      "points": 6,
+      "label": "Keterangan baris 19-21 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Uang Makan",
+      "range": "E22:E24",
+      "nilai": [
+        60000,
+        75000,
+        30000
+      ],
+      "points": 6,
+      "label": "Tagihan Hitungan baris 22-24 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Uang Makan",
+      "range": "F22:F24",
+      "nilai": [
+        "Selisih",
+        "Sesuai",
+        "Sesuai"
+      ],
+      "points": 6,
+      "label": "Keterangan baris 22-24 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Uang Makan",
+      "cell": "E27",
+      "nilai": 930000,
+      "points": 28,
+      "label": "Total Tagihan benar (E27)"
+    }
+  ]
+}

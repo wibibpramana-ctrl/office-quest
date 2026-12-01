@@ -1,0 +1,54 @@
+{
+  "tugas": "S-14",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Rekap Bulanan",
+      "cell": "B5",
+      "nilai": 7540000,
+      "points": 16,
+      "label": "Total Bulanan Bandung benar (B5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Bulanan",
+      "cell": "B6",
+      "nilai": 10410000,
+      "points": 16,
+      "label": "Total Bulanan Jakarta Pusat benar (B6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Bulanan",
+      "cell": "B7",
+      "nilai": 8650000,
+      "points": 16,
+      "label": "Total Bulanan Jakarta Selatan benar (B7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Bulanan",
+      "cell": "B8",
+      "nilai": 5380000,
+      "points": 16,
+      "label": "Total Bulanan Medan benar (B8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Bulanan",
+      "cell": "B9",
+      "nilai": 12570000,
+      "points": 16,
+      "label": "Total Bulanan Surabaya benar (B9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekap Bulanan",
+      "cell": "B12",
+      "nilai": 44550000,
+      "points": 20,
+      "label": "Total Bulanan Keseluruhan benar (B12)"
+    }
+  ]
+}

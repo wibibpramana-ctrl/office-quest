@@ -1,0 +1,146 @@
+{
+  "tugas": "S-22",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Daftar SKU",
+      "range": "D5:D9",
+      "nilai": [
+        60,
+        80,
+        50,
+        90,
+        100
+      ],
+      "points": 10,
+      "label": "Stok Awal baris 5-9 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Daftar SKU",
+      "range": "D10:D14",
+      "nilai": [
+        95,
+        30,
+        70,
+        85,
+        75
+      ],
+      "points": 10,
+      "label": "Stok Awal baris 10-14 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Daftar SKU",
+      "range": "E5:E9",
+      "nilai": [
+        70,
+        65,
+        20,
+        95,
+        60
+      ],
+      "points": 10,
+      "label": "Penjualan Promo baris 5-9 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Daftar SKU",
+      "range": "E10:E14",
+      "nilai": [
+        85,
+        18,
+        78,
+        40,
+        68
+      ],
+      "points": 10,
+      "label": "Penjualan Promo baris 10-14 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Daftar SKU",
+      "range": "F5:F9",
+      "nilai": [
+        18,
+        10,
+        12,
+        17,
+        15
+      ],
+      "points": 10,
+      "label": "Barang Masuk baris 5-9 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Daftar SKU",
+      "range": "F10:F14",
+      "nilai": [
+        20,
+        6,
+        13,
+        15,
+        15
+      ],
+      "points": 10,
+      "label": "Barang Masuk baris 10-14 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Daftar SKU",
+      "range": "G5:G9",
+      "nilai": [
+        8,
+        25,
+        42,
+        12,
+        55
+      ],
+      "points": 10,
+      "label": "Sisa Stok baris 5-9 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Daftar SKU",
+      "range": "G10:G14",
+      "nilai": [
+        30,
+        18,
+        5,
+        60,
+        22
+      ],
+      "points": 10,
+      "label": "Sisa Stok baris 10-14 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar SKU",
+      "range": "H5:H9",
+      "nilai": [
+        "Pesan Sekarang",
+        "Aman",
+        "Aman",
+        "Pesan Sekarang",
+        "Aman"
+      ],
+      "points": 10,
+      "label": "Status baris 5-9 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar SKU",
+      "range": "H10:H14",
+      "nilai": [
+        "Pesan Sekarang",
+        "Aman",
+        "Pesan Sekarang",
+        "Aman",
+        "Pesan Sekarang"
+      ],
+      "points": 10,
+      "label": "Status baris 10-14 benar"
+    }
+  ]
+}

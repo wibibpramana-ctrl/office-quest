@@ -1,0 +1,454 @@
+{
+  "tugas": "U-20",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "C128",
+      "nilai": 8500,
+      "points": 3,
+      "label": "Harga Rata-rata PT Sinar Abadi benar (C128)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "D128",
+      "nilai": 0.5,
+      "points": 1,
+      "label": "% Tepat Waktu PT Sinar Abadi benar (D128)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "E128",
+      "nilai": 0.12,
+      "points": 1,
+      "label": "% Cacat PT Sinar Abadi benar (E128)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "F128",
+      "nilai": 100,
+      "points": 2,
+      "label": "Skor Harga PT Sinar Abadi benar (F128)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "G128",
+      "nilai": 50,
+      "points": 1,
+      "label": "Skor Tepat Waktu PT Sinar Abadi benar (G128)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "H128",
+      "nilai": 88,
+      "points": 1,
+      "label": "Skor Cacat PT Sinar Abadi benar (H128)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "I128",
+      "nilai": 20,
+      "points": 1,
+      "label": "Skor Fleksibilitas PT Sinar Abadi benar (I128)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "J128",
+      "nilai": 70,
+      "points": 3,
+      "label": "Skor Akhir PT Sinar Abadi benar (J128)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "K128",
+      "nilai": 4,
+      "points": 1,
+      "label": "Peringkat PT Sinar Abadi benar (K128)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "C129",
+      "nilai": 9000,
+      "points": 3,
+      "label": "Harga Rata-rata PT Berkah Jaya benar (C129)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "D129",
+      "nilai": 0.8,
+      "points": 1,
+      "label": "% Tepat Waktu PT Berkah Jaya benar (D129)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "E129",
+      "nilai": 0.04,
+      "points": 1,
+      "label": "% Cacat PT Berkah Jaya benar (E129)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "F129",
+      "nilai": 80,
+      "points": 2,
+      "label": "Skor Harga PT Berkah Jaya benar (F129)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "G129",
+      "nilai": 80,
+      "points": 1,
+      "label": "Skor Tepat Waktu PT Berkah Jaya benar (G129)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "H129",
+      "nilai": 96,
+      "points": 1,
+      "label": "Skor Cacat PT Berkah Jaya benar (H129)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "I129",
+      "nilai": 60,
+      "points": 1,
+      "label": "Skor Fleksibilitas PT Berkah Jaya benar (I129)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "J129",
+      "nilai": 81,
+      "points": 3,
+      "label": "Skor Akhir PT Berkah Jaya benar (J129)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "K129",
+      "nilai": 2,
+      "points": 1,
+      "label": "Peringkat PT Berkah Jaya benar (K129)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "C130",
+      "nilai": 9500,
+      "points": 3,
+      "label": "Harga Rata-rata PT Makmur Sentosa benar (C130)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "D130",
+      "nilai": 1.0,
+      "points": 1,
+      "label": "% Tepat Waktu PT Makmur Sentosa benar (D130)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "E130",
+      "nilai": 0.04,
+      "points": 1,
+      "label": "% Cacat PT Makmur Sentosa benar (E130)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "F130",
+      "nilai": 60,
+      "points": 2,
+      "label": "Skor Harga PT Makmur Sentosa benar (F130)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "G130",
+      "nilai": 100,
+      "points": 1,
+      "label": "Skor Tepat Waktu PT Makmur Sentosa benar (G130)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "H130",
+      "nilai": 96,
+      "points": 1,
+      "label": "Skor Cacat PT Makmur Sentosa benar (H130)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "I130",
+      "nilai": 80,
+      "points": 1,
+      "label": "Skor Fleksibilitas PT Makmur Sentosa benar (I130)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "J130",
+      "nilai": 84,
+      "points": 3,
+      "label": "Skor Akhir PT Makmur Sentosa benar (J130)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "K130",
+      "nilai": 1,
+      "points": 1,
+      "label": "Peringkat PT Makmur Sentosa benar (K130)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "C131",
+      "nilai": 10000,
+      "points": 3,
+      "label": "Harga Rata-rata PT Cahaya Baru benar (C131)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "D131",
+      "nilai": 0.9,
+      "points": 1,
+      "label": "% Tepat Waktu PT Cahaya Baru benar (D131)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "E131",
+      "nilai": 0.04,
+      "points": 1,
+      "label": "% Cacat PT Cahaya Baru benar (E131)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "F131",
+      "nilai": 40,
+      "points": 2,
+      "label": "Skor Harga PT Cahaya Baru benar (F131)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "G131",
+      "nilai": 90,
+      "points": 1,
+      "label": "Skor Tepat Waktu PT Cahaya Baru benar (G131)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "H131",
+      "nilai": 96,
+      "points": 1,
+      "label": "Skor Cacat PT Cahaya Baru benar (H131)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "I131",
+      "nilai": 60,
+      "points": 1,
+      "label": "Skor Fleksibilitas PT Cahaya Baru benar (I131)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "J131",
+      "nilai": 72,
+      "points": 3,
+      "label": "Skor Akhir PT Cahaya Baru benar (J131)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "K131",
+      "nilai": 3,
+      "points": 1,
+      "label": "Peringkat PT Cahaya Baru benar (K131)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "C132",
+      "nilai": 10500,
+      "points": 3,
+      "label": "Harga Rata-rata PT Rezeki Lancar benar (C132)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "D132",
+      "nilai": 0.7,
+      "points": 1,
+      "label": "% Tepat Waktu PT Rezeki Lancar benar (D132)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "E132",
+      "nilai": 0.08,
+      "points": 1,
+      "label": "% Cacat PT Rezeki Lancar benar (E132)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "F132",
+      "nilai": 20,
+      "points": 2,
+      "label": "Skor Harga PT Rezeki Lancar benar (F132)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "G132",
+      "nilai": 70,
+      "points": 1,
+      "label": "Skor Tepat Waktu PT Rezeki Lancar benar (G132)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "H132",
+      "nilai": 92,
+      "points": 1,
+      "label": "Skor Cacat PT Rezeki Lancar benar (H132)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "I132",
+      "nilai": 80,
+      "points": 1,
+      "label": "Skor Fleksibilitas PT Rezeki Lancar benar (I132)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "J132",
+      "nilai": 62,
+      "points": 3,
+      "label": "Skor Akhir PT Rezeki Lancar benar (J132)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "K132",
+      "nilai": 5,
+      "points": 1,
+      "label": "Peringkat PT Rezeki Lancar benar (K132)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "C133",
+      "nilai": 11000,
+      "points": 3,
+      "label": "Harga Rata-rata PT Dewi Sartika benar (C133)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "D133",
+      "nilai": 0.8,
+      "points": 1,
+      "label": "% Tepat Waktu PT Dewi Sartika benar (D133)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "E133",
+      "nilai": 0.12,
+      "points": 1,
+      "label": "% Cacat PT Dewi Sartika benar (E133)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "F133",
+      "nilai": 0,
+      "points": 2,
+      "label": "Skor Harga PT Dewi Sartika benar (F133)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "G133",
+      "nilai": 80,
+      "points": 1,
+      "label": "Skor Tepat Waktu PT Dewi Sartika benar (G133)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "H133",
+      "nilai": 88,
+      "points": 1,
+      "label": "Skor Cacat PT Dewi Sartika benar (H133)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "I133",
+      "nilai": 100,
+      "points": 1,
+      "label": "Skor Fleksibilitas PT Dewi Sartika benar (I133)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "J133",
+      "nilai": 61,
+      "points": 3,
+      "label": "Skor Akhir PT Dewi Sartika benar (J133)"
+    },
+    {
+      "type": "value",
+      "sheet": "Evaluasi Supplier",
+      "cell": "K133",
+      "nilai": 6,
+      "points": 1,
+      "label": "Peringkat PT Dewi Sartika benar (K133)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Evaluasi Supplier",
+      "cell": "C136",
+      "nilai": "PT Makmur Sentosa",
+      "points": 8,
+      "label": "Supplier Utama benar (C136)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Evaluasi Supplier",
+      "cell": "C137",
+      "nilai": "PT Berkah Jaya",
+      "points": 8,
+      "label": "Supplier Cadangan benar (C137)"
+    }
+  ]
+}

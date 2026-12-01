@@ -1,0 +1,174 @@
+{
+  "tugas": "X-17",
+  "pass": 85,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "C6",
+      "nilai": 480000000,
+      "points": 2,
+      "label": "Saldo setelah pailit Belum Jatuh Tempo benar (C6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "E6",
+      "nilai": 4800000,
+      "points": 3,
+      "label": "Cadangan Belum Jatuh Tempo benar (E6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "C7",
+      "nilai": 220000000,
+      "points": 2,
+      "label": "Saldo setelah pailit 1–30 hari benar (C7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "E7",
+      "nilai": 11000000,
+      "points": 3,
+      "label": "Cadangan 1–30 hari benar (E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "C8",
+      "nilai": 150000000,
+      "points": 2,
+      "label": "Saldo setelah pailit 31–60 hari benar (C8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "E8",
+      "nilai": 15000000,
+      "points": 3,
+      "label": "Cadangan 31–60 hari benar (E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "C9",
+      "nilai": 90000000,
+      "points": 2,
+      "label": "Saldo setelah pailit 61–90 hari benar (C9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "E9",
+      "nilai": 22500000,
+      "points": 3,
+      "label": "Cadangan 61–90 hari benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "C10",
+      "nilai": 36000000,
+      "points": 2,
+      "label": "Saldo setelah pailit > 90 hari benar (C10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "E10",
+      "nilai": 18000000,
+      "points": 3,
+      "label": "Cadangan > 90 hari benar (E10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "E11",
+      "nilai": 24000000,
+      "points": 5,
+      "label": "Cadangan Pelanggan Pailit benar (E11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "E12",
+      "nilai": 95300000,
+      "points": 8,
+      "label": "Total Cadangan yang Dibutuhkan benar (E12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "F16",
+      "nilai": 45300000,
+      "points": 12,
+      "label": "Beban Cadangan Piutang yang Diakui benar (F16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "E20",
+      "nilai": 560000000,
+      "points": 4,
+      "label": "Nilai Terpulihkan Mesin Cetak A benar (E20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "F20",
+      "nilai": 240000000,
+      "points": 4,
+      "label": "Kerugian Mesin Cetak A benar (F20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "E21",
+      "nilai": 480000000,
+      "points": 4,
+      "label": "Nilai Terpulihkan Mesin Potong B benar (E21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "F21",
+      "nilai": 0,
+      "points": 4,
+      "label": "Kerugian Mesin Potong B benar (F21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "F22",
+      "nilai": 240000000,
+      "points": 6,
+      "label": "Total Kerugian Penurunan Nilai benar (F22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "F25",
+      "nilai": 45300000,
+      "points": 8,
+      "label": "Beban Cadangan Piutang (rekap) benar (F25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "F26",
+      "nilai": 240000000,
+      "points": 6,
+      "label": "Total Kerugian Penurunan Nilai (rekap) benar (F26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perhitungan Cadangan",
+      "cell": "F27",
+      "nilai": 285300000,
+      "points": 14,
+      "label": "Total Beban yang Diakui benar (F27)"
+    }
+  ]
+}

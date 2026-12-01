@@ -1,0 +1,122 @@
+{
+  "tugas": "S-05",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Anggaran",
+      "cell": "D5",
+      "nilai": -2600000,
+      "points": 5,
+      "label": "Selisih Operasional benar (D5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran",
+      "cell": "D6",
+      "nilai": 1800000,
+      "points": 5,
+      "label": "Selisih Marketing benar (D6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran",
+      "cell": "D7",
+      "nilai": 0,
+      "points": 5,
+      "label": "Selisih SDM benar (D7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran",
+      "cell": "D8",
+      "nilai": -1000000,
+      "points": 5,
+      "label": "Selisih IT benar (D8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran",
+      "cell": "D9",
+      "nilai": 2000000,
+      "points": 5,
+      "label": "Selisih Produksi benar (D9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran",
+      "cell": "D10",
+      "nilai": -2000000,
+      "points": 5,
+      "label": "Selisih Keuangan benar (D10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran",
+      "cell": "D11",
+      "nilai": 3000000,
+      "points": 5,
+      "label": "Selisih Logistik benar (D11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran",
+      "cell": "D12",
+      "nilai": -400000,
+      "points": 5,
+      "label": "Selisih Umum benar (D12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran",
+      "range": "E5:E8",
+      "nilai": [
+        0.87,
+        1.12,
+        1.0,
+        0.96
+      ],
+      "points": 15,
+      "label": "% Realisasi baris 5-8 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Anggaran",
+      "range": "F5:F8",
+      "nilai": [
+        "Aman",
+        "Lewat Anggaran",
+        "Aman",
+        "Aman"
+      ],
+      "points": 15,
+      "label": "Status baris 5-8 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Anggaran",
+      "range": "E9:E12",
+      "nilai": [
+        1.04,
+        0.75,
+        1.25,
+        0.92
+      ],
+      "points": 15,
+      "label": "% Realisasi baris 9-12 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Anggaran",
+      "range": "F9:F12",
+      "nilai": [
+        "Lewat Anggaran",
+        "Aman",
+        "Lewat Anggaran",
+        "Aman"
+      ],
+      "points": 15,
+      "label": "Status baris 9-12 benar"
+    }
+  ]
+}

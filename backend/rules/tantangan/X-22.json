@@ -1,0 +1,446 @@
+{
+  "tugas": "X-22",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "E6",
+      "nilai": 167800000,
+      "points": 2,
+      "label": "Pajak Progresif/Flat Perorangan 2026 benar (E6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "F6",
+      "nilai": 20000000,
+      "points": 2,
+      "label": "Pajak UMKM Final Perorangan 2026 benar (F6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "G6",
+      "nilai": "Tersedia",
+      "points": 1,
+      "label": "Keterangan UMKM Perorangan 2026 benar (G6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "H6",
+      "nilai": 20000000,
+      "points": 2,
+      "label": "Pajak yang Dipilih Perorangan 2026 benar (H6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "J6",
+      "nilai": 22000000,
+      "points": 2,
+      "label": "Total Beban Perorangan 2026 benar (J6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "E7",
+      "nilai": 287800000,
+      "points": 2,
+      "label": "Pajak Progresif/Flat Perorangan 2027 benar (E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "F7",
+      "nilai": 0,
+      "points": 2,
+      "label": "Pajak UMKM Final Perorangan 2027 benar (F7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "G7",
+      "nilai": "Tidak Tersedia",
+      "points": 1,
+      "label": "Keterangan UMKM Perorangan 2027 benar (G7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "H7",
+      "nilai": 287800000,
+      "points": 2,
+      "label": "Pajak yang Dipilih Perorangan 2027 benar (H7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "J7",
+      "nilai": 289800000,
+      "points": 2,
+      "label": "Total Beban Perorangan 2027 benar (J7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "E8",
+      "nilai": 467800000,
+      "points": 2,
+      "label": "Pajak Progresif/Flat Perorangan 2028 benar (E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "F8",
+      "nilai": 0,
+      "points": 2,
+      "label": "Pajak UMKM Final Perorangan 2028 benar (F8)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "G8",
+      "nilai": "Tidak Tersedia",
+      "points": 1,
+      "label": "Keterangan UMKM Perorangan 2028 benar (G8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "H8",
+      "nilai": 467800000,
+      "points": 2,
+      "label": "Pajak yang Dipilih Perorangan 2028 benar (H8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "J8",
+      "nilai": 469800000,
+      "points": 2,
+      "label": "Total Beban Perorangan 2028 benar (J8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "E9",
+      "nilai": 176000000,
+      "points": 2,
+      "label": "Pajak Progresif/Flat CV 2026 benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "F9",
+      "nilai": 20000000,
+      "points": 2,
+      "label": "Pajak UMKM Final CV 2026 benar (F9)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "G9",
+      "nilai": "Tersedia",
+      "points": 1,
+      "label": "Keterangan UMKM CV 2026 benar (G9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "H9",
+      "nilai": 20000000,
+      "points": 2,
+      "label": "Pajak yang Dipilih CV 2026 benar (H9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "J9",
+      "nilai": 28000000,
+      "points": 2,
+      "label": "Total Beban CV 2026 benar (J9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "E10",
+      "nilai": 264000000,
+      "points": 2,
+      "label": "Pajak Progresif/Flat CV 2027 benar (E10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "F10",
+      "nilai": 0,
+      "points": 2,
+      "label": "Pajak UMKM Final CV 2027 benar (F10)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "G10",
+      "nilai": "Tidak Tersedia",
+      "points": 1,
+      "label": "Keterangan UMKM CV 2027 benar (G10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "H10",
+      "nilai": 264000000,
+      "points": 2,
+      "label": "Pajak yang Dipilih CV 2027 benar (H10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "J10",
+      "nilai": 272000000,
+      "points": 2,
+      "label": "Total Beban CV 2027 benar (J10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "E11",
+      "nilai": 396000000,
+      "points": 2,
+      "label": "Pajak Progresif/Flat CV 2028 benar (E11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "F11",
+      "nilai": 0,
+      "points": 2,
+      "label": "Pajak UMKM Final CV 2028 benar (F11)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "G11",
+      "nilai": "Tidak Tersedia",
+      "points": 1,
+      "label": "Keterangan UMKM CV 2028 benar (G11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "H11",
+      "nilai": 396000000,
+      "points": 2,
+      "label": "Pajak yang Dipilih CV 2028 benar (H11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "J11",
+      "nilai": 404000000,
+      "points": 2,
+      "label": "Total Beban CV 2028 benar (J11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "E12",
+      "nilai": 176000000,
+      "points": 2,
+      "label": "Pajak Progresif/Flat PT 2026 benar (E12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "F12",
+      "nilai": 20000000,
+      "points": 2,
+      "label": "Pajak UMKM Final PT 2026 benar (F12)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "G12",
+      "nilai": "Tersedia",
+      "points": 1,
+      "label": "Keterangan UMKM PT 2026 benar (G12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "H12",
+      "nilai": 20000000,
+      "points": 2,
+      "label": "Pajak yang Dipilih PT 2026 benar (H12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "J12",
+      "nilai": 35000000,
+      "points": 2,
+      "label": "Total Beban PT 2026 benar (J12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "E13",
+      "nilai": 264000000,
+      "points": 2,
+      "label": "Pajak Progresif/Flat PT 2027 benar (E13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "F13",
+      "nilai": 0,
+      "points": 2,
+      "label": "Pajak UMKM Final PT 2027 benar (F13)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "G13",
+      "nilai": "Tidak Tersedia",
+      "points": 1,
+      "label": "Keterangan UMKM PT 2027 benar (G13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "H13",
+      "nilai": 264000000,
+      "points": 2,
+      "label": "Pajak yang Dipilih PT 2027 benar (H13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "J13",
+      "nilai": 279000000,
+      "points": 2,
+      "label": "Total Beban PT 2027 benar (J13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "E14",
+      "nilai": 396000000,
+      "points": 2,
+      "label": "Pajak Progresif/Flat PT 2028 benar (E14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "F14",
+      "nilai": 0,
+      "points": 2,
+      "label": "Pajak UMKM Final PT 2028 benar (F14)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "G14",
+      "nilai": "Tidak Tersedia",
+      "points": 1,
+      "label": "Keterangan UMKM PT 2028 benar (G14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "H14",
+      "nilai": 396000000,
+      "points": 2,
+      "label": "Pajak yang Dipilih PT 2028 benar (H14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "J14",
+      "nilai": 411000000,
+      "points": 2,
+      "label": "Total Beban PT 2028 benar (J14)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "B18",
+      "nilai": "Perorangan",
+      "points": 2,
+      "label": "Bentuk Termurah 2026 benar (B18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "C18",
+      "nilai": 22000000,
+      "points": 2,
+      "label": "Total Beban Termurah 2026 benar (C18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "D18",
+      "nilai": 13000000,
+      "points": 2,
+      "label": "Selisih dengan Bentuk Termahal 2026 benar (D18)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "B19",
+      "nilai": "CV",
+      "points": 2,
+      "label": "Bentuk Termurah 2027 benar (B19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "C19",
+      "nilai": 272000000,
+      "points": 2,
+      "label": "Total Beban Termurah 2027 benar (C19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "D19",
+      "nilai": 17800000,
+      "points": 2,
+      "label": "Selisih dengan Bentuk Termahal 2027 benar (D19)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "B20",
+      "nilai": "CV",
+      "points": 2,
+      "label": "Bentuk Termurah 2028 benar (B20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "C20",
+      "nilai": 404000000,
+      "points": 2,
+      "label": "Total Beban Termurah 2028 benar (C20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "D20",
+      "nilai": 65800000,
+      "points": 2,
+      "label": "Selisih dengan Bentuk Termahal 2028 benar (D20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Perbandingan Bentuk Usaha",
+      "cell": "D22",
+      "nilai": 2027,
+      "points": 1,
+      "label": "Tahun Rekomendasi Berubah benar (D22)"
+    }
+  ]
+}

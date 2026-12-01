@@ -1,0 +1,22 @@
+{
+  "tugas": "M-17",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Penjualan Kopi",
+      "cell": "B16",
+      "nilai": 382,
+      "points": 50,
+      "label": "Total Cangkir benar (B16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Penjualan Kopi",
+      "cell": "B17",
+      "nilai": 1910000,
+      "points": 50,
+      "label": "Total Pendapatan benar (B17)"
+    }
+  ]
+}

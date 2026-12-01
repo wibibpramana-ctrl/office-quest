@@ -1,0 +1,168 @@
+{
+  "tugas": "X-24",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Simulasi Skenario",
+      "range": "C7:H7",
+      "nilai": [
+        2400,
+        300000,
+        160000000,
+        9600000,
+        14400000,
+        72000000
+      ],
+      "points": 8,
+      "label": "Komponen Mesin Presisi: permintaan, margin, stok, biaya A/B/C benar (C7:H7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Skenario",
+      "range": "C8:H8",
+      "nilai": [
+        1800,
+        450000,
+        210000000,
+        12600000,
+        18000000,
+        81000000
+      ],
+      "points": 8,
+      "label": "Modul Kontrol Elektronik: permintaan, margin, stok, biaya A/B/C benar (C8:H8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Skenario",
+      "range": "C9:H9",
+      "nilai": [
+        3000,
+        180000,
+        120000000,
+        7200000,
+        9000000,
+        54000000
+      ],
+      "points": 8,
+      "label": "Bahan Kimia Khusus: permintaan, margin, stok, biaya A/B/C benar (C9:H9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Skenario",
+      "range": "C10:H10",
+      "nilai": [
+        12000,
+        3000,
+        88000000,
+        5280000,
+        4800000,
+        3600000
+      ],
+      "points": 8,
+      "label": "Karton Kemasan: permintaan, margin, stok, biaya A/B/C benar (C10:H10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Skenario",
+      "range": "C11:H11",
+      "nilai": [
+        9000,
+        4000,
+        108000000,
+        6480000,
+        4500000,
+        3600000
+      ],
+      "points": 8,
+      "label": "Paku & Sekrup: permintaan, margin, stok, biaya A/B/C benar (C11:H11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Skenario",
+      "range": "C12:H12",
+      "nilai": [
+        18000,
+        1000,
+        66000000,
+        3960000,
+        3600000,
+        1800000
+      ],
+      "points": 8,
+      "label": "Label & Stiker: permintaan, margin, stok, biaya A/B/C benar (C12:H12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Skenario",
+      "range": "B16:D16",
+      "nilai": [
+        29400000,
+        41400000,
+        207000000
+      ],
+      "points": 6,
+      "label": "Total biaya A/B/C Kritis benar (B16:D16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Simulasi Skenario",
+      "cell": "E16",
+      "nilai": "A — Stok Pengaman",
+      "points": 4,
+      "label": "Skenario Terpilih Kritis benar (E16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Skenario",
+      "range": "B17:D17",
+      "nilai": [
+        15720000,
+        12900000,
+        9000000
+      ],
+      "points": 6,
+      "label": "Total biaya A/B/C Tidak Kritis benar (B17:D17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Simulasi Skenario",
+      "cell": "E17",
+      "nilai": "C — Terima Risiko",
+      "points": 4,
+      "label": "Skenario Terpilih Tidak Kritis benar (E17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Simulasi Skenario",
+      "cell": "D20",
+      "nilai": "A — Stok Pengaman",
+      "points": 6,
+      "label": "Skenario Kelompok Kritis benar (D20)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Simulasi Skenario",
+      "cell": "D21",
+      "nilai": "C — Terima Risiko",
+      "points": 6,
+      "label": "Skenario Kelompok Tidak Kritis benar (D21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Skenario",
+      "cell": "D22",
+      "nilai": 38400000,
+      "points": 10,
+      "label": "Total Biaya Harapan benar (D22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Simulasi Skenario",
+      "cell": "D23",
+      "nilai": 184320000,
+      "points": 10,
+      "label": "Penghematan vs Skenario Termahal benar (D23)"
+    }
+  ]
+}

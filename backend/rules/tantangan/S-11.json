@@ -1,0 +1,30 @@
+{
+  "tugas": "S-11",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B14",
+      "nilai": 13230000,
+      "points": 40,
+      "label": "Total Penjualan benar (B14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Dashboard",
+      "cell": "B15",
+      "nilai": 1890000,
+      "points": 30,
+      "label": "Rata-rata Harian benar (B15)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Dashboard",
+      "cell": "B16",
+      "nilai": "Jumat",
+      "points": 30,
+      "label": "Hari Terbaik benar (B16)"
+    }
+  ]
+}

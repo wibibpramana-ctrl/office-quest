@@ -1,0 +1,156 @@
+{
+  "tugas": "M-02",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Daftar Karyawan",
+      "range": "A5:B7",
+      "nilai": [
+        "Agus Setiawan",
+        "Staff Administrasi",
+        "Andi Wijaya",
+        "Staff Keuangan",
+        "Andika Pratama",
+        "Magang"
+      ],
+      "points": 10,
+      "label": "Baris 5-7 terurut A-Z dengan jabatan menempel"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar Karyawan",
+      "range": "A8:B10",
+      "nilai": [
+        "Anisa Rahmawati",
+        "Staff HR",
+        "Bambang Sutrisno",
+        "Supervisor",
+        "Bella Kusuma",
+        "Staff Marketing"
+      ],
+      "points": 10,
+      "label": "Baris 8-10 terurut A-Z dengan jabatan menempel"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar Karyawan",
+      "range": "A11:B13",
+      "nilai": [
+        "Budi Hartono",
+        "Staff Gudang",
+        "Budi Santoso",
+        "Manager",
+        "Chandra Gunawan",
+        "Staff IT"
+      ],
+      "points": 10,
+      "label": "Baris 11-13 terurut A-Z dengan jabatan menempel"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar Karyawan",
+      "range": "A14:B16",
+      "nilai": [
+        "Citra Lestari",
+        "Staff Administrasi",
+        "Dedi Kurniawan",
+        "Staff Keuangan",
+        "Dewi Anggraini",
+        "Supervisor"
+      ],
+      "points": 10,
+      "label": "Baris 14-16 terurut A-Z dengan jabatan menempel"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar Karyawan",
+      "range": "A17:B19",
+      "nilai": [
+        "Dian Puspita",
+        "Magang",
+        "Eko Prasetyo",
+        "Staff Produksi",
+        "Endang Sulistiani",
+        "Manager"
+      ],
+      "points": 10,
+      "label": "Baris 17-19 terurut A-Z dengan jabatan menempel"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar Karyawan",
+      "range": "A20:B22",
+      "nilai": [
+        "Fajar Nugroho",
+        "Staff IT",
+        "Fitri Handayani",
+        "Staff HR",
+        "Gita Permata",
+        "Staff Marketing"
+      ],
+      "points": 10,
+      "label": "Baris 20-22 terurut A-Z dengan jabatan menempel"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar Karyawan",
+      "range": "A23:B25",
+      "nilai": [
+        "Hana Wijayanti",
+        "Staff Administrasi",
+        "Hendra Saputra",
+        "Staff Gudang",
+        "Indra Lesmana",
+        "Staff Produksi"
+      ],
+      "points": 10,
+      "label": "Baris 23-25 terurut A-Z dengan jabatan menempel"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar Karyawan",
+      "range": "A26:B28",
+      "nilai": [
+        "Joko Susilo",
+        "Supervisor",
+        "Kartika Sari",
+        "Staff Keuangan",
+        "Lukman Hakim",
+        "Magang"
+      ],
+      "points": 10,
+      "label": "Baris 26-28 terurut A-Z dengan jabatan menempel"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar Karyawan",
+      "range": "A29:B31",
+      "nilai": [
+        "Maya Kusuma",
+        "Staff HR",
+        "Muhammad Rizky",
+        "Staff IT",
+        "Nadia Putri",
+        "Staff Marketing"
+      ],
+      "points": 10,
+      "label": "Baris 29-31 terurut A-Z dengan jabatan menempel"
+    },
+    {
+      "type": "teks",
+      "sheet": "Daftar Karyawan",
+      "range": "A32:B34",
+      "nilai": [
+        "Putri Ayu Lestari",
+        "Direktur",
+        "Ratna Dewi",
+        "Manager",
+        "Slamet Riyadi",
+        "Staff Produksi"
+      ],
+      "points": 10,
+      "label": "Baris 32-34 terurut A-Z dengan jabatan menempel"
+    }
+  ]
+}

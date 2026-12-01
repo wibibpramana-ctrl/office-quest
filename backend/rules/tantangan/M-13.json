@@ -1,0 +1,166 @@
+{
+  "tugas": "M-13",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C5",
+      "nilai": "Aman",
+      "points": 5,
+      "label": "Status Pensil 2B benar (C5)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C6",
+      "nilai": "Aman",
+      "points": 5,
+      "label": "Status Pulpen Gel Biru benar (C6)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C7",
+      "nilai": "Pesan lagi",
+      "points": 5,
+      "label": "Status Penghapus Putih benar (C7)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C8",
+      "nilai": "Aman",
+      "points": 5,
+      "label": "Status Penggaris 30 cm benar (C8)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C9",
+      "nilai": "Pesan lagi",
+      "points": 5,
+      "label": "Status Buku Tulis A5 benar (C9)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C10",
+      "nilai": "Aman",
+      "points": 5,
+      "label": "Status Spidol Papan Tulis benar (C10)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C11",
+      "nilai": "Aman",
+      "points": 5,
+      "label": "Status Kertas HVS A4 (1 rim) benar (C11)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C12",
+      "nilai": "Pesan lagi",
+      "points": 5,
+      "label": "Status Stapler Kecil benar (C12)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C13",
+      "nilai": "Aman",
+      "points": 5,
+      "label": "Status Isi Stapler No. 10 benar (C13)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C14",
+      "nilai": "Aman",
+      "points": 5,
+      "label": "Status Klip Kertas benar (C14)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C15",
+      "nilai": "Aman",
+      "points": 5,
+      "label": "Status Map Plastik benar (C15)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C16",
+      "nilai": "Pesan lagi",
+      "points": 5,
+      "label": "Status Lakban Bening benar (C16)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C17",
+      "nilai": "Aman",
+      "points": 5,
+      "label": "Status Gunting Kecil benar (C17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C18",
+      "nilai": "Pesan lagi",
+      "points": 5,
+      "label": "Status Lem Stik benar (C18)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C19",
+      "nilai": "Aman",
+      "points": 5,
+      "label": "Status Post-it Kuning benar (C19)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C20",
+      "nilai": "Aman",
+      "points": 5,
+      "label": "Status Amplop Cokelat benar (C20)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C21",
+      "nilai": "Pesan lagi",
+      "points": 5,
+      "label": "Status Tinta Printer Hitam benar (C21)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C22",
+      "nilai": "Aman",
+      "points": 5,
+      "label": "Status Binder Clip Sedang benar (C22)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C23",
+      "nilai": "Aman",
+      "points": 5,
+      "label": "Status Kalkulator Saku benar (C23)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Data Stok",
+      "cell": "C24",
+      "nilai": "Aman",
+      "points": 5,
+      "label": "Status Sticky Note Warna benar (C24)"
+    }
+  ]
+}

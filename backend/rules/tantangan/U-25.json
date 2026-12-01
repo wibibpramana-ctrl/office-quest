@@ -1,0 +1,450 @@
+{
+  "tugas": "U-25",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G156",
+      "nilai": 24000000,
+      "points": 2,
+      "label": "Total SHU Agus Setiawan benar (G156)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G157",
+      "nilai": 20000000,
+      "points": 2,
+      "label": "Total SHU Andi Wijaya benar (G157)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G158",
+      "nilai": 20000000,
+      "points": 2,
+      "label": "Total SHU Bambang Sutrisno benar (G158)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G159",
+      "nilai": 8000000,
+      "points": 2,
+      "label": "Total SHU Budi Hartono benar (G159)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G160",
+      "nilai": 16000000,
+      "points": 2,
+      "label": "Total SHU Budi Santoso benar (G160)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G161",
+      "nilai": 16000000,
+      "points": 2,
+      "label": "Total SHU Chandra Gunawan benar (G161)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G162",
+      "nilai": 14000000,
+      "points": 2,
+      "label": "Total SHU Citra Lestari benar (G162)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G163",
+      "nilai": 7000000,
+      "points": 2,
+      "label": "Total SHU Dedi Kurniawan benar (G163)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G164",
+      "nilai": 13000000,
+      "points": 2,
+      "label": "Total SHU Dedi Supriadi benar (G164)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G165",
+      "nilai": 13000000,
+      "points": 2,
+      "label": "Total SHU Dewi Anggraini benar (G165)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G166",
+      "nilai": 11000000,
+      "points": 2,
+      "label": "Total SHU Dian Cahyono benar (G166)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G167",
+      "nilai": 5000000,
+      "points": 2,
+      "label": "Total SHU Eko Prasetyo benar (G167)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G168",
+      "nilai": 10000000,
+      "points": 2,
+      "label": "Total SHU Fajar Nugroho benar (G168)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G169",
+      "nilai": 10000000,
+      "points": 2,
+      "label": "Total SHU Fitri Handayani benar (G169)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G170",
+      "nilai": 10000000,
+      "points": 2,
+      "label": "Total SHU Gita Permata benar (G170)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G171",
+      "nilai": 9000000,
+      "points": 2,
+      "label": "Total SHU Hana Wijayanti benar (G171)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G172",
+      "nilai": 8000000,
+      "points": 2,
+      "label": "Total SHU Hendra Saputra benar (G172)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G173",
+      "nilai": 8000000,
+      "points": 2,
+      "label": "Total SHU Indra Lesmana benar (G173)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G174",
+      "nilai": 8000000,
+      "points": 2,
+      "label": "Total SHU Joko Susilo benar (G174)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G175",
+      "nilai": 8000000,
+      "points": 2,
+      "label": "Total SHU Kartika Sari benar (G175)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G176",
+      "nilai": 7000000,
+      "points": 2,
+      "label": "Total SHU Lina Marlina benar (G176)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G177",
+      "nilai": 7000000,
+      "points": 2,
+      "label": "Total SHU Lukman Hakim benar (G177)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G178",
+      "nilai": 6000000,
+      "points": 2,
+      "label": "Total SHU Maya Kusuma benar (G178)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G179",
+      "nilai": 6000000,
+      "points": 2,
+      "label": "Total SHU Nadia Putri benar (G179)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G180",
+      "nilai": 10000000,
+      "points": 2,
+      "label": "Total SHU Putri Ayu Lestari benar (G180)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G181",
+      "nilai": 4000000,
+      "points": 2,
+      "label": "Total SHU Ratna Dewi benar (G181)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G182",
+      "nilai": 11000000,
+      "points": 2,
+      "label": "Total SHU Rizky Ananda benar (G182)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G183",
+      "nilai": 3000000,
+      "points": 2,
+      "label": "Total SHU Sari Handayani benar (G183)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G184",
+      "nilai": 7000000,
+      "points": 2,
+      "label": "Total SHU Sinta Maharani benar (G184)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G185",
+      "nilai": 1000000,
+      "points": 2,
+      "label": "Total SHU Slamet Riyadi benar (G185)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "range": "C156:C185",
+      "nilai": [
+        100000000,
+        80000000,
+        80000000,
+        60000000,
+        60000000,
+        60000000,
+        60000000,
+        50000000,
+        50000000,
+        50000000,
+        50000000,
+        40000000,
+        40000000,
+        40000000,
+        40000000,
+        40000000,
+        30000000,
+        30000000,
+        30000000,
+        30000000,
+        30000000,
+        30000000,
+        20000000,
+        20000000,
+        20000000,
+        20000000,
+        10000000,
+        10000000,
+        10000000,
+        10000000
+      ],
+      "points": 5,
+      "label": "Total Simpanan semua anggota benar (C156:C185)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "range": "D156:D185",
+      "nilai": [
+        140000000,
+        120000000,
+        120000000,
+        20000000,
+        100000000,
+        100000000,
+        80000000,
+        20000000,
+        80000000,
+        80000000,
+        60000000,
+        10000000,
+        60000000,
+        60000000,
+        60000000,
+        50000000,
+        50000000,
+        50000000,
+        50000000,
+        50000000,
+        40000000,
+        40000000,
+        40000000,
+        40000000,
+        80000000,
+        20000000,
+        100000000,
+        20000000,
+        60000000,
+        0
+      ],
+      "points": 5,
+      "label": "Total Pinjaman semua anggota benar (D156:D185)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "range": "E156:E185",
+      "nilai": [
+        10000000,
+        8000000,
+        8000000,
+        6000000,
+        6000000,
+        6000000,
+        6000000,
+        5000000,
+        5000000,
+        5000000,
+        5000000,
+        4000000,
+        4000000,
+        4000000,
+        4000000,
+        4000000,
+        3000000,
+        3000000,
+        3000000,
+        3000000,
+        3000000,
+        3000000,
+        2000000,
+        2000000,
+        2000000,
+        2000000,
+        1000000,
+        1000000,
+        1000000,
+        1000000
+      ],
+      "points": 5,
+      "label": "Jasa Modal semua anggota benar (E156:E185)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "range": "F156:F185",
+      "nilai": [
+        14000000,
+        12000000,
+        12000000,
+        2000000,
+        10000000,
+        10000000,
+        8000000,
+        2000000,
+        8000000,
+        8000000,
+        6000000,
+        1000000,
+        6000000,
+        6000000,
+        6000000,
+        5000000,
+        5000000,
+        5000000,
+        5000000,
+        5000000,
+        4000000,
+        4000000,
+        4000000,
+        4000000,
+        8000000,
+        2000000,
+        10000000,
+        2000000,
+        6000000,
+        0
+      ],
+      "points": 5,
+      "label": "Jasa Pinjaman semua anggota benar (F156:F185)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G188",
+      "nilai": 1200000000,
+      "points": 3,
+      "label": "Total Simpanan benar (G188)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G189",
+      "nilai": 1800000000,
+      "points": 3,
+      "label": "Total Pinjaman benar (G189)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G190",
+      "nilai": 120000000,
+      "points": 3,
+      "label": "Total Jasa Modal benar (G190)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G191",
+      "nilai": 180000000,
+      "points": 3,
+      "label": "Total Jasa Pinjaman benar (G191)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G192",
+      "nilai": 300000000,
+      "points": 5,
+      "label": "Total SHU per Anggota benar (G192)"
+    },
+    {
+      "type": "value",
+      "sheet": "SHU Koperasi",
+      "cell": "G193",
+      "nilai": 0,
+      "points": 3,
+      "label": "Selisih benar (G193)"
+    }
+  ]
+}

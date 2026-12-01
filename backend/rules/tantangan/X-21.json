@@ -1,0 +1,234 @@
+{
+  "tugas": "X-21",
+  "pass": 90,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B7",
+      "nilai": 787460000,
+      "points": 3,
+      "label": "POS September 2026 benar (B7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "C7",
+      "nilai": 778044760,
+      "points": 3,
+      "label": "Bank September 2026 benar (C7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "E7",
+      "nilai": 9415240,
+      "points": 3,
+      "label": "Selisih POS - Bank September 2026 benar (E7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "F7",
+      "nilai": 1050000,
+      "points": 3,
+      "label": "Selisih POS - Pajak September 2026 benar (F7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "range": "B13:F13",
+      "nilai": [
+        3700000,
+        830000,
+        3845240,
+        820000,
+        220000
+      ],
+      "points": 10,
+      "label": "Klasifikasi selisih September 2026 benar (B13:F13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "range": "B19:F19",
+      "nilai": [
+        787460000,
+        3700000,
+        830000,
+        3845240,
+        820000
+      ],
+      "points": 5,
+      "label": "Komponen Bank yang Diharapkan September 2026 benar (B19:F19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "G19",
+      "nilai": 778264760,
+      "points": 3,
+      "label": "Bank yang Diharapkan September 2026 benar (G19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "I19",
+      "nilai": 220000,
+      "points": 3,
+      "label": "Sisa Selisih Tak Terjelaskan September 2026 benar (I19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B8",
+      "nilai": 838130000,
+      "points": 3,
+      "label": "POS Oktober 2026 benar (B8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "C8",
+      "nilai": 828647850,
+      "points": 3,
+      "label": "Bank Oktober 2026 benar (C8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "E8",
+      "nilai": 9482150,
+      "points": 3,
+      "label": "Selisih POS - Bank Oktober 2026 benar (E8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "F8",
+      "nilai": 1155000,
+      "points": 3,
+      "label": "Selisih POS - Pajak Oktober 2026 benar (F8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "range": "B14:F14",
+      "nilai": [
+        2300000,
+        940000,
+        5057150,
+        970000,
+        215000
+      ],
+      "points": 10,
+      "label": "Klasifikasi selisih Oktober 2026 benar (B14:F14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "range": "B20:F20",
+      "nilai": [
+        838130000,
+        2300000,
+        940000,
+        5057150,
+        970000
+      ],
+      "points": 5,
+      "label": "Komponen Bank yang Diharapkan Oktober 2026 benar (B20:F20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "G20",
+      "nilai": 828862850,
+      "points": 3,
+      "label": "Bank yang Diharapkan Oktober 2026 benar (G20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "I20",
+      "nilai": 215000,
+      "points": 3,
+      "label": "Sisa Selisih Tak Terjelaskan Oktober 2026 benar (I20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "B9",
+      "nilai": 781640000,
+      "points": 3,
+      "label": "POS November 2026 benar (B9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "C9",
+      "nilai": 772709840,
+      "points": 3,
+      "label": "Bank November 2026 benar (C9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "E9",
+      "nilai": 8930160,
+      "points": 3,
+      "label": "Selisih POS - Bank November 2026 benar (E9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "F9",
+      "nilai": 980000,
+      "points": 4,
+      "label": "Selisih POS - Pajak November 2026 benar (F9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "range": "B15:F15",
+      "nilai": [
+        3000000,
+        770000,
+        4090160,
+        860000,
+        210000
+      ],
+      "points": 10,
+      "label": "Klasifikasi selisih November 2026 benar (B15:F15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "range": "B21:F21",
+      "nilai": [
+        781640000,
+        3000000,
+        770000,
+        4090160,
+        860000
+      ],
+      "points": 5,
+      "label": "Komponen Bank yang Diharapkan November 2026 benar (B21:F21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "G21",
+      "nilai": 772919840,
+      "points": 3,
+      "label": "Bank yang Diharapkan November 2026 benar (G21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Rekonsiliasi",
+      "cell": "I21",
+      "nilai": 210000,
+      "points": 3,
+      "label": "Sisa Selisih Tak Terjelaskan November 2026 benar (I21)"
+    }
+  ]
+}

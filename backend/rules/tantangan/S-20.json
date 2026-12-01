@@ -1,0 +1,306 @@
+{
+  "tugas": "S-20",
+  "pass": 80,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Kas Kasir",
+      "range": "F5:F13",
+      "nilai": [
+        0,
+        5000,
+        0,
+        -3000,
+        45000,
+        0,
+        10000,
+        0,
+        -8000
+      ],
+      "points": 5,
+      "label": "Selisih baris 5-13 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kas Kasir",
+      "range": "G5:G13",
+      "nilai": [
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Selidiki",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok"
+      ],
+      "points": 5,
+      "label": "Status baris 5-13 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Kas Kasir",
+      "range": "F14:F22",
+      "nilai": [
+        0,
+        20000,
+        0,
+        0,
+        -15000,
+        0,
+        0,
+        2000,
+        0
+      ],
+      "points": 5,
+      "label": "Selisih baris 14-22 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kas Kasir",
+      "range": "G14:G22",
+      "nilai": [
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok"
+      ],
+      "points": 5,
+      "label": "Status baris 14-22 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Kas Kasir",
+      "range": "F23:F31",
+      "nilai": [
+        0,
+        -1000,
+        0,
+        0,
+        -12000,
+        0,
+        0,
+        7000,
+        0
+      ],
+      "points": 5,
+      "label": "Selisih baris 23-31 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kas Kasir",
+      "range": "G23:G31",
+      "nilai": [
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok"
+      ],
+      "points": 5,
+      "label": "Status baris 23-31 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Kas Kasir",
+      "range": "F32:F40",
+      "nilai": [
+        0,
+        18000,
+        0,
+        -38000,
+        0,
+        0,
+        -20000,
+        0,
+        0
+      ],
+      "points": 5,
+      "label": "Selisih baris 32-40 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kas Kasir",
+      "range": "G32:G40",
+      "nilai": [
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Selidiki",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok"
+      ],
+      "points": 5,
+      "label": "Status baris 32-40 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Kas Kasir",
+      "range": "F41:F49",
+      "nilai": [
+        4000,
+        0,
+        0,
+        -6000,
+        0,
+        0,
+        0,
+        9000,
+        0
+      ],
+      "points": 5,
+      "label": "Selisih baris 41-49 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kas Kasir",
+      "range": "G41:G49",
+      "nilai": [
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok"
+      ],
+      "points": 5,
+      "label": "Status baris 41-49 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Kas Kasir",
+      "range": "F50:F58",
+      "nilai": [
+        0,
+        -11000,
+        0,
+        0,
+        14000,
+        0,
+        0,
+        -4000,
+        0
+      ],
+      "points": 5,
+      "label": "Selisih baris 50-58 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kas Kasir",
+      "range": "G50:G58",
+      "nilai": [
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok"
+      ],
+      "points": 5,
+      "label": "Status baris 50-58 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Kas Kasir",
+      "range": "F59:F67",
+      "nilai": [
+        0,
+        6000,
+        0,
+        0,
+        0,
+        27000,
+        0,
+        -2000,
+        0
+      ],
+      "points": 5,
+      "label": "Selisih baris 59-67 benar"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kas Kasir",
+      "range": "G59:G67",
+      "nilai": [
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Cocok",
+        "Selidiki",
+        "Cocok",
+        "Cocok",
+        "Cocok"
+      ],
+      "points": 5,
+      "label": "Status baris 59-67 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Kas Kasir",
+      "cell": "D71",
+      "nilai": 55000,
+      "points": 5,
+      "label": "Total Selisih Ratna Dewi benar (D71)"
+    },
+    {
+      "type": "value",
+      "sheet": "Kas Kasir",
+      "cell": "D72",
+      "nilai": -47000,
+      "points": 5,
+      "label": "Total Selisih Agus Setiawan benar (D72)"
+    },
+    {
+      "type": "value",
+      "sheet": "Kas Kasir",
+      "cell": "D73",
+      "nilai": 39000,
+      "points": 5,
+      "label": "Total Selisih Lina Marlina benar (D73)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kas Kasir",
+      "cell": "A76",
+      "nilai": "3 Nov 2026 — Ratna Dewi — Siang",
+      "points": 5,
+      "label": "Hari Diselidiki 1 benar (A76)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kas Kasir",
+      "cell": "A77",
+      "nilai": "5 Nov 2026 — Agus Setiawan — Pagi",
+      "points": 5,
+      "label": "Hari Diselidiki 2 benar (A77)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Kas Kasir",
+      "cell": "A78",
+      "nilai": "7 Nov 2026 — Lina Marlina — Malam",
+      "points": 5,
+      "label": "Hari Diselidiki 3 benar (A78)"
+    }
+  ]
+}

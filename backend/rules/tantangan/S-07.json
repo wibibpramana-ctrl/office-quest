@@ -1,0 +1,156 @@
+{
+  "tugas": "S-07",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "range": "C5:C10",
+      "nilai": [
+        62000,
+        0,
+        10050,
+        22500,
+        0,
+        71000
+      ],
+      "points": 10,
+      "label": "Diskon baris 5-10 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "range": "D5:D10",
+      "nilai": [
+        558000,
+        55000,
+        190950,
+        427500,
+        199000,
+        639000
+      ],
+      "points": 10,
+      "label": "Total Bayar baris 5-10 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "range": "C11:C16",
+      "nilai": [
+        16000,
+        0,
+        50100,
+        0,
+        24950,
+        58000
+      ],
+      "points": 10,
+      "label": "Diskon baris 11-16 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "range": "D11:D16",
+      "nilai": [
+        304000,
+        120000,
+        450900,
+        75000,
+        474050,
+        522000
+      ],
+      "points": 10,
+      "label": "Total Bayar baris 11-16 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "range": "C17:C22",
+      "nilai": [
+        0,
+        13750,
+        69000,
+        0,
+        25000,
+        0
+      ],
+      "points": 10,
+      "label": "Diskon baris 17-22 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "range": "D17:D22",
+      "nilai": [
+        200000,
+        261250,
+        621000,
+        180000,
+        475000,
+        95000
+      ],
+      "points": 10,
+      "label": "Total Bayar baris 17-22 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "range": "C23:C28",
+      "nilai": [
+        52500,
+        10500,
+        0,
+        64000,
+        19000,
+        0
+      ],
+      "points": 10,
+      "label": "Diskon baris 23-28 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "range": "D23:D28",
+      "nilai": [
+        472500,
+        199500,
+        150000,
+        576000,
+        361000,
+        62000
+      ],
+      "points": 10,
+      "label": "Total Bayar baris 23-28 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "range": "C29:C34",
+      "nilai": [
+        55500,
+        12250,
+        0,
+        73000,
+        20500,
+        75000
+      ],
+      "points": 10,
+      "label": "Diskon baris 29-34 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "range": "D29:D34",
+      "nilai": [
+        499500,
+        232750,
+        88000,
+        657000,
+        389500,
+        675000
+      ],
+      "points": 10,
+      "label": "Total Bayar baris 29-34 benar"
+    }
+  ]
+}

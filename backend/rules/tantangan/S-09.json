@@ -1,0 +1,94 @@
+{
+  "tugas": "S-09",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "cell": "D107",
+      "nilai": 1202000,
+      "points": 8,
+      "label": "Total Penjualan Air Mineral benar (D107)"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "cell": "D108",
+      "nilai": 1955000,
+      "points": 8,
+      "label": "Total Penjualan Biskuit Cokelat benar (D108)"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "cell": "D109",
+      "nilai": 1022000,
+      "points": 8,
+      "label": "Total Penjualan Gula Pasir 1 kg benar (D109)"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "cell": "D110",
+      "nilai": 953000,
+      "points": 8,
+      "label": "Total Penjualan Kopi Hitam Sachet benar (D110)"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "cell": "D111",
+      "nilai": 1038000,
+      "points": 8,
+      "label": "Total Penjualan Kopi Susu benar (D111)"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "cell": "D112",
+      "nilai": 1592000,
+      "points": 8,
+      "label": "Total Penjualan Kopi Tubruk benar (D112)"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "cell": "D113",
+      "nilai": 1341000,
+      "points": 8,
+      "label": "Total Penjualan Permen Jahe benar (D113)"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "cell": "D114",
+      "nilai": 1580000,
+      "points": 8,
+      "label": "Total Penjualan Permen Mint benar (D114)"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "cell": "D115",
+      "nilai": 1654000,
+      "points": 8,
+      "label": "Total Penjualan Permen Stroberi benar (D115)"
+    },
+    {
+      "type": "value",
+      "sheet": "Transaksi",
+      "cell": "D116",
+      "nilai": 1424000,
+      "points": 8,
+      "label": "Total Penjualan Teh Melati benar (D116)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Transaksi",
+      "cell": "D117",
+      "nilai": "Biskuit Cokelat",
+      "points": 20,
+      "label": "Produk Terlaris benar (D117)"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "tugas": "S-06",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Paket",
+      "cell": "C157",
+      "nilai": 12,
+      "points": 16,
+      "label": "Paket gagal Jakarta = 12 (C157)"
+    },
+    {
+      "type": "value",
+      "sheet": "Paket",
+      "cell": "C158",
+      "nilai": 9,
+      "points": 16,
+      "label": "Paket gagal Bandung = 9 (C158)"
+    },
+    {
+      "type": "value",
+      "sheet": "Paket",
+      "cell": "C159",
+      "nilai": 7,
+      "points": 16,
+      "label": "Paket gagal Surabaya = 7 (C159)"
+    },
+    {
+      "type": "value",
+      "sheet": "Paket",
+      "cell": "C160",
+      "nilai": 5,
+      "points": 16,
+      "label": "Paket gagal Medan = 5 (C160)"
+    },
+    {
+      "type": "value",
+      "sheet": "Paket",
+      "cell": "C161",
+      "nilai": 3,
+      "points": 16,
+      "label": "Paket gagal Makassar = 3 (C161)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Paket",
+      "cell": "C162",
+      "nilai": "Jakarta",
+      "points": 20,
+      "label": "Wilayah Gagal Terbanyak benar (C162)"
+    }
+  ]
+}

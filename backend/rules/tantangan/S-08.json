@@ -1,0 +1,54 @@
+{
+  "tugas": "S-08",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Jadwal Shift",
+      "range": "C128:C130",
+      "nilai": [
+        152.0,
+        147,
+        145
+      ],
+      "points": 25,
+      "label": "Total Jam baris 128-130 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Jadwal Shift",
+      "range": "D128:D130",
+      "nilai": [
+        96.0,
+        56,
+        40
+      ],
+      "points": 25,
+      "label": "Total Jam Malam baris 128-130 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Jadwal Shift",
+      "range": "C131:C133",
+      "nilai": [
+        143,
+        141,
+        140
+      ],
+      "points": 25,
+      "label": "Total Jam baris 131-133 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Jadwal Shift",
+      "range": "D131:D133",
+      "nilai": [
+        24,
+        8,
+        0
+      ],
+      "points": 25,
+      "label": "Total Jam Malam baris 131-133 benar"
+    }
+  ]
+}

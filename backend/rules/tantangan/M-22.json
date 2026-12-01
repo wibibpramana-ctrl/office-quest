@@ -1,0 +1,102 @@
+{
+  "tugas": "M-22",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Tagihan 6 Bulan",
+      "cell": "D5",
+      "nilai": 770000,
+      "points": 8,
+      "label": "Total Juni 2026 benar (D5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Tagihan 6 Bulan",
+      "cell": "D6",
+      "nilai": 800000,
+      "points": 8,
+      "label": "Total Juli 2026 benar (D6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Tagihan 6 Bulan",
+      "cell": "D7",
+      "nilai": 860000,
+      "points": 8,
+      "label": "Total Agustus 2026 benar (D7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Tagihan 6 Bulan",
+      "cell": "D8",
+      "nilai": 820000,
+      "points": 8,
+      "label": "Total September 2026 benar (D8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Tagihan 6 Bulan",
+      "cell": "D9",
+      "nilai": 890000,
+      "points": 8,
+      "label": "Total Oktober 2026 benar (D9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Tagihan 6 Bulan",
+      "cell": "D10",
+      "nilai": 990000,
+      "points": 8,
+      "label": "Total November 2026 benar (D10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Tagihan 6 Bulan",
+      "cell": "D13",
+      "nilai": 375000,
+      "points": 10,
+      "label": "Rata-rata Internet benar (D13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Tagihan 6 Bulan",
+      "cell": "D14",
+      "nilai": 480000,
+      "points": 10,
+      "label": "Rata-rata Listrik benar (D14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Tagihan 6 Bulan",
+      "cell": "D15",
+      "nilai": 45000,
+      "points": 8,
+      "label": "Selisih Internet Bulan Ini benar (D15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Tagihan 6 Bulan",
+      "cell": "D16",
+      "nilai": 90000,
+      "points": 8,
+      "label": "Selisih Listrik Bulan Ini benar (D16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Tagihan 6 Bulan",
+      "cell": "D17",
+      "nilai": 990000,
+      "points": 8,
+      "label": "Tagihan Tertinggi benar (D17)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Tagihan 6 Bulan",
+      "cell": "D18",
+      "nilai": "November 2026",
+      "points": 8,
+      "label": "Bulan Termahal benar (D18)"
+    }
+  ]
+}

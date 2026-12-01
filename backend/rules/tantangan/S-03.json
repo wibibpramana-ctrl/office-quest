@@ -1,0 +1,176 @@
+{
+  "tugas": "S-03",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Nota Pembelian",
+      "range": "D5:D12",
+      "nilai": [
+        7500,
+        48000,
+        15000,
+        13500,
+        9000,
+        17500,
+        2500,
+        19000
+      ],
+      "points": 10,
+      "label": "Harga Satuan baris 5-12 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Nota Pembelian",
+      "range": "E5:E12",
+      "nilai": [
+        75000,
+        480000,
+        150000,
+        135000,
+        90000,
+        175000,
+        25000,
+        190000
+      ],
+      "points": 10,
+      "label": "Total baris 5-12 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Nota Pembelian",
+      "range": "D13:D20",
+      "nilai": [
+        5000,
+        2500,
+        42000,
+        24500,
+        21000,
+        22000,
+        42000,
+        12500
+      ],
+      "points": 10,
+      "label": "Harga Satuan baris 13-20 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Nota Pembelian",
+      "range": "E13:E20",
+      "nilai": [
+        50000,
+        25000,
+        420000,
+        245000,
+        210000,
+        220000,
+        420000,
+        125000
+      ],
+      "points": 10,
+      "label": "Total baris 13-20 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Nota Pembelian",
+      "range": "D21:D28",
+      "nilai": [
+        48000,
+        13500,
+        50000,
+        17500,
+        16000,
+        21000,
+        9000,
+        5000
+      ],
+      "points": 10,
+      "label": "Harga Satuan baris 21-28 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Nota Pembelian",
+      "range": "E21:E28",
+      "nilai": [
+        480000,
+        135000,
+        500000,
+        175000,
+        160000,
+        210000,
+        90000,
+        50000
+      ],
+      "points": 10,
+      "label": "Total baris 21-28 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Nota Pembelian",
+      "range": "D29:D36",
+      "nilai": [
+        18500,
+        50000,
+        15000,
+        4000,
+        4000,
+        11000,
+        12500,
+        19000
+      ],
+      "points": 10,
+      "label": "Harga Satuan baris 29-36 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Nota Pembelian",
+      "range": "E29:E36",
+      "nilai": [
+        185000,
+        500000,
+        150000,
+        40000,
+        40000,
+        110000,
+        125000,
+        190000
+      ],
+      "points": 10,
+      "label": "Total baris 29-36 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Nota Pembelian",
+      "range": "D37:D44",
+      "nilai": [
+        7500,
+        16000,
+        28000,
+        28000,
+        11000,
+        18500,
+        24500,
+        22000
+      ],
+      "points": 10,
+      "label": "Harga Satuan baris 37-44 benar"
+    },
+    {
+      "type": "value",
+      "sheet": "Nota Pembelian",
+      "range": "E37:E44",
+      "nilai": [
+        75000,
+        160000,
+        280000,
+        280000,
+        110000,
+        185000,
+        245000,
+        220000
+      ],
+      "points": 10,
+      "label": "Total baris 37-44 benar"
+    }
+  ]
+}

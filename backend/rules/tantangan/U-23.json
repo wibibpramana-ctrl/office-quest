@@ -1,0 +1,648 @@
+{
+  "tugas": "U-23",
+  "pass": 70,
+  "checks": [
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G5",
+      "nilai": 10000,
+      "points": 1,
+      "label": "Margin/porsi Nasi Goreng Spesial benar (G5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H5",
+      "nilai": 0.4,
+      "points": 1,
+      "label": "Margin % Nasi Goreng Spesial benar (H5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I5",
+      "nilai": 1800000,
+      "points": 1,
+      "label": "Total Margin Nasi Goreng Spesial benar (I5)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G6",
+      "nilai": 4000,
+      "points": 1,
+      "label": "Margin/porsi Nasi Ayam Geprek benar (G6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H6",
+      "nilai": 0.2,
+      "points": 1,
+      "label": "Margin % Nasi Ayam Geprek benar (H6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I6",
+      "nilai": 1280000,
+      "points": 1,
+      "label": "Total Margin Nasi Ayam Geprek benar (I6)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G7",
+      "nilai": 30000,
+      "points": 1,
+      "label": "Margin/porsi Steak Daging Sapi benar (G7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H7",
+      "nilai": 0.5,
+      "points": 1,
+      "label": "Margin % Steak Daging Sapi benar (H7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I7",
+      "nilai": 1350000,
+      "points": 1,
+      "label": "Total Margin Steak Daging Sapi benar (I7)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G8",
+      "nilai": -5000,
+      "points": 1,
+      "label": "Margin/porsi Nasi Uduk Ayam benar (G8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H8",
+      "nilai": -0.25,
+      "points": 1,
+      "label": "Margin % Nasi Uduk Ayam benar (H8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I8",
+      "nilai": -200000,
+      "points": 1,
+      "label": "Total Margin Nasi Uduk Ayam benar (I8)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G9",
+      "nilai": 15000,
+      "points": 1,
+      "label": "Margin/porsi Ayam Bakar Madu benar (G9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H9",
+      "nilai": 0.5,
+      "points": 1,
+      "label": "Margin % Ayam Bakar Madu benar (H9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I9",
+      "nilai": 2250000,
+      "points": 1,
+      "label": "Total Margin Ayam Bakar Madu benar (I9)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G10",
+      "nilai": 5000,
+      "points": 1,
+      "label": "Margin/porsi Sate Ayam benar (G10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H10",
+      "nilai": 0.2,
+      "points": 1,
+      "label": "Margin % Sate Ayam benar (H10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I10",
+      "nilai": 1250000,
+      "points": 1,
+      "label": "Total Margin Sate Ayam benar (I10)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G11",
+      "nilai": 33000,
+      "points": 1,
+      "label": "Margin/porsi Salmon Panggang benar (G11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H11",
+      "nilai": 0.6,
+      "points": 1,
+      "label": "Margin % Salmon Panggang benar (H11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I11",
+      "nilai": 990000,
+      "points": 1,
+      "label": "Total Margin Salmon Panggang benar (I11)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G12",
+      "nilai": 4000,
+      "points": 1,
+      "label": "Margin/porsi Bakso Urat benar (G12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H12",
+      "nilai": 0.2,
+      "points": 1,
+      "label": "Margin % Bakso Urat benar (H12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I12",
+      "nilai": 320000,
+      "points": 1,
+      "label": "Total Margin Bakso Urat benar (I12)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G13",
+      "nilai": 6000,
+      "points": 1,
+      "label": "Margin/porsi Es Teh Manis benar (G13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H13",
+      "nilai": 0.6,
+      "points": 1,
+      "label": "Margin % Es Teh Manis benar (H13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I13",
+      "nilai": 1320000,
+      "points": 1,
+      "label": "Total Margin Es Teh Manis benar (I13)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G14",
+      "nilai": 6000,
+      "points": 1,
+      "label": "Margin/porsi Soto Ayam benar (G14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H14",
+      "nilai": 0.3,
+      "points": 1,
+      "label": "Margin % Soto Ayam benar (H14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I14",
+      "nilai": 1260000,
+      "points": 1,
+      "label": "Total Margin Soto Ayam benar (I14)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G15",
+      "nilai": 9000,
+      "points": 1,
+      "label": "Margin/porsi Es Kopi Susu Gula Aren benar (G15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H15",
+      "nilai": 0.5,
+      "points": 1,
+      "label": "Margin % Es Kopi Susu Gula Aren benar (H15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I15",
+      "nilai": 810000,
+      "points": 1,
+      "label": "Total Margin Es Kopi Susu Gula Aren benar (I15)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G16",
+      "nilai": 3000,
+      "points": 1,
+      "label": "Margin/porsi Gado-Gado benar (G16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H16",
+      "nilai": 0.2,
+      "points": 1,
+      "label": "Margin % Gado-Gado benar (H16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I16",
+      "nilai": 255000,
+      "points": 1,
+      "label": "Total Margin Gado-Gado benar (I16)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G17",
+      "nilai": 9000,
+      "points": 1,
+      "label": "Margin/porsi Pisang Goreng Cokelat benar (G17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H17",
+      "nilai": 0.6,
+      "points": 1,
+      "label": "Margin % Pisang Goreng Cokelat benar (H17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I17",
+      "nilai": 1215000,
+      "points": 1,
+      "label": "Total Margin Pisang Goreng Cokelat benar (I17)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G18",
+      "nilai": 4500,
+      "points": 1,
+      "label": "Margin/porsi Jus Alpukat benar (G18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H18",
+      "nilai": 0.3,
+      "points": 1,
+      "label": "Margin % Jus Alpukat benar (H18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I18",
+      "nilai": 720000,
+      "points": 1,
+      "label": "Total Margin Jus Alpukat benar (I18)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G19",
+      "nilai": 6000,
+      "points": 1,
+      "label": "Margin/porsi Puding Cokelat benar (G19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H19",
+      "nilai": 0.5,
+      "points": 1,
+      "label": "Margin % Puding Cokelat benar (H19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I19",
+      "nilai": 420000,
+      "points": 1,
+      "label": "Total Margin Puding Cokelat benar (I19)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G20",
+      "nilai": 2000,
+      "points": 1,
+      "label": "Margin/porsi Es Jeruk Peras benar (G20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H20",
+      "nilai": 0.25,
+      "points": 1,
+      "label": "Margin % Es Jeruk Peras benar (H20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I20",
+      "nilai": 190000,
+      "points": 1,
+      "label": "Total Margin Es Jeruk Peras benar (I20)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G21",
+      "nilai": 11000,
+      "points": 1,
+      "label": "Margin/porsi Mie Goreng Jawa benar (G21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H21",
+      "nilai": 0.55,
+      "points": 1,
+      "label": "Margin % Mie Goreng Jawa benar (H21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I21",
+      "nilai": 1430000,
+      "points": 1,
+      "label": "Total Margin Mie Goreng Jawa benar (I21)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G22",
+      "nilai": 3000,
+      "points": 1,
+      "label": "Margin/porsi Kentang Goreng benar (G22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H22",
+      "nilai": 0.25,
+      "points": 1,
+      "label": "Margin % Kentang Goreng benar (H22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I22",
+      "nilai": 840000,
+      "points": 1,
+      "label": "Total Margin Kentang Goreng benar (I22)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G23",
+      "nilai": 27000,
+      "points": 1,
+      "label": "Margin/porsi Sup Buntut benar (G23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H23",
+      "nilai": 0.6,
+      "points": 1,
+      "label": "Margin % Sup Buntut benar (H23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I23",
+      "nilai": 1485000,
+      "points": 1,
+      "label": "Total Margin Sup Buntut benar (I23)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G24",
+      "nilai": 2000,
+      "points": 1,
+      "label": "Margin/porsi Roti Bakar Cokelat benar (G24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H24",
+      "nilai": 0.2,
+      "points": 1,
+      "label": "Margin % Roti Bakar Cokelat benar (H24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I24",
+      "nilai": 150000,
+      "points": 1,
+      "label": "Total Margin Roti Bakar Cokelat benar (I24)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G25",
+      "nilai": 9000,
+      "points": 1,
+      "label": "Margin/porsi Kopi Tubruk benar (G25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H25",
+      "nilai": 0.6,
+      "points": 1,
+      "label": "Margin % Kopi Tubruk benar (H25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I25",
+      "nilai": 1710000,
+      "points": 1,
+      "label": "Total Margin Kopi Tubruk benar (I25)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G26",
+      "nilai": 7000,
+      "points": 1,
+      "label": "Margin/porsi Teh Tarik benar (G26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H26",
+      "nilai": 0.35,
+      "points": 1,
+      "label": "Margin % Teh Tarik benar (H26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I26",
+      "nilai": 770000,
+      "points": 1,
+      "label": "Total Margin Teh Tarik benar (I26)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G27",
+      "nilai": 9000,
+      "points": 1,
+      "label": "Margin/porsi Salad Buah benar (G27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H27",
+      "nilai": 0.45,
+      "points": 1,
+      "label": "Margin % Salad Buah benar (H27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I27",
+      "nilai": 540000,
+      "points": 1,
+      "label": "Total Margin Salad Buah benar (I27)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "G28",
+      "nilai": 3000,
+      "points": 1,
+      "label": "Margin/porsi Bubur Ayam benar (G28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "H28",
+      "nilai": 0.25,
+      "points": 1,
+      "label": "Margin % Bubur Ayam benar (H28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "I28",
+      "nilai": 165000,
+      "points": 1,
+      "label": "Total Margin Bubur Ayam benar (I28)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Profitabilitas Menu",
+      "range": "J5:J28",
+      "nilai": [
+        "Laris–Margin Besar",
+        "Laris–Margin Kecil",
+        "Sepi–Margin Besar",
+        "Sepi–Margin Kecil",
+        "Laris–Margin Besar",
+        "Laris–Margin Kecil",
+        "Sepi–Margin Besar",
+        "Sepi–Margin Kecil",
+        "Laris–Margin Besar",
+        "Laris–Margin Kecil",
+        "Sepi–Margin Besar",
+        "Sepi–Margin Kecil",
+        "Laris–Margin Besar",
+        "Laris–Margin Kecil",
+        "Sepi–Margin Besar",
+        "Sepi–Margin Kecil",
+        "Laris–Margin Besar",
+        "Laris–Margin Kecil",
+        "Sepi–Margin Besar",
+        "Sepi–Margin Kecil",
+        "Laris–Margin Besar",
+        "Laris–Margin Kecil",
+        "Sepi–Margin Besar",
+        "Sepi–Margin Kecil"
+      ],
+      "points": 12,
+      "label": "Kuadran semua menu benar (J5:J28)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "cell": "E31",
+      "nilai": 22320000,
+      "points": 4,
+      "label": "Total Margin Sebulan benar (E31)"
+    },
+    {
+      "type": "value",
+      "sheet": "Profitabilitas Menu",
+      "range": "E32:E35",
+      "nilai": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "points": 4,
+      "label": "Jumlah menu per kuadran benar (E32:E35)"
+    },
+    {
+      "type": "teks",
+      "sheet": "Profitabilitas Menu",
+      "range": "E38:E40",
+      "nilai": [
+        "Nasi Uduk Ayam",
+        "Roti Bakar Cokelat",
+        "Bubur Ayam"
+      ],
+      "points": 8,
+      "label": "3 menu usulan benar (E38:E40)"
+    }
+  ]
+}
