@@ -3662,6 +3662,12 @@
         color: var(--badge-teks);
       }
 
+      /* Tag tingkat: Ekstra Sulit emas (tingkat tertinggi). */
+      .badge--ekstra {
+        background: var(--btn-bg);
+        color: var(--btn-text);
+      }
+
       .tantangan {
         display: flex;
         flex-direction: column;
@@ -6373,7 +6379,7 @@
               </div>
               <div class="tantangan__isi">
                 <div class="tantangan-hadiah" id="tantangan-hadiah">
-                  <p class="tantangan-hadiah__nama" id="tantangan-hadiah-nama">Rapihin Data Berantakan</p>
+                  <p class="tantangan-hadiah__nama" id="tantangan-hadiah-nama">Pilih tantangan</p>
                   <ul class="tantangan-hadiah__daftar" id="tantangan-hadiah-daftar"></ul>
                   <button type="button" class="btn-primary tantangan-hadiah__ambil" id="btn-ambil-tantangan">Ambil Tantangan</button>
                 </div>
@@ -6959,47 +6965,37 @@
         },
       };
 
-      // Data Tantangan (rekonstruksi 4.1). Daftar placeholder
-      // (Q4/Q5): nama, brief, kategori, kesulitan, dan hadiah
-      // adalah usulan awal dari mockup; daftar final diputuskan
-      // nanti. Tantangan adalah daftar sendiri (Q2), bukan
-      // modifier tugas harian.
+      // Katalog Tantangan (jalur pengerjaan, langkah 1). Kategori
+      // = tingkat (Mudah / Sedang / Sulit / Ekstra Sulit); isi
+      // katalog dari content/tantangan/katalog.json (100 entri),
+      // dimuat muatKonten. DATA_KATALOG mulai kosong — menu
+      // menampilkan pesan kosong sampai katalog termuat (tidak
+      // ada cadangan 100 entri di dalam HTML supaya file tidak
+      // membengkak; katalog dan halaman sama-sama dari server
+      // yang sama, jadi gagal muat praktis tidak terjadi).
       const KATEGORI_TANTANGAN = [
         { id: "semua", nama: "Semua" },
-        { id: "rapihin", nama: "Rapihin Data" },
-        { id: "rumus", nama: "Rumus Cepat" },
-        { id: "hitung", nama: "Hitung Akurat" },
-        { id: "error", nama: "Tanpa Error" },
-        { id: "kilat", nama: "Kilat" },
+        { id: "Mudah", nama: "Mudah" },
+        { id: "Sedang", nama: "Sedang" },
+        { id: "Sulit", nama: "Sulit" },
+        { id: "Ekstra Sulit", nama: "Ekstra Sulit" },
       ];
-      const DATA_TANTANGAN = {
-        rapihin_data: {
-          id: "rapihin_data",
-          judul: "Rapihin Data Berantakan",
-          kategori: "rapihin",
-          kesulitan: "mudah",
-          brief: "Rapikan tabel penjualan yang berantakan: hapus duplikat, samakan format tanggal, dan isi sel kosong.",
-          hadiah: { xp: 200, koin: 150, lencana: "Si Rapi" },
-        },
-        rumus_kilat: {
-          id: "rumus_kilat",
-          judul: "Rumus Kilat 5 Menit",
-          kategori: "rumus",
-          kesulitan: "sedang",
-          brief: "Selesaikan 10 soal rumus secepat mungkin. Waktu maksimal 5 menit.",
-          hadiah: { xp: 250, koin: 200, lencana: "Si Kilat" },
-        },
-        tanpa_error: {
-          id: "tanpa_error",
-          judul: "Tanpa Satu Error",
-          kategori: "error",
-          kesulitan: "sulit",
-          brief: "Kerjakan laporan sampai selesai tanpa satu pun sel error. Satu #VALUE! saja, gagal.",
-          hadiah: { xp: 300, koin: 250, lencana: "Si Teliti" },
-        },
-      };
-      const URUTAN_TANTANGAN = ["rapihin_data", "rumus_kilat", "tanpa_error"];
-      const LABEL_KESULITAN = { mudah: "Mudah", sedang: "Sedang", sulit: "Sulit" };
+      const SLUG_TINGKAT = { Mudah: "mudah", Sedang: "sedang", Sulit: "sulit", "Ekstra Sulit": "ekstra" };
+      let DATA_KATALOG = [];
+      let KATALOG_TANTANGAN = {};
+
+      // Pasang katalog baru (dipakai muatKonten + uji): susun
+      // peta kode -> entri, lalu render ulang menu Tantangan.
+      function setKatalog(data) {
+        DATA_KATALOG = Array.isArray(data) ? data : [];
+        KATALOG_TANTANGAN = {};
+        DATA_KATALOG.forEach(function (e) {
+          if (e && e.kode) KATALOG_TANTANGAN[e.kode] = e;
+        });
+        renderKategoriTantangan();
+        renderDaftarTantangan();
+        renderHadiahTantangan();
+      }
 
       // Data Toko (rekonstruksi 5.1). Daftar placeholder
       // (Q4/Q5): nama, kategori, harga, dan emoji adalah usulan
@@ -7268,6 +7264,7 @@
         { kunci: "tugas", berkas: "content/tugas/jatuh_tempo.json" },
         { kunci: "wawancara", berkas: "content/wawancara.json" },
         { kunci: "toko", berkas: "content/toko.json" },
+        { kunci: "tantangan", berkas: "content/tantangan/katalog.json" },
       ];
 
       function tampilkanIndikatorMuat(tampil) {
@@ -7331,6 +7328,32 @@
               Number.isInteger(b.harga) && b.harga >= 0 && b.emoji
             );
           });
+        }
+        // Jalur pengerjaan (langkah 1): katalog 100 tantangan —
+        // array 100 entri; tiap entri punya kode/judul/pemberi/
+        // jenis/cerita/brief/tingkat/hadiah_koin/skor_minimum/
+        // slug/xlsx; tingkat valid, hadiah cocok tingkat, item
+        // eksklusif tepat 16, grafik tepat 5 yang diputuskan.
+        if (kunci === "tantangan") {
+          if (!Array.isArray(data) || data.length !== 100) return false;
+          const HADIAH_TINGKAT = { Mudah: 500, Sedang: 2500, Sulit: 10000, "Ekstra Sulit": 15000 };
+          const GRAFIK_HARAP = ["S-11", "U-07", "U-10", "U-18", "X-25"];
+          const grafik = [];
+          let eks = 0;
+          const ok = data.every(function (e) {
+            if (!e || typeof e !== "object") return false;
+            if (!/^[MSUX]-\d{2}$/.test(e.kode || "")) return false;
+            if (!e.judul || !e.pemberi || !e.jenis || !e.cerita || !e.brief) return false;
+            if (HADIAH_TINGKAT[e.tingkat] === undefined) return false;
+            if (e.hadiah_koin !== HADIAH_TINGKAT[e.tingkat]) return false;
+            if (!Number.isInteger(e.skor_minimum) || e.skor_minimum < 70 || e.skor_minimum > 90) return false;
+            if (!e.slug || !e.xlsx || !/\.xlsx$/.test(e.xlsx)) return false;
+            if (e.item_eksklusif) eks++;
+            if (e.memerlukan_grafik) grafik.push(e.kode);
+            return true;
+          });
+          return ok && eks === 16 && grafik.length === 5 &&
+            GRAFIK_HARAP.every(function (k) { return grafik.indexOf(k) !== -1; });
         }
         return false;
       }
@@ -7408,6 +7431,13 @@
             }
             const tugasGabung = {};
             tugasBaru.forEach(function (h) { tugasGabung[h.data.id] = h.data; });
+            // Jalur pengerjaan (langkah 1): katalog tantangan —
+            // setKatalog sudah me-render ulang menu Tantangan.
+            const katalogBaru = hasil.find(function (h) { return h.kunci === "tantangan"; });
+            if (katalogBaru && JSON.stringify(katalogBaru.data) !== JSON.stringify(DATA_KATALOG)) {
+              setKatalog(katalogBaru.data);
+              berubah = true;
+            }
             // 6.9: DATA_TUGAS tidak lagi berisi `checks` (aturan
             // cek hanya di server), jadi bandingkan langsung.
             // 7.5: jumlah jenis tugas mengikuti DAFTAR_KONTEN
@@ -7769,11 +7799,11 @@
       // 8.7: biaya mulai Tantangan per tingkat (diputuskan
       // Wibi 27 Nov 2026). Percobaan ulang tantangan yang
       // sama gratis — tantangan yang sudah diambil tidak
-      // dipotong lagi.
-      const BIAYA_TANTANGAN = { mudah: 10, sedang: 20, sulit: 30, ekstra: 40 };
+      // dipotong lagi. Kunci = tingkat katalog ("Mudah" dst).
+      const BIAYA_TANTANGAN = { Mudah: 10, Sedang: 20, Sulit: 30, "Ekstra Sulit": 40 };
 
-      function biayaTantangan(kesulitan) {
-        return BIAYA_TANTANGAN[kesulitan] || 0;
+      function biayaTantangan(tingkat) {
+        return BIAYA_TANTANGAN[tingkat] || 0;
       }
 
       // 8.7: pulihkan energi dari cap waktu. Mengembalikan
@@ -7826,12 +7856,15 @@
       }
 
       // 8.7: normalisasi tantangan yang sudah diambil — hanya
-      // id yang dikenal katalog (id asing dibuang).
+      // kode yang dikenal katalog (kode asing dibuang).
+      // Katalog belum termuat (menu masih kosong): jangan buang
+      // apa pun — penyaringan jalan sesudah katalog ada.
       function normalisasiTantanganDiambil(daftar) {
         if (!Array.isArray(daftar)) return [];
+        const katalogAda = Object.keys(KATALOG_TANTANGAN).length > 0;
         const hasil = [];
         daftar.forEach(function (id) {
-          if (typeof id === "string" && id && DATA_TANTANGAN[id] && hasil.indexOf(id) === -1) {
+          if (typeof id === "string" && id && (!katalogAda || KATALOG_TANTANGAN[id]) && hasil.indexOf(id) === -1) {
             hasil.push(id);
           }
         });
@@ -9998,11 +10031,11 @@
       let kategoriTantangan = "semua";
       let tantanganTerpilihId = null;
 
-      // Daftar id tantangan yang tampil di kategori aktif.
+      // Daftar kode tantangan yang tampil di kategori aktif.
       function tantanganTersaring() {
-        return URUTAN_TANTANGAN.filter(function (id) {
-          return kategoriTantangan === "semua" || DATA_TANTANGAN[id].kategori === kategoriTantangan;
-        });
+        return DATA_KATALOG.filter(function (e) {
+          return kategoriTantangan === "semua" || e.tingkat === kategoriTantangan;
+        }).map(function (e) { return e.kode; });
       }
 
       // Tantangan yang dipilih: pilihan yang tersimpan bila
@@ -10049,7 +10082,8 @@
         }
         const terpilih = tantanganDipilihId();
         daftar.forEach(function (id) {
-          const t = DATA_TANTANGAN[id];
+          const t = KATALOG_TANTANGAN[id];
+          if (!t) return;
           const kartu = document.createElement("button");
           kartu.type = "button";
           kartu.className = "tantangan-kartu" + (id === terpilih ? " tantangan-kartu--terpilih" : "");
@@ -10061,8 +10095,8 @@
           judul.className = "tantangan-kartu__judul";
           judul.textContent = t.judul;
           const tag = document.createElement("span");
-          tag.className = "badge badge--" + t.kesulitan;
-          tag.textContent = LABEL_KESULITAN[t.kesulitan] || t.kesulitan;
+          tag.className = "badge badge--" + (SLUG_TINGKAT[t.tingkat] || "mudah");
+          tag.textContent = t.tingkat;
           atas.appendChild(judul);
           atas.appendChild(tag);
           // 8.7: tantangan yang sudah diambil bertanda.
@@ -10075,8 +10109,12 @@
           const brief = document.createElement("p");
           brief.className = "tantangan-kartu__brief";
           brief.textContent = t.brief;
+          const meta = document.createElement("p");
+          meta.className = "tantangan-kartu__brief";
+          meta.textContent = t.pemberi + " • +" + t.hadiah_koin + " koin" + (t.memerlukan_grafik ? " • Grafik" : "");
           kartu.appendChild(atas);
           kartu.appendChild(brief);
+          kartu.appendChild(meta);
           kartu.addEventListener("click", function () {
             pilihTantangan(id);
           });
@@ -10131,10 +10169,11 @@
       }
 
       // Render panel Hadiah (grid 3) untuk tantangan yang
-      // dipilih: nama tantangan, daftar hadiah (+XP, +Koin,
-      // Lencana bila ada), dan tombol "Ambil Tantangan".
-      // Bila tidak ada tantangan yang tampil (kategori kosong),
-      // panel disembunyikan dan pesan kosong ditampilkan.
+      // dipilih: nama tantangan, daftar hadiah (+Koin saja —
+      // tantangan tidak memberi XP, item eksklusif bila ada),
+      // dan tombol "Ambil Tantangan". Bila tidak ada tantangan
+      // yang tampil (kategori kosong), panel disembunyikan
+      // dan pesan kosong ditampilkan.
       function renderHadiahTantangan() {
         const panel = document.getElementById("tantangan-hadiah");
         const kosong = document.getElementById("tantangan-hadiah-kosong");
@@ -10142,7 +10181,7 @@
         const daftarEl = document.getElementById("tantangan-hadiah-daftar");
         if (!panel || !kosong || !namaEl || !daftarEl) return;
         const id = tantanganDipilihId();
-        const t = id && DATA_TANTANGAN[id];
+        const t = id && KATALOG_TANTANGAN[id];
         if (!t) {
           panel.hidden = true;
           kosong.hidden = false;
@@ -10152,48 +10191,48 @@
         kosong.hidden = true;
         namaEl.textContent = t.judul;
         daftarEl.innerHTML = "";
-        const hadiah = t.hadiah || {};
-        const baris = ["+" + (hadiah.xp || 0) + " XP", "+" + (hadiah.koin || 0) + " Koin"];
-        if (hadiah.lencana) baris.push("Lencana: " + hadiah.lencana);
+        const baris = [
+          "+" + t.hadiah_koin + " Koin",
+          "Skor minimum: ≥" + t.skor_minimum,
+          "Pemberi: " + t.pemberi,
+        ];
+        if (t.item_eksklusif) baris.push("Item eksklusif: " + t.item_eksklusif);
+        if (t.memerlukan_grafik) baris.push("Grafik: buat grafiknya — yang dinilai angka di balik grafik.");
         // 8.7: biaya energi terlihat sebelum diambil.
-        const biaya = biayaTantangan(t.kesulitan);
+        const biaya = biayaTantangan(t.tingkat);
         if (biaya > 0) baris.push("Biaya: ⚡ " + biaya + " energi");
+        baris.push("Pengambilan dibuka sesudah server siap (langkah berikutnya).");
         baris.forEach(function (teks) {
           const li = document.createElement("li");
           li.className = "tantangan-hadiah__baris";
           li.textContent = teks;
           daftarEl.appendChild(li);
         });
-        // 8.7: tombol menyesuaikan status ambil — tantangan
-        // yang sudah diambil tidak bisa diambil lagi.
+        // Langkah 1: tombol menyesuaikan status ambil, tetapi
+        // selalu mati — endpoint server (langkah 2) belum ada,
+        // jadi tidak ada status "diambil" lokal tanpa server.
         const btnAmbil = document.getElementById("btn-ambil-tantangan");
         if (btnAmbil) {
           const sudah = state.tantanganDiambil.indexOf(id) !== -1;
-          btnAmbil.disabled = sudah;
-          btnAmbil.textContent = sudah ? "Sudah diambil" : "Ambil Tantangan";
+          btnAmbil.disabled = true;
+          btnAmbil.textContent = sudah ? "Sudah diambil" : "Segera bisa diambil";
         }
       }
 
-      // 8.7: mengambil Tantangan memotong energi sesuai
-      // tingkat. Mengembalikan {ok, alasan, biaya, energi} —
-      // penyimpanan dan render dilakukan pemanggil, kecuali
-      // pemulihan (segarkanEnergi) yang jalan di sini supaya
-      // biaya dihitung dari energi yang sudah pulih.
+      // Jalur pengerjaan, langkah 1: pengambilan belum bisa —
+      // endpoint server (POST /tantangan/ambil) baru dibuat di
+      // langkah 2. Fungsi ini tetap ada (langkah 2 menulis
+      // ulang isinya menjadi panggilan server) supaya tombol
+      // dan harness punya satu pintu yang sama. Energi tidak
+      // dipotong di sini — pemotongan terjadi di server saat
+      // Ambil berhasil.
       function ambilTantangan(id) {
-        const t = DATA_TANTANGAN[id];
+        const t = KATALOG_TANTANGAN[id];
         if (!t) return { ok: false, alasan: "tidak_dikenal" };
         if (state.tantanganDiambil.indexOf(id) !== -1) {
           return { ok: false, alasan: "sudah_diambil" };
         }
-        segarkanEnergi();
-        const biaya = biayaTantangan(t.kesulitan);
-        if (state.energi < biaya) {
-          return { ok: false, alasan: "energi_kurang", biaya: biaya, energi: state.energi };
-        }
-        state.energi -= biaya;
-        state.tantanganDiambil.push(id);
-        simpanProgres();
-        return { ok: true, biaya: biaya };
+        return { ok: false, alasan: "belum_tersedia" };
       }
 
       // ============================================================
@@ -13783,6 +13822,8 @@
               renderDaftarTantangan();
               renderHadiahTantangan();
               tampilkanToast("Tantangan diambil! Energi -" + hasil.biaya + ".");
+            } else if (hasil.alasan === "belum_tersedia") {
+              tampilkanToast("Pengambilan tantangan dibuka sesudah server siap.");
             } else if (hasil.alasan === "energi_kurang") {
               tampilkanToast(
                 "Energi kurang — butuh ⚡ " + hasil.biaya + " (sekarang " + hasil.energi + ").",

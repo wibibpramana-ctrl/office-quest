@@ -289,12 +289,75 @@ function cekWawancara() {
   if (jumlahGagal === gagalSebelum) lolos(file);
 }
 
+function cekKatalog() {
+  // Jalur pengerjaan (langkah 1): content/tantangan/katalog.json —
+  // 100 entri; kode unik format K-NN; tingkat 25/tingkat; hadiah
+  // cocok tingkat dan total 700.000; skor 70–90; item eksklusif
+  // tepat 16; grafik tepat 5 yang diputuskan (S-11, U-07, U-10,
+  // U-18, X-25); slug unik; xlsx berakhiran .xlsx.
+  const file = "content/tantangan/katalog.json";
+  const r = bacaJson("tantangan/katalog.json");
+  if (!r.ada) { gagal(file, "file tidak ada"); return; }
+  if (r.rusak) { gagal(file, "JSON tidak bisa di-parse: " + r.galat); return; }
+  const data = r.data;
+  const gagalSebelum = jumlahGagal;
+  const HADIAH = { Mudah: 500, Sedang: 2500, Sulit: 10000, "Ekstra Sulit": 15000 };
+  const GRAFIK_HARAP = ["S-11", "U-07", "U-10", "U-18", "X-25"];
+  if (!Array.isArray(data)) { gagal(file, "katalog harus array"); return; }
+  if (data.length !== 100) { gagal(file, "katalog harus 100 entri (ada " + data.length + ")"); }
+  const kodeLihat = new Set();
+  const slugLihat = new Set();
+  const perTingkat = {};
+  let totalKoin = 0;
+  let eks = 0;
+  const grafik = [];
+  for (const e of data) {
+    if (!e || typeof e !== "object") { gagal(file, "entri bukan objek"); continue; }
+    if (!/^[MSUX]-\d{2}$/.test(e.kode || "")) { gagal(file, "kode tidak valid: " + e.kode); continue; }
+    if (kodeLihat.has(e.kode)) { gagal(file, "kode dobel: " + e.kode); }
+    kodeLihat.add(e.kode);
+    for (const f of ["judul", "pemberi", "jenis", "cerita", "brief", "slug", "xlsx"]) {
+      if (!e[f] || typeof e[f] !== "string" || !e[f].trim()) { gagal(file, e.kode + ": " + f + " kosong/tidak ada"); }
+    }
+    if (e.xlsx && !e.xlsx.endsWith(".xlsx")) { gagal(file, e.kode + ": xlsx harus berakhiran .xlsx"); }
+    if (e.slug) {
+      if (slugLihat.has(e.slug)) { gagal(file, "slug dobel: " + e.slug); }
+      slugLihat.add(e.slug);
+    }
+    if (HADIAH[e.tingkat] === undefined) { gagal(file, e.kode + ": tingkat tidak dikenal: " + e.tingkat); }
+    else {
+      perTingkat[e.tingkat] = (perTingkat[e.tingkat] || 0) + 1;
+      if (e.hadiah_koin !== HADIAH[e.tingkat]) { gagal(file, e.kode + ": hadiah " + e.hadiah_koin + " != hadiah tingkat " + e.tingkat + " (" + HADIAH[e.tingkat] + ")"); }
+      totalKoin += e.hadiah_koin || 0;
+    }
+    if (!Number.isInteger(e.skor_minimum) || e.skor_minimum < 70 || e.skor_minimum > 90) {
+      gagal(file, e.kode + ": skor_minimum harus bilangan bulat 70–90");
+    }
+    if (e.item_eksklusif) {
+      eks++;
+      if (!/^EKS-\d{2} .+/.test(e.item_eksklusif)) { gagal(file, e.kode + ": item_eksklusif format salah: " + e.item_eksklusif); }
+    }
+    if (e.memerlukan_grafik) grafik.push(e.kode);
+  }
+  for (const t of Object.keys(HADIAH)) {
+    if (perTingkat[t] !== 25) { gagal(file, "tingkat " + t + " harus 25 entri (ada " + (perTingkat[t] || 0) + ")"); }
+  }
+  if (totalKoin !== 700000) { gagal(file, "total hadiah koin harus 700.000 (ada " + totalKoin + ")"); }
+  if (eks !== 16) { gagal(file, "item eksklusif harus 16 (ada " + eks + ")"); }
+  if (grafik.length !== 5 || !GRAFIK_HARAP.every((k) => grafik.includes(k))) {
+    gagal(file, "tantangan grafik harus tepat S-11, U-07, U-10, U-18, X-25 (ada: " + grafik.join(", ") + ")");
+  }
+  cekUmum(file, data, false);
+  if (jumlahGagal === gagalSebelum) lolos(file);
+}
+
 console.log("Validasi konten: " + dirKonten);
 cekKarakter();
 cekFeedback();
 cekTugas();
 cekToko();
 cekWawancara();
+cekKatalog();
 console.log("\nHASIL: " + jumlahLolos + " file lolos, " + jumlahGagal + " gagal, " + jumlahPeringatan + " peringatan");
 if (jumlahGagal > 0) {
   console.log("Yang gagal:");
