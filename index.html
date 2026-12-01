@@ -9116,6 +9116,9 @@
         kunciSimpan = KUNCI_PENYIMPANAN_V2;
         renderBarAtas();
         simpanProgres();
+        // Langkah 2: daftar tantangan yang diambil mengikuti
+        // server (bukan simpanan lokal).
+        await muatTantanganDiambil();
         return true;
       }
 
@@ -10201,38 +10204,143 @@
         // 8.7: biaya energi terlihat sebelum diambil.
         const biaya = biayaTantangan(t.tingkat);
         if (biaya > 0) baris.push("Biaya: ⚡ " + biaya + " energi");
-        baris.push("Pengambilan dibuka sesudah server siap (langkah berikutnya).");
         baris.forEach(function (teks) {
           const li = document.createElement("li");
           li.className = "tantangan-hadiah__baris";
           li.textContent = teks;
           daftarEl.appendChild(li);
         });
-        // Langkah 1: tombol menyesuaikan status ambil, tetapi
-        // selalu mati — endpoint server (langkah 2) belum ada,
-        // jadi tidak ada status "diambil" lokal tanpa server.
+        // Langkah 2: tombol hidup — Ambil memanggil server
+        // (POST /tantangan/ambil). Sudah diambil -> mati
+        // ("Sudah diambil"); tiket ulang diterbitkan lewat
+        // Kerjakan di slot Tugas (langkah 6), bukan dari sini.
         const btnAmbil = document.getElementById("btn-ambil-tantangan");
         if (btnAmbil) {
           const sudah = state.tantanganDiambil.indexOf(id) !== -1;
-          btnAmbil.disabled = true;
-          btnAmbil.textContent = sudah ? "Sudah diambil" : "Segera bisa diambil";
+          btnAmbil.disabled = sudah;
+          btnAmbil.textContent = sudah ? "Sudah diambil" : "Ambil Tantangan";
         }
       }
 
-      // Jalur pengerjaan, langkah 1: pengambilan belum bisa —
-      // endpoint server (POST /tantangan/ambil) baru dibuat di
-      // langkah 2. Fungsi ini tetap ada (langkah 2 menulis
-      // ulang isinya menjadi panggilan server) supaya tombol
-      // dan harness punya satu pintu yang sama. Energi tidak
-      // dipotong di sini — pemotongan terjadi di server saat
-      // Ambil berhasil.
-      function ambilTantangan(id) {
+      // Jalur pengerjaan, langkah 2: Ambil memanggil server
+      // (POST /tantangan/ambil). Tamu -> harus_masuk (tombol
+      // mengarahkan ke layar Masuk). Ambil pertama memotong
+      // energi DI SERVER (10/20/30/40) — nilai energi di sini
+      // mengikuti jawaban server, bukan hitungan lokal.
+      // Ambil ulang tantangan yang sudah diambil: gratis,
+      // server hanya menerbitkan tiket baru (dipakai Kerjakan
+      // di langkah 6 bila tiket lama kedaluwarsa/hilang).
+      // Mengembalikan Promise {ok, biaya, energi, tiket,
+      // kedaluwarsa} atau {ok:false, alasan}.
+      async function ambilTantangan(id) {
         const t = KATALOG_TANTANGAN[id];
         if (!t) return { ok: false, alasan: "tidak_dikenal" };
-        if (state.tantanganDiambil.indexOf(id) !== -1) {
-          return { ok: false, alasan: "sudah_diambil" };
+        const token = muatSesi();
+        if (!token) return { ok: false, alasan: "harus_masuk" };
+        const respons = await panggilApi("/tantangan/ambil", {
+          metode: "POST",
+          token: token,
+          badan: { kode: id },
+        });
+        if (respons.jaringan) return { ok: false, alasan: "jaringan" };
+        if (!respons.ok) {
+          const detail = (respons.data && respons.data.detail) || {};
+          if (respons.status === 401) return { ok: false, alasan: "harus_masuk" };
+          if (detail.kode === "energi_kurang") {
+            return {
+              ok: false,
+              alasan: "energi_kurang",
+              biaya: detail.biaya,
+              energi: detail.energi,
+            };
+          }
+          if (detail.kode === "tantangan_sudah_selesai") {
+            return { ok: false, alasan: "sudah_selesai" };
+          }
+          if (detail.kode === "tantangan_tidak_dikenal") {
+            return { ok: false, alasan: "tidak_dikenal" };
+          }
+          return { ok: false, alasan: "server", status: respons.status };
         }
-        return { ok: false, alasan: "belum_tersedia" };
+        const data = respons.data || {};
+        if (typeof data.energi === "number") {
+          state.energi = normalisasiEnergi(data.energi);
+          state.energiDiperbarui = Date.now();
+        }
+        if (state.tantanganDiambil.indexOf(id) === -1) {
+          state.tantanganDiambil.push(id);
+        }
+        if (data.tiket && data.kedaluwarsa) {
+          simpanTiketTantangan(id, data.tiket, data.kedaluwarsa);
+        }
+        simpanProgres();
+        return {
+          ok: true,
+          biaya: data.energi_dipotong || 0,
+          energi: data.energi,
+          tiket: data.tiket,
+          kedaluwarsa: data.kedaluwarsa,
+        };
+      }
+
+      // Tiket tantangan katalog: disimpan terpisah dari progres
+      // (kunci sendiri, seperti office-quest-tantangan untuk
+      // syarat tambahan tugas harian) — tiket bertanda tangan
+      // server, bukan jawaban, jadi aman disimpan lokal. Bila
+      // tiket tidak ada/kedaluwarsa, Kerjakan (langkah 6)
+      // menerbitkan ulang gratis lewat ambilTantangan.
+      const KUNCI_TIKET_TANTANGAN = "office-quest-tiket-tantangan";
+
+      function bacaTiketTantangan() {
+        try {
+          const mentah = localStorage.getItem(KUNCI_TIKET_TANTANGAN);
+          const data = mentah ? JSON.parse(mentah) : {};
+          return data && typeof data === "object" && !Array.isArray(data) ? data : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function simpanTiketTantangan(kode, tiket, kedaluwarsa) {
+        const semua = bacaTiketTantangan();
+        semua[kode] = { tiket: tiket, kedaluwarsa: kedaluwarsa };
+        try {
+          localStorage.setItem(KUNCI_TIKET_TANTANGAN, JSON.stringify(semua));
+        } catch (e) {}
+      }
+
+      function tiketTantanganKatalogUntuk(kode) {
+        const entri = bacaTiketTantangan()[kode];
+        if (!entri || !entri.tiket || !entri.kedaluwarsa) return null;
+        const akhir = Date.parse(entri.kedaluwarsa);
+        if (!isFinite(akhir) || akhir <= Date.now()) return null;
+        return entri;
+      }
+
+      // Langkah 2: isi state.tantanganDiambil dari server
+      // (GET /tantangan/diambil) — server yang menentukan
+      // daftarnya, bukan simpanan lokal. Dipanggil sesudah
+      // progres server dimuat (masuk / pulihkan sesi).
+      // Gagal (tamu, offline, 401) -> false, daftar lokal
+      // dibiarkan apa adanya.
+      async function muatTantanganDiambil() {
+        const token = muatSesi();
+        if (!token) return false;
+        const respons = await panggilApi("/tantangan/diambil", {
+          token: token,
+          pesanLambat: false,
+        });
+        if (!respons.ok || !respons.data || !Array.isArray(respons.data.diambil)) {
+          return false;
+        }
+        state.tantanganDiambil = normalisasiTantanganDiambil(
+          respons.data.diambil.map(function (e) {
+            return e.kode;
+          }),
+        );
+        renderDaftarTantangan();
+        renderHadiahTantangan();
+        return true;
       }
 
       // ============================================================
@@ -13806,30 +13914,37 @@
           });
         }
 
-        // 8.7: tombol "Ambil Tantangan" — mengambil memotong
-        // energi sesuai tingkat (Mudah 10 / Sedang 20 / Sulit
-        // 30 / Ekstra Sulit 40); energi kurang ditolak tanpa
-        // memotong apa pun. Mengerjakan tantangannya sampai
-        // selesai belum ada — itu bagian 8.8+.
+        // Langkah 2: tombol "Ambil Tantangan" — mengambil
+        // memanggil server (POST /tantangan/ambil); energi
+        // dipotong di server sesuai tingkat (Mudah 10 / Sedang
+        // 20 / Sulit 30 / Ekstra Sulit 40). Tamu diarahkan ke
+        // layar Masuk; energi kurang ditolak tanpa memotong.
         const btnAmbilTantangan = document.getElementById("btn-ambil-tantangan");
         if (btnAmbilTantangan) {
-          btnAmbilTantangan.addEventListener("click", function () {
+          btnAmbilTantangan.addEventListener("click", async function () {
             const id = tantanganDipilihId();
             if (!id) return;
-            const hasil = ambilTantangan(id);
+            const hasil = await ambilTantangan(id);
             if (hasil.ok) {
               renderBarAtas();
               renderDaftarTantangan();
               renderHadiahTantangan();
-              tampilkanToast("Tantangan diambil! Energi -" + hasil.biaya + ".");
-            } else if (hasil.alasan === "belum_tersedia") {
-              tampilkanToast("Pengambilan tantangan dibuka sesudah server siap.");
+              tampilkanToast(
+                hasil.biaya > 0
+                  ? "Tantangan diambil! Energi -" + hasil.biaya + "."
+                  : "Tiket baru diterbitkan — tantangan sudah kamu ambil.",
+              );
+            } else if (hasil.alasan === "harus_masuk") {
+              tampilkanToast("Masuk dulu untuk mengambil tantangan.");
+              tampilkanLayar("masuk");
             } else if (hasil.alasan === "energi_kurang") {
               tampilkanToast(
                 "Energi kurang — butuh ⚡ " + hasil.biaya + " (sekarang " + hasil.energi + ").",
               );
-            } else if (hasil.alasan === "sudah_diambil") {
-              tampilkanToast("Tantangan ini sudah kamu ambil.");
+            } else if (hasil.alasan === "sudah_selesai") {
+              tampilkanToast("Tantangan ini sudah selesai.");
+            } else if (hasil.alasan === "jaringan") {
+              tampilkanToast("Tidak bisa terhubung ke server. Periksa internet, lalu coba lagi.");
             } else {
               tampilkanToast("Tantangan tidak dikenal.");
             }

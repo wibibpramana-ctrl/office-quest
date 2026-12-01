@@ -270,3 +270,58 @@ def periksa_tiket_tantangan(teks_tiket, garam, muatan_tugas, sekarang=None):
             "tiket_tantangan_tidak_sah", "Tenggat tiket Tantangan tidak bisa dibaca."
         ) from None
     return muatan, sekarang <= tenggat
+
+
+# --- Tiket Tantangan Katalog (jalur pengerjaan, langkah 2) ---
+#
+# Berbeda dari tiket tugas: muatannya hanya kode tantangan +
+# waktu. Diterbitkan POST /tantangan/ambil, berlaku 7 hari
+# (brief §5) — dipakai GET /tantangan/template (langkah 3) dan
+# POST /tantangan/periksa (langkah 5). Amplopnya sama (base64url
+# {muatan, tanda HMAC}), jadi kodenya mengikuti pola periksa_tiket
+# tanpa memakai kuncinya (jenis/tier/benih/modifier tidak ada di
+# muatan ini).
+
+MASA_BERLAKU_TIKET_TANTANGAN_KATALOG_HARI = 7
+
+
+def terbitkan_tiket_tantangan_katalog(kode, garam, sekarang=None):
+    """Terbitkan tiket tantangan katalog untuk satu kode. Gagal ->
+    GalatTiket bila kode kosong/bukan teks."""
+    if not isinstance(kode, str) or not kode.strip():
+        raise GalatTiket("tiket_tidak_sah", "Kode tantangan tidak sah.")
+    sekarang = sekarang or datetime.now(timezone.utc)
+    muatan = {
+        "kode": kode.strip(),
+        "diterbitkan": _ke_teks_iso(sekarang),
+        "kedaluwarsa": _ke_teks_iso(
+            sekarang + timedelta(days=MASA_BERLAKU_TIKET_TANTANGAN_KATALOG_HARI)
+        ),
+    }
+    amplop = {"muatan": muatan, "tanda": _tanda(muatan, garam)}
+    return base64.urlsafe_b64encode(_kanonis(amplop).encode("utf-8")).decode("ascii").rstrip("=")
+
+
+def periksa_tiket_tantangan_katalog(teks_tiket, garam, sekarang=None):
+    """Periksa tiket tantangan katalog; kembalikan muatannya.
+    Gagal -> GalatTiket: 'tiket_rusak' (bukan tiket),
+    'tiket_tidak_sah' (tanda tidak cocok), 'tiket_kedaluwarsa'
+    (HTTP 410)."""
+    sekarang = sekarang or datetime.now(timezone.utc)
+    try:
+        mentah = base64.urlsafe_b64decode(teks_tiket + "=" * (-len(teks_tiket) % 4))
+        amplop = json.loads(mentah.decode("utf-8"))
+        muatan = amplop["muatan"]
+        tanda = amplop["tanda"]
+        if not isinstance(muatan, dict) or not isinstance(tanda, str):
+            raise ValueError("amplop tidak lengkap")
+        for kunci in ("kode", "diterbitkan", "kedaluwarsa"):
+            if kunci not in muatan:
+                raise ValueError(f"muatan tanpa {kunci}")
+    except (ValueError, KeyError, TypeError, binascii.Error, UnicodeDecodeError):
+        raise GalatTiket("tiket_rusak", "Tiket tidak bisa dibaca.") from None
+    if not hmac.compare_digest(_tanda(muatan, garam), tanda):
+        raise GalatTiket("tiket_tidak_sah", "Tanda tangan tiket tidak cocok.")
+    if _dari_teks_iso(muatan["kedaluwarsa"]) <= sekarang:
+        raise GalatTiket("tiket_kedaluwarsa", "Tiket sudah kedaluwarsa.")
+    return muatan

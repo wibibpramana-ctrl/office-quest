@@ -12,9 +12,10 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from openpyxl import Workbook, load_workbook
 
+from app.harian import PENGALI_TANTANGAN, jenis_tantangan_hari_ini
 from app.main import buat_app
 from app.template import template_ke_bytes, template_ke_bytes_rusak
-from app.tiket import data_untuk_tiket, periksa_tiket, terbitkan_tiket, turunkan_seed
+from app.tiket import data_untuk_tiket, periksa_tiket, terbitkan_tiket, turunkan_seed, urai_benih_harian
 
 GARAM_TES = "garam-tes-3-7"
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -369,24 +370,36 @@ def _tiket_tantangan_data_besar(klien, tiket_tugas):
     return resp.json()["tiket_tantangan"]
 
 
-def test_tugas_tantangan_tiket_harian_data_besar():
-    """8.10: tiket harian pemain-api-89 -> tawaran hari itu data_besar;
-    endpoint mengembalikan jenis tawaran walau diminta jenis lain."""
+def test_tugas_tantangan_mengikuti_tawaran_harian_server():
+    """8.10: endpoint /tugas/tantangan mengembalikan jenis tawaran
+    hari itu (dihitung server) walau diminta jenis lain. Jenisnya
+    bergantung tanggal + pemain, jadi yang diharapkan dihitung
+    dari fungsi yang sama — bukan di-hardcode (30 Nov 2026 pemain
+    ini mendapat data_besar, 1 Des 2026 batas_waktu; hardcode
+    membuat tes ini merah begitu tanggal berganti)."""
     klien = _klien()
     harian = klien.post(
         "/tugas/harian", json={"id_pemain": "pemain-api-89", "jabatan": "Magang", "tier": 1}
     )
     assert harian.status_code == 200, harian.text
     tawaran = harian.json()["tantangan"]
-    assert tawaran["jenis"] == "data_besar"
     slot = tawaran["slot"]
     tiket = [t for t in harian.json()["tugas"] if t["slot"] == slot][0]["tiket"]
+    muatan = periksa_tiket(tiket, GARAM_TES)
+    id_pemain, tanggal = urai_benih_harian(muatan["benih"])
+    diharapkan = jenis_tantangan_hari_ini(
+        GARAM_TES, id_pemain, tanggal, muatan["tier"], muatan["jenis"]
+    )
+    assert tawaran["jenis"] == diharapkan
     resp = klien.post("/tugas/tantangan", json={"tiket": tiket, "jenis": "batas_waktu"})
     assert resp.status_code == 200, resp.text
     body = resp.json()
-    assert body["modifier"] == "data_besar"
-    assert body["pengali"] == 1.3
-    assert body["batas_menit"] is None
+    assert body["modifier"] == diharapkan
+    assert body["pengali"] == PENGALI_TANTANGAN[diharapkan]
+    if diharapkan == "batas_waktu":
+        assert body["batas_menit"] in (30, 20, 10)
+    else:
+        assert body["batas_menit"] is None
 
 
 def test_template_data_besar_tier_lebih_tinggi():

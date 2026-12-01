@@ -124,3 +124,15 @@ CREATE TABLE IF NOT EXISTS tantangan_selesai (
     selesai_pada TEXT NOT NULL,
     PRIMARY KEY(akun_id, tantangan_id)
 );
+
+-- Jalur pengerjaan tantangan, langkah 2: tantangan yang sedang
+-- diambil pemain (belum selesai). Tiket 7 harinya TIDAK disimpan
+-- di sini — tiket diterbitkan ulang gratis bila sudah diambil
+-- (POST /tantangan/ambil tanpa potong energi).
+CREATE TABLE IF NOT EXISTS tantangan_diambil (
+    akun_id INTEGER NOT NULL REFERENCES akun(id),
+    tantangan_id TEXT NOT NULL,
+    diambil_pada TEXT NOT NULL,
+    energi_dipotong INTEGER NOT NULL,
+    PRIMARY KEY(akun_id, tantangan_id)
+);

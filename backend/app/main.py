@@ -6,6 +6,8 @@ Endpoint:
 - POST /tugas/harian     — tiga tugas hari ini (Fase 7.2)
 - GET  /tugas/template   — unduh template .xlsx (pakai tiket)
 - POST /periksa          — periksa file jawaban (tiket + file)
+- POST /tantangan/ambil  — ambil tantangan katalog (jalur pengerjaan, langkah 2)
+- GET  /tantangan/diambil — daftar tantangan yang sedang diambil (langkah 2)
 - POST /akun/daftar      — daftar akun baru (Fase 5.2)
 - POST /akun/masuk       — masuk, terbitkan token sesi (Fase 5.2)
 - POST /akun/keluar      — keluar, hapus sesi (Fase 5.2)
@@ -41,7 +43,7 @@ import json
 import logging
 import time
 from contextlib import contextmanager
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
@@ -71,8 +73,10 @@ from app.tiket import (
     garam_dari_lingkungan,
     periksa_tiket,
     periksa_tiket_tantangan,
+    periksa_tiket_tantangan_katalog,
     terbitkan_tiket,
     terbitkan_tiket_tantangan,
+    terbitkan_tiket_tantangan_katalog,
     turunkan_seed,
     urai_benih_harian,
 )
@@ -216,6 +220,7 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
         if (
             jalan.startswith("/tugas/")
             or jalan == "/periksa"
+            or jalan.startswith("/tantangan/")
             or jalan.startswith("/akun/")
         ):
             if request.method in ("GET", "POST") and not request.app.state.pembatas.izinkan(_ip_klien(request)):
@@ -440,6 +445,194 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
         if tantangan is not None:
             jawaban["tantangan"] = tantangan
         return jawaban
+
+    # --- Tantangan katalog (jalur pengerjaan, langkah 2) ---
+
+    BIAYA_TANTANGAN_KATALOG = {
+        "Mudah": 10,
+        "Sedang": 20,
+        "Sulit": 30,
+        "Ekstra Sulit": 40,
+    }
+    ENERGI_MAKS = 100
+    ENERGI_PULIH_DETIK = 300  # +1 tiap 5 menit (sama seperti frontend 8.7)
+
+    def _iso_waktu(dt):
+        return dt.isoformat()
+
+    def _muat_katalog_tantangan():
+        """Katalog tantangan dari content/tantangan/katalog.json
+        (peta kode -> entri). Dibaca per permintaan supaya dorongan
+        katalog baru langsung berlaku tanpa restart; None bila
+        file tidak ada/rusak."""
+        try:
+            with open(_DIR_CONTENT / "tantangan" / "katalog.json", encoding="utf-8") as f:
+                data = json.load(f)
+            return {e["kode"]: e for e in data}
+        except Exception:
+            return None
+
+    def _pulihkan_energi(energi, cap_iso, sekarang):
+        """Pulihkan energi dari cap waktu (aturan sama seperti
+        pulihkanEnergi frontend 8.7: +1 tiap 5 menit, cap hanya
+        maju sebesar interval yang terpakai, penuh -> cap =
+        sekarang, cap rusak/masa depan -> cap = sekarang, 0
+        pulih). Mengembalikan (energi, cap_iso_baru)."""
+        if energi >= ENERGI_MAKS:
+            return ENERGI_MAKS, _iso_waktu(sekarang)
+        try:
+            cap = datetime.fromisoformat((cap_iso or "").replace("Z", "+00:00"))
+            if cap.tzinfo is None:
+                cap = cap.replace(tzinfo=timezone.utc)
+        except ValueError:
+            return energi, _iso_waktu(sekarang)
+        if cap > sekarang:
+            return energi, _iso_waktu(sekarang)
+        lewat = int((sekarang - cap).total_seconds() // ENERGI_PULIH_DETIK)
+        if lewat <= 0:
+            return energi, cap_iso
+        tambah = min(ENERGI_MAKS - energi, lewat)
+        cap_baru = cap + timedelta(seconds=tambah * ENERGI_PULIH_DETIK)
+        return energi + tambah, _iso_waktu(cap_baru)
+
+    class AmbilTantanganMinta(BaseModel):
+        kode: str
+
+    @app.post("/tantangan/ambil")
+    def ambil_tantangan_katalog(data: AmbilTantanganMinta, request: Request):
+        """Ambil satu tantangan katalog (langkah 2).
+
+        Harus masuk (tamu -> 401). Kode tidak dikenal -> 400.
+        Sudah selesai -> 409. Ambil pertama: energi server
+        dipulihkan dulu dari cap waktu, lalu dipotong biaya
+        tingkat (10/20/30/40); energi kurang -> 403
+        energi_kurang (dengan biaya + energi saat itu).
+        Ambil ulang tantangan yang sudah diambil: gratis,
+        hanya menerbitkan tiket baru. Tiket berlaku 7 hari
+        (brief §5). Energi server yang dikembalikan adalah
+        nilai sesudah pemulihan + pemotongan — frontend
+        mengikuti nilai ini (bukan hitungan lokalnya).
+        """
+        garam = _dapatkan_garam(request)
+        katalog = _muat_katalog_tantangan()
+        if katalog is None:
+            raise HTTPException(
+                503,
+                detail={"kode": "katalog_tidak_tersedia", "pesan": "Katalog tantangan tidak bisa dimuat."},
+            )
+        kode = (data.kode or "").strip()
+        entri = katalog.get(kode)
+        if entri is None:
+            raise HTTPException(
+                400,
+                detail={"kode": "tantangan_tidak_dikenal", "pesan": "Kode tantangan tidak dikenal."},
+            )
+        biaya = BIAYA_TANTANGAN_KATALOG[entri["tingkat"]]
+        sekarang = datetime.now(timezone.utc)
+        with _db() as conn:
+            akun = _akun_saat_ini(request, conn)
+            selesai = conn.execute(
+                "SELECT 1 FROM tantangan_selesai WHERE akun_id = ? AND tantangan_id = ?",
+                (akun["id"], kode),
+            ).fetchone()
+            if selesai:
+                raise HTTPException(
+                    409,
+                    detail={"kode": "tantangan_sudah_selesai", "pesan": "Tantangan ini sudah selesai."},
+                )
+            diambil = conn.execute(
+                "SELECT 1 FROM tantangan_diambil WHERE akun_id = ? AND tantangan_id = ?",
+                (akun["id"], kode),
+            ).fetchone()
+            baris = conn.execute(
+                "SELECT energi, energi_dihitung_pada FROM progres WHERE akun_id = ?",
+                (akun["id"],),
+            ).fetchone()
+            if baris is None:
+                energi, cap = ENERGI_MAKS, _iso_waktu(sekarang)
+            else:
+                energi, cap = _pulihkan_energi(
+                    baris["energi"], baris["energi_dihitung_pada"], sekarang
+                )
+            dipotong = 0
+            if diambil is None:
+                if energi < biaya:
+                    raise HTTPException(
+                        403,
+                        detail={
+                            "kode": "energi_kurang",
+                            "pesan": f"Energi kurang — butuh {biaya}.",
+                            "biaya": biaya,
+                            "energi": energi,
+                        },
+                    )
+                energi -= biaya
+                dipotong = biaya
+                conn.execute(
+                    "INSERT INTO tantangan_diambil (akun_id, tantangan_id, diambil_pada, energi_dipotong)"
+                    " VALUES (?, ?, ?, ?)",
+                    (akun["id"], kode, _iso_waktu(sekarang), biaya),
+                )
+            if baris is None:
+                conn.execute(
+                    "INSERT INTO progres (akun_id, xp, koin, level, energi, energi_dihitung_pada,"
+                    " streak_absen, terakhir_absen, diperbarui_pada)"
+                    " VALUES (?, 0, 0, 1, ?, ?, 0, NULL, ?)",
+                    (akun["id"], energi, cap, _iso_waktu(sekarang)),
+                )
+            else:
+                conn.execute(
+                    "UPDATE progres SET energi = ?, energi_dihitung_pada = ?, diperbarui_pada = ?"
+                    " WHERE akun_id = ?",
+                    (energi, cap, _iso_waktu(sekarang), akun["id"]),
+                )
+            conn.commit()
+        tiket = terbitkan_tiket_tantangan_katalog(kode, garam, sekarang=sekarang)
+        muatan_tiket = periksa_tiket_tantangan_katalog(tiket, garam, sekarang=sekarang)
+        catat("tantangan_ambil", kode=kode, dipotong=dipotong, ip=_ip_klien(request))
+        return {
+            "tiket": tiket,
+            "kode": kode,
+            "tingkat": entri["tingkat"],
+            "kedaluwarsa": muatan_tiket["kedaluwarsa"],
+            "energi": energi,
+            "energi_dipotong": dipotong,
+        }
+
+    @app.get("/tantangan/diambil")
+    def daftar_tantangan_diambil(request: Request):
+        """Daftar tantangan yang sedang diambil pemain (untuk
+        mengisi state.tantanganDiambil + slot menu Tugas).
+        Harus masuk (tamu -> 401). Entri katalog yang tidak
+        ditemukan dilewati (katalog berubah sesudah diambil)."""
+        with _db() as conn:
+            akun = _akun_saat_ini(request, conn)
+            baris = conn.execute(
+                "SELECT tantangan_id, diambil_pada, energi_dipotong FROM tantangan_diambil"
+                " WHERE akun_id = ? ORDER BY diambil_pada",
+                (akun["id"],),
+            ).fetchall()
+        katalog = _muat_katalog_tantangan() or {}
+        hasil = []
+        for r in baris:
+            entri = katalog.get(r["tantangan_id"])
+            if entri is None:
+                continue
+            hasil.append(
+                {
+                    "kode": r["tantangan_id"],
+                    "judul": entri["judul"],
+                    "pemberi": entri["pemberi"],
+                    "tingkat": entri["tingkat"],
+                    "hadiah_koin": entri["hadiah_koin"],
+                    "skor_minimum": entri["skor_minimum"],
+                    "item_eksklusif": entri.get("item_eksklusif"),
+                    "memerlukan_grafik": bool(entri.get("memerlukan_grafik")),
+                    "diambil_pada": r["diambil_pada"],
+                    "energi_dipotong": r["energi_dipotong"],
+                }
+            )
+        return {"diambil": hasil}
 
     # --- Akun & sesi (Fase 5.2) ---
 
