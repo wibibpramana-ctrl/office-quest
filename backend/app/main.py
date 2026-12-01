@@ -53,7 +53,13 @@ from pydantic import BaseModel
 
 from app import akun as layanan_akun
 from app.akun import GalatAkun
-from app.checker import muat_aturan, periksa_bytes
+from app.checker import (
+    data_tantangan_diubah,
+    muat_aturan,
+    muat_aturan_tantangan,
+    periksa_bytes,
+    periksa_tantangan_bytes,
+)
 from app.db import buka_db
 from app.harian import (
     BATAS_WAKTU_MENIT,
@@ -454,6 +460,51 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
         "Sulit": 30,
         "Ekstra Sulit": 40,
     }
+
+    # Pesan chat pemberi saat pemain lulus satu tantangan (langkah 5,
+    # brief §8 langkah 5). Gaya tiap karakter mengikuti DATA_KARAKTER
+    # (Bima formal, Rina hangat, Dito santai); Bu Olla/Miko/Jio/Tono
+    # belum punya baris DATA_KARAKTER — kalimatnya dibuat sependek
+    # mungkin mengikuti perannya.
+    PESAN_LULUS_TANTANGAN = {
+        "Pak Bima": "Kerja bagus. {judul} selesai dengan skor {skor}. +{koin} koin sudah masuk.",
+        "Bu Olla": "Terima kasih, sudah saya catat. {judul} selesai, skor {skor}. +{koin} koin masuk.",
+        "Rina": "Keren! {judul} selesai, skor {skor}. +{koin} koin buat kamu!",
+        "Miko": "Mantap! {judul} beres, skor {skor}. +{koin} koin sudah masuk!",
+        "Dito": "Mantap. {judul} selesai, skor {skor}. +{koin} koin. Mau kopi?",
+        "Jio": "Paket selesai! {judul} skor {skor}. +{koin} koin masuk.",
+        "Tono": "Sudah beres. {judul} selesai, skor {skor}. +{koin} koin masuk.",
+    }
+
+    # Pemberi tantangan (nama tampilan di katalog) -> id kontak chat.
+    # Pesan server disimpan dengan id kontak (bukan nama tampilan)
+    # supaya bangunChatDariDaftar memasukkannya ke percakapan yang
+    # benar (state.chat memakai id: bima/rina/dito/monyet). Pemberi
+    # tanpa kontak chat (Bu Olla/Jio/Tono) tetap disimpan dengan id
+    # calonnya — pesannya muncul begitu Tahap 4 menambahkan kontak
+    # itu.
+    KONTAK_PEMBERI_TANTANGAN = {
+        "Pak Bima": "bima",
+        "Bu Olla": "olla",
+        "Rina": "rina",
+        "Miko": "monyet",
+        "Dito": "dito",
+        "Jio": "jio",
+        "Tono": "tono",
+    }
+
+    def _pesan_lulus_tantangan(pemberi, judul, skor, koin, item_eksklusif):
+        pola = PESAN_LULUS_TANTANGAN.get(
+            pemberi, "Kerja bagus. {judul} selesai dengan skor {skor}. +{koin} koin sudah masuk."
+        )
+        isi = pola.format(judul=judul, skor=skor, koin=koin)
+        if item_eksklusif:
+            nama_item = " ".join(str(item_eksklusif).split()[1:]) or str(item_eksklusif)
+            if pemberi == "Jio":
+                isi += f" {nama_item} sudah kuantar ke mejamu."
+            else:
+                isi += f" Jio akan mengantarkan {nama_item} ke mejamu."
+        return isi
     ENERGI_MAKS = 100
     ENERGI_PULIH_DETIK = 300  # +1 tiap 5 menit (sama seperti frontend 8.7)
 
@@ -691,6 +742,180 @@ def buat_app(garam=None, batas_laju_per_menit=BATAS_LAJU_PER_MENIT):
             media_type=TIPE_XLSX,
             headers={"Content-Disposition": f'attachment; filename="{nama_file}"'},
         )
+
+    def _jalur_template_tantangan(entri):
+        """Jalur file template satu entri katalog, dikunci ke checkout
+        repo (tolak \"..\"). Dipakai /tantangan/periksa untuk
+        anti-ubah-data; logika jalurnya sama seperti langkah 3."""
+        nama_folder = (entri.get("slug") or "").strip()
+        nama_file = (entri.get("xlsx") or "").strip()
+        akar = _DIR_CONTENT.parent
+        jalur = (akar / nama_folder / nama_file).resolve()
+        if (
+            not nama_folder
+            or not nama_file
+            or ".." in Path(nama_folder).parts
+            or ".." in Path(nama_file).parts
+            or not jalur.is_relative_to(akar)
+            or jalur.parent != (akar / nama_folder).resolve()
+        ):
+            raise HTTPException(
+                403,
+                detail={"kode": "jalur_tidak_sah", "pesan": "Jalur template tidak sah."},
+            )
+        return jalur
+
+    @app.post("/tantangan/periksa")
+    async def periksa_tantangan_katalog(
+        request: Request,
+        tiket: str = Form(...),
+        file: UploadFile = File(...),
+    ):
+        """Nilai jawaban tantangan katalog (langkah 5): periksa tiket
+        katalog (tidak sah -> 403, kedaluwarsa -> 410), harus masuk
+        (tamu -> 401), sudah selesai -> 409 (sebelum menilai),
+        validasi unggahan seperti /periksa (2 MB, .xlsx), nilai
+        dengan rule file tantangan. Sel sumber template yang diubah
+        pemain menandai kode \"altered\" dan membatalkan lulus —
+        hadiah tidak diberikan (brief §7: pemain tidak bisa lolos
+        dengan mengubah angka soal). Lulus: +koin di progres (XP
+        tidak disentuh), item eksklusif ke inventori
+        (sumber \"tantangan:<kode>\"), baris tantangan_selesai,
+        pesan chat pemberi, hapus tantangan_diambil. Gagal: tanpa
+        hadiah, boleh coba lagi dengan tiket yang sama selama
+        berlaku."""
+        garam = _dapatkan_garam(request)
+        try:
+            muatan = periksa_tiket_tantangan_katalog(tiket, garam)
+        except GalatTiket as e:
+            raise _galat_tiket_http(e) from None
+        kode = muatan.get("kode", "")
+        katalog = _muat_katalog_tantangan()
+        if katalog is None:
+            raise HTTPException(
+                503,
+                detail={"kode": "katalog_tidak_tersedia", "pesan": "Katalog tantangan tidak bisa dimuat."},
+            )
+        entri = katalog.get(kode)
+        if entri is None:
+            raise HTTPException(
+                400,
+                detail={"kode": "tantangan_tidak_dikenal", "pesan": "Kode tantangan tidak dikenal."},
+            )
+        with _db() as conn:
+            akun = _akun_saat_ini(request, conn)
+            selesai = conn.execute(
+                "SELECT 1 FROM tantangan_selesai WHERE akun_id = ? AND tantangan_id = ?",
+                (akun["id"], kode),
+            ).fetchone()
+            if selesai:
+                raise HTTPException(
+                    409,
+                    detail={"kode": "tantangan_sudah_selesai", "pesan": "Tantangan ini sudah selesai."},
+                )
+        data = await file.read()
+        batas = BatasWaktu(BATAS_WAKTU_DETIK)
+        try:
+            validasi_unggahan(data, file.filename, batas_waktu=batas)
+            aturan = muat_aturan_tantangan(kode)
+        except GalatValidasi as e:
+            catat("tantangan_periksa_gagal", kode=kode, kode_galat=e.kode, ukuran=len(data))
+            raise HTTPException(
+                status_code=_KODE_HTTP_VALIDASI.get(e.kode, 400),
+                detail={"kode": e.kode, "pesan": e.pesan},
+            ) from None
+        except (OSError, ValueError, KeyError) as e:
+            raise HTTPException(
+                503,
+                detail={"kode": "aturan_tidak_tersedia", "pesan": "Aturan penilaian tantangan ini tidak tersedia."},
+            ) from None
+        hasil = periksa_tantangan_bytes(data, aturan)
+        try:
+            template_bytes = _jalur_template_tantangan(entri).read_bytes()
+        except OSError:
+            raise HTTPException(
+                503,
+                detail={"kode": "template_tidak_tersedia", "pesan": "Template tantangan tidak tersedia."},
+            ) from None
+        kode_hasil = list(hasil["kode"])
+        lulus = bool(hasil["lulus"])
+        if data_tantangan_diubah(template_bytes, data, aturan):
+            kode_hasil.append("altered")
+            lulus = False
+        hadiah_koin = 0
+        item_eksklusif = None
+        if lulus:
+            hadiah_koin = int(entri["hadiah_koin"])
+            sekarang = datetime.now(timezone.utc)
+            with _db() as conn:
+                akun = _akun_saat_ini(request, conn)
+                selesai = conn.execute(
+                    "SELECT 1 FROM tantangan_selesai WHERE akun_id = ? AND tantangan_id = ?",
+                    (akun["id"], kode),
+                ).fetchone()
+                if selesai:
+                    raise HTTPException(
+                        409,
+                        detail={"kode": "tantangan_sudah_selesai", "pesan": "Tantangan ini sudah selesai."},
+                    )
+                cur = conn.execute(
+                    "UPDATE progres SET koin = koin + ?, diperbarui_pada = ? WHERE akun_id = ?",
+                    (hadiah_koin, _iso_waktu(sekarang), akun["id"]),
+                )
+                if cur.rowcount == 0:
+                    conn.execute(
+                        "INSERT INTO progres (akun_id, xp, koin, level, energi, energi_dihitung_pada,"
+                        " streak_absen, terakhir_absen, diperbarui_pada)"
+                        " VALUES (?, 0, ?, 1, ?, ?, 0, NULL, ?)",
+                        (akun["id"], hadiah_koin, ENERGI_MAKS, _iso_waktu(sekarang), _iso_waktu(sekarang)),
+                    )
+                item_teks = (entri.get("item_eksklusif") or "").strip()
+                if item_teks:
+                    item_eksklusif = item_teks
+                    conn.execute(
+                        "INSERT OR IGNORE INTO inventori (akun_id, item_id, diperoleh_pada, sumber)"
+                        " VALUES (?, ?, ?, ?)",
+                        (akun["id"], item_teks.split()[0], _iso_waktu(sekarang), f"tantangan:{kode}"),
+                    )
+                conn.execute(
+                    "INSERT INTO tantangan_selesai (akun_id, tantangan_id, skor, selesai_pada)"
+                    " VALUES (?, ?, ?, ?)",
+                    (akun["id"], kode, hasil["skor"], _iso_waktu(sekarang)),
+                )
+                pemberi = entri["pemberi"]
+                conn.execute(
+                    "INSERT INTO pesan_chat (akun_id, karakter, pengirim, isi, dibuat_pada, dibaca)"
+                    " VALUES (?, ?, 'karakter', ?, ?, 0)",
+                    (
+                        akun["id"],
+                        KONTAK_PEMBERI_TANTANGAN.get(pemberi, "bima"),
+                        _pesan_lulus_tantangan(
+                            pemberi, entri["judul"], hasil["skor"], hadiah_koin, item_eksklusif
+                        ),
+                        _iso_waktu(sekarang),
+                    ),
+                )
+                conn.execute(
+                    "DELETE FROM tantangan_diambil WHERE akun_id = ? AND tantangan_id = ?",
+                    (akun["id"], kode),
+                )
+                conn.commit()
+        catat(
+            "tantangan_periksa",
+            kode=kode,
+            skor=hasil["skor"],
+            lulus=lulus,
+            kode_hasil=",".join(kode_hasil) or "-",
+            ukuran=len(data),
+        )
+        return {
+            "skor": hasil["skor"],
+            "lulus": lulus,
+            "centang": hasil["centang"],
+            "kode": kode_hasil,
+            "hadiah_koin": hadiah_koin,
+            "item_eksklusif": item_eksklusif,
+        }
 
     # --- Akun & sesi (Fase 5.2) ---
 
