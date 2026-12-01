@@ -97,6 +97,14 @@
            harus solid (bukan tembus seperti --surface-overlay)
            supaya teks di belakangnya tidak tembus. */
         --nav-bawah-bg: #173b32;
+        /* Fase 1B: tinggi luar bar bawah (item 52 + padding
+           bar 4+4 + border 2) — dipakai rumus padding bawah
+           konten supaya tombol terbawah tidak tertutup nav. */
+        --nav-bawah-tinggi: 62px;
+        /* Fase 1C: jarak dari tepi atas layar ke bawah header
+           desktop (offset 14 px + tinggi header ~100 px) —
+           semua overlay Kantor diposisikan dari sini + 12 px. */
+        --header-h: 114px;
         /* Header HUD baru (1 Des 2026): warna kayu papan +
            trek XP (tetap di kedua tema, seperti papan kayu). */
         --kayu-bingkai: #8a6d3b;
@@ -552,16 +560,20 @@
         white-space: nowrap;
       }
 
-      /* Papan kayu "Office Quest" (bukan emoji gedung). */
+      /* Fase 1C: "Office Quest" jadi wordmark kontras tanpa
+         kotak krem — kotak krem + teks krem sempat tidak
+         terbaca (aturan .logo menimpa warna .logo--papan).
+         Warna var(--text) = --chrome-text di bar atas: krem
+         di mode gelap, gelap di mode terang. */
       .logo--papan {
         margin: 0 auto;
-        background: var(--kayu-krem);
-        color: var(--kayu-teks);
-        border: 2px solid var(--kayu-bingkai);
-        border-radius: 10px;
-        padding: 4px 12px;
+        background: none;
+        color: var(--text);
+        border: 0;
+        border-radius: 0;
+        padding: 4px 2px;
         font-size: 1.15rem;
-        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+        box-shadow: none;
       }
 
       .topbar__kanan {
@@ -569,17 +581,26 @@
         align-items: center;
         gap: 8px;
         margin-left: auto;
-        min-width: 0;
+        /* Fase 1A: klaster kanan TIDAK boleh menyusut di bawah
+           lebar isinya — min-width:0 di sini membuat chip
+           meluber dan menimpa nama pemain. Yang menyusut bila
+           sempit adalah NAMA (ellipsis), bukan chip. */
+        flex-shrink: 0;
         position: relative;
       }
 
       /* Energi: chip kecil di kanan atas, sejajar koin —
-         ikon petir SVG + angka + mini bar di dalam. */
+         ikon petir SVG + angka + mini bar di dalam. Fase 1A:
+         chip tidak boleh melipat (nowrap) dan tidak boleh
+         menyusut (flex-shrink:0) — "16 / 100" sempat pecah
+         jadi 3 baris vertikal. */
       .topbar .energi--chip {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        min-width: 0;
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
         padding: 4px 10px;
         border-radius: var(--radius-pill);
         background: rgba(0, 0, 0, 0.18);
@@ -591,10 +612,12 @@
       }
 
       .topbar .energi--chip .progress__track {
-        width: 44px;
-        height: 6px;
+        /* Fase 1C: track lebar + gelap supaya terlihat —
+           44 px membuat 16% jadi titik ~7 px. */
+        width: 64px;
+        height: 8px;
         margin-top: 0;
-        background: rgba(0, 0, 0, 0.35);
+        background: rgba(0, 0, 0, 0.5);
         border: none;
       }
 
@@ -665,9 +688,12 @@
       .topbar .xp--papan .progress__track {
         position: relative;
         height: 22px;
-        background: var(--xp-trek);
+        /* Fase 1D: trek GELAP inset — trek zaitun sempat
+           terbaca sebagai bar penuh saat 0 XP. */
+        background: var(--label-bg);
         border: 2px solid var(--kayu-bingkai);
         border-radius: var(--radius-pill);
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
         overflow: hidden;
       }
 
@@ -685,6 +711,11 @@
 
       .topbar .xp--papan .progress__fill {
         height: 100%;
+        /* Fase 1D: fill gradasi emas-hijau; min-width supaya
+           di 0% tetap tampil nub kecil di awal bar. */
+        background: linear-gradient(90deg, var(--progress-fill), var(--xp-trek));
+        min-width: 10px;
+        border-radius: var(--radius-pill);
       }
 
       .progress__value--tengah {
@@ -697,7 +728,11 @@
         color: #f2eee3;
         font-weight: 800;
         font-size: 0.85rem;
-        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+        font-variant-numeric: tabular-nums;
+        /* Fase 1D: bayangan sedikit diperkuat (0.45 -> 0.6)
+           supaya teks tetap terbaca juga saat fill emas
+           menutupi sebagian besar bar. */
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
         z-index: 1;
       }
 
@@ -799,6 +834,9 @@
         font-weight: 800;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
+        /* Fase 1A: chip koin tidak boleh menyusut — ikonnya
+           sempat menimpa teks "Magang". */
+        flex-shrink: 0;
       }
 
       .coin__icon {
@@ -811,6 +849,10 @@
         background: var(--accent);
         color: var(--btn-text);
         font-size: 0.95rem;
+      }
+
+      .coin__icon svg {
+        display: block;
       }
 
       /* --- Tata letak: satu kolom di HP, tiga kolom di desktop --- */
@@ -925,13 +967,18 @@
         border: 1px solid var(--border);
         border-radius: var(--radius-pill);
         box-shadow: var(--shadow-card);
+        /* Fase 1B: bar beri padding 4 px supaya pill aktif
+           duduk DI DALAM bar, tidak menempel ke tepinya. */
+        padding: 4px;
       }
 
       .bottomnav .nav-item {
         flex-direction: column;
         justify-content: center;
         gap: 2px;
-        min-height: 60px;
+        /* Fase 1B: 52 px + padding bar 4+4 + border 2 = bar
+           tetap 62 px seperti sebelumnya. */
+        min-height: 52px;
         padding: 6px 2px;
         border-radius: 0;
         font-size: 0.72rem;
@@ -949,7 +996,6 @@
         background: var(--accent);
         color: #173b32;
         border-radius: var(--radius-pill);
-        padding-top: 6px;
       }
 
       .bottomnav .nav-item--active .nav-item__icon {
@@ -1027,8 +1073,8 @@
       }
 
       /* Gambar adegan lengkap (2096×1184): keempat karakter
-         sudah tergambar duduk di mejanya. Gambar mengisi penuh
-         kotak adegan (direntangkan seperti latar sebelumnya)
+         sudah tergambar duduk di mejanya. Gambar mengisi kotak
+         adegan 16:9 dengan cover (bukan fill yang merentang)
          supaya posisi persen hotspot selalu sejajar dengan
          karakter di gambar. */
       .scene__img {
@@ -1037,7 +1083,7 @@
         display: block;
         width: 100%;
         height: 100%;
-        object-fit: fill;
+        object-fit: cover;
       }
 
       /* Hotspot: tombol transparan di atas tiap karakter.
@@ -2640,6 +2686,76 @@
         align-self: start;
       }
 
+      /* Fase 1F: kepala panel + tombol collapse + fade bawah. */
+      .jobdesk__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .jobdesk__head .card__title {
+        margin: 0;
+      }
+
+      .jobdesk__collapse {
+        flex-shrink: 0;
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .jobdesk__collapse svg {
+        display: block;
+        transition: transform 0.15s ease;
+      }
+
+      .jobdesk--ciut .jobdesk__collapse svg {
+        transform: rotate(180deg);
+      }
+
+      .jobdesk--ciut #jobdesk-daftar {
+        display: none;
+      }
+
+      .jobdesk--ciut .card__text {
+        display: none;
+      }
+
+      /* Fade bawah: disembunyikan di luar desktop (panel tidak
+         di-scroll di sana); di desktop tampil sebagai strip
+         sticky di bawah area terlihat, dan disembunyikan saat
+         panel mentok di bawah (JS) atau saat diciutkan. */
+      .jobdesk__fade {
+        display: none;
+      }
+
+      body.layar-kantor .jobdesk__fade {
+        display: block;
+        position: sticky;
+        bottom: 0;
+        height: 28px;
+        margin-top: -28px;
+        background: linear-gradient(to bottom, transparent, var(--surface));
+        pointer-events: none;
+        border-radius: 0 0 var(--radius-card) var(--radius-card);
+      }
+
+      body.layar-kantor .jobdesk--di-ujung .jobdesk__fade {
+        display: none;
+      }
+
+      body.layar-kantor .jobdesk--ciut .jobdesk__fade {
+        display: none;
+      }
+
       .task-list {
         list-style: none;
         margin: 14px 0 0;
@@ -2760,7 +2876,10 @@
         .layout {
           grid-template-columns: 1fr;
           gap: 20px;
-          padding: 12px 12px 96px; /* ruang untuk menu bawah tetap */
+          /* Fase 1B: ruang untuk menu bawah = tinggi nav +
+             offset bawah + safe-area + 16 px, supaya tombol
+             terbawah bisa di-scroll sampai terlihat penuh. */
+          padding: 12px 12px calc(var(--nav-bawah-tinggi) + 12px + env(safe-area-inset-bottom) + 16px);
         }
 
         .sidebar {
@@ -2869,7 +2988,8 @@
         /* Rel ikon melayang di tengah sisi kiri. */
         .sidebar {
           position: fixed;
-          left: 14px;
+          /* Fase 1G: 12 px dari tepi kiri (dulu 14 px). */
+          left: 12px;
           top: 50%;
           transform: translateY(-50%);
           z-index: 30;
@@ -3344,16 +3464,9 @@
         line-height: 1.3;
       }
 
-      /* Logo daun dan gerigi di rel ikon: tampil di rel
-         semua halaman (relnya satu komponen bersama, 7.1). */
-      .sidebar__logo,
-      .sidebar__gear {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 44px;
-        color: var(--text);
-      }
+      /* Fase 1G: logo daun + gerigi di rel dihapus (logo tak
+         jelas, gerigi duplikat gear header) — aturan ini
+         ikut dihapus. */
 
       /* ============================================================
          8D. TUGAS — TIGA GRID (rekonstruksi 3.1)
@@ -5058,9 +5171,16 @@
 
       /* Permukaan panel hampir pekat + bayangan tegas, supaya teks
          tidak tenggelam di gambar */
-      body.layar-kantor .topbar,
-      body.layar-kantor .bottomnav {
+      body.layar-kantor .topbar {
         background: var(--surface-overlay);
+        box-shadow: var(--panel-shadow);
+      }
+
+      /* Fase 1B: nav bawah di Kantor HARUS solid
+         (var(--nav-bawah-bg)), bukan --surface-overlay yang
+         0.93 tembus — teks kartu di belakangnya membayang. */
+      body.layar-kantor .bottomnav {
+        background: var(--nav-bawah-bg);
         box-shadow: var(--panel-shadow);
       }
 
@@ -5147,17 +5267,25 @@
 
         body.layar-kantor .scene {
           position: absolute;
-          inset: 0;
-          width: 100%;
-          height: 100%;
-          aspect-ratio: auto;
+          /* Fase 1E: kotak 16:9 di tengah layar (bukan inset:0
+             + aspect-ratio:auto yang merentangkan gambar ~3x
+             di viewport portrait). Lebar dibatasi tinggi layar
+             supaya keempat karakter selalu terlihat utuh. */
+          left: 50%;
+          top: 50%;
+          transform: translate(-50%, -50%);
+          width: min(100%, calc(100dvh * 16 / 9));
+          height: auto;
+          aspect-ratio: 16 / 9;
           border: none;
           border-radius: 0;
         }
 
         body.layar-kantor .scene-title {
           position: absolute;
-          top: 96px;
+          /* Fase 1C: dari bawah header + 12 px (dulu 96 px
+             hardcoded, header menutupi separuh tag). */
+          top: calc(var(--header-h) + 12px);
           left: 50%;
           transform: translateX(-50%);
           z-index: 6;
@@ -5174,17 +5302,86 @@
            Tinggi panel dibatasi supaya tepi bawahnya selalu
            berhenti di atas Dito di gambar adegan: tepi atas
            hotspot Dito = 40% tinggi layar, jadi batas panel =
-           40dvh − 96 px (jarak panel dari atas) − 12 px (jarak
-           aman), supaya Dito tetap terlihat dan hotspotnya
-           tetap bisa diklik. */
+           40dvh − var(--header-h) − 24 px (jarak panel dari
+           atas + jarak aman), supaya Dito tetap terlihat dan
+           hotspotnya tetap bisa diklik. */
         body.layar-kantor .jobdesk {
           position: absolute;
-          right: 14px;
-          top: 96px;
+          /* Fase 1F: 12 px dari tepi kanan (dulu 14 px). */
+          right: 12px;
+          /* Fase 1C: dari bawah header + 12 px. */
+          top: calc(var(--header-h) + 12px);
           width: 300px;
-          max-height: calc(40dvh - 108px);
+          max-height: calc(40dvh - var(--header-h) - 24px);
           overflow-y: auto;
           z-index: 20;
+        }
+      }
+
+      /* Fase 1E: viewport desktop tapi PORTRAIT (mis. HP mode
+         "situs desktop", 980x1800) — adegan 16:9 tidak muat
+         tanpa merusak proporsi, jadi pakai layout mobile:
+         header di alur, adegan 16:9 di atas, Jobdesk di bawah,
+         nav bawah (bukan rel samping). */
+      @media (min-width: 900px) and (orientation: portrait) {
+        body.layar-kantor .app {
+          height: auto;
+          min-height: 100dvh;
+        }
+
+        body.layar-kantor .topbar {
+          position: relative;
+          top: auto;
+          left: auto;
+          right: auto;
+          margin: 10px 10px 0;
+        }
+
+        body.layar-kantor .layout {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 20px;
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 12px 12px calc(var(--nav-bawah-tinggi) + 12px + env(safe-area-inset-bottom) + 16px);
+        }
+
+        body.layar-kantor .scene-wrap {
+          position: static;
+          display: flex;
+        }
+
+        body.layar-kantor .scene {
+          position: relative;
+          left: auto;
+          top: auto;
+          transform: none;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 16 / 9;
+          border: 1px solid var(--border);
+          border-radius: var(--radius-card);
+        }
+
+        body.layar-kantor .scene-title {
+          position: static;
+          transform: none;
+        }
+
+        body.layar-kantor .jobdesk {
+          position: static;
+          right: auto;
+          width: auto;
+          max-height: none;
+          overflow-y: visible;
+        }
+
+        body.layar-kantor .sidebar {
+          display: none;
+        }
+
+        body.layar-kantor .bottomnav {
+          display: grid;
         }
       }
 
@@ -5879,15 +6076,15 @@
 
           <div class="topbar__kanan">
             <div class="coin" id="topbar-koin" aria-label="Koin kamu: 0">
-              <span class="coin__icon" aria-hidden="true">🪙</span>
-              <span id="topbar-koin-teks">0 koin</span>
+              <span class="coin__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10"/><path d="M15 9.5c0-1.4-1.3-2.3-3-2.3s-3 .9-3 2.3c0 3.2 6 1.6 6 4.8 0 1.4-1.3 2.3-3 2.3s-3-.9-3-2.3"/></svg></span>
+              <span id="topbar-koin-teks">0</span>
             </div>
 
             <!-- 8.7: energi sebagai chip kecil di kanan atas,
                  sejajar koin — ikon petir SVG + angka + mini bar. -->
             <div class="energi energi--chip">
               <span class="energi__ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
-              <span class="progress__value" id="topbar-energi-teks">100 / 100</span>
+              <span class="progress__value" id="topbar-energi-teks">100/100</span>
               <div
                 class="progress__track"
                 id="topbar-energi-track"
@@ -5939,39 +6136,39 @@
         <!-- ============ SIDEBAR (desktop) ============ -->
         <nav class="sidebar" aria-label="Navigasi utama">
           <ul class="nav-list">
-            <li class="sidebar__logo" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 9 12 4 20 4c0 8-5 15-15 15Z"/><path d="M5 19C8 14 12 10 17 7"/></svg></li>
             <li>
-              <button type="button" class="nav-item nav-item--active" data-screen="kantor" aria-current="page">
+              <!-- Fase 1G: aria-label supaya nama menu terbaca
+                   pembaca layar (label visual tersembunyi). -->
+              <button type="button" class="nav-item nav-item--active" data-screen="kantor" aria-current="page" aria-label="Kantor">
                 <span class="nav-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h3a1 1 0 0 1 1 1v11"/><path d="M2 21h20"/><path d="M8 7h2M8 11h2M8 15h2M12 7h2M12 11h2"/></svg></span> <span class="nav-item__label">Kantor</span>
               </button>
             </li>
             <li>
-              <button type="button" class="nav-item" data-screen="chat">
+              <button type="button" class="nav-item" data-screen="chat" aria-label="Chat">
                 <span class="nav-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg></span> <span class="nav-item__label">Chat</span>
                 <span class="nav-item__badge" data-lencana-chat hidden>0</span>
               </button>
             </li>
             <li>
-              <button type="button" class="nav-item" data-screen="tugas">
+              <button type="button" class="nav-item" data-screen="tugas" aria-label="Tugas">
                 <span class="nav-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span> <span class="nav-item__label">Tugas</span>
               </button>
             </li>
             <li>
-              <button type="button" class="nav-item" data-screen="toko">
+              <button type="button" class="nav-item" data-screen="toko" aria-label="Toko">
                 <span class="nav-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span> <span class="nav-item__label">Toko</span>
               </button>
             </li>
             <li>
-              <button type="button" class="nav-item" data-screen="tantangan">
+              <button type="button" class="nav-item" data-screen="tantangan" aria-label="Tantangan">
                 <span class="nav-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span> <span class="nav-item__label">Tantangan</span>
               </button>
             </li>
             <li>
-              <button type="button" class="nav-item" data-screen="koleksi">
+              <button type="button" class="nav-item" data-screen="koleksi" aria-label="Koleksi">
                 <span class="nav-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2Z"/></svg></span> <span class="nav-item__label">Koleksi</span>
               </button>
             </li>
-            <li class="sidebar__gear" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></li>
           </ul>
         </nav>
 
@@ -6048,7 +6245,7 @@
               data-karakter="kamu"
               aria-label="Kamu, Magang — buka pop-up"
             >
-              <span class="hotspot__label" aria-hidden="true">Kamu<span class="hotspot__label-role"> · Magang</span></span>
+              <span class="hotspot__label" aria-hidden="true"><span class="hotspot__label-nama">Kamu</span><span class="hotspot__label-role"> · Magang</span></span>
             </button>
 
             <!-- Cadangan: adegan lama (emoji) di posisi lamanya,
@@ -6122,11 +6319,15 @@
         </main>
 
         <!-- ============ PANEL JOBDESK HARI INI (bagian layar Kantor) ============ -->
-        <aside class="card jobdesk" data-layar="kantor" aria-labelledby="jobdesk-title">
-          <h2 class="card__title" id="jobdesk-title">Jobdesk Hari Ini</h2>
+        <aside class="card jobdesk" id="jobdesk" data-layar="kantor" aria-labelledby="jobdesk-title">
+          <div class="jobdesk__head">
+            <h2 class="card__title" id="jobdesk-title">Jobdesk Hari Ini</h2>
+            <!-- Fase 1F: ciutkan panel supaya adegan terlihat penuh. -->
+            <button type="button" class="jobdesk__collapse" id="jobdesk-collapse" aria-expanded="true" aria-controls="jobdesk-daftar" aria-label="Ciutkan panel Jobdesk"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+          </div>
           <p class="card__text">Tiga tugas dari Pak Bima menunggu kamu.</p>
 
-          <ul class="task-list">
+          <ul class="task-list" id="jobdesk-daftar">
             <li class="task" data-jobdesk-tugas="rekap_penjualan">
               <div class="task__head">
                 <div>
@@ -6320,6 +6521,8 @@
               <button type="button" class="btn-primary btn-primary--full" data-jobdesk-tombol="jatuh_tempo" disabled>Terkunci</button>
             </li>
           </ul>
+          <!-- Fase 1F: fade bawah saat masih ada isi di bawah. -->
+          <div class="jobdesk__fade" aria-hidden="true"></div>
         </aside>
 
         <!-- ============ LAYAR CHAT: daftar kontak + percakapan balon ============
@@ -8065,7 +8268,9 @@
       // 8.7: perbarui tampilan bar energi di bar atas.
       function perbaruiBarEnergi() {
         const teksEl = document.getElementById("topbar-energi-teks");
-        if (teksEl) teksEl.textContent = state.energi + " / " + ENERGI_MAKS;
+        // Fase 1A: tanpa spasi ("16/100") supaya teks tidak
+        // bisa melipat di spasi saat chip terjepit.
+        if (teksEl) teksEl.textContent = state.energi + "/" + ENERGI_MAKS;
         const isiEl = document.getElementById("topbar-energi-fill");
         if (isiEl) isiEl.style.width = (state.energi / ENERGI_MAKS) * 100 + "%";
         const jalurEl = document.getElementById("topbar-energi-track");
@@ -8215,11 +8420,25 @@
         const trackEl = document.getElementById("topbar-xp-track");
         if (trackEl) trackEl.setAttribute("aria-valuenow", String(dalamLevel));
         const koinTeksEl = document.getElementById("topbar-koin-teks");
-        if (koinTeksEl) koinTeksEl.textContent = state.koin + " koin";
+        // Fase 1A: angka saja format id-ID ("28.500") — kata
+        // "koin" dibuang, ikon koin sudah menjelaskan.
+        if (koinTeksEl) koinTeksEl.textContent = state.koin.toLocaleString("id-ID");
         const koinEl = document.getElementById("topbar-koin");
-        if (koinEl) koinEl.setAttribute("aria-label", "Koin kamu: " + state.koin);
+        if (koinEl) koinEl.setAttribute("aria-label", "Koin kamu: " + state.koin.toLocaleString("id-ID"));
         const labelRole = document.querySelector(".hotspot--player .hotspot__label-role");
         if (labelRole) labelRole.textContent = " · " + jabatan;
+        // Fase 1H: label nama pemain di adegan + aria-label
+        // tombolnya ikut satu sumber (namaPemainTampil),
+        // begitu pula nama di lapisan cadangan.
+        const namaPemain = namaPemainTampil();
+        const labelNama = document.querySelector(".hotspot--player .hotspot__label-nama");
+        if (labelNama) labelNama.textContent = namaPemain;
+        const hotspotPemain = document.querySelector(".hotspot--player");
+        if (hotspotPemain) hotspotPemain.setAttribute("aria-label", namaPemain + ", " + jabatan + " — buka pop-up");
+        const stationNama = document.querySelector(".station--player .station__name");
+        if (stationNama) stationNama.textContent = namaPemain;
+        const stationPemain = document.querySelector(".station--player");
+        if (stationPemain) stationPemain.setAttribute("aria-label", namaPemain + ", " + jabatan + " — buka pop-up");
         // 8.6: avatar kecil pemain di bar atas ikut item terpasang.
         perbaruiAvatarBarAtas();
       }
@@ -8559,10 +8778,43 @@
 
       // Nama yang ditampilkan untuk pemain: tamu memakai nama
       // yang ia isi, akun memakai nama panggilan, sisanya "Kamu".
+      // Fase 1H: profil tampil tersimpan — nama terakhir yang
+      // berhasil masuk, dipakai header/label SEBELUM sesi
+      // dipulihkan dari server (sebelumnya "Kamu" tampil dulu,
+      // baru "Uji" sesudah restore). Hanya tampilan, bukan
+      // bukti masuk: tidak dipakai untuk keputusan
+      // otentikasi apa pun.
+      const KUNCI_PROFIL_TAMPIL = "office-quest-profil";
+      function simpanProfilTampil(profil) {
+        try {
+          if (!profil) return;
+          const nama = profil.nama_panggilan || profil.nama_akun || "";
+          if (!nama) return;
+          localStorage.setItem(KUNCI_PROFIL_TAMPIL, JSON.stringify({ nama_panggilan: profil.nama_panggilan || "", nama_akun: profil.nama_akun || "" }));
+        } catch (e) { /* penyimpanan penuh/diblokir: abaikan */ }
+      }
+      function muatProfilTampil() {
+        try {
+          const mentah = localStorage.getItem(KUNCI_PROFIL_TAMPIL);
+          if (!mentah) return null;
+          const data = JSON.parse(mentah);
+          if (!data || typeof data !== "object") return null;
+          return data;
+        } catch (e) { return null; }
+      }
+      function hapusProfilTampil() {
+        try { localStorage.removeItem(KUNCI_PROFIL_TAMPIL); } catch (e) { /* abaikan */ }
+      }
+
       function namaPemainTampil() {
         if (state.tamu && state.tamu.nama_panggilan) return state.tamu.nama_panggilan;
         if (state.akun && state.akun.nama_panggilan) return state.akun.nama_panggilan;
         if (state.akun && state.akun.nama_akun) return state.akun.nama_akun;
+        // Fase 1H: sebelum sesi dipulihkan, pakai nama terakhir
+        // yang berhasil masuk (tersimpan lokal).
+        const tersimpan = muatProfilTampil();
+        if (tersimpan && tersimpan.nama_panggilan) return tersimpan.nama_panggilan;
+        if (tersimpan && tersimpan.nama_akun) return tersimpan.nama_akun;
         return "Kamu";
       }
 
@@ -8810,6 +9062,9 @@
         const areaWawancara = document.getElementById("chat-wawancara");
         if (areaWawancara) areaWawancara.hidden = true;
         state.akun = profil || null;
+        // Fase 1H: simpan nama untuk tampilan sebelum restore
+        // berikutnya (header tidak lagi "Kamu" dulu).
+        simpanProfilTampil(profil);
         tampilkanStatusMasuk(null);
         const elGalat = document.getElementById("masuk-galat");
         if (elGalat) elGalat.hidden = true;
@@ -9508,6 +9763,9 @@
           await panggilApi("/akun/keluar", { metode: "POST", token: token });
         }
         hapusSesi();
+        // Fase 1H: nama tersimpan ikut dihapus supaya akun
+        // berikutnya di perangkat ini tidak memakai nama lama.
+        hapusProfilTampil();
         state.akun = null;
         state.tamu = null;
         tutupPopup(false);
@@ -14430,6 +14688,38 @@
         cobaMulaiWawancara();
       }
 
+      // Fase 1F: tombol ciut Jobdesk + fade bawah saat panel
+      // masih bisa di-scroll (desktop). Dipasang sekali di
+      // init; perbaruiFadeJobdesk dipanggil ulang tiap kali
+      // aturJobdeskDesktop dipanggil supaya keadaan fade
+      // selalu mengikuti isi panel.
+      function perbaruiFadeJobdesk() {
+        const panel = document.getElementById("jobdesk");
+        if (!panel) return;
+        const diUjung = panel.scrollHeight - panel.scrollTop - panel.clientHeight <= 1;
+        panel.classList.toggle("jobdesk--di-ujung", diUjung);
+      }
+
+      function aturJobdeskDesktop() {
+        const panel = document.getElementById("jobdesk");
+        if (!panel) return;
+        const tombol = document.getElementById("jobdesk-collapse");
+        if (tombol && !tombol.dataset.terpasang) {
+          tombol.dataset.terpasang = "1";
+          tombol.addEventListener("click", function () {
+            panel.classList.toggle("jobdesk--ciut");
+            const ciut = panel.classList.contains("jobdesk--ciut");
+            tombol.setAttribute("aria-expanded", String(!ciut));
+            tombol.setAttribute("aria-label", ciut ? "Bentangkan panel Jobdesk" : "Ciutkan panel Jobdesk");
+          });
+        }
+        if (!panel.dataset.fadeTerpasang) {
+          panel.dataset.fadeTerpasang = "1";
+          panel.addEventListener("scroll", perbaruiFadeJobdesk);
+        }
+        perbaruiFadeJobdesk();
+      }
+
       function init() {
         document.querySelectorAll("[data-screen]").forEach(function (btn) {
           btn.addEventListener("click", function () {
@@ -15146,6 +15436,9 @@
             pertama.focus();
           }
         });
+        // Fase 1F: tombol ciut + fade panel Jobdesk.
+        aturJobdeskDesktop();
+
         // 5.3: gerbang masuk — pemain tanpa sesi melihat layar
         // Masuk; pemain dengan sesi yang masih berlaku langsung
         // masuk game (panel "Sebelum mulai" dibuka dari
