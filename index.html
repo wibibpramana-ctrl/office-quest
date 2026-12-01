@@ -93,6 +93,16 @@
            permukaan hampir pekat + bayangan tegas supaya teks
            tetap terbaca di atas gambar */
         --surface-overlay: rgba(23, 59, 50, 0.93);
+        /* Header HUD baru (1 Des 2026): latar menu bawah
+           harus solid (bukan tembus seperti --surface-overlay)
+           supaya teks di belakangnya tidak tembus. */
+        --nav-bawah-bg: #173b32;
+        /* Header HUD baru (1 Des 2026): warna kayu papan +
+           trek XP (tetap di kedua tema, seperti papan kayu). */
+        --kayu-bingkai: #8a6d3b;
+        --kayu-krem: #f7ead0;
+        --kayu-teks: #5b4636;
+        --xp-trek: #7d8c4a;
         /* Teks untuk chrome bersama (bar atas, rel ikon, menu
            bawah): krem di mode gelap, gelap di mode terang.
            TIDAK ditimpa oleh blok halaman dalam (11.8) supaya
@@ -222,6 +232,7 @@
              di mode terang (10.1); mode gelap memakai hijau
              gelap dari :root. */
           --surface-overlay: rgba(250, 246, 234, 0.97);
+          --nav-bawah-bg: #faf6ea;
           --chrome-text: #0f2a24;
           --pill-level-bg: #d8c28a;
           --pill-level-text: #0f2a24;
@@ -460,12 +471,14 @@
       }
 
       /* --- Bar atas --- */
+      /* Header HUD baru (1 Des 2026, mockup Wibi): dua baris —
+         baris 1 klaster pemain + papan judul + koin/energi/gear,
+         baris 2 bar XP papan kayu. Latar + palet game tetap. */
       .topbar {
         display: flex;
-        align-items: center;
-        gap: 16px;
-        flex-wrap: wrap;
-        padding: 10px 16px;
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px 12px 10px;
         background: var(--surface);
         border-bottom: 1px solid var(--border);
         /* 11.8: teks chrome memakai --chrome-text (bukan --text
@@ -473,65 +486,248 @@
            mengikuti tema — di halaman dalam, --text halaman
            gelap sedangkan latar bar atas hijau gelap. Dengan
            menimpa variabel --text di sini, semua isi bar atas
-           (logo, statistik, tombol Ulang) ikut terbaca. */
+           (logo, statistik, tombol gear) ikut terbaca. */
         --text: var(--chrome-text);
       }
 
-      /* 11.9 + 11.12: HP — tombol Ulang jadi ikon persegi di
-         pojok kanan atas (tanpa tulisan); bar atas dua baris
-         seperti tangkapan layar Wibi: baris pertama logo +
-         koin + Ulang, baris kedua pil Level di bawah logo.
-         (11.9 semula satu baris; diubah 11.12 atas permintaan
-         Wibi lewat tangkapan layar.) 12.6: bar XP kini tampil
-         juga di HP seperti di PC (label + angka XP + bar),
-         atas permintaan Wibi 25 Nov 2026 (21.47 WIB). */
+      .topbar__baris {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .topbar__pemain {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .topbar__avatar-wrap {
+        position: relative;
+        flex-shrink: 0;
+      }
+
+      /* Lencana Lv di sudut kanan bawah avatar. */
+      .topbar__lv {
+        position: absolute;
+        right: -4px;
+        bottom: -4px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #173b32;
+        border: 2px solid var(--surface);
+        font-size: 0.68rem;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .topbar__identitas {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        line-height: 1.15;
+      }
+
+      .topbar__nama {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 110px;
+      }
+
+      .topbar__jabatan {
+        font-size: 0.8rem;
+        font-weight: 700;
+        opacity: 0.85;
+        white-space: nowrap;
+      }
+
+      /* Papan kayu "Office Quest" (bukan emoji gedung). */
+      .logo--papan {
+        margin: 0 auto;
+        background: var(--kayu-krem);
+        color: var(--kayu-teks);
+        border: 2px solid var(--kayu-bingkai);
+        border-radius: 10px;
+        padding: 4px 12px;
+        font-size: 1.15rem;
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+      }
+
+      .topbar__kanan {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+        position: relative;
+      }
+
+      /* Energi: chip kecil di kanan atas, sejajar koin —
+         ikon petir SVG + angka + mini bar di dalam. */
+      .topbar .energi--chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(0, 0, 0, 0.18);
+      }
+
+      .topbar .energi--chip .energi__ikon {
+        display: inline-flex;
+        color: var(--energi-fill);
+      }
+
+      .topbar .energi--chip .progress__track {
+        width: 44px;
+        height: 6px;
+        margin-top: 0;
+        background: rgba(0, 0, 0, 0.35);
+        border: none;
+      }
+
+      /* Satu tombol gear menggantikan Ulang + Keluar. */
+      .btn-gear {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        padding: 0;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.18);
+        border: 1px solid var(--border);
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .btn-gear:hover {
+        background: rgba(0, 0, 0, 0.3);
+      }
+
+      /* Menu gear: Ulang dari awal + Keluar dari akun. */
+      .menu-gear {
+        position: absolute;
+        top: calc(100% + 8px);
+        right: 0;
+        z-index: 30;
+        display: flex;
+        flex-direction: column;
+        min-width: 180px;
+        padding: 6px;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-card);
+      }
+
+      .menu-gear[hidden] {
+        display: none;
+      }
+
+      .menu-gear__item {
+        display: block;
+        width: 100%;
+        padding: 10px 12px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text);
+        font: inherit;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .menu-gear__item:hover {
+        background: rgba(0, 0, 0, 0.08);
+      }
+
+      /* Bar XP papan kayu: bingkai kayu, trek zaitun yang
+         terlihat walau kosong, label di tengah bar. */
+      .xp--papan {
+        min-width: 0;
+      }
+
+      .topbar .xp--papan .progress__track {
+        position: relative;
+        height: 22px;
+        background: var(--xp-trek);
+        border: 2px solid var(--kayu-bingkai);
+        border-radius: var(--radius-pill);
+        overflow: hidden;
+      }
+
+      .topbar .xp--papan .progress__track::before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 50%;
+        width: 8px;
+        height: 8px;
+        background: #fff8d6;
+        transform: translateY(-50%) rotate(45deg);
+        z-index: 1;
+      }
+
+      .topbar .xp--papan .progress__fill {
+        height: 100%;
+      }
+
+      .progress__value--tengah {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        text-align: center;
+        color: #f2eee3;
+        font-weight: 800;
+        font-size: 0.85rem;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+        z-index: 1;
+      }
+
+      /* 11.9 + 11.12 + header HUD baru (1 Des 2026): HP —
+         header dua baris yang ringkas: baris 1 klaster pemain
+         + papan judul + koin/energi/gear, baris 2 bar XP. */
       @media (max-width: 899px) {
         .topbar {
-          flex-wrap: wrap;
+          gap: 6px;
+          padding: 8px 10px;
+        }
+
+        .topbar__baris {
           gap: 8px;
-          padding: 8px 12px;
         }
 
-        .topbar .logo {
-          font-size: 1.1rem;
+        .topbar .logo--papan {
+          font-size: 1rem;
+          padding: 3px 8px;
         }
 
-        .topbar__stats {
-          flex-wrap: nowrap;
-          gap: 8px;
-          min-width: 0;
-          margin-left: auto;
+        .topbar__nama {
+          max-width: 84px;
         }
 
-        .topbar .xp,
-        .topbar .energi {
-          order: 3;
-          flex-basis: 100%;
-          min-width: 0;
+        .topbar__kanan {
+          gap: 6px;
         }
 
-        /* 12.6: bar XP tampil di HP seperti di PC — aturan
-           display: none untuk angka XP dan track dihapus, jadi
-           baris kedua menampilkan pil Level + angka XP dan bar
-           emas di bawahnya. */
-        .topbar .xp .progress__track,
-        .topbar .energi .progress__track {
-          margin-top: 4px;
-        }
-
-        .topbar .btn-ulang {
-          width: 44px;
-          min-height: 44px;
-          padding: 0;
-          flex-shrink: 0;
-        }
-
-        .topbar .btn-ulang__teks {
-          display: none;
-        }
-
-        .topbar .btn-ulang__ikon {
-          display: inline-flex;
+        .topbar .energi--chip .progress__track {
+          width: 32px;
         }
       }
 
@@ -545,14 +741,6 @@
 
       .logo__mark {
         margin-right: 6px;
-      }
-
-      .topbar__stats {
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        flex-wrap: wrap;
-        margin-left: auto;
       }
 
       .xp,
@@ -722,7 +910,7 @@
            dalam sehingga menu bawah sempat krem di Chat tapi
            hijau di Kantor. Teks memakai --chrome-text supaya
            ikon/label terbaca di atas hijau gelap. */
-        background: var(--surface-overlay);
+        background: var(--nav-bawah-bg);
         --text: var(--chrome-text);
         border: 1px solid var(--border);
         border-radius: var(--radius-pill);
@@ -744,32 +932,25 @@
         font-size: 1.35rem;
       }
 
-      /* Item aktif: latar bar transparan (penandanya gelembung),
-         ikon jadi lingkaran emas yang terangkat di atas bar —
-         diposisikan absolut agar tinggi bar tetap 60 px dan
-         label tetap di dalam bar, tepat di bawah gelembung. */
+      /* Item aktif: pil emas (mockup header HUD 1 Des 2026) —
+         menggantikan gelembung bundar yang mengambang dan
+         menimpa tab Kantor. */
       .bottomnav .nav-item--active {
-        background: transparent;
-        padding-top: 30px;
+        background: var(--accent);
+        color: #173b32;
+        border-radius: var(--radius-pill);
+        padding-top: 6px;
       }
 
       .bottomnav .nav-item--active .nav-item__icon {
-        position: absolute;
-        left: 50%;
-        top: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 48px;
-        height: 48px;
-        border-radius: 50%;
-        background: var(--accent);
-        color: var(--btn-text);
-        transform: translate(-50%, -50%);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        /* 11.1: gelembung aktif muncul dengan gerakan membesar
-           (bukan langsung tampil) saat pindah halaman. */
-        animation: gelembungMasuk 0.25s ease-out;
+        position: static;
+        width: auto;
+        height: auto;
+        background: transparent;
+        color: inherit;
+        transform: none;
+        box-shadow: none;
+        animation: none;
       }
 
       /* 11.1: animasi pindah halaman (flow) — layar masuk
@@ -788,24 +969,8 @@
         }
       }
 
-      @keyframes gelembungMasuk {
-        from {
-          transform: translate(-50%, -50%) scale(0.6);
-          opacity: 0;
-        }
-        to {
-          transform: translate(-50%, -50%) scale(1);
-          opacity: 1;
-        }
-      }
-
-      [data-layar]:not([hidden]) {
-        animation: layarMasuk 0.28s ease-out;
-      }
-
       @media (prefers-reduced-motion: reduce) {
-        [data-layar]:not([hidden]),
-        .bottomnav .nav-item--active .nav-item__icon {
+        [data-layar]:not([hidden]) {
           animation: none;
         }
       }
@@ -3130,8 +3295,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 36px;
-        height: 36px;
+        width: 48px;
+        height: 48px;
         flex-shrink: 0;
         padding: 0;
         border-radius: 50%;
@@ -5675,28 +5840,76 @@
   <body class="layar-kantor">
     <div class="app">
       <!-- ============ BAR ATAS ============ -->
+      <!-- Header HUD baru (1 Des 2026, mockup Wibi): baris 1
+           klaster pemain + papan judul + koin/energi/gear,
+           baris 2 bar XP papan kayu. -->
       <header class="topbar">
-        <!-- 8.6: avatar kecil pemain di bar atas — dasar +
-             lapisan item terpasang; diketuk membuka pop-up
-             profil pemain (seperti hotspot pemain di Kantor). -->
-        <button
-          type="button"
-          class="topbar__avatar"
-          id="topbar-avatar"
-          aria-label="Profil kamu — buka pop-up"
-        >🐻</button>
-        <div class="logo"><span class="logo__mark" aria-hidden="true">🏢</span>Office Quest</div>
-
-        <!-- 11.12: .xp dipindah ke luar .topbar__stats supaya di HP
-             bisa turun ke baris kedua sebagai pil Level (di bawah
-             logo), sementara logo + koin + Ulang tetap di baris
-             pertama. Di desktop urutan tetap logo, Level, koin,
-             Ulang (satu baris). -->
-        <div class="xp">
-          <div class="progress__label">
-            <span id="topbar-level">Level 1 · Magang</span>
-            <span class="progress__value" id="topbar-xp-teks">0 / 250 XP</span>
+        <div class="topbar__baris">
+          <!-- Klaster pemain: avatar + lencana Lv + nama + jabatan.
+               8.6: avatar kecil pemain — dasar + lapisan item
+               terpasang; diketuk membuka pop-up profil pemain
+               (seperti hotspot pemain di Kantor). -->
+          <div class="topbar__pemain">
+            <span class="topbar__avatar-wrap">
+              <button
+                type="button"
+                class="topbar__avatar"
+                id="topbar-avatar"
+                aria-label="Profil kamu — buka pop-up"
+              >🐻</button>
+              <span class="topbar__lv" id="topbar-lv" aria-hidden="true">Lv 1</span>
+            </span>
+            <span class="topbar__identitas">
+              <span class="topbar__nama" id="topbar-nama">Kamu</span>
+              <span class="topbar__jabatan" id="topbar-jabatan">Magang</span>
+            </span>
           </div>
+
+          <div class="logo logo--papan">Office Quest</div>
+
+          <div class="topbar__kanan">
+            <div class="coin" id="topbar-koin" aria-label="Koin kamu: 0">
+              <span class="coin__icon" aria-hidden="true">🪙</span>
+              <span id="topbar-koin-teks">0 koin</span>
+            </div>
+
+            <!-- 8.7: energi sebagai chip kecil di kanan atas,
+                 sejajar koin — ikon petir SVG + angka + mini bar. -->
+            <div class="energi energi--chip">
+              <span class="energi__ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+              <span class="progress__value" id="topbar-energi-teks">100 / 100</span>
+              <div
+                class="progress__track"
+                id="topbar-energi-track"
+                role="progressbar"
+                aria-label="Energi untuk Tantangan"
+                aria-valuenow="100"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <div class="progress__fill" id="topbar-energi-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn-gear"
+              id="btn-gear"
+              aria-label="Pengaturan"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="menu-gear"
+            ><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
+            <div class="menu-gear" id="menu-gear" role="menu" hidden>
+              <button type="button" class="menu-gear__item" id="menu-gear-ulang" role="menuitem" aria-haspopup="dialog">Ulang dari awal</button>
+              <button type="button" class="menu-gear__item" id="menu-gear-keluar" role="menuitem">Keluar dari akun</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bar XP papan kayu: label di tengah bar, trek
+             terlihat walau XP masih 0. -->
+        <div class="xp xp--papan">
           <div
             class="progress__track"
             id="topbar-xp-track"
@@ -5704,59 +5917,11 @@
             aria-label="Pengalaman menuju level berikutnya"
             aria-valuenow="0"
             aria-valuemin="0"
-            aria-valuemax="250"
+            aria-valuemax="1000"
           >
             <div class="progress__fill" id="topbar-xp-fill" style="width: 0%"></div>
+            <span class="progress__value progress__value--tengah" id="topbar-xp-teks">0 / 1000 XP</span>
           </div>
-        </div>
-
-        <!-- 8.7: bar energi di bar atas (di samping bar XP di
-             desktop; baris sendiri di HP, seperti bar XP). -->
-        <div class="energi">
-          <div class="progress__label">
-            <span aria-hidden="true">⚡</span>
-            <span class="progress__value" id="topbar-energi-teks">100 / 100</span>
-          </div>
-          <div
-            class="progress__track"
-            id="topbar-energi-track"
-            role="progressbar"
-            aria-label="Energi untuk Tantangan"
-            aria-valuenow="100"
-            aria-valuemin="0"
-            aria-valuemax="100"
-          >
-            <div class="progress__fill" id="topbar-energi-fill" style="width: 100%"></div>
-          </div>
-        </div>
-
-        <div class="topbar__stats">
-          <div class="coin" id="topbar-koin" aria-label="Koin kamu: 0">
-            <span class="coin__icon" aria-hidden="true">🪙</span>
-            <span id="topbar-koin-teks">0 koin</span>
-          </div>
-
-          <button
-            type="button"
-            class="btn-ulang"
-            id="btn-ulang"
-            aria-haspopup="dialog"
-            aria-expanded="false"
-            aria-controls="dialog-ulang"
-            aria-label="Ulang dari awal"
-          >
-            <span class="btn-ulang__ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></span>
-            <span class="btn-ulang__teks">Ulang</span>
-          </button>
-          <button
-            type="button"
-            class="btn-ulang"
-            id="btn-keluar"
-            aria-label="Keluar dari akun"
-          >
-            <span class="btn-ulang__ikon" aria-hidden="true">🚪</span>
-            <span class="btn-ulang__teks">Keluar</span>
-          </button>
         </div>
       </header>
 
@@ -8019,8 +8184,14 @@
         const level = hitungLevel(state.xp);
         state.level = level;
         const jabatan = jabatanDariLevel(level);
-        const levelEl = document.getElementById("topbar-level");
-        if (levelEl) levelEl.textContent = "Level " + level + " · " + jabatan;
+        // Header HUD baru (1 Des 2026): level ke lencana Lv di
+        // avatar, jabatan + nama ke klaster pemain.
+        const lvEl = document.getElementById("topbar-lv");
+        if (lvEl) lvEl.textContent = "Lv " + level;
+        const jabatanEl = document.getElementById("topbar-jabatan");
+        if (jabatanEl) jabatanEl.textContent = jabatan;
+        const namaEl = document.getElementById("topbar-nama");
+        if (namaEl) namaEl.textContent = namaPemainTampil();
         // 6.7: progres dalam level memakai ambang kurva baru.
         // Di level tertinggi bar penuh ("Maks").
         const awal = AMBANG_LEVEL[level - 1];
@@ -14080,7 +14251,7 @@
       let dialogUlangPemicu = null;
 
       function bukaDialogUlang() {
-        dialogUlangPemicu = document.getElementById("btn-ulang");
+        dialogUlangPemicu = document.getElementById("menu-gear-ulang");
         const latar = document.getElementById("dialog-ulang");
         latar.hidden = false;
         if (dialogUlangPemicu) dialogUlangPemicu.setAttribute("aria-expanded", "true");
@@ -14096,6 +14267,25 @@
         if (dialogUlangPemicu) dialogUlangPemicu.setAttribute("aria-expanded", "false");
         if (kembalikanFokus && dialogUlangPemicu) dialogUlangPemicu.focus();
         dialogUlangPemicu = null;
+      }
+
+      // Header HUD baru (1 Des 2026): menu gear — satu ikon
+      // gear membuka menu berisi Ulang dari awal + Keluar.
+      function bukaMenuGear() {
+        const menu = document.getElementById("menu-gear");
+        const tombol = document.getElementById("btn-gear");
+        if (!menu || !tombol) return;
+        const buka = menu.hidden;
+        menu.hidden = !buka;
+        tombol.setAttribute("aria-expanded", String(buka));
+      }
+
+      function tutupMenuGear() {
+        const menu = document.getElementById("menu-gear");
+        const tombol = document.getElementById("btn-gear");
+        if (!menu || !tombol) return;
+        menu.hidden = true;
+        tombol.setAttribute("aria-expanded", "false");
       }
 
       // "Ya, ulang": hapus kunci penyimpanan, buat seed baru,
@@ -14676,13 +14866,33 @@
           btnJelaskan.addEventListener("click", jelaskanTugasLagi);
         }
 
-        // Dialog konfirmasi "Ulang": dibuka dari tombol kecil
-        // "Ulang" di bar atas; "Ya, ulang" menjalankan
+        // Dialog konfirmasi "Ulang": dibuka dari pilihan "Ulang
+        // dari awal" di menu gear; "Ya, ulang" menjalankan
         // ulangDariAwal, "Batal"/ketuk di luar/Esc menutup tanpa
         // perubahan. Fokus dijaga tetap di dalam dialog selama
         // terbuka (aria-modal), seperti pop-up karakter.
         const latarDialogUlang = document.getElementById("dialog-ulang");
-        document.getElementById("btn-ulang").addEventListener("click", bukaDialogUlang);
+        // Header HUD baru (1 Des 2026): satu tombol gear + menu.
+        const btnGear = document.getElementById("btn-gear");
+        if (btnGear) {
+          btnGear.addEventListener("click", bukaMenuGear);
+        }
+        const menuGear = document.getElementById("menu-gear");
+        if (menuGear) menuGear.hidden = true;
+        const itemUlangGear = document.getElementById("menu-gear-ulang");
+        if (itemUlangGear) {
+          itemUlangGear.addEventListener("click", function () {
+            tutupMenuGear();
+            bukaDialogUlang();
+          });
+        }
+        const itemKeluarGear = document.getElementById("menu-gear-keluar");
+        if (itemKeluarGear) {
+          itemKeluarGear.addEventListener("click", function () {
+            tutupMenuGear();
+            keluarAkun();
+          });
+        }
         document.getElementById("dialog-ulang-batal").addEventListener("click", function () {
           tutupDialogUlang(true);
         });
@@ -14843,11 +15053,6 @@
         const btnKeluar = document.getElementById("popup-btn-keluar");
         if (btnKeluar) {
           btnKeluar.addEventListener("click", keluarAkun);
-        }
-        // 5.3c: tombol Keluar di bar atas (di samping Ulang).
-        const btnKeluarAtas = document.getElementById("btn-keluar");
-        if (btnKeluarAtas) {
-          btnKeluarAtas.addEventListener("click", keluarAkun);
         }
         // 8.6: avatar pemain di bar atas — diketuk membuka
         // pop-up profil pemain (seperti hotspot pemain).
