@@ -10720,8 +10720,14 @@
         data.append("file", file, file.name);
         mulaiPesanLambat();
         try {
+          // 7: endpoint /tantangan/periksa mewajibkan masuk (401
+          // bila tanpa token) — kirim token sesi seperti
+          // panggilApi. Jangan set Content-Type: FormData
+          // menentukan batasnya sendiri.
+          const token = muatSesi();
           const respons = await fetch(ALAMAT_SERVER + "/tantangan/periksa", {
             method: "POST",
+            headers: token ? { Authorization: "Bearer " + token } : {},
             body: data,
           });
           if (!respons.ok) {
@@ -10736,6 +10742,8 @@
               tampilkanToast("Tantangan ini sudah selesai.");
               await muatTantanganDiambil();
               renderSlotTantanganDiambil();
+            } else if (respons.status === 401) {
+              tampilkanToast("Sesi masukmu sudah habis. Masuk lagi, lalu coba lagi.");
             } else if (respons.status === 429) {
               tampilkanToast("Terlalu sering mencoba. Tunggu sebentar, lalu coba lagi.");
             } else if (respons.status === 413 || respons.status === 415 || respons.status === 422) {
