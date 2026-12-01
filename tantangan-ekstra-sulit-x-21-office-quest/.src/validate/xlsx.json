@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-ekstra-sulit-x-21-office-quest/tantangan-ekstra-sulit-x-21-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Data Transaksi",
+    "Rekonsiliasi"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 4311,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 28,
+      "formulas": 0,
+      "rows": 26,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 4233,
+      "formulas": 0,
+      "rows": 627,
+      "columns": 7,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 50,
+      "formulas": 0,
+      "rows": 21,
+      "columns": 9,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Data Transaksi",
+      "Rekonsiliasi"
+    ]
+  }
+}

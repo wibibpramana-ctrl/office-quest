@@ -1,0 +1,173 @@
+{
+  "bulanan_harapan": [
+    {
+      "bulan": "Januari",
+      "konsumsi": 24000,
+      "kwh_per_unit": 2.4,
+      "produksi": 10000,
+      "tagihan": 39600000,
+      "tarif": 1650
+    },
+    {
+      "bulan": "Februari",
+      "konsumsi": 24240,
+      "kwh_per_unit": 2.4,
+      "produksi": 10100,
+      "tagihan": 39996000,
+      "tarif": 1650
+    },
+    {
+      "bulan": "Maret",
+      "konsumsi": 25500,
+      "kwh_per_unit": 2.5,
+      "produksi": 10200,
+      "tagihan": 42712500,
+      "tarif": 1675
+    },
+    {
+      "bulan": "April",
+      "konsumsi": 25750,
+      "kwh_per_unit": 2.5,
+      "produksi": 10300,
+      "tagihan": 43131250,
+      "tarif": 1675
+    },
+    {
+      "bulan": "Mei",
+      "konsumsi": 27040,
+      "kwh_per_unit": 2.6,
+      "produksi": 10400,
+      "tagihan": 45968000,
+      "tarif": 1700
+    },
+    {
+      "bulan": "Juni",
+      "konsumsi": 27300,
+      "kwh_per_unit": 2.6,
+      "produksi": 10500,
+      "tagihan": 46410000,
+      "tarif": 1700
+    },
+    {
+      "bulan": "Juli",
+      "konsumsi": 27560,
+      "kwh_per_unit": 2.6,
+      "produksi": 10600,
+      "tagihan": 47541000,
+      "tarif": 1725
+    },
+    {
+      "bulan": "Agustus",
+      "konsumsi": 28890,
+      "kwh_per_unit": 2.7,
+      "produksi": 10700,
+      "tagihan": 49835250,
+      "tarif": 1725
+    },
+    {
+      "bulan": "September",
+      "konsumsi": 29160,
+      "kwh_per_unit": 2.7,
+      "produksi": 10800,
+      "tagihan": 51030000,
+      "tarif": 1750
+    },
+    {
+      "bulan": "Oktober",
+      "konsumsi": 29430,
+      "kwh_per_unit": 2.7,
+      "produksi": 10900,
+      "tagihan": 51502500,
+      "tarif": 1750
+    },
+    {
+      "bulan": "November",
+      "konsumsi": 30800,
+      "kwh_per_unit": 2.8,
+      "produksi": 11000,
+      "tagihan": 54670000,
+      "tarif": 1775
+    },
+    {
+      "bulan": "Desember",
+      "konsumsi": 30800,
+      "kwh_per_unit": 2.8,
+      "produksi": 11000,
+      "tagihan": 55440000,
+      "tarif": 1800
+    }
+  ],
+  "dekomposisi_harapan": {
+    "efek_efisiensi": 7260000,
+    "efek_tarif": 4620000,
+    "efek_volume": 3960000,
+    "kenaikan": 15840000,
+    "kenaikan_persen": 0.4,
+    "pembuktian": 15840000,
+    "tagihan_desember": 55440000,
+    "tagihan_januari": 39600000
+  },
+  "format": "xlsx",
+  "hadiah_item_eksklusif": "EKS-15 Topi Fedora Eksklusif Direktur",
+  "hadiah_koin": 15000,
+  "kode_tantangan": "X-20",
+  "lini_harapan": [
+    {
+      "kelebihan_kwh": 3200,
+      "kenaikan": 0.1,
+      "kenaikan_persen": 0.125,
+      "kwh_akhir": 0.9,
+      "kwh_awal": 0.8,
+      "lini": "Lini Potong",
+      "potensi_hemat": 5760000,
+      "produksi_per_tahun": 32000
+    },
+    {
+      "kelebihan_kwh": 2800,
+      "kenaikan": 0.1,
+      "kenaikan_persen": 0.2,
+      "kwh_akhir": 0.6,
+      "kwh_awal": 0.5,
+      "lini": "Lini Cetak",
+      "potensi_hemat": 5040000,
+      "produksi_per_tahun": 28000
+    },
+    {
+      "kelebihan_kwh": 0,
+      "kenaikan": 0.0,
+      "kenaikan_persen": 0.0,
+      "kwh_akhir": 0.8,
+      "kwh_awal": 0.8,
+      "lini": "Lini Kemas",
+      "potensi_hemat": 0,
+      "produksi_per_tahun": 26500
+    },
+    {
+      "kelebihan_kwh": 8000,
+      "kenaikan": 0.2,
+      "kenaikan_persen": 0.6667,
+      "kwh_akhir": 0.5,
+      "kwh_awal": 0.3,
+      "lini": "Lini Perakitan",
+      "potensi_hemat": 14400000,
+      "produksi_per_tahun": 40000
+    }
+  ],
+  "rekap_harapan": {
+    "kenaikan_tagihan_persen": 0.4,
+    "kenaikan_volume_persen": 0.1,
+    "lini_terburuk": "Lini Perakitan",
+    "potensi_hemat_tahunan": 14400000
+  },
+  "sheets": [
+    "Instruksi",
+    "Data Energi",
+    "Audit Energi"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-ekstra-sulit-x-20-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-20",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-20 Office Quest",
+  "type": "spreadsheet"
+}

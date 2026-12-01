@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-ekstra-sulit-x-07-office-quest/tantangan-ekstra-sulit-x-07-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Data Karyawan",
+    "Hitung Gaji"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 802,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 46,
+      "formulas": 0,
+      "rows": 47,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 674,
+      "formulas": 0,
+      "rows": 64,
+      "columns": 11,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 82,
+      "formulas": 0,
+      "rows": 70,
+      "columns": 14,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Data Karyawan",
+      "Hitung Gaji"
+    ]
+  }
+}

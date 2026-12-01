@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-ekstra-sulit-x-09-office-quest/tantangan-ekstra-sulit-x-09-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Data Transaksi",
+    "Analisis Lapping"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 2859,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 33,
+      "formulas": 0,
+      "rows": 32,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 2411,
+      "formulas": 0,
+      "rows": 407,
+      "columns": 6,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 415,
+      "formulas": 0,
+      "rows": 211,
+      "columns": 7,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Data Transaksi",
+      "Analisis Lapping"
+    ]
+  }
+}

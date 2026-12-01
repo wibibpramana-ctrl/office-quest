@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-ekstra-sulit-x-06-office-quest/tantangan-ekstra-sulit-x-06-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Data Biaya & Volume",
+    "Perbandingan Skenario"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 93,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 27,
+      "formulas": 0,
+      "rows": 25,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 45,
+      "formulas": 0,
+      "rows": 19,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 21,
+      "formulas": 0,
+      "rows": 20,
+      "columns": 4,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Data Biaya & Volume",
+      "Perbandingan Skenario"
+    ]
+  }
+}

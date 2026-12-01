@@ -1,0 +1,105 @@
+{
+  "arus_kas_harapan": [
+    {
+      "bagian": "Operasi",
+      "nilai": 150000000,
+      "uraian": "Laba Bersih"
+    },
+    {
+      "bagian": "Operasi",
+      "nilai": 30000000,
+      "uraian": "Beban Depresiasi"
+    },
+    {
+      "bagian": "Operasi",
+      "nilai": -5000000,
+      "uraian": "Laba Penjualan Aset"
+    },
+    {
+      "bagian": "Operasi",
+      "nilai": -40000000,
+      "uraian": "Perubahan Piutang Usaha"
+    },
+    {
+      "bagian": "Operasi",
+      "nilai": 20000000,
+      "uraian": "Perubahan Persediaan"
+    },
+    {
+      "bagian": "Operasi",
+      "nilai": 20000000,
+      "uraian": "Perubahan Utang Usaha"
+    },
+    {
+      "bagian": "Operasi",
+      "nilai": 175000000,
+      "uraian": "Arus Kas Operasi"
+    },
+    {
+      "bagian": "Investasi",
+      "nilai": -120000000,
+      "uraian": "Pembelian Aset Tetap"
+    },
+    {
+      "bagian": "Investasi",
+      "nilai": 35000000,
+      "uraian": "Penjualan Aset Tetap"
+    },
+    {
+      "bagian": "Investasi",
+      "nilai": -85000000,
+      "uraian": "Arus Kas Investasi"
+    },
+    {
+      "bagian": "Pendanaan",
+      "nilai": -50000000,
+      "uraian": "Pinjaman Baru / (Pelunasan) Utang Bank"
+    },
+    {
+      "bagian": "Pendanaan",
+      "nilai": -60000000,
+      "uraian": "Pembayaran Dividen"
+    },
+    {
+      "bagian": "Pendanaan",
+      "nilai": -110000000,
+      "uraian": "Arus Kas Pendanaan"
+    },
+    {
+      "bagian": "Rekap",
+      "nilai": -20000000,
+      "uraian": "Kenaikan (Penurunan) Kas Bersih"
+    },
+    {
+      "bagian": "Rekap",
+      "nilai": 60000000,
+      "uraian": "Kas Akhir (31 Des 2026)"
+    },
+    {
+      "bagian": "Rekap",
+      "nilai": 0,
+      "uraian": "Selisih (Kas Akhir - Kas di Neraca)"
+    }
+  ],
+  "arus_kas_investasi": -85000000,
+  "arus_kas_operasional": 175000000,
+  "arus_kas_pendanaan": -110000000,
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "kas_akhir": 60000000,
+  "kas_awal": 80000000,
+  "kas_neraca": 60000000,
+  "kode_tantangan": "X-03",
+  "selisih": 0,
+  "sheets": [
+    "Instruksi",
+    "Neraca & Laba Rugi",
+    "Arus Kas"
+  ],
+  "skor_minimum": 85,
+  "slug": "tantangan-ekstra-sulit-x-03-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-03",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-03 Office Quest",
+  "type": "spreadsheet"
+}

@@ -1,0 +1,139 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "kode_tantangan": "X-13",
+  "konsolidasi_harapan": {
+    "investasi_pada_anak": 2700000000,
+    "pembuktian_gabungan": 0,
+    "pembuktian_neraca_anak": 0,
+    "total_aktiva_gabungan": 17300000000,
+    "total_modal_anak_rp": 4800000000,
+    "total_modal_gabungan": 9100000000,
+    "total_utang_gabungan": 8200000000
+  },
+  "kurs_harapan": {
+    "historis": 15000,
+    "penutup": 16000,
+    "rata_rata": 15500
+  },
+  "laba_ditahan_harapan": {
+    "akhir_rp": 1820000000,
+    "awal_rp": 1200000000,
+    "awal_usd": 80000,
+    "laba_bersih_rp": 620000000
+  },
+  "laba_rugi_harapan": [
+    {
+      "baris": "Penjualan",
+      "jenis_kurs": "Rata-rata",
+      "kurs": 15500,
+      "nilai_rp": 9300000000,
+      "usd": 600000
+    },
+    {
+      "baris": "HPP",
+      "jenis_kurs": "Rata-rata",
+      "kurs": 15500,
+      "nilai_rp": 5580000000,
+      "usd": 360000
+    },
+    {
+      "baris": "Laba Kotor",
+      "jenis_kurs": "Rata-rata",
+      "kurs": 15500,
+      "nilai_rp": 3720000000,
+      "usd": 240000
+    },
+    {
+      "baris": "Beban Operasi",
+      "jenis_kurs": "Rata-rata",
+      "kurs": 15500,
+      "nilai_rp": 3100000000,
+      "usd": 200000
+    },
+    {
+      "baris": "Laba Bersih",
+      "jenis_kurs": "Rata-rata",
+      "kurs": 15500,
+      "nilai_rp": 620000000,
+      "usd": 40000
+    }
+  ],
+  "selisih_kurs": 280000000,
+  "sheets": [
+    "Instruksi",
+    "Laporan Anak Perusahaan",
+    "Konsolidasi"
+  ],
+  "skor_minimum": 85,
+  "slug": "tantangan-ekstra-sulit-x-13-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-13",
+  "terjemahan_harapan": [
+    {
+      "akun": "Kas",
+      "jenis_kurs": "Penutup",
+      "kurs": 16000,
+      "nilai_rp": 960000000,
+      "usd": 60000
+    },
+    {
+      "akun": "Piutang",
+      "jenis_kurs": "Penutup",
+      "kurs": 16000,
+      "nilai_rp": 1600000000,
+      "usd": 100000
+    },
+    {
+      "akun": "Persediaan",
+      "jenis_kurs": "Penutup",
+      "kurs": 16000,
+      "nilai_rp": 1280000000,
+      "usd": 80000
+    },
+    {
+      "akun": "Aset Tetap",
+      "jenis_kurs": "Penutup",
+      "kurs": 16000,
+      "nilai_rp": 4160000000,
+      "usd": 260000
+    },
+    {
+      "akun": "Total Aktiva",
+      "jenis_kurs": "Penutup",
+      "kurs": 16000,
+      "nilai_rp": 8000000000,
+      "usd": 500000
+    },
+    {
+      "akun": "Utang Usaha",
+      "jenis_kurs": "Penutup",
+      "kurs": 16000,
+      "nilai_rp": 1120000000,
+      "usd": 70000
+    },
+    {
+      "akun": "Utang Bank",
+      "jenis_kurs": "Penutup",
+      "kurs": 16000,
+      "nilai_rp": 2080000000,
+      "usd": 130000
+    },
+    {
+      "akun": "Total Utang",
+      "jenis_kurs": "Penutup",
+      "kurs": 16000,
+      "nilai_rp": 3200000000,
+      "usd": 200000
+    },
+    {
+      "akun": "Modal Saham",
+      "jenis_kurs": "Historis",
+      "kurs": 15000,
+      "nilai_rp": 2700000000,
+      "usd": 180000
+    }
+  ],
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-13 Office Quest",
+  "type": "spreadsheet"
+}

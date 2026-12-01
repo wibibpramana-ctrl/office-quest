@@ -1,0 +1,225 @@
+{
+  "anak_harapan": [
+    {
+      "laba_bersih": 150000000,
+      "nama": "PT Alpha",
+      "total_aktiva": 800000000,
+      "total_pasiva": 800000000
+    },
+    {
+      "laba_bersih": 90000000,
+      "nama": "PT Beta",
+      "total_aktiva": 600000000,
+      "total_pasiva": 600000000
+    },
+    {
+      "laba_bersih": 50000000,
+      "nama": "PT Gamma",
+      "total_aktiva": 400000000,
+      "total_pasiva": 400000000
+    }
+  ],
+  "eliminasi_harapan": [
+    {
+      "akun": "Penjualan",
+      "butir": "Penjualan internal Alpha → Beta",
+      "jumlah": -120000000,
+      "no": 1
+    },
+    {
+      "akun": "HPP",
+      "butir": "Penjualan internal Alpha → Beta",
+      "jumlah": -120000000,
+      "no": 1
+    },
+    {
+      "akun": "Penjualan",
+      "butir": "Penjualan internal Beta → Gamma",
+      "jumlah": -80000000,
+      "no": 2
+    },
+    {
+      "akun": "HPP",
+      "butir": "Penjualan internal Beta → Gamma",
+      "jumlah": -80000000,
+      "no": 2
+    },
+    {
+      "akun": "Piutang Usaha",
+      "butir": "Piutang-utang internal (Beta berutang ke Alpha)",
+      "jumlah": -45000000,
+      "no": 3
+    },
+    {
+      "akun": "Utang Usaha",
+      "butir": "Piutang-utang internal (Beta berutang ke Alpha)",
+      "jumlah": -45000000,
+      "no": 3
+    },
+    {
+      "akun": "Piutang Usaha",
+      "butir": "Piutang-utang internal (Gamma berutang ke Beta)",
+      "jumlah": -30000000,
+      "no": 4
+    },
+    {
+      "akun": "Utang Usaha",
+      "butir": "Piutang-utang internal (Gamma berutang ke Beta)",
+      "jumlah": -30000000,
+      "no": 4
+    },
+    {
+      "akun": "Persediaan",
+      "butir": "Laba belum terealisasi di persediaan akhir",
+      "jumlah": -8000000,
+      "no": 5
+    },
+    {
+      "akun": "HPP",
+      "butir": "Laba belum terealisasi di persediaan akhir",
+      "jumlah": 8000000,
+      "no": 5
+    }
+  ],
+  "eliminasi_per_akun": {
+    "Aset Tetap": 0,
+    "Beban Operasi": 0,
+    "HPP": -192000000,
+    "Kas": 0,
+    "Laba Bersih": -8000000,
+    "Laba Ditahan": -8000000,
+    "Laba Kotor": -8000000,
+    "Modal": 0,
+    "Penjualan": -200000000,
+    "Persediaan": -8000000,
+    "Piutang Usaha": -75000000,
+    "Total Aktiva": -83000000,
+    "Total Pasiva": -83000000,
+    "Utang Bank": 0,
+    "Utang Usaha": -75000000
+  },
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "kode_tantangan": "X-02",
+  "konsolidasi_harapan": [
+    {
+      "akun": "Kas",
+      "bagian": "Neraca",
+      "eliminasi": 0,
+      "konsolidasi": 350000000,
+      "total": 350000000
+    },
+    {
+      "akun": "Piutang Usaha",
+      "bagian": "Neraca",
+      "eliminasi": -75000000,
+      "konsolidasi": 255000000,
+      "total": 330000000
+    },
+    {
+      "akun": "Persediaan",
+      "bagian": "Neraca",
+      "eliminasi": -8000000,
+      "konsolidasi": 302000000,
+      "total": 310000000
+    },
+    {
+      "akun": "Aset Tetap",
+      "bagian": "Neraca",
+      "eliminasi": 0,
+      "konsolidasi": 810000000,
+      "total": 810000000
+    },
+    {
+      "akun": "Total Aktiva",
+      "bagian": "Neraca",
+      "eliminasi": -83000000,
+      "konsolidasi": 1717000000,
+      "total": 1800000000
+    },
+    {
+      "akun": "Utang Usaha",
+      "bagian": "Neraca",
+      "eliminasi": -75000000,
+      "konsolidasi": 255000000,
+      "total": 330000000
+    },
+    {
+      "akun": "Utang Bank",
+      "bagian": "Neraca",
+      "eliminasi": 0,
+      "konsolidasi": 380000000,
+      "total": 380000000
+    },
+    {
+      "akun": "Modal",
+      "bagian": "Neraca",
+      "eliminasi": 0,
+      "konsolidasi": 800000000,
+      "total": 800000000
+    },
+    {
+      "akun": "Laba Ditahan",
+      "bagian": "Neraca",
+      "eliminasi": -8000000,
+      "konsolidasi": 282000000,
+      "total": 290000000
+    },
+    {
+      "akun": "Total Pasiva",
+      "bagian": "Neraca",
+      "eliminasi": -83000000,
+      "konsolidasi": 1717000000,
+      "total": 1800000000
+    },
+    {
+      "akun": "Penjualan",
+      "bagian": "Laba Rugi",
+      "eliminasi": -200000000,
+      "konsolidasi": 1150000000,
+      "total": 1350000000
+    },
+    {
+      "akun": "HPP",
+      "bagian": "Laba Rugi",
+      "eliminasi": -192000000,
+      "konsolidasi": 678000000,
+      "total": 870000000
+    },
+    {
+      "akun": "Laba Kotor",
+      "bagian": "Laba Rugi",
+      "eliminasi": -8000000,
+      "konsolidasi": 472000000,
+      "total": 480000000
+    },
+    {
+      "akun": "Beban Operasi",
+      "bagian": "Laba Rugi",
+      "eliminasi": 0,
+      "konsolidasi": 190000000,
+      "total": 190000000
+    },
+    {
+      "akun": "Laba Bersih",
+      "bagian": "Laba Rugi",
+      "eliminasi": -8000000,
+      "konsolidasi": 282000000,
+      "total": 290000000
+    }
+  ],
+  "laba_konsolidasi": 282000000,
+  "selisih_neraca": 0,
+  "sheets": [
+    "Instruksi",
+    "Data Anak Perusahaan",
+    "Konsolidasi"
+  ],
+  "skor_minimum": 85,
+  "slug": "tantangan-ekstra-sulit-x-02-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-02",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-02 Office Quest",
+  "total_aktiva_konsolidasi": 1717000000,
+  "type": "spreadsheet"
+}

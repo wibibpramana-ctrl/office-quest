@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-ekstra-sulit-x-12-office-quest/tantangan-ekstra-sulit-x-12-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Asumsi & Data Awal",
+    "Anggaran Induk"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 229,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 28,
+      "formulas": 0,
+      "rows": 26,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 93,
+      "formulas": 0,
+      "rows": 38,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 108,
+      "formulas": 0,
+      "rows": 63,
+      "columns": 5,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Asumsi & Data Awal",
+      "Anggaran Induk"
+    ]
+  }
+}

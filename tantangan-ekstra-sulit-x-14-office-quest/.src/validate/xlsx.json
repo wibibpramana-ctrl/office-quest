@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-ekstra-sulit-x-14-office-quest/tantangan-ekstra-sulit-x-14-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Data Pelanggan",
+    "Analisis Cohort"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 260,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 27,
+      "formulas": 0,
+      "rows": 25,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 95,
+      "formulas": 0,
+      "rows": 16,
+      "columns": 13,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 138,
+      "formulas": 0,
+      "rows": 28,
+      "columns": 26,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Data Pelanggan",
+      "Analisis Cohort"
+    ]
+  }
+}

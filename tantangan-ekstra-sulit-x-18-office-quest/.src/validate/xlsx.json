@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-ekstra-sulit-x-18-office-quest/tantangan-ekstra-sulit-x-18-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Data Cabang",
+    "Analisis Turnaround"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 157,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 26,
+      "formulas": 0,
+      "rows": 24,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 53,
+      "formulas": 0,
+      "rows": 17,
+      "columns": 5,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 78,
+      "formulas": 0,
+      "rows": 33,
+      "columns": 8,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Data Cabang",
+      "Analisis Turnaround"
+    ]
+  }
+}

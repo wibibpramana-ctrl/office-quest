@@ -1,0 +1,164 @@
+{
+  "ebitda_harapan": {
+    "tahun_1": 162000000,
+    "tahun_2": 208000000
+  },
+  "format": "xlsx",
+  "hadiah_item_eksklusif": "EKS-12 Lencana Konsultan Internal",
+  "hadiah_koin": 15000,
+  "kode_tantangan": "X-05",
+  "laba_dilaporkan": {
+    "tahun_1": 300000000,
+    "tahun_2": 400000000
+  },
+  "normalisasi_harapan": [
+    {
+      "nilai": 900000000,
+      "tahun": 1,
+      "uraian": "Pendapatan Dilaporkan"
+    },
+    {
+      "nilai": 60000000,
+      "tahun": 1,
+      "uraian": "Penjualan Tak Terbukti"
+    },
+    {
+      "nilai": 840000000,
+      "tahun": 1,
+      "uraian": "Pendapatan Ternormalisasi"
+    },
+    {
+      "nilai": 420000000,
+      "tahun": 1,
+      "uraian": "HPP"
+    },
+    {
+      "nilai": 420000000,
+      "tahun": 1,
+      "uraian": "Laba Kotor Ternormalisasi"
+    },
+    {
+      "nilai": 96000000,
+      "tahun": 1,
+      "uraian": "Gaji Karyawan"
+    },
+    {
+      "nilai": 84000000,
+      "tahun": 1,
+      "uraian": "Gaji Pemilik Harga Pasar"
+    },
+    {
+      "nilai": 36000000,
+      "tahun": 1,
+      "uraian": "Sewa Dilaporkan"
+    },
+    {
+      "nilai": 24000000,
+      "tahun": 1,
+      "uraian": "Tambahan Sewa ke Harga Pasar"
+    },
+    {
+      "nilai": 48000000,
+      "tahun": 1,
+      "uraian": "Beban Operasi Lain"
+    },
+    {
+      "nilai": 132000000,
+      "tahun": 1,
+      "uraian": "Laba Bersih Ternormalisasi"
+    },
+    {
+      "nilai": 30000000,
+      "tahun": 1,
+      "uraian": "Depresiasi"
+    },
+    {
+      "nilai": 162000000,
+      "tahun": 1,
+      "uraian": "EBITDA Ternormalisasi"
+    },
+    {
+      "nilai": 1080000000,
+      "tahun": 2,
+      "uraian": "Pendapatan Dilaporkan"
+    },
+    {
+      "nilai": 90000000,
+      "tahun": 2,
+      "uraian": "Penjualan Tak Terbukti"
+    },
+    {
+      "nilai": 990000000,
+      "tahun": 2,
+      "uraian": "Pendapatan Ternormalisasi"
+    },
+    {
+      "nilai": 480000000,
+      "tahun": 2,
+      "uraian": "HPP"
+    },
+    {
+      "nilai": 510000000,
+      "tahun": 2,
+      "uraian": "Laba Kotor Ternormalisasi"
+    },
+    {
+      "nilai": 108000000,
+      "tahun": 2,
+      "uraian": "Gaji Karyawan"
+    },
+    {
+      "nilai": 96000000,
+      "tahun": 2,
+      "uraian": "Gaji Pemilik Harga Pasar"
+    },
+    {
+      "nilai": 36000000,
+      "tahun": 2,
+      "uraian": "Sewa Dilaporkan"
+    },
+    {
+      "nilai": 36000000,
+      "tahun": 2,
+      "uraian": "Tambahan Sewa ke Harga Pasar"
+    },
+    {
+      "nilai": 56000000,
+      "tahun": 2,
+      "uraian": "Beban Operasi Lain"
+    },
+    {
+      "nilai": 178000000,
+      "tahun": 2,
+      "uraian": "Laba Bersih Ternormalisasi"
+    },
+    {
+      "nilai": 30000000,
+      "tahun": 2,
+      "uraian": "Depresiasi"
+    },
+    {
+      "nilai": 208000000,
+      "tahun": 2,
+      "uraian": "EBITDA Ternormalisasi"
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Laporan Pemilik",
+    "Normalisasi"
+  ],
+  "skor_minimum": 85,
+  "slug": "tantangan-ekstra-sulit-x-05-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-05",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-05 Office Quest",
+  "type": "spreadsheet",
+  "valuasi_harapan": {
+    "ebitda_dasar": 208000000,
+    "harga_atas": 1040000000,
+    "harga_bawah": 624000000,
+    "kelipatan_atas": 5,
+    "kelipatan_bawah": 3
+  }
+}

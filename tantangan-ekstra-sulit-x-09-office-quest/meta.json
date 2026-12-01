@@ -1,0 +1,2016 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "kode_tantangan": "X-09",
+  "pembayaran_harapan": [
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-191",
+      "faktur_seharusnya": "FK-191",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-001",
+      "pelanggan": "Toko Nusantara"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-181",
+      "faktur_seharusnya": "FK-181",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-002",
+      "pelanggan": "Toko Cemerlang"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-121",
+      "faktur_seharusnya": "FK-121",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-003",
+      "pelanggan": "Toko Harapan Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-141",
+      "faktur_seharusnya": "FK-141",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-004",
+      "pelanggan": "Toko Sukses Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-171",
+      "faktur_seharusnya": "FK-171",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-005",
+      "pelanggan": "Toko Bintang Timur"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-142",
+      "faktur_seharusnya": "FK-142",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-006",
+      "pelanggan": "Toko Sukses Bersama"
+    },
+    {
+      "cocok": "Tidak",
+      "faktur_ditutup": "FK-001",
+      "faktur_seharusnya": "FK-011",
+      "jeda_hari": 9,
+      "lapping": "Ya",
+      "nilai": 7300000,
+      "no_bayar": "BYR-007",
+      "pelanggan": "Toko Sinar Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-151",
+      "faktur_seharusnya": "FK-151",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-008",
+      "pelanggan": "Toko Amanah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-131",
+      "faktur_seharusnya": "FK-131",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-009",
+      "pelanggan": "Toko Jaya Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-132",
+      "faktur_seharusnya": "FK-132",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-010",
+      "pelanggan": "Toko Jaya Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-182",
+      "faktur_seharusnya": "FK-182",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-011",
+      "pelanggan": "Toko Cemerlang"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-192",
+      "faktur_seharusnya": "FK-192",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-012",
+      "pelanggan": "Toko Nusantara"
+    },
+    {
+      "cocok": "Tidak",
+      "faktur_ditutup": "FK-011",
+      "faktur_seharusnya": "FK-021",
+      "jeda_hari": 7,
+      "lapping": "Ya",
+      "nilai": 2500000,
+      "no_bayar": "BYR-013",
+      "pelanggan": "Toko Makmur Sentosa"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-183",
+      "faktur_seharusnya": "FK-183",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-014",
+      "pelanggan": "Toko Cemerlang"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-133",
+      "faktur_seharusnya": "FK-133",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-015",
+      "pelanggan": "Toko Jaya Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-172",
+      "faktur_seharusnya": "FK-172",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-016",
+      "pelanggan": "Toko Bintang Timur"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-143",
+      "faktur_seharusnya": "FK-143",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-017",
+      "pelanggan": "Toko Sukses Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-012",
+      "faktur_seharusnya": "FK-012",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-018",
+      "pelanggan": "Toko Sinar Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-144",
+      "faktur_seharusnya": "FK-144",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-019",
+      "pelanggan": "Toko Sukses Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-013",
+      "faktur_seharusnya": "FK-013",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-020",
+      "pelanggan": "Toko Sinar Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-145",
+      "faktur_seharusnya": "FK-145",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-021",
+      "pelanggan": "Toko Sukses Bersama"
+    },
+    {
+      "cocok": "Tidak",
+      "faktur_ditutup": "FK-021",
+      "faktur_seharusnya": "FK-031",
+      "jeda_hari": 12,
+      "lapping": "Ya",
+      "nilai": 9100000,
+      "no_bayar": "BYR-022",
+      "pelanggan": "Toko Cahaya Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-161",
+      "faktur_seharusnya": "FK-161",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-023",
+      "pelanggan": "Toko Purnama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-002",
+      "faktur_seharusnya": "FK-002",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-024",
+      "pelanggan": "Toko Berkah Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-173",
+      "faktur_seharusnya": "FK-173",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-025",
+      "pelanggan": "Toko Bintang Timur"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-003",
+      "faktur_seharusnya": "FK-003",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-026",
+      "pelanggan": "Toko Berkah Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-174",
+      "faktur_seharusnya": "FK-174",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-027",
+      "pelanggan": "Toko Bintang Timur"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-134",
+      "faktur_seharusnya": "FK-134",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-028",
+      "pelanggan": "Toko Jaya Abadi"
+    },
+    {
+      "cocok": "Tidak",
+      "faktur_ditutup": "FK-031",
+      "faktur_seharusnya": "FK-041",
+      "jeda_hari": 8,
+      "lapping": "Ya",
+      "nilai": 3600000,
+      "no_bayar": "BYR-029",
+      "pelanggan": "Toko Rezeki Lancar"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-022",
+      "faktur_seharusnya": "FK-022",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-030",
+      "pelanggan": "Toko Makmur Sentosa"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-152",
+      "faktur_seharusnya": "FK-152",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-031",
+      "pelanggan": "Toko Amanah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-111",
+      "faktur_seharusnya": "FK-111",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-032",
+      "pelanggan": "Toko Mitra Sejati"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-193",
+      "faktur_seharusnya": "FK-193",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-033",
+      "pelanggan": "Toko Nusantara"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-162",
+      "faktur_seharusnya": "FK-162",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-034",
+      "pelanggan": "Toko Purnama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-153",
+      "faktur_seharusnya": "FK-153",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-035",
+      "pelanggan": "Toko Amanah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-175",
+      "faktur_seharusnya": "FK-175",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-036",
+      "pelanggan": "Toko Bintang Timur"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-014",
+      "faktur_seharusnya": "FK-014",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-037",
+      "pelanggan": "Toko Sinar Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-032",
+      "faktur_seharusnya": "FK-032",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-038",
+      "pelanggan": "Toko Cahaya Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-122",
+      "faktur_seharusnya": "FK-122",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-039",
+      "pelanggan": "Toko Harapan Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-112",
+      "faktur_seharusnya": "FK-112",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-040",
+      "pelanggan": "Toko Mitra Sejati"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-023",
+      "faktur_seharusnya": "FK-023",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-041",
+      "pelanggan": "Toko Makmur Sentosa"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-154",
+      "faktur_seharusnya": "FK-154",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-042",
+      "pelanggan": "Toko Amanah"
+    },
+    {
+      "cocok": "Tidak",
+      "faktur_ditutup": "FK-041",
+      "faktur_seharusnya": "FK-051",
+      "jeda_hari": 14,
+      "lapping": "Ya",
+      "nilai": 6200000,
+      "no_bayar": "BYR-043",
+      "pelanggan": "Toko Dewi Sartika"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-113",
+      "faktur_seharusnya": "FK-113",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-044",
+      "pelanggan": "Toko Mitra Sejati"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-163",
+      "faktur_seharusnya": "FK-163",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-045",
+      "pelanggan": "Toko Purnama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-004",
+      "faktur_seharusnya": "FK-004",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-046",
+      "pelanggan": "Toko Berkah Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-194",
+      "faktur_seharusnya": "FK-194",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-047",
+      "pelanggan": "Toko Nusantara"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-164",
+      "faktur_seharusnya": "FK-164",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-048",
+      "pelanggan": "Toko Purnama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-195",
+      "faktur_seharusnya": "FK-195",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-049",
+      "pelanggan": "Toko Nusantara"
+    },
+    {
+      "cocok": "Tidak",
+      "faktur_ditutup": "FK-051",
+      "faktur_seharusnya": "FK-061",
+      "jeda_hari": 10,
+      "lapping": "Ya",
+      "nilai": 1900000,
+      "no_bayar": "BYR-050",
+      "pelanggan": "Toko Maju Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-042",
+      "faktur_seharusnya": "FK-042",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-051",
+      "pelanggan": "Toko Rezeki Lancar"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-155",
+      "faktur_seharusnya": "FK-155",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-052",
+      "pelanggan": "Toko Amanah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-024",
+      "faktur_seharusnya": "FK-024",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-053",
+      "pelanggan": "Toko Makmur Sentosa"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-146",
+      "faktur_seharusnya": "FK-146",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-054",
+      "pelanggan": "Toko Sukses Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-052",
+      "faktur_seharusnya": "FK-052",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-055",
+      "pelanggan": "Toko Dewi Sartika"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-053",
+      "faktur_seharusnya": "FK-053",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-056",
+      "pelanggan": "Toko Dewi Sartika"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-033",
+      "faktur_seharusnya": "FK-033",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-057",
+      "pelanggan": "Toko Cahaya Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-114",
+      "faktur_seharusnya": "FK-114",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-058",
+      "pelanggan": "Toko Mitra Sejati"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-043",
+      "faktur_seharusnya": "FK-043",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-059",
+      "pelanggan": "Toko Rezeki Lancar"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-015",
+      "faktur_seharusnya": "FK-015",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-060",
+      "pelanggan": "Toko Sinar Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-115",
+      "faktur_seharusnya": "FK-115",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-061",
+      "pelanggan": "Toko Mitra Sejati"
+    },
+    {
+      "cocok": "Tidak",
+      "faktur_ditutup": "FK-061",
+      "faktur_seharusnya": "FK-071",
+      "jeda_hari": 7,
+      "lapping": "Ya",
+      "nilai": 8400000,
+      "no_bayar": "BYR-062",
+      "pelanggan": "Toko Sejahtera Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-044",
+      "faktur_seharusnya": "FK-044",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-063",
+      "pelanggan": "Toko Rezeki Lancar"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-016",
+      "faktur_seharusnya": "FK-016",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-064",
+      "pelanggan": "Toko Sinar Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-034",
+      "faktur_seharusnya": "FK-034",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-065",
+      "pelanggan": "Toko Cahaya Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-054",
+      "faktur_seharusnya": "FK-054",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-066",
+      "pelanggan": "Toko Dewi Sartika"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-135",
+      "faktur_seharusnya": "FK-135",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-067",
+      "pelanggan": "Toko Jaya Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-025",
+      "faktur_seharusnya": "FK-025",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-068",
+      "pelanggan": "Toko Makmur Sentosa"
+    },
+    {
+      "cocok": "Tidak",
+      "faktur_ditutup": "FK-071",
+      "faktur_seharusnya": "FK-081",
+      "jeda_hari": 13,
+      "lapping": "Ya",
+      "nilai": 5700000,
+      "no_bayar": "BYR-069",
+      "pelanggan": "Toko Lancar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-062",
+      "faktur_seharusnya": "FK-062",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-070",
+      "pelanggan": "Toko Maju Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-063",
+      "faktur_seharusnya": "FK-063",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-071",
+      "pelanggan": "Toko Maju Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-064",
+      "faktur_seharusnya": "FK-064",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-072",
+      "pelanggan": "Toko Maju Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-116",
+      "faktur_seharusnya": "FK-116",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-073",
+      "pelanggan": "Toko Mitra Sejati"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-156",
+      "faktur_seharusnya": "FK-156",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-074",
+      "pelanggan": "Toko Amanah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-123",
+      "faktur_seharusnya": "FK-123",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-075",
+      "pelanggan": "Toko Harapan Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-196",
+      "faktur_seharusnya": "FK-196",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-076",
+      "pelanggan": "Toko Nusantara"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-157",
+      "faktur_seharusnya": "FK-157",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-077",
+      "pelanggan": "Toko Amanah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-184",
+      "faktur_seharusnya": "FK-184",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-078",
+      "pelanggan": "Toko Cemerlang"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-055",
+      "faktur_seharusnya": "FK-055",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-079",
+      "pelanggan": "Toko Dewi Sartika"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-124",
+      "faktur_seharusnya": "FK-124",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-080",
+      "pelanggan": "Toko Harapan Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-117",
+      "faktur_seharusnya": "FK-117",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-081",
+      "pelanggan": "Toko Mitra Sejati"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-072",
+      "faktur_seharusnya": "FK-072",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-082",
+      "pelanggan": "Toko Sejahtera Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-073",
+      "faktur_seharusnya": "FK-073",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-083",
+      "pelanggan": "Toko Sejahtera Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-065",
+      "faktur_seharusnya": "FK-065",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-084",
+      "pelanggan": "Toko Maju Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-165",
+      "faktur_seharusnya": "FK-165",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-085",
+      "pelanggan": "Toko Purnama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-045",
+      "faktur_seharusnya": "FK-045",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-086",
+      "pelanggan": "Toko Rezeki Lancar"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-074",
+      "faktur_seharusnya": "FK-074",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-087",
+      "pelanggan": "Toko Sejahtera Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-147",
+      "faktur_seharusnya": "FK-147",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-088",
+      "pelanggan": "Toko Sukses Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-166",
+      "faktur_seharusnya": "FK-166",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-089",
+      "pelanggan": "Toko Purnama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-046",
+      "faktur_seharusnya": "FK-046",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-090",
+      "pelanggan": "Toko Rezeki Lancar"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-056",
+      "faktur_seharusnya": "FK-056",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-091",
+      "pelanggan": "Toko Dewi Sartika"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-197",
+      "faktur_seharusnya": "FK-197",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-092",
+      "pelanggan": "Toko Nusantara"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-167",
+      "faktur_seharusnya": "FK-167",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-093",
+      "pelanggan": "Toko Purnama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-017",
+      "faktur_seharusnya": "FK-017",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-094",
+      "pelanggan": "Toko Sinar Abadi"
+    },
+    {
+      "cocok": "Tidak",
+      "faktur_ditutup": "FK-081",
+      "faktur_seharusnya": "FK-091",
+      "jeda_hari": 9,
+      "lapping": "Ya",
+      "nilai": 3100000,
+      "no_bayar": "BYR-095",
+      "pelanggan": "Toko Barokah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-005",
+      "faktur_seharusnya": "FK-005",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-096",
+      "pelanggan": "Toko Berkah Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-066",
+      "faktur_seharusnya": "FK-066",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-097",
+      "pelanggan": "Toko Maju Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-075",
+      "faktur_seharusnya": "FK-075",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-098",
+      "pelanggan": "Toko Sejahtera Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-067",
+      "faktur_seharusnya": "FK-067",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-099",
+      "pelanggan": "Toko Maju Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-026",
+      "faktur_seharusnya": "FK-026",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-100",
+      "pelanggan": "Toko Makmur Sentosa"
+    },
+    {
+      "cocok": "Tidak",
+      "faktur_ditutup": "FK-091",
+      "faktur_seharusnya": "FK-101",
+      "jeda_hari": 11,
+      "lapping": "Ya",
+      "nilai": 6800000,
+      "no_bayar": "BYR-101",
+      "pelanggan": "Toko Sinar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-082",
+      "faktur_seharusnya": "FK-082",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-102",
+      "pelanggan": "Toko Lancar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-083",
+      "faktur_seharusnya": "FK-083",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-103",
+      "pelanggan": "Toko Lancar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-118",
+      "faktur_seharusnya": "FK-118",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-104",
+      "pelanggan": "Toko Mitra Sejati"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-176",
+      "faktur_seharusnya": "FK-176",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-105",
+      "pelanggan": "Toko Bintang Timur"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-057",
+      "faktur_seharusnya": "FK-057",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-106",
+      "pelanggan": "Toko Dewi Sartika"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-084",
+      "faktur_seharusnya": "FK-084",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-107",
+      "pelanggan": "Toko Lancar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-027",
+      "faktur_seharusnya": "FK-027",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-108",
+      "pelanggan": "Toko Makmur Sentosa"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-119",
+      "faktur_seharusnya": "FK-119",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-109",
+      "pelanggan": "Toko Mitra Sejati"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-198",
+      "faktur_seharusnya": "FK-198",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-110",
+      "pelanggan": "Toko Nusantara"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-085",
+      "faktur_seharusnya": "FK-085",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-111",
+      "pelanggan": "Toko Lancar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-092",
+      "faktur_seharusnya": "FK-092",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-112",
+      "pelanggan": "Toko Barokah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-093",
+      "faktur_seharusnya": "FK-093",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-113",
+      "pelanggan": "Toko Barokah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-094",
+      "faktur_seharusnya": "FK-094",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-114",
+      "pelanggan": "Toko Barokah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-006",
+      "faktur_seharusnya": "FK-006",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-115",
+      "pelanggan": "Toko Berkah Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-035",
+      "faktur_seharusnya": "FK-035",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-116",
+      "pelanggan": "Toko Cahaya Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-185",
+      "faktur_seharusnya": "FK-185",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-117",
+      "pelanggan": "Toko Cemerlang"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-125",
+      "faktur_seharusnya": "FK-125",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-118",
+      "pelanggan": "Toko Harapan Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-068",
+      "faktur_seharusnya": "FK-068",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-119",
+      "pelanggan": "Toko Maju Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-076",
+      "faktur_seharusnya": "FK-076",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-120",
+      "pelanggan": "Toko Sejahtera Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-095",
+      "faktur_seharusnya": "FK-095",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-121",
+      "pelanggan": "Toko Barokah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-007",
+      "faktur_seharusnya": "FK-007",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-122",
+      "pelanggan": "Toko Berkah Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-036",
+      "faktur_seharusnya": "FK-036",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-123",
+      "pelanggan": "Toko Cahaya Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-069",
+      "faktur_seharusnya": "FK-069",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-124",
+      "pelanggan": "Toko Maju Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-077",
+      "faktur_seharusnya": "FK-077",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-125",
+      "pelanggan": "Toko Sejahtera Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-158",
+      "faktur_seharusnya": "FK-158",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-126",
+      "pelanggan": "Toko Amanah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-096",
+      "faktur_seharusnya": "FK-096",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-127",
+      "pelanggan": "Toko Barokah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-186",
+      "faktur_seharusnya": "FK-186",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-128",
+      "pelanggan": "Toko Cemerlang"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-058",
+      "faktur_seharusnya": "FK-058",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-129",
+      "pelanggan": "Toko Dewi Sartika"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-086",
+      "faktur_seharusnya": "FK-086",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-130",
+      "pelanggan": "Toko Lancar Jaya"
+    },
+    {
+      "cocok": "Tidak",
+      "faktur_ditutup": "FK-101",
+      "faktur_seharusnya": "FK-120",
+      "jeda_hari": 8,
+      "lapping": "Ya",
+      "nilai": 4200000,
+      "no_bayar": "BYR-131",
+      "pelanggan": "Toko Mitra Sejati"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-177",
+      "faktur_seharusnya": "FK-177",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-132",
+      "pelanggan": "Toko Bintang Timur"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-126",
+      "faktur_seharusnya": "FK-126",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-133",
+      "pelanggan": "Toko Harapan Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-136",
+      "faktur_seharusnya": "FK-136",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-134",
+      "pelanggan": "Toko Jaya Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-008",
+      "faktur_seharusnya": "FK-008",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-135",
+      "pelanggan": "Toko Berkah Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-028",
+      "faktur_seharusnya": "FK-028",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-136",
+      "pelanggan": "Toko Makmur Sentosa"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-097",
+      "faktur_seharusnya": "FK-097",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-137",
+      "pelanggan": "Toko Barokah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-137",
+      "faktur_seharusnya": "FK-137",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-138",
+      "pelanggan": "Toko Jaya Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-018",
+      "faktur_seharusnya": "FK-018",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-139",
+      "pelanggan": "Toko Sinar Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-102",
+      "faktur_seharusnya": "FK-102",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-140",
+      "pelanggan": "Toko Sinar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-103",
+      "faktur_seharusnya": "FK-103",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-141",
+      "pelanggan": "Toko Sinar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-104",
+      "faktur_seharusnya": "FK-104",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-142",
+      "pelanggan": "Toko Sinar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-105",
+      "faktur_seharusnya": "FK-105",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-143",
+      "pelanggan": "Toko Sinar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-037",
+      "faktur_seharusnya": "FK-037",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-144",
+      "pelanggan": "Toko Cahaya Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-087",
+      "faktur_seharusnya": "FK-087",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-145",
+      "pelanggan": "Toko Lancar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-168",
+      "faktur_seharusnya": "FK-168",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-146",
+      "pelanggan": "Toko Purnama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-187",
+      "faktur_seharusnya": "FK-187",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-147",
+      "pelanggan": "Toko Cemerlang"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-078",
+      "faktur_seharusnya": "FK-078",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-148",
+      "pelanggan": "Toko Sejahtera Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-038",
+      "faktur_seharusnya": "FK-038",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-149",
+      "pelanggan": "Toko Cahaya Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-127",
+      "faktur_seharusnya": "FK-127",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-150",
+      "pelanggan": "Toko Harapan Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-188",
+      "faktur_seharusnya": "FK-188",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-151",
+      "pelanggan": "Toko Cemerlang"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-088",
+      "faktur_seharusnya": "FK-088",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-152",
+      "pelanggan": "Toko Lancar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-029",
+      "faktur_seharusnya": "FK-029",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-153",
+      "pelanggan": "Toko Makmur Sentosa"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-047",
+      "faktur_seharusnya": "FK-047",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-154",
+      "pelanggan": "Toko Rezeki Lancar"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-079",
+      "faktur_seharusnya": "FK-079",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-155",
+      "pelanggan": "Toko Sejahtera Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-098",
+      "faktur_seharusnya": "FK-098",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-156",
+      "pelanggan": "Toko Barokah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-059",
+      "faktur_seharusnya": "FK-059",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-157",
+      "pelanggan": "Toko Dewi Sartika"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-138",
+      "faktur_seharusnya": "FK-138",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-158",
+      "pelanggan": "Toko Jaya Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-106",
+      "faktur_seharusnya": "FK-106",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-159",
+      "pelanggan": "Toko Sinar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-039",
+      "faktur_seharusnya": "FK-039",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-160",
+      "pelanggan": "Toko Cahaya Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-107",
+      "faktur_seharusnya": "FK-107",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-161",
+      "pelanggan": "Toko Sinar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-159",
+      "faktur_seharusnya": "FK-159",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-162",
+      "pelanggan": "Toko Amanah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-009",
+      "faktur_seharusnya": "FK-009",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-163",
+      "pelanggan": "Toko Berkah Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-139",
+      "faktur_seharusnya": "FK-139",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-164",
+      "pelanggan": "Toko Jaya Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-030",
+      "faktur_seharusnya": "FK-030",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-165",
+      "pelanggan": "Toko Makmur Sentosa"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-169",
+      "faktur_seharusnya": "FK-169",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-166",
+      "pelanggan": "Toko Purnama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-019",
+      "faktur_seharusnya": "FK-019",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-167",
+      "pelanggan": "Toko Sinar Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-060",
+      "faktur_seharusnya": "FK-060",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-168",
+      "pelanggan": "Toko Dewi Sartika"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-128",
+      "faktur_seharusnya": "FK-128",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-169",
+      "pelanggan": "Toko Harapan Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-108",
+      "faktur_seharusnya": "FK-108",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-170",
+      "pelanggan": "Toko Sinar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-189",
+      "faktur_seharusnya": "FK-189",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-171",
+      "pelanggan": "Toko Cemerlang"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-048",
+      "faktur_seharusnya": "FK-048",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-172",
+      "pelanggan": "Toko Rezeki Lancar"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-148",
+      "faktur_seharusnya": "FK-148",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-173",
+      "pelanggan": "Toko Sukses Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-040",
+      "faktur_seharusnya": "FK-040",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-174",
+      "pelanggan": "Toko Cahaya Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-129",
+      "faktur_seharusnya": "FK-129",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-175",
+      "pelanggan": "Toko Harapan Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-170",
+      "faktur_seharusnya": "FK-170",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-176",
+      "pelanggan": "Toko Purnama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-049",
+      "faktur_seharusnya": "FK-049",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-177",
+      "pelanggan": "Toko Rezeki Lancar"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-020",
+      "faktur_seharusnya": "FK-020",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-178",
+      "pelanggan": "Toko Sinar Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-149",
+      "faktur_seharusnya": "FK-149",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-179",
+      "pelanggan": "Toko Sukses Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-099",
+      "faktur_seharusnya": "FK-099",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-180",
+      "pelanggan": "Toko Barokah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-178",
+      "faktur_seharusnya": "FK-178",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-181",
+      "pelanggan": "Toko Bintang Timur"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-080",
+      "faktur_seharusnya": "FK-080",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-182",
+      "pelanggan": "Toko Sejahtera Abadi"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-109",
+      "faktur_seharusnya": "FK-109",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-183",
+      "pelanggan": "Toko Sinar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-010",
+      "faktur_seharusnya": "FK-010",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-184",
+      "pelanggan": "Toko Berkah Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-179",
+      "faktur_seharusnya": "FK-179",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-185",
+      "pelanggan": "Toko Bintang Timur"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-089",
+      "faktur_seharusnya": "FK-089",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-186",
+      "pelanggan": "Toko Lancar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-199",
+      "faktur_seharusnya": "FK-199",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-187",
+      "pelanggan": "Toko Nusantara"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-110",
+      "faktur_seharusnya": "FK-110",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-188",
+      "pelanggan": "Toko Sinar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-160",
+      "faktur_seharusnya": "FK-160",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-189",
+      "pelanggan": "Toko Amanah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-100",
+      "faktur_seharusnya": "FK-100",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-190",
+      "pelanggan": "Toko Barokah"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-090",
+      "faktur_seharusnya": "FK-090",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-191",
+      "pelanggan": "Toko Lancar Jaya"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-070",
+      "faktur_seharusnya": "FK-070",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-192",
+      "pelanggan": "Toko Maju Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-050",
+      "faktur_seharusnya": "FK-050",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-193",
+      "pelanggan": "Toko Rezeki Lancar"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-130",
+      "faktur_seharusnya": "FK-130",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-194",
+      "pelanggan": "Toko Harapan Baru"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-180",
+      "faktur_seharusnya": "FK-180",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-195",
+      "pelanggan": "Toko Bintang Timur"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-190",
+      "faktur_seharusnya": "FK-190",
+      "jeda_hari": 2,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-196",
+      "pelanggan": "Toko Cemerlang"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-200",
+      "faktur_seharusnya": "FK-200",
+      "jeda_hari": 1,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-197",
+      "pelanggan": "Toko Nusantara"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-150",
+      "faktur_seharusnya": "FK-150",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-198",
+      "pelanggan": "Toko Sukses Bersama"
+    },
+    {
+      "cocok": "Ya",
+      "faktur_ditutup": "FK-140",
+      "faktur_seharusnya": "FK-140",
+      "jeda_hari": 0,
+      "lapping": "Tidak",
+      "nilai": 0,
+      "no_bayar": "BYR-199",
+      "pelanggan": "Toko Jaya Abadi"
+    }
+  ],
+  "rekap_harapan": {
+    "faktur_dicuri": "FK-001",
+    "jumlah_lapping": 11,
+    "pelanggan_dicuri": "Toko Berkah Jaya",
+    "tanggal_akhir": "2026-11-20",
+    "tanggal_awal": "2026-11-05",
+    "total_digelapkan": 4800000
+  },
+  "sheets": [
+    "Instruksi",
+    "Data Transaksi",
+    "Analisis Lapping"
+  ],
+  "skor_minimum": 90,
+  "slug": "tantangan-ekstra-sulit-x-09-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-09",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-09 Office Quest",
+  "type": "spreadsheet"
+}

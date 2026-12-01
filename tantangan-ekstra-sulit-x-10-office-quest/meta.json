@@ -1,0 +1,157 @@
+{
+  "alasan_harapan": "A, karena angsuran Tahun 1 Skenario A Rp1.470.000.000 masih di bawah Arus Kas Operasi Tahun 1 Rp2.000.000.000 dan Skenario A lolos di semua tahun yang diuji (Tahun 1–5); sebagai pembanding, Skenario B gagal di Tahun 1 karena angsurannya Rp2.360.000.000 melebihi Arus Kas Operasi Rp2.000.000.000. Trade-off-nya: total bunga Skenario A Rp3.240.000.000 lebih besar dari Skenario B Rp720.000.000 karena tenornya 8 tahun, tetapi A satu-satunya skenario yang mampu dibayar.",
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "keputusan": "A",
+  "kode_tantangan": "X-10",
+  "kovenan_harapan": {
+    "batas": 4.0,
+    "ebitda": 1000000000,
+    "rasio": 6.0,
+    "status": "Melanggar",
+    "total_utang": 6000000000
+  },
+  "sheets": [
+    "Instruksi",
+    "Laporan & Proyeksi",
+    "Restrukturisasi"
+  ],
+  "skenario_harapan": {
+    "a": {
+      "bunga_persen": 12,
+      "cicilan_pokok": 750000000,
+      "label": "A — Perpanjangan Tenor",
+      "lolos": "Ya",
+      "tahun": [
+        {
+          "arus_kas_operasi": 2000000000,
+          "bunga": 720000000,
+          "cicilan_pokok": 750000000,
+          "mampu": "Ya",
+          "saldo_akhir": 5250000000,
+          "saldo_awal": 6000000000,
+          "tahun": 1,
+          "total_angsuran": 1470000000
+        },
+        {
+          "arus_kas_operasi": 2100000000,
+          "bunga": 630000000,
+          "cicilan_pokok": 750000000,
+          "mampu": "Ya",
+          "saldo_akhir": 4500000000,
+          "saldo_awal": 5250000000,
+          "tahun": 2,
+          "total_angsuran": 1380000000
+        },
+        {
+          "arus_kas_operasi": 2200000000,
+          "bunga": 540000000,
+          "cicilan_pokok": 750000000,
+          "mampu": "Ya",
+          "saldo_akhir": 3750000000,
+          "saldo_awal": 4500000000,
+          "tahun": 3,
+          "total_angsuran": 1290000000
+        },
+        {
+          "arus_kas_operasi": 2300000000,
+          "bunga": 450000000,
+          "cicilan_pokok": 750000000,
+          "mampu": "Ya",
+          "saldo_akhir": 3000000000,
+          "saldo_awal": 3750000000,
+          "tahun": 4,
+          "total_angsuran": 1200000000
+        },
+        {
+          "arus_kas_operasi": 2400000000,
+          "bunga": 360000000,
+          "cicilan_pokok": 750000000,
+          "mampu": "Ya",
+          "saldo_akhir": 2250000000,
+          "saldo_awal": 3000000000,
+          "tahun": 5,
+          "total_angsuran": 1110000000
+        },
+        {
+          "arus_kas_operasi": null,
+          "bunga": 270000000,
+          "cicilan_pokok": 750000000,
+          "mampu": "Tidak diuji",
+          "saldo_akhir": 1500000000,
+          "saldo_awal": 2250000000,
+          "tahun": 6,
+          "total_angsuran": 1020000000
+        },
+        {
+          "arus_kas_operasi": null,
+          "bunga": 180000000,
+          "cicilan_pokok": 750000000,
+          "mampu": "Tidak diuji",
+          "saldo_akhir": 750000000,
+          "saldo_awal": 1500000000,
+          "tahun": 7,
+          "total_angsuran": 930000000
+        },
+        {
+          "arus_kas_operasi": null,
+          "bunga": 90000000,
+          "cicilan_pokok": 750000000,
+          "mampu": "Tidak diuji",
+          "saldo_akhir": 0,
+          "saldo_awal": 750000000,
+          "tahun": 8,
+          "total_angsuran": 840000000
+        }
+      ],
+      "tenor": 8,
+      "total_bunga": 3240000000
+    },
+    "b": {
+      "bunga_persen": 6,
+      "cicilan_pokok": 2000000000,
+      "label": "B — Penurunan Bunga",
+      "lolos": "Tidak",
+      "tahun": [
+        {
+          "arus_kas_operasi": 2000000000,
+          "bunga": 360000000,
+          "cicilan_pokok": 2000000000,
+          "mampu": "Tidak",
+          "saldo_akhir": 4000000000,
+          "saldo_awal": 6000000000,
+          "tahun": 1,
+          "total_angsuran": 2360000000
+        },
+        {
+          "arus_kas_operasi": 2100000000,
+          "bunga": 240000000,
+          "cicilan_pokok": 2000000000,
+          "mampu": "Tidak",
+          "saldo_akhir": 2000000000,
+          "saldo_awal": 4000000000,
+          "tahun": 2,
+          "total_angsuran": 2240000000
+        },
+        {
+          "arus_kas_operasi": 2200000000,
+          "bunga": 120000000,
+          "cicilan_pokok": 2000000000,
+          "mampu": "Ya",
+          "saldo_akhir": 0,
+          "saldo_awal": 2000000000,
+          "tahun": 3,
+          "total_angsuran": 2120000000
+        }
+      ],
+      "tenor": 3,
+      "total_bunga": 720000000
+    }
+  },
+  "skor_minimum": 85,
+  "slug": "tantangan-ekstra-sulit-x-10-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-10",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-10 Office Quest",
+  "type": "spreadsheet"
+}

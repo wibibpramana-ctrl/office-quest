@@ -1,0 +1,93 @@
+{
+  "bulanan_harapan": [
+    {
+      "bank": 778044760,
+      "bulan": "September 2026",
+      "pajak": 786410000,
+      "pos": 787460000,
+      "selisih_pos_bank": 9415240,
+      "selisih_pos_pajak": 1050000
+    },
+    {
+      "bank": 828647850,
+      "bulan": "Oktober 2026",
+      "pajak": 836975000,
+      "pos": 838130000,
+      "selisih_pos_bank": 9482150,
+      "selisih_pos_pajak": 1155000
+    },
+    {
+      "bank": 772709840,
+      "bulan": "November 2026",
+      "pajak": 780660000,
+      "pos": 781640000,
+      "selisih_pos_bank": 8930160,
+      "selisih_pos_pajak": 980000
+    }
+  ],
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "jumlah_bank": 287,
+  "jumlah_item": 15,
+  "jumlah_pos": 300,
+  "klasifikasi_harapan": [
+    {
+      "belum_settle": 3700000,
+      "bulan": "September 2026",
+      "kesalahan_kasir": 820000,
+      "mdr": 3845240,
+      "retur": 830000,
+      "tak_terjelaskan": 220000
+    },
+    {
+      "belum_settle": 2300000,
+      "bulan": "Oktober 2026",
+      "kesalahan_kasir": 970000,
+      "mdr": 5057150,
+      "retur": 940000,
+      "tak_terjelaskan": 215000
+    },
+    {
+      "belum_settle": 3000000,
+      "bulan": "November 2026",
+      "kesalahan_kasir": 860000,
+      "mdr": 4090160,
+      "retur": 770000,
+      "tak_terjelaskan": 210000
+    }
+  ],
+  "kode_tantangan": "X-21",
+  "mdr_ewallet": 0.015,
+  "mdr_qris": 0.007,
+  "rekap_harapan": [
+    {
+      "bank_diharapkan": 778264760,
+      "bulan": "September 2026",
+      "sisa_tak_terjelaskan": 220000
+    },
+    {
+      "bank_diharapkan": 828862850,
+      "bulan": "Oktober 2026",
+      "sisa_tak_terjelaskan": 215000
+    },
+    {
+      "bank_diharapkan": 772919840,
+      "bulan": "November 2026",
+      "sisa_tak_terjelaskan": 210000
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Data Transaksi",
+    "Rekonsiliasi"
+  ],
+  "skor_minimum": 90,
+  "slug": "tantangan-ekstra-sulit-x-21-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-21",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-21 Office Quest",
+  "total_bank": 2379402450,
+  "total_pajak": 2404045000,
+  "total_pos": 2407230000,
+  "type": "spreadsheet"
+}

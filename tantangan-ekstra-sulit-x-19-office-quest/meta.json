@@ -1,0 +1,194 @@
+{
+  "arus_kas_harapan": [
+    {
+      "arus_kas_bersih": -2220000000,
+      "bulan": "Bulan 1",
+      "bunga": 20000000,
+      "saldo_kas_kumulatif": -2220000000,
+      "saldo_pinjaman_akhir": 2000000000
+    },
+    {
+      "arus_kas_bersih": -320000000,
+      "bulan": "Bulan 2",
+      "bunga": 20000000,
+      "saldo_kas_kumulatif": -2540000000,
+      "saldo_pinjaman_akhir": 2000000000
+    },
+    {
+      "arus_kas_bersih": -320000000,
+      "bulan": "Bulan 3",
+      "bunga": 20000000,
+      "saldo_kas_kumulatif": -2860000000,
+      "saldo_pinjaman_akhir": 2000000000
+    },
+    {
+      "arus_kas_bersih": 1660000000,
+      "bulan": "Bulan 4",
+      "bunga": 40000000,
+      "saldo_kas_kumulatif": -1200000000,
+      "saldo_pinjaman_akhir": 4000000000
+    },
+    {
+      "arus_kas_bersih": -340000000,
+      "bulan": "Bulan 5",
+      "bunga": 40000000,
+      "saldo_kas_kumulatif": -1540000000,
+      "saldo_pinjaman_akhir": 4000000000
+    },
+    {
+      "arus_kas_bersih": -340000000,
+      "bulan": "Bulan 6",
+      "bunga": 40000000,
+      "saldo_kas_kumulatif": -1880000000,
+      "saldo_pinjaman_akhir": 4000000000
+    },
+    {
+      "arus_kas_bersih": 1640000000,
+      "bulan": "Bulan 7",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": -240000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": -360000000,
+      "bulan": "Bulan 8",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": -600000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": -360000000,
+      "bulan": "Bulan 9",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": -960000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": 640000000,
+      "bulan": "Bulan 10",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": -320000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": 640000000,
+      "bulan": "Bulan 11",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": 320000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": 640000000,
+      "bulan": "Bulan 12",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": 960000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": 640000000,
+      "bulan": "Bulan 13",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": 1600000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": 940000000,
+      "bulan": "Bulan 14",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": 2540000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": 940000000,
+      "bulan": "Bulan 15",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": 3480000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": 940000000,
+      "bulan": "Bulan 16",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": 4420000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": 940000000,
+      "bulan": "Bulan 17",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": 5360000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": 940000000,
+      "bulan": "Bulan 18",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": 6300000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": 940000000,
+      "bulan": "Bulan 19",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": 7240000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": 1940000000,
+      "bulan": "Bulan 20",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": 9180000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": 1940000000,
+      "bulan": "Bulan 21",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": 11120000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": 1940000000,
+      "bulan": "Bulan 22",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": 13060000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": 1940000000,
+      "bulan": "Bulan 23",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": 15000000000,
+      "saldo_pinjaman_akhir": 6000000000
+    },
+    {
+      "arus_kas_bersih": -4060000000,
+      "bulan": "Bulan 24",
+      "bunga": 60000000,
+      "saldo_kas_kumulatif": 10940000000,
+      "saldo_pinjaman_akhir": 0
+    }
+  ],
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "kode_tantangan": "X-19",
+  "rekap_harapan": {
+    "bulan_kebutuhan_terbesar": "Bulan 3",
+    "kebutuhan_kas_terbesar": 2860000000,
+    "laba_proyek": 10940000000,
+    "total_biaya": 7800000000,
+    "total_bunga": 1260000000,
+    "total_penerimaan": 20000000000
+  },
+  "sheets": [
+    "Instruksi",
+    "Data Proyek",
+    "Model Arus Kas"
+  ],
+  "skor_minimum": 85,
+  "slug": "tantangan-ekstra-sulit-x-19-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-19",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-19 Office Quest",
+  "type": "spreadsheet"
+}

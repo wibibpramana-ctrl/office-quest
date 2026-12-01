@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-ekstra-sulit-x-11-office-quest/tantangan-ekstra-sulit-x-11-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Data Produksi & Overhead",
+    "Perhitungan ABC"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 207,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 27,
+      "formulas": 0,
+      "rows": 25,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 109,
+      "formulas": 0,
+      "rows": 22,
+      "columns": 11,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 71,
+      "formulas": 0,
+      "rows": 23,
+      "columns": 14,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Data Produksi & Overhead",
+      "Perhitungan ABC"
+    ]
+  }
+}

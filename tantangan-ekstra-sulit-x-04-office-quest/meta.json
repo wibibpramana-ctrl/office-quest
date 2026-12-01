@@ -1,0 +1,205 @@
+{
+  "alasan_harapan": "Ambil, karena NPV Normal positif Rp640.083.253 dan investasi kembali pada tahun ke-4; sebagai pembanding, NPV Pesimis negatif Rp3.974.763.969 (tidak kembali dalam 5 tahun), sedangkan NPV Optimis positif Rp6.188.172.244 dengan payback tahun ke-3. Keputusan mengikuti skenario Normal.",
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "keputusan": "Ambil",
+  "kode_tantangan": "X-04",
+  "penilaian_harapan": {
+    "normal": {
+      "npv": 640083253,
+      "payback": 4,
+      "total_arus_setelah_cicilan": 5766000000
+    },
+    "optimis": {
+      "npv": 6188172244,
+      "payback": 3,
+      "total_arus_setelah_cicilan": 14049000000
+    },
+    "pesimis": {
+      "npv": -3974763969,
+      "payback": "Tidak kembali dalam 5 tahun",
+      "total_arus_setelah_cicilan": -840000000
+    }
+  },
+  "sheets": [
+    "Instruksi",
+    "Asumsi & Proyeksi",
+    "Penilaian"
+  ],
+  "skenario_harapan": {
+    "normal": {
+      "penjualan_tahun_1": 2560000000,
+      "pertumbuhan_persen": 25,
+      "tahun": [
+        {
+          "arus_kas_operasi": 576000000,
+          "arus_setelah_cicilan": 96000000,
+          "bunga": 180000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 1024000000,
+          "penjualan": 2560000000,
+          "tahun": 1,
+          "total_cicilan": 480000000
+        },
+        {
+          "arus_kas_operasi": 960000000,
+          "arus_setelah_cicilan": 516000000,
+          "bunga": 144000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 1280000000,
+          "penjualan": 3200000000,
+          "tahun": 2,
+          "total_cicilan": 444000000
+        },
+        {
+          "arus_kas_operasi": 1440000000,
+          "arus_setelah_cicilan": 1032000000,
+          "bunga": 108000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 1600000000,
+          "penjualan": 4000000000,
+          "tahun": 3,
+          "total_cicilan": 408000000
+        },
+        {
+          "arus_kas_operasi": 2040000000,
+          "arus_setelah_cicilan": 1668000000,
+          "bunga": 72000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 2000000000,
+          "penjualan": 5000000000,
+          "tahun": 4,
+          "total_cicilan": 372000000
+        },
+        {
+          "arus_kas_operasi": 2790000000,
+          "arus_setelah_cicilan": 2454000000,
+          "bunga": 36000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 2500000000,
+          "penjualan": 6250000000,
+          "tahun": 5,
+          "total_cicilan": 336000000
+        }
+      ]
+    },
+    "optimis": {
+      "penjualan_tahun_1": 2640000000,
+      "pertumbuhan_persen": 50,
+      "tahun": [
+        {
+          "arus_kas_operasi": 624000000,
+          "arus_setelah_cicilan": 144000000,
+          "bunga": 180000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 1056000000,
+          "penjualan": 2640000000,
+          "tahun": 1,
+          "total_cicilan": 480000000
+        },
+        {
+          "arus_kas_operasi": 1416000000,
+          "arus_setelah_cicilan": 972000000,
+          "bunga": 144000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 1584000000,
+          "penjualan": 3960000000,
+          "tahun": 2,
+          "total_cicilan": 444000000
+        },
+        {
+          "arus_kas_operasi": 2604000000,
+          "arus_setelah_cicilan": 2196000000,
+          "bunga": 108000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 2376000000,
+          "penjualan": 5940000000,
+          "tahun": 3,
+          "total_cicilan": 408000000
+        },
+        {
+          "arus_kas_operasi": 4386000000,
+          "arus_setelah_cicilan": 4014000000,
+          "bunga": 72000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 3564000000,
+          "penjualan": 8910000000,
+          "tahun": 4,
+          "total_cicilan": 372000000
+        },
+        {
+          "arus_kas_operasi": 7059000000,
+          "arus_setelah_cicilan": 6723000000,
+          "bunga": 36000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 5346000000,
+          "penjualan": 13365000000,
+          "tahun": 5,
+          "total_cicilan": 336000000
+        }
+      ]
+    },
+    "pesimis": {
+      "penjualan_tahun_1": 2000000000,
+      "pertumbuhan_persen": 0,
+      "tahun": [
+        {
+          "arus_kas_operasi": 240000000,
+          "arus_setelah_cicilan": -240000000,
+          "bunga": 180000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 800000000,
+          "penjualan": 2000000000,
+          "tahun": 1,
+          "total_cicilan": 480000000
+        },
+        {
+          "arus_kas_operasi": 240000000,
+          "arus_setelah_cicilan": -204000000,
+          "bunga": 144000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 800000000,
+          "penjualan": 2000000000,
+          "tahun": 2,
+          "total_cicilan": 444000000
+        },
+        {
+          "arus_kas_operasi": 240000000,
+          "arus_setelah_cicilan": -168000000,
+          "bunga": 108000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 800000000,
+          "penjualan": 2000000000,
+          "tahun": 3,
+          "total_cicilan": 408000000
+        },
+        {
+          "arus_kas_operasi": 240000000,
+          "arus_setelah_cicilan": -132000000,
+          "bunga": 72000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 800000000,
+          "penjualan": 2000000000,
+          "tahun": 4,
+          "total_cicilan": 372000000
+        },
+        {
+          "arus_kas_operasi": 240000000,
+          "arus_setelah_cicilan": -96000000,
+          "bunga": 36000000,
+          "cicilan_pokok": 300000000,
+          "hpp": 800000000,
+          "penjualan": 2000000000,
+          "tahun": 5,
+          "total_cicilan": 336000000
+        }
+      ]
+    }
+  },
+  "skor_minimum": 80,
+  "slug": "tantangan-ekstra-sulit-x-04-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-04",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-04 Office Quest",
+  "type": "spreadsheet"
+}

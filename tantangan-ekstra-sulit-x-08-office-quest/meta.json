@@ -1,0 +1,46 @@
+{
+  "fiskal_harapan": {
+    "koreksi": {
+      "biaya_entertainment": 30000000,
+      "denda_pajak": 25000000,
+      "dividen": -50000000,
+      "gaji_karyawan": 0,
+      "penyusutan": -30000000,
+      "sumbangan": 40000000
+    },
+    "laba_fiskal": 815000000,
+    "laba_fiskal_spt": 815000000,
+    "laba_komersial": 800000000,
+    "selisih": 0,
+    "total_koreksi_negatif": -80000000,
+    "total_koreksi_positif": 95000000
+  },
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "kode_tantangan": "X-08",
+  "ppn_harapan": {
+    "ekspor": 400000000,
+    "penjualan_kena_ppn": 2400000000,
+    "penjualan_tidak_kena_ppn": 600000000,
+    "ppn_keluaran": 264000000,
+    "ppn_kurang_bayar": 110000000,
+    "ppn_masukan_kredit": 154000000,
+    "ppn_masukan_tidak_kredit": 22000000,
+    "ppn_sudah_disetor": 100000000,
+    "selisih_kurang_setor": 10000000,
+    "selisih_penjualan": 0,
+    "total_penjualan": 3400000000,
+    "total_penjualan_laporan": 3400000000
+  },
+  "sheets": [
+    "Instruksi",
+    "Data Penjualan & Biaya",
+    "Rekonsiliasi"
+  ],
+  "skor_minimum": 85,
+  "slug": "tantangan-ekstra-sulit-x-08-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-08",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-08 Office Quest",
+  "type": "spreadsheet"
+}

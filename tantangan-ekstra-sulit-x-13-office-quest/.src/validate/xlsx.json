@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-ekstra-sulit-x-13-office-quest/tantangan-ekstra-sulit-x-13-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Laporan Anak Perusahaan",
+    "Konsolidasi"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 196,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 27,
+      "formulas": 0,
+      "rows": 25,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 97,
+      "formulas": 0,
+      "rows": 41,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 72,
+      "formulas": 0,
+      "rows": 38,
+      "columns": 5,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Laporan Anak Perusahaan",
+      "Konsolidasi"
+    ]
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "cabang_harapan": [
+    {
+      "alokasi_biaya_pusat": 130000000,
+      "biaya_langsung": 120000000,
+      "cabang": "Jakarta Pusat",
+      "hpp": 600000000,
+      "laba_kontribusi": 180000000,
+      "laba_setelah_alokasi": 50000000,
+      "penjualan": 900000000,
+      "peringkat": 1,
+      "rekomendasi": "Pertahankan"
+    },
+    {
+      "alokasi_biaya_pusat": 85000000,
+      "biaya_langsung": 90000000,
+      "cabang": "Bandung",
+      "hpp": 420000000,
+      "laba_kontribusi": 110000000,
+      "laba_setelah_alokasi": 25000000,
+      "penjualan": 620000000,
+      "peringkat": 3,
+      "rekomendasi": "Pertahankan"
+    },
+    {
+      "alokasi_biaya_pusat": 110000000,
+      "biaya_langsung": 110000000,
+      "cabang": "Surabaya",
+      "hpp": 500000000,
+      "laba_kontribusi": 140000000,
+      "laba_setelah_alokasi": 30000000,
+      "penjualan": 750000000,
+      "peringkat": 2,
+      "rekomendasi": "Pertahankan"
+    },
+    {
+      "alokasi_biaya_pusat": 40000000,
+      "biaya_langsung": 90000000,
+      "cabang": "Medan",
+      "hpp": 290000000,
+      "laba_kontribusi": -30000000,
+      "laba_setelah_alokasi": -70000000,
+      "penjualan": 350000000,
+      "peringkat": 7,
+      "rekomendasi": "Tutup"
+    },
+    {
+      "alokasi_biaya_pusat": 60000000,
+      "biaya_langsung": 70000000,
+      "cabang": "Semarang",
+      "hpp": 340000000,
+      "laba_kontribusi": 70000000,
+      "laba_setelah_alokasi": 10000000,
+      "penjualan": 480000000,
+      "peringkat": 4,
+      "rekomendasi": "Pertahankan"
+    },
+    {
+      "alokasi_biaya_pusat": 60000000,
+      "biaya_langsung": 60000000,
+      "cabang": "Yogyakarta",
+      "hpp": 275000000,
+      "laba_kontribusi": 45000000,
+      "laba_setelah_alokasi": -15000000,
+      "penjualan": 380000000,
+      "peringkat": 5,
+      "rekomendasi": "Pertahankan"
+    },
+    {
+      "alokasi_biaya_pusat": 40000000,
+      "biaya_langsung": 50000000,
+      "cabang": "Makassar",
+      "hpp": 225000000,
+      "laba_kontribusi": 25000000,
+      "laba_setelah_alokasi": -15000000,
+      "penjualan": 300000000,
+      "peringkat": 6,
+      "rekomendasi": "Pertahankan"
+    },
+    {
+      "alokasi_biaya_pusat": 35000000,
+      "biaya_langsung": 85000000,
+      "cabang": "Palembang",
+      "hpp": 250000000,
+      "laba_kontribusi": -55000000,
+      "laba_setelah_alokasi": -90000000,
+      "penjualan": 280000000,
+      "peringkat": 8,
+      "rekomendasi": "Tutup"
+    }
+  ],
+  "format": "xlsx",
+  "hadiah_item_eksklusif": "EKS-14 Lencana Krisis Teratasi",
+  "hadiah_koin": 15000,
+  "kode_tantangan": "X-18",
+  "rekap_harapan": {
+    "dampak": 85000000,
+    "laba_saat_ini": -75000000,
+    "laba_sesudah": 10000000,
+    "total_biaya_pusat": 560000000,
+    "total_kontribusi_dipertahankan": 570000000,
+    "total_laba_kontribusi": 485000000
+  },
+  "sheets": [
+    "Instruksi",
+    "Data Cabang",
+    "Analisis Turnaround"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-ekstra-sulit-x-18-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-18",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-18 Office Quest",
+  "type": "spreadsheet"
+}

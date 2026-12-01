@@ -1,0 +1,207 @@
+{
+  "anggaran_harapan": {
+    "kas": {
+      "februari": {
+        "beban_administrasi": 40000000,
+        "biaya_tenaga_kerja": 80000000,
+        "pembayaran_pembelian": 280000000,
+        "pembelian_peralatan": 120000000,
+        "penerimaan": 650000000,
+        "saldo_akhir": 239000000,
+        "saldo_awal": 237000000,
+        "saldo_minimum": 100000000,
+        "surplus": 139000000,
+        "total_overhead": 128000000
+      },
+      "januari": {
+        "beban_administrasi": 40000000,
+        "biaya_tenaga_kerja": 55000000,
+        "pembayaran_pembelian": 215000000,
+        "pembelian_peralatan": 0,
+        "penerimaan": 500000000,
+        "saldo_akhir": 237000000,
+        "saldo_awal": 150000000,
+        "saldo_minimum": 100000000,
+        "surplus": 137000000,
+        "total_overhead": 103000000
+      },
+      "maret": {
+        "beban_administrasi": 40000000,
+        "biaya_tenaga_kerja": 105000000,
+        "pembayaran_pembelian": 379000000,
+        "pembelian_peralatan": 0,
+        "penerimaan": 900000000,
+        "saldo_akhir": 462000000,
+        "saldo_awal": 239000000,
+        "saldo_minimum": 100000000,
+        "surplus": 362000000,
+        "total_overhead": 153000000
+      }
+    },
+    "overhead": {
+      "februari": {
+        "overhead_tetap": 48000000,
+        "overhead_variabel": 80000000,
+        "total_overhead": 128000000,
+        "unit_diproduksi": 16000
+      },
+      "januari": {
+        "overhead_tetap": 48000000,
+        "overhead_variabel": 55000000,
+        "total_overhead": 103000000,
+        "unit_diproduksi": 11000
+      },
+      "maret": {
+        "overhead_tetap": 48000000,
+        "overhead_variabel": 105000000,
+        "total_overhead": 153000000,
+        "unit_diproduksi": 21000
+      }
+    },
+    "pembelian_bahan": {
+      "februari": {
+        "bahan_per_unit": 2,
+        "biaya_pembelian": 330000000,
+        "harga_per_kg": 10000,
+        "kebutuhan_bahan": 32000,
+        "pembelian_bahan": 33000,
+        "persediaan_akhir_bahan": 4200,
+        "persediaan_awal_bahan": 3200,
+        "unit_diproduksi": 16000
+      },
+      "januari": {
+        "bahan_per_unit": 2,
+        "biaya_pembelian": 230000000,
+        "harga_per_kg": 10000,
+        "kebutuhan_bahan": 22000,
+        "pembelian_bahan": 23000,
+        "persediaan_akhir_bahan": 3200,
+        "persediaan_awal_bahan": 2200,
+        "unit_diproduksi": 11000
+      },
+      "maret": {
+        "bahan_per_unit": 2,
+        "biaya_pembelian": 428000000,
+        "harga_per_kg": 10000,
+        "kebutuhan_bahan": 42000,
+        "pembelian_bahan": 42800,
+        "persediaan_akhir_bahan": 5000,
+        "persediaan_awal_bahan": 4200,
+        "unit_diproduksi": 21000
+      }
+    },
+    "penjualan": {
+      "februari": {
+        "harga_jual": 50000,
+        "penjualan": 750000000,
+        "unit_terjual": 15000
+      },
+      "januari": {
+        "harga_jual": 50000,
+        "penjualan": 500000000,
+        "unit_terjual": 10000
+      },
+      "maret": {
+        "harga_jual": 50000,
+        "penjualan": 1000000000,
+        "unit_terjual": 20000
+      }
+    },
+    "penjualan_total": 2250000000,
+    "produksi": {
+      "februari": {
+        "persediaan_akhir": 4000,
+        "persediaan_awal": 3000,
+        "unit_diproduksi": 16000,
+        "unit_terjual": 15000
+      },
+      "januari": {
+        "persediaan_akhir": 3000,
+        "persediaan_awal": 2000,
+        "unit_diproduksi": 11000,
+        "unit_terjual": 10000
+      },
+      "maret": {
+        "persediaan_akhir": 5000,
+        "persediaan_awal": 4000,
+        "unit_diproduksi": 21000,
+        "unit_terjual": 20000
+      }
+    },
+    "tenaga_kerja": {
+      "februari": {
+        "biaya_tenaga_kerja": 80000000,
+        "unit_diproduksi": 16000,
+        "upah_per_unit": 5000
+      },
+      "januari": {
+        "biaya_tenaga_kerja": 55000000,
+        "unit_diproduksi": 11000,
+        "upah_per_unit": 5000
+      },
+      "maret": {
+        "biaya_tenaga_kerja": 105000000,
+        "unit_diproduksi": 21000,
+        "upah_per_unit": 5000
+      }
+    },
+    "total_biaya_pembelian": 988000000,
+    "total_biaya_tenaga_kerja": 240000000,
+    "total_overhead": 384000000,
+    "total_unit_diproduksi": 48000
+  },
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "hpp_per_unit": 33000,
+  "item_eksklusif": "EKS-13 Jas Direktur Hitam Lis Emas",
+  "kode_tantangan": "X-12",
+  "laba_rugi_harapan": {
+    "februari": {
+      "beban_administrasi": 40000000,
+      "hpp": 495000000,
+      "hpp_per_unit": 33000,
+      "laba_bersih": 215000000,
+      "laba_kotor": 255000000,
+      "penjualan": 750000000,
+      "unit_terjual": 15000
+    },
+    "januari": {
+      "beban_administrasi": 40000000,
+      "hpp": 330000000,
+      "hpp_per_unit": 33000,
+      "laba_bersih": 130000000,
+      "laba_kotor": 170000000,
+      "penjualan": 500000000,
+      "unit_terjual": 10000
+    },
+    "maret": {
+      "beban_administrasi": 40000000,
+      "hpp": 660000000,
+      "hpp_per_unit": 33000,
+      "laba_bersih": 300000000,
+      "laba_kotor": 340000000,
+      "penjualan": 1000000000,
+      "unit_terjual": 20000
+    },
+    "total": {
+      "beban_administrasi": 120000000,
+      "hpp": 1485000000,
+      "hpp_per_unit": 33000,
+      "laba_bersih": 645000000,
+      "laba_kotor": 765000000,
+      "penjualan": 2250000000,
+      "unit_terjual": 45000
+    }
+  },
+  "sheets": [
+    "Instruksi",
+    "Asumsi & Data Awal",
+    "Anggaran Induk"
+  ],
+  "skor_minimum": 85,
+  "slug": "tantangan-ekstra-sulit-x-12-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-12",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-12 Office Quest",
+  "type": "spreadsheet"
+}

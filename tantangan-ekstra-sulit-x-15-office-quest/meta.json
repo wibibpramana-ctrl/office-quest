@@ -1,0 +1,314 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "kode_tantangan": "X-15",
+  "kombinasi_harapan": [
+    {
+      "biaya": 10200000,
+      "gudang": "Jakarta",
+      "tarif": 8500,
+      "volume": 1200,
+      "wilayah": "Jabodetabek"
+    },
+    {
+      "biaya": 16800000,
+      "gudang": "Surabaya",
+      "tarif": 14000,
+      "volume": 1200,
+      "wilayah": "Jabodetabek"
+    },
+    {
+      "biaya": 22200000,
+      "gudang": "Medan",
+      "tarif": 18500,
+      "volume": 1200,
+      "wilayah": "Jabodetabek"
+    },
+    {
+      "biaya": 11700000,
+      "gudang": "Jakarta",
+      "tarif": 13000,
+      "volume": 900,
+      "wilayah": "Jawa Barat"
+    },
+    {
+      "biaya": 8550000,
+      "gudang": "Surabaya",
+      "tarif": 9500,
+      "volume": 900,
+      "wilayah": "Jawa Barat"
+    },
+    {
+      "biaya": 15750000,
+      "gudang": "Medan",
+      "tarif": 17500,
+      "volume": 900,
+      "wilayah": "Jawa Barat"
+    },
+    {
+      "biaya": 7200000,
+      "gudang": "Jakarta",
+      "tarif": 9000,
+      "volume": 800,
+      "wilayah": "Jawa Tengah"
+    },
+    {
+      "biaya": 9600000,
+      "gudang": "Surabaya",
+      "tarif": 12000,
+      "volume": 800,
+      "wilayah": "Jawa Tengah"
+    },
+    {
+      "biaya": 13200000,
+      "gudang": "Medan",
+      "tarif": 16500,
+      "volume": 800,
+      "wilayah": "Jawa Tengah"
+    },
+    {
+      "biaya": 15400000,
+      "gudang": "Jakarta",
+      "tarif": 14000,
+      "volume": 1100,
+      "wilayah": "Jawa Timur"
+    },
+    {
+      "biaya": 9350000,
+      "gudang": "Surabaya",
+      "tarif": 8500,
+      "volume": 1100,
+      "wilayah": "Jawa Timur"
+    },
+    {
+      "biaya": 17600000,
+      "gudang": "Medan",
+      "tarif": 16000,
+      "volume": 1100,
+      "wilayah": "Jawa Timur"
+    },
+    {
+      "biaya": 4400000,
+      "gudang": "Jakarta",
+      "tarif": 11000,
+      "volume": 400,
+      "wilayah": "Bali"
+    },
+    {
+      "biaya": 5800000,
+      "gudang": "Surabaya",
+      "tarif": 14500,
+      "volume": 400,
+      "wilayah": "Bali"
+    },
+    {
+      "biaya": 7200000,
+      "gudang": "Medan",
+      "tarif": 18000,
+      "volume": 400,
+      "wilayah": "Bali"
+    },
+    {
+      "biaya": 12250000,
+      "gudang": "Jakarta",
+      "tarif": 17500,
+      "volume": 700,
+      "wilayah": "Sumatera Utara"
+    },
+    {
+      "biaya": 14000000,
+      "gudang": "Surabaya",
+      "tarif": 20000,
+      "volume": 700,
+      "wilayah": "Sumatera Utara"
+    },
+    {
+      "biaya": 7350000,
+      "gudang": "Medan",
+      "tarif": 10500,
+      "volume": 700,
+      "wilayah": "Sumatera Utara"
+    },
+    {
+      "biaya": 8250000,
+      "gudang": "Jakarta",
+      "tarif": 16500,
+      "volume": 500,
+      "wilayah": "Sumatera Barat"
+    },
+    {
+      "biaya": 9250000,
+      "gudang": "Surabaya",
+      "tarif": 18500,
+      "volume": 500,
+      "wilayah": "Sumatera Barat"
+    },
+    {
+      "biaya": 5750000,
+      "gudang": "Medan",
+      "tarif": 11500,
+      "volume": 500,
+      "wilayah": "Sumatera Barat"
+    },
+    {
+      "biaya": 8100000,
+      "gudang": "Jakarta",
+      "tarif": 13500,
+      "volume": 600,
+      "wilayah": "Kalimantan"
+    },
+    {
+      "biaya": 6600000,
+      "gudang": "Surabaya",
+      "tarif": 11000,
+      "volume": 600,
+      "wilayah": "Kalimantan"
+    },
+    {
+      "biaya": 9000000,
+      "gudang": "Medan",
+      "tarif": 15000,
+      "volume": 600,
+      "wilayah": "Kalimantan"
+    }
+  ],
+  "penugasan_saat_ini": {
+    "per_wilayah": [
+      {
+        "biaya": 10200000,
+        "gudang": "Jakarta",
+        "volume": 1200,
+        "wilayah": "Jabodetabek"
+      },
+      {
+        "biaya": 11700000,
+        "gudang": "Jakarta",
+        "volume": 900,
+        "wilayah": "Jawa Barat"
+      },
+      {
+        "biaya": 9600000,
+        "gudang": "Surabaya",
+        "volume": 800,
+        "wilayah": "Jawa Tengah"
+      },
+      {
+        "biaya": 9350000,
+        "gudang": "Surabaya",
+        "volume": 1100,
+        "wilayah": "Jawa Timur"
+      },
+      {
+        "biaya": 5800000,
+        "gudang": "Surabaya",
+        "volume": 400,
+        "wilayah": "Bali"
+      },
+      {
+        "biaya": 7350000,
+        "gudang": "Medan",
+        "volume": 700,
+        "wilayah": "Sumatera Utara"
+      },
+      {
+        "biaya": 5750000,
+        "gudang": "Medan",
+        "volume": 500,
+        "wilayah": "Sumatera Barat"
+      },
+      {
+        "biaya": 9000000,
+        "gudang": "Medan",
+        "volume": 600,
+        "wilayah": "Kalimantan"
+      }
+    ],
+    "status_kapasitas": {
+      "Jakarta": "OK",
+      "Medan": "OK",
+      "Surabaya": "OK"
+    },
+    "total_biaya": 68750000,
+    "volume_per_gudang": {
+      "Jakarta": 2100,
+      "Medan": 1800,
+      "Surabaya": 2300
+    }
+  },
+  "sheets": [
+    "Instruksi",
+    "Data Distribusi",
+    "Optimasi"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-ekstra-sulit-x-15-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-15",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-15 Office Quest",
+  "type": "spreadsheet",
+  "usulan_referensi": {
+    "penghematan": 9350000,
+    "penghematan_persen": 0.136,
+    "per_wilayah": [
+      {
+        "biaya": 10200000,
+        "gudang": "Jakarta",
+        "volume": 1200,
+        "wilayah": "Jabodetabek"
+      },
+      {
+        "biaya": 8550000,
+        "gudang": "Surabaya",
+        "volume": 900,
+        "wilayah": "Jawa Barat"
+      },
+      {
+        "biaya": 7200000,
+        "gudang": "Jakarta",
+        "volume": 800,
+        "wilayah": "Jawa Tengah"
+      },
+      {
+        "biaya": 9350000,
+        "gudang": "Surabaya",
+        "volume": 1100,
+        "wilayah": "Jawa Timur"
+      },
+      {
+        "biaya": 4400000,
+        "gudang": "Jakarta",
+        "volume": 400,
+        "wilayah": "Bali"
+      },
+      {
+        "biaya": 7350000,
+        "gudang": "Medan",
+        "volume": 700,
+        "wilayah": "Sumatera Utara"
+      },
+      {
+        "biaya": 5750000,
+        "gudang": "Medan",
+        "volume": 500,
+        "wilayah": "Sumatera Barat"
+      },
+      {
+        "biaya": 6600000,
+        "gudang": "Surabaya",
+        "volume": 600,
+        "wilayah": "Kalimantan"
+      }
+    ],
+    "status_kapasitas": {
+      "Jakarta": "OK",
+      "Medan": "OK",
+      "Surabaya": "OK"
+    },
+    "total_biaya": 59400000,
+    "volume_per_gudang": {
+      "Jakarta": 2400,
+      "Medan": 1200,
+      "Surabaya": 2600
+    }
+  }
+}

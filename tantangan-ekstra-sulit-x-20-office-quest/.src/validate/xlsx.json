@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-ekstra-sulit-x-20-office-quest/tantangan-ekstra-sulit-x-20-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Data Energi",
+    "Audit Energi"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 214,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 27,
+      "formulas": 0,
+      "rows": 25,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 78,
+      "formulas": 0,
+      "rows": 26,
+      "columns": 4,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 109,
+      "formulas": 0,
+      "rows": 41,
+      "columns": 8,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Data Energi",
+      "Audit Energi"
+    ]
+  }
+}

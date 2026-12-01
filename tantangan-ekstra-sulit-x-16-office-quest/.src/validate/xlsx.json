@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-ekstra-sulit-x-16-office-quest/tantangan-ekstra-sulit-x-16-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Kartu Biaya Job",
+    "Audit WIP"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 214,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 26,
+      "formulas": 0,
+      "rows": 24,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 86,
+      "formulas": 0,
+      "rows": 26,
+      "columns": 5,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 102,
+      "formulas": 0,
+      "rows": 32,
+      "columns": 7,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Kartu Biaya Job",
+      "Audit WIP"
+    ]
+  }
+}

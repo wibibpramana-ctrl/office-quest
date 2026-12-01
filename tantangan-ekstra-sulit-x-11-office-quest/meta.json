@@ -1,0 +1,127 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "kode_tantangan": "X-11",
+  "pembuktian": {
+    "selisih": 0,
+    "total_overhead_abc": 600000000,
+    "total_overhead_pool": 600000000
+  },
+  "produk_harapan": {
+    "biskuit_kaleng_premium": {
+      "hpp_abc": 46000,
+      "hpp_lama": 41000,
+      "nama": "Biskuit Kaleng Premium",
+      "overhead_inspeksi": 24000000,
+      "overhead_material": 25000000,
+      "overhead_pengemasan": 15000000,
+      "overhead_setup": 36000000,
+      "selisih": 5000,
+      "status": "Untung",
+      "total_overhead": 100000000
+    },
+    "gula_pasir_1kg": {
+      "hpp_abc": 17200,
+      "hpp_lama": 14000,
+      "nama": "Gula Pasir 1 kg",
+      "overhead_inspeksi": 10000000,
+      "overhead_material": 40000000,
+      "overhead_pengemasan": 30000000,
+      "overhead_setup": 12000000,
+      "selisih": 3200,
+      "status": "Rugi",
+      "total_overhead": 92000000
+    },
+    "kopi_premium_kaleng": {
+      "hpp_abc": 85000,
+      "hpp_lama": 65000,
+      "nama": "Kopi Premium Kaleng",
+      "overhead_inspeksi": 40000000,
+      "overhead_material": 6000000,
+      "overhead_pengemasan": 6000000,
+      "overhead_setup": 48000000,
+      "selisih": 20000,
+      "status": "Rugi",
+      "total_overhead": 100000000
+    },
+    "kopi_sachet": {
+      "hpp_abc": 12250,
+      "hpp_lama": 14500,
+      "nama": "Kopi Sachet",
+      "overhead_inspeksi": 8000000,
+      "overhead_material": 25000000,
+      "overhead_pengemasan": 60000000,
+      "overhead_setup": 12000000,
+      "selisih": -2250,
+      "status": "Untung",
+      "total_overhead": 105000000
+    },
+    "susu_uht_1l": {
+      "hpp_abc": 28500,
+      "hpp_lama": 32000,
+      "nama": "Susu UHT 1 L",
+      "overhead_inspeksi": 20000000,
+      "overhead_material": 24000000,
+      "overhead_pengemasan": 24000000,
+      "overhead_setup": 24000000,
+      "selisih": -3500,
+      "status": "Untung",
+      "total_overhead": 92000000
+    },
+    "teh_celup_kotak": {
+      "hpp_abc": 13900,
+      "hpp_lama": 15500,
+      "nama": "Teh Celup Kotak",
+      "overhead_inspeksi": 18000000,
+      "overhead_material": 30000000,
+      "overhead_pengemasan": 45000000,
+      "overhead_setup": 18000000,
+      "selisih": -1600,
+      "status": "Rugi",
+      "total_overhead": 111000000
+    }
+  },
+  "sheets": [
+    "Instruksi",
+    "Data Produksi & Overhead",
+    "Perhitungan ABC"
+  ],
+  "skor_minimum": 85,
+  "slug": "tantangan-ekstra-sulit-x-11-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-11",
+  "tarif_harapan": {
+    "inspeksi": {
+      "nama": "Inspeksi",
+      "pool": 120000000,
+      "satuan": "kali",
+      "tarif": 200000,
+      "total_pemicu": 600
+    },
+    "penanganan_material": {
+      "nama": "Penanganan Material",
+      "pool": 150000000,
+      "satuan": "kg",
+      "tarif": 1000,
+      "total_pemicu": 150000
+    },
+    "pengemasan": {
+      "nama": "Pengemasan",
+      "pool": 180000000,
+      "satuan": "unit",
+      "tarif": 3000,
+      "total_pemicu": 60000
+    },
+    "setup_mesin": {
+      "nama": "Setup Mesin",
+      "pool": 150000000,
+      "satuan": "kali",
+      "tarif": 300000,
+      "total_pemicu": 500
+    }
+  },
+  "tarif_lama": 30000,
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-11 Office Quest",
+  "total_jam_tenaga_kerja": 20000,
+  "type": "spreadsheet"
+}

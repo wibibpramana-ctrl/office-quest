@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-ekstra-sulit-x-17-office-quest/tantangan-ekstra-sulit-x-17-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Data Piutang dan Aset",
+    "Perhitungan Cadangan"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 140,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 27,
+      "formulas": 0,
+      "rows": 25,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 55,
+      "formulas": 0,
+      "rows": 24,
+      "columns": 4,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 58,
+      "formulas": 0,
+      "rows": 27,
+      "columns": 6,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Data Piutang dan Aset",
+      "Perhitungan Cadangan"
+    ]
+  }
+}

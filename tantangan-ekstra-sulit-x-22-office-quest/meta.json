@@ -1,0 +1,156 @@
+{
+  "bentuk_harapan": [
+    {
+      "bentuk": "Perorangan",
+      "biaya_kepatuhan": 2000000,
+      "keterangan_umkm": "Tersedia",
+      "laba": 800000000,
+      "omzet": 4000000000,
+      "pajak_dipilih": 20000000,
+      "pajak_progresif_atau_flat": 167800000,
+      "pajak_umkm": 20000000,
+      "tahun": 2026,
+      "total_beban": 22000000,
+      "umkm_tersedia": true
+    },
+    {
+      "bentuk": "Perorangan",
+      "biaya_kepatuhan": 2000000,
+      "keterangan_umkm": "Tidak Tersedia",
+      "laba": 1200000000,
+      "omzet": 5000000000,
+      "pajak_dipilih": 287800000,
+      "pajak_progresif_atau_flat": 287800000,
+      "pajak_umkm": 0,
+      "tahun": 2027,
+      "total_beban": 289800000,
+      "umkm_tersedia": false
+    },
+    {
+      "bentuk": "Perorangan",
+      "biaya_kepatuhan": 2000000,
+      "keterangan_umkm": "Tidak Tersedia",
+      "laba": 1800000000,
+      "omzet": 6000000000,
+      "pajak_dipilih": 467800000,
+      "pajak_progresif_atau_flat": 467800000,
+      "pajak_umkm": 0,
+      "tahun": 2028,
+      "total_beban": 469800000,
+      "umkm_tersedia": false
+    },
+    {
+      "bentuk": "CV",
+      "biaya_kepatuhan": 8000000,
+      "keterangan_umkm": "Tersedia",
+      "laba": 800000000,
+      "omzet": 4000000000,
+      "pajak_dipilih": 20000000,
+      "pajak_progresif_atau_flat": 176000000,
+      "pajak_umkm": 20000000,
+      "tahun": 2026,
+      "total_beban": 28000000,
+      "umkm_tersedia": true
+    },
+    {
+      "bentuk": "CV",
+      "biaya_kepatuhan": 8000000,
+      "keterangan_umkm": "Tidak Tersedia",
+      "laba": 1200000000,
+      "omzet": 5000000000,
+      "pajak_dipilih": 264000000,
+      "pajak_progresif_atau_flat": 264000000,
+      "pajak_umkm": 0,
+      "tahun": 2027,
+      "total_beban": 272000000,
+      "umkm_tersedia": false
+    },
+    {
+      "bentuk": "CV",
+      "biaya_kepatuhan": 8000000,
+      "keterangan_umkm": "Tidak Tersedia",
+      "laba": 1800000000,
+      "omzet": 6000000000,
+      "pajak_dipilih": 396000000,
+      "pajak_progresif_atau_flat": 396000000,
+      "pajak_umkm": 0,
+      "tahun": 2028,
+      "total_beban": 404000000,
+      "umkm_tersedia": false
+    },
+    {
+      "bentuk": "PT",
+      "biaya_kepatuhan": 15000000,
+      "keterangan_umkm": "Tersedia",
+      "laba": 800000000,
+      "omzet": 4000000000,
+      "pajak_dipilih": 20000000,
+      "pajak_progresif_atau_flat": 176000000,
+      "pajak_umkm": 20000000,
+      "tahun": 2026,
+      "total_beban": 35000000,
+      "umkm_tersedia": true
+    },
+    {
+      "bentuk": "PT",
+      "biaya_kepatuhan": 15000000,
+      "keterangan_umkm": "Tidak Tersedia",
+      "laba": 1200000000,
+      "omzet": 5000000000,
+      "pajak_dipilih": 264000000,
+      "pajak_progresif_atau_flat": 264000000,
+      "pajak_umkm": 0,
+      "tahun": 2027,
+      "total_beban": 279000000,
+      "umkm_tersedia": false
+    },
+    {
+      "bentuk": "PT",
+      "biaya_kepatuhan": 15000000,
+      "keterangan_umkm": "Tidak Tersedia",
+      "laba": 1800000000,
+      "omzet": 6000000000,
+      "pajak_dipilih": 396000000,
+      "pajak_progresif_atau_flat": 396000000,
+      "pajak_umkm": 0,
+      "tahun": 2028,
+      "total_beban": 411000000,
+      "umkm_tersedia": false
+    }
+  ],
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "kode_tantangan": "X-22",
+  "rekap_harapan": [
+    {
+      "bentuk_termurah": "Perorangan",
+      "selisih_dengan_termahal": 13000000,
+      "tahun": 2026,
+      "total_beban_termurah": 22000000
+    },
+    {
+      "bentuk_termurah": "CV",
+      "selisih_dengan_termahal": 17800000,
+      "tahun": 2027,
+      "total_beban_termurah": 272000000
+    },
+    {
+      "bentuk_termurah": "CV",
+      "selisih_dengan_termahal": 65800000,
+      "tahun": 2028,
+      "total_beban_termurah": 404000000
+    }
+  ],
+  "sheets": [
+    "Instruksi",
+    "Data Usaha",
+    "Perbandingan Bentuk Usaha"
+  ],
+  "skor_minimum": 80,
+  "slug": "tantangan-ekstra-sulit-x-22-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-22",
+  "tahun_berubah": 2027,
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-22 Office Quest",
+  "type": "spreadsheet"
+}

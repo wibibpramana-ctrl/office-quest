@@ -1,0 +1,48 @@
+{
+  "path": "/home/hatch/workspace/goals/office-quest/files/tantangan-ekstra-sulit-x-19-office-quest/tantangan-ekstra-sulit-x-19-office-quest.xlsx",
+  "sheets": [
+    "Instruksi",
+    "Data Proyek",
+    "Model Arus Kas"
+  ],
+  "sheet_count": 3,
+  "populated_cells": 309,
+  "formulas": 0,
+  "per_sheet": [
+    {
+      "populated_cells": 28,
+      "formulas": 0,
+      "rows": 26,
+      "columns": 3,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 81,
+      "formulas": 0,
+      "rows": 33,
+      "columns": 4,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    },
+    {
+      "populated_cells": 200,
+      "formulas": 0,
+      "rows": 39,
+      "columns": 12,
+      "repeated_formula_values": [],
+      "repeated_plain_values": []
+    }
+  ],
+  "has_chart": false,
+  "has_images": false,
+  "openpyxl": {
+    "ran": true,
+    "ok": true,
+    "sheets": [
+      "Instruksi",
+      "Data Proyek",
+      "Model Arus Kas"
+    ]
+  }
+}

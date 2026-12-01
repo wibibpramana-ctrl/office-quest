@@ -1,0 +1,79 @@
+{
+  "aging_harapan": [
+    {
+      "cadangan": 4800000,
+      "kelompok": "Belum Jatuh Tempo",
+      "persen_cadangan": 0.01,
+      "saldo": 480000000,
+      "saldo_setelah_pailit": 480000000
+    },
+    {
+      "cadangan": 11000000,
+      "kelompok": "1–30 hari",
+      "persen_cadangan": 0.05,
+      "saldo": 220000000,
+      "saldo_setelah_pailit": 220000000
+    },
+    {
+      "cadangan": 15000000,
+      "kelompok": "31–60 hari",
+      "persen_cadangan": 0.1,
+      "saldo": 150000000,
+      "saldo_setelah_pailit": 150000000
+    },
+    {
+      "cadangan": 22500000,
+      "kelompok": "61–90 hari",
+      "persen_cadangan": 0.25,
+      "saldo": 90000000,
+      "saldo_setelah_pailit": 90000000
+    },
+    {
+      "cadangan": 18000000,
+      "kelompok": "> 90 hari",
+      "persen_cadangan": 0.5,
+      "saldo": 60000000,
+      "saldo_setelah_pailit": 36000000
+    }
+  ],
+  "beban_cadangan": 45300000,
+  "cadangan_pailit": 24000000,
+  "cadangan_sudah_ada": 50000000,
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "kode_tantangan": "X-17",
+  "mesin_harapan": [
+    {
+      "kerugian": 240000000,
+      "mesin": "Mesin Cetak A",
+      "nilai_buku": 800000000,
+      "nilai_jual_bersih": 500000000,
+      "nilai_pakai": 560000000,
+      "nilai_terpulihkan": 560000000
+    },
+    {
+      "kerugian": 0,
+      "mesin": "Mesin Potong B",
+      "nilai_buku": 450000000,
+      "nilai_jual_bersih": 480000000,
+      "nilai_pakai": 470000000,
+      "nilai_terpulihkan": 480000000
+    }
+  ],
+  "pelanggan_pailit": "PT Sinar Abadi",
+  "saldo_pailit": 24000000,
+  "sheets": [
+    "Instruksi",
+    "Data Piutang dan Aset",
+    "Perhitungan Cadangan"
+  ],
+  "skor_minimum": 85,
+  "slug": "tantangan-ekstra-sulit-x-17-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-17",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-17 Office Quest",
+  "total_beban": 285300000,
+  "total_cadangan_dibutuhkan": 95300000,
+  "total_kerugian": 240000000,
+  "type": "spreadsheet"
+}

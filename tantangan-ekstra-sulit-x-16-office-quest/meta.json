@@ -1,0 +1,145 @@
+{
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "job_harapan": {
+    "job_101": {
+      "bahan_langsung": 8000000,
+      "jam_tenaga_kerja": 25,
+      "job": "Job 101",
+      "overhead": 500000,
+      "status": "Selesai — Terjual",
+      "tenaga_kerja_langsung": 6000000,
+      "total_biaya": 14500000
+    },
+    "job_102": {
+      "bahan_langsung": 12000000,
+      "jam_tenaga_kerja": 40,
+      "job": "Job 102",
+      "overhead": 800000,
+      "status": "Selesai — Terjual",
+      "tenaga_kerja_langsung": 9000000,
+      "total_biaya": 21800000
+    },
+    "job_103": {
+      "bahan_langsung": 5000000,
+      "jam_tenaga_kerja": 20,
+      "job": "Job 103",
+      "overhead": 400000,
+      "status": "Selesai — Terjual",
+      "tenaga_kerja_langsung": 4000000,
+      "total_biaya": 9400000
+    },
+    "job_104": {
+      "bahan_langsung": 15000000,
+      "jam_tenaga_kerja": 50,
+      "job": "Job 104",
+      "overhead": 1000000,
+      "status": "Selesai — Terjual",
+      "tenaga_kerja_langsung": 10000000,
+      "total_biaya": 26000000
+    },
+    "job_105": {
+      "bahan_langsung": 7000000,
+      "jam_tenaga_kerja": 30,
+      "job": "Job 105",
+      "overhead": 600000,
+      "status": "Selesai — Terjual",
+      "tenaga_kerja_langsung": 5000000,
+      "total_biaya": 12600000
+    },
+    "job_106": {
+      "bahan_langsung": 10000000,
+      "jam_tenaga_kerja": 35,
+      "job": "Job 106",
+      "overhead": 700000,
+      "status": "Selesai — Belum Terjual",
+      "tenaga_kerja_langsung": 7000000,
+      "total_biaya": 17700000
+    },
+    "job_107": {
+      "bahan_langsung": 6000000,
+      "jam_tenaga_kerja": 15,
+      "job": "Job 107",
+      "overhead": 300000,
+      "status": "Selesai — Belum Terjual",
+      "tenaga_kerja_langsung": 4500000,
+      "total_biaya": 10800000
+    },
+    "job_108": {
+      "bahan_langsung": 9000000,
+      "jam_tenaga_kerja": 45,
+      "job": "Job 108",
+      "overhead": 900000,
+      "status": "Selesai — Belum Terjual",
+      "tenaga_kerja_langsung": 6000000,
+      "total_biaya": 15900000
+    },
+    "job_109": {
+      "bahan_langsung": 11000000,
+      "jam_tenaga_kerja": 40,
+      "job": "Job 109",
+      "overhead": 800000,
+      "status": "Belum Selesai",
+      "tenaga_kerja_langsung": 8000000,
+      "total_biaya": 19800000
+    },
+    "job_110": {
+      "bahan_langsung": 4000000,
+      "jam_tenaga_kerja": 10,
+      "job": "Job 110",
+      "overhead": 200000,
+      "status": "Belum Selesai",
+      "tenaga_kerja_langsung": 3000000,
+      "total_biaya": 7200000
+    },
+    "job_111": {
+      "bahan_langsung": 13000000,
+      "jam_tenaga_kerja": 30,
+      "job": "Job 111",
+      "overhead": 600000,
+      "status": "Belum Selesai",
+      "tenaga_kerja_langsung": 9000000,
+      "total_biaya": 22600000
+    },
+    "job_112": {
+      "bahan_langsung": 6500000,
+      "jam_tenaga_kerja": 25,
+      "job": "Job 112",
+      "overhead": 500000,
+      "status": "Belum Selesai",
+      "tenaga_kerja_langsung": 5000000,
+      "total_biaya": 12000000
+    }
+  },
+  "job_tertinggal": [
+    "Job 104",
+    "Job 102"
+  ],
+  "kode_tantangan": "X-16",
+  "rekap_harapan": {
+    "hpp_benar": 84300000,
+    "hpp_dilaporkan": 36500000,
+    "laba_benar": 452200000,
+    "laba_dilaporkan": 500000000,
+    "penurunan_laba": 47800000,
+    "selisih_hpp": 47800000,
+    "selisih_wip": 92200000,
+    "total_belum_terjual": 44400000,
+    "total_semua_job": 190300000,
+    "total_terjual": 84300000,
+    "total_wip_benar": 61600000,
+    "wip_dilaporkan": 153800000
+  },
+  "sheets": [
+    "Instruksi",
+    "Kartu Biaya Job",
+    "Audit WIP"
+  ],
+  "skor_minimum": 85,
+  "slug": "tantangan-ekstra-sulit-x-16-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-16",
+  "tarif_overhead": 20000,
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-16 Office Quest",
+  "type": "spreadsheet"
+}

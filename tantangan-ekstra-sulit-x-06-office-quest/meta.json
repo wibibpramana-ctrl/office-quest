@@ -1,0 +1,54 @@
+{
+  "alasan_harapan": "C, karena harga transfernya sama dengan harga pasar komponen (Rp80.000 per unit) yang terbukti dari penjualan eksternal 2.000 unit di harga yang sama; di bawah skenario A divisi Produksi hampir tidak untung dari transfer internal (laba Produksi hanya Rp60.000.000, seluruhnya dari penjualan eksternal), sedangkan di bawah C laba Produksi Rp300.000.000 dan laba Perakitan Rp320.000.000 — kedua divisi sama-sama mendapat margin yang wajar, dan laba total perusahaan tetap Rp620.000.000.",
+  "format": "xlsx",
+  "hadiah_koin": 15000,
+  "kode_tantangan": "X-06",
+  "pembuktian": {
+    "selisih_a_b": 0,
+    "selisih_a_c": 0
+  },
+  "rekomendasi": "C",
+  "sheets": [
+    "Instruksi",
+    "Data Biaya & Volume",
+    "Perbandingan Skenario"
+  ],
+  "skenario_harapan": {
+    "a": {
+      "biaya_perakitan": 640000000,
+      "biaya_produksi": 500000000,
+      "harga_transfer": 50000,
+      "laba_perakitan": 560000000,
+      "laba_produksi": 60000000,
+      "laba_total": 620000000,
+      "pendapatan_perakitan": 1200000000,
+      "pendapatan_produksi": 560000000
+    },
+    "b": {
+      "biaya_perakitan": 720000000,
+      "biaya_produksi": 500000000,
+      "harga_transfer": 60000,
+      "laba_perakitan": 480000000,
+      "laba_produksi": 140000000,
+      "laba_total": 620000000,
+      "pendapatan_perakitan": 1200000000,
+      "pendapatan_produksi": 640000000
+    },
+    "c": {
+      "biaya_perakitan": 880000000,
+      "biaya_produksi": 500000000,
+      "harga_transfer": 80000,
+      "laba_perakitan": 320000000,
+      "laba_produksi": 300000000,
+      "laba_total": 620000000,
+      "pendapatan_perakitan": 1200000000,
+      "pendapatan_produksi": 800000000
+    }
+  },
+  "skor_minimum": 80,
+  "slug": "tantangan-ekstra-sulit-x-06-office-quest",
+  "source": "Draft Katalog Tantangan Office Quest (revisi 100 tantangan, 26 November 2026), entri X-06",
+  "tingkat": "Ekstra Sulit",
+  "title": "Tantangan Ekstra Sulit X-06 Office Quest",
+  "type": "spreadsheet"
+}
