@@ -158,6 +158,16 @@ cek('toko 8.2: harga bawaan kopi = 500', html.includes('kopi: { id: "kopi", nama
 cek('toko 8.2: harga bawaan permen = 150', html.includes('permen: { id: "permen", nama: "Permen", kategori: "kopi", harga: 150'));
 cek('toko 8.2: harga bawaan sepatu_cokelat = 750', html.includes('sepatu_cokelat: { id: "sepatu_cokelat", nama: "Sepatu Cokelat", kategori: "sepatu", harga: 750'));
 cek('toko 8.2: harga bawaan topi_jerami = 1000', html.includes('topi_jerami: { id: "topi_jerami", nama: "Topi Jerami", kategori: "kepala", harga: 1000'));
+// Jalur pengerjaan langkah 6: slot khusus tantangan di menu Tugas
+// (Grid 2) + panel Grid 1 dua konteks + hasil di Grid 3.
+cek('jalur-6: seksi slot ada di Grid 2 menu Tugas', html.includes('id="tugas-tantangan-diambil"') && html.includes('id="tugas-tantangan-diambil-daftar"') && html.includes('id="tugas-tantangan-diambil-kosong"') && html.includes('Tantangan yang Diambil'));
+cek('jalur-6: fungsi slot + konteks tantangan ada', html.includes('function renderSlotTantanganDiambil()') && html.includes('async function bukaTantanganDiambil(kode)') && html.includes('function konteksPanelTugas()') && html.includes('function renderKartuTantangan(kode)') && html.includes('function renderPenilaianTantangan(kode)'));
+cek('jalur-6: renderTugasAktif bercabang konteks tantangan', html.includes('konteksPanelTugas() === "tantangan"') && html.includes('renderKartuTantangan(tantanganTerpilihKode)') && html.includes('renderPenilaianTantangan(tantanganTerpilihKode)') && html.includes('renderSlotTantanganDiambil();'));
+cek('jalur-6: panel syarat tambahan disembunyikan di konteks tantangan', html.includes('if (konteksPanelTugas() === "tantangan") {') && html.includes('panel.hidden = true;'));
+cek('jalur-6: unggah tantangan ke /tantangan/periksa', html.includes('async function periksaTantanganKeServer(kode, file)') && html.includes('"/tantangan/periksa"') && html.includes('periksaTantanganKeServer(tantanganTerpilihKode, file)'));
+cek('jalur-6: hasil tantangan hadiah koin saja + balasan pemberi', html.includes('hadiah.tantanganKatalog') && html.includes('"Hadiah: +" +') && html.includes('state.chatAktif = kontakBalasanHasil || "bima";'));
+cek('jalur-6: unduh template tantangan via /tantangan/template', html.includes('async function unduhTemplateTantangan(kode)') && html.includes('"/tantangan/template?tiket="') && html.includes('unduhTemplateTantangan(tantanganTerpilihKode);'));
+cek('jalur-6: masuk layar Tugas kembali ke konteks harian + Ambil menyegarkan slot', html.includes('tantanganTerpilihKode = null;') && html.includes('renderSlotTantanganDiambil();'));
 // 6.9: index.html tidak berisi pemeriksa/generator/aturan cek/#uji/SheetJS.
 ['GENERATOR_TEMPLATE', 'periksaFileXlsx', 'periksaWorkbook', 'buatDataTugas',
   'XLSX', 'xlsx.full.min.js', 'checks: {', 'data-layar="uji"'].forEach((s) => {

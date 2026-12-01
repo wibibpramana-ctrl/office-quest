@@ -3468,6 +3468,50 @@
         line-height: 1.45;
       }
 
+      /* Langkah 6: slot tantangan yang diambil di Grid 2. */
+      .tugas-tantangan-diambil {
+        padding: 0 16px 16px;
+      }
+
+      .tugas-tantangan-diambil__judul {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        line-height: 1.3;
+        margin: 4px 0 10px;
+      }
+
+      .tugas-tantangan-diambil__daftar {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .tugas-tantangan-diambil__kosong {
+        font-size: 0.88rem;
+        color: var(--card-muted);
+        line-height: 1.45;
+        margin: 0;
+      }
+
+      .tugas-kartu__meta {
+        font-size: 0.82rem;
+        color: var(--card-muted);
+        line-height: 1.45;
+      }
+
+      .tugas-kartu__tiket {
+        font-size: 0.82rem;
+        line-height: 1.45;
+      }
+
+      .tugas-kartu__tiket--habis {
+        color: #8a6d00;
+      }
+
+      .tugas-kartu__kerjakan {
+        align-self: flex-start;
+      }
+
       /* --- Grid 3: panel Penilaian --- */
       .tugas-nilai__isi {
         display: flex;
@@ -6229,6 +6273,14 @@
                 <h2 class="tugas__kepala-judul">Tugas Hari Ini</h2>
               </div>
               <div class="tugas-daftar" id="tugas-daftar"></div>
+              <!-- Langkah 6: slot khusus tantangan katalog yang
+                   diambil — di bawah daftar tugas harian, di
+                   luar tugas harian. -->
+              <div class="tugas-tantangan-diambil" id="tugas-tantangan-diambil">
+                <h3 class="tugas-tantangan-diambil__judul">Tantangan yang Diambil ⚡</h3>
+                <div class="tugas-tantangan-diambil__daftar" id="tugas-tantangan-diambil-daftar"></div>
+                <p class="tugas-tantangan-diambil__kosong" id="tugas-tantangan-diambil-kosong">Belum ada tantangan yang diambil. Ambil di menu Tantangan.</p>
+              </div>
             </div>
 
             <!-- Grid 3 — Penilaian (isi di 3.3; kartu hasil
@@ -9588,7 +9640,12 @@
         const centangEl = document.getElementById("tugas-hasil-centang");
         if (centangEl) centangEl.hidden = false;
         const lihatBalasanEl = document.getElementById("btn-lihat-balasan");
-        if (lihatBalasanEl) lihatBalasanEl.hidden = false;
+        if (lihatBalasanEl) {
+          // Tugas harian: balasan selalu dari Pak Bima.
+          kontakBalasanHasil = "bima";
+          lihatBalasanEl.textContent = "Lihat balasan Pak Bima";
+          lihatBalasanEl.hidden = false;
+        }
         document.getElementById("tugas-hasil-skor").textContent = "Skor " + hasil.skor + " dari 100";
         const statusEl = document.getElementById("tugas-hasil-status");
         statusEl.textContent = hasil.lulus ? "Lulus" : "Belum lulus";
@@ -9597,9 +9654,19 @@
         const hadiahEl = document.getElementById("tugas-hasil-hadiah");
         if (hadiahEl) {
           if (hadiah) {
-            hadiahEl.textContent =
-              (hadiah.bonus ? "Bonus: +" : "Hadiah: +") + hadiah.xp + " XP, +" + hadiah.koin + " koin" +
-              (hadiah.tantangan ? " (Tantangan ×" + teksPengali(hadiah.pengali || 1.5) + ")" : "");
+            // Langkah 6: hadiah tantangan hanya koin (tanpa XP),
+            // ditambah nama item eksklusif bila ada.
+            if (hadiah.tantanganKatalog) {
+              hadiahEl.textContent =
+                "Hadiah: +" +
+                hadiah.koin +
+                " koin" +
+                (hadiah.itemEksklusif ? " + " + hadiah.itemEksklusif : "");
+            } else {
+              hadiahEl.textContent =
+                (hadiah.bonus ? "Bonus: +" : "Hadiah: +") + hadiah.xp + " XP, +" + hadiah.koin + " koin" +
+                (hadiah.tantangan ? " (Tantangan ×" + teksPengali(hadiah.pengali || 1.5) + ")" : "");
+            }
             hadiahEl.hidden = false;
           } else {
             hadiahEl.textContent = "";
@@ -9782,6 +9849,16 @@
         if (file.size > UKURAN_MAKS_UNGGAH) {
           tampilkanToast("File-nya terlalu besar. Ukuran maksimal 2 MB.");
           selesai();
+          return;
+        }
+        // Langkah 6: konteks tantangan — unggah ke
+        // POST /tantangan/periksa (bukan /periksa).
+        if (konteksPanelTugas() === "tantangan") {
+          periksaTantanganKeServer(tantanganTerpilihKode, file)
+            .catch(function () {
+              tampilkanToast("Tidak bisa terhubung ke server. Periksa internet, lalu coba lagi.");
+            })
+            .then(selesai);
           return;
         }
         const tugasId = tugasAktifId();
@@ -10340,7 +10417,410 @@
         );
         renderDaftarTantangan();
         renderHadiahTantangan();
+        renderSlotTantanganDiambil();
         return true;
+      }
+
+      // ============================================================
+      // LANGKAH 6 — SLOT KHUSUS + PANEL DUA KONTEKS.
+      // Tantangan katalog yang diambil muncul di slot khusus Grid 2
+      // menu Tugas; tombol Kerjakan membuka panel Grid 1 dalam
+      // konteks tantangan (unduh template tantangan, unggah ke
+      // POST /tantangan/periksa, hasil di Grid 3). Konteks panel
+      // adalah keadaan sesi (bukan simpanan): tiap masuk layar
+      // Tugas kembali ke tugas harian.
+      // ============================================================
+
+      // Tantangan katalog yang sedang dibuka di panel Grid 1
+      // (null = konteks tugas harian).
+      let tantanganTerpilihKode = null;
+
+      // Kontak balasan tombol "Lihat balasan" di kartu hasil
+      // (bima untuk tugas harian; pemberi tantangan untuk hasil
+      // tantangan — lihat tampilkanHasilTantangan).
+      let kontakBalasanHasil = "bima";
+
+      // Pemberi tantangan (nama tampilan di katalog) -> id kontak
+      // chat (URUTAN_KONTAK). Pemberi tanpa kontak (Bu Olla/Jio/
+      // Tono) belum punya percakapan di Chat — tombol balasan
+      // disembunyikan untuk mereka (langkah 6).
+      const KONTAK_PEMBERI = {
+        "Pak Bima": "bima",
+        "Bu Olla": "olla",
+        "Rina": "rina",
+        "Miko": "monyet",
+        "Dito": "dito",
+        "Jio": "jio",
+        "Tono": "tono",
+      };
+
+      function kontakPemberiTantangan(kode) {
+        const t = kode && KATALOG_TANTANGAN[kode];
+        if (!t) return null;
+        return KONTAK_PEMBERI[t.pemberi] || null;
+      }
+
+      function konteksPanelTugas() {
+        if (tantanganTerpilihKode && KATALOG_TANTANGAN[tantanganTerpilihKode]) return "tantangan";
+        return "harian";
+      }
+
+      function hapusTiketTantangan(kode) {
+        const semua = bacaTiketTantangan();
+        if (Object.prototype.hasOwnProperty.call(semua, kode)) {
+          delete semua[kode];
+          try {
+            localStorage.setItem(KUNCI_TIKET_TANTANGAN, JSON.stringify(semua));
+          } catch (e) {}
+        }
+      }
+
+      // Teks status tiket satu tantangan: berlaku sampai tanggal
+      // (WIB) atau habis (Kerjakan menerbitkan ulang gratis).
+      function teksTiketTantangan(kode) {
+        const entri = tiketTantanganKatalogUntuk(kode);
+        if (!entri) {
+          return { teks: "Tiket habis — ketuk Kerjakan untuk tiket baru (gratis).", habis: true };
+        }
+        const tanggal = new Date(entri.kedaluwarsa).toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+          timeZone: "Asia/Jakarta",
+        });
+        return { teks: "Berlaku sampai " + tanggal + ".", habis: false };
+      }
+
+      // Render slot khusus di Grid 2: satu kartu per tantangan
+      // yang diambil, yang baru diambil di atas. Kartu memuat
+      // judul, pemberi, tingkat, hadiah koin, status tiket, dan
+      // tombol Kerjakan.
+      function renderSlotTantanganDiambil() {
+        const wadah = document.getElementById("tugas-tantangan-diambil-daftar");
+        const kosong = document.getElementById("tugas-tantangan-diambil-kosong");
+        if (!wadah) return;
+        wadah.innerHTML = "";
+        const daftar = (state.tantanganDiambil || []).slice().reverse();
+        if (kosong) kosong.hidden = daftar.length > 0;
+        daftar.forEach(function (kode) {
+          const t = KATALOG_TANTANGAN[kode];
+          if (!t) return;
+          const kartu = document.createElement("div");
+          kartu.className =
+            "tugas-kartu" + (kode === tantanganTerpilihKode ? " tugas-kartu--terpilih" : "");
+          kartu.setAttribute("data-tantangan-diambil", kode);
+          const baris = document.createElement("span");
+          baris.className = "tugas-kartu__baris";
+          const judul = document.createElement("span");
+          judul.className = "tugas-kartu__judul";
+          judul.textContent = t.judul || "";
+          const lencana = document.createElement("span");
+          lencana.className = "badge badge--tantangan";
+          lencana.textContent = "⚡ Tantangan";
+          baris.appendChild(judul);
+          baris.appendChild(lencana);
+          kartu.appendChild(baris);
+          const meta = document.createElement("span");
+          meta.className = "tugas-kartu__meta";
+          meta.textContent =
+            "Dari " + t.pemberi + " · " + t.tingkat + " · +" + t.hadiah_koin + " koin";
+          kartu.appendChild(meta);
+          const infoTiket = teksTiketTantangan(kode);
+          const tiketEl = document.createElement("span");
+          tiketEl.className =
+            "tugas-kartu__tiket" + (infoTiket.habis ? " tugas-kartu__tiket--habis" : "");
+          tiketEl.textContent = infoTiket.teks;
+          kartu.appendChild(tiketEl);
+          const tombol = document.createElement("button");
+          tombol.type = "button";
+          tombol.className = "btn-primary tugas-kartu__kerjakan";
+          tombol.textContent = "Kerjakan";
+          tombol.addEventListener("click", function (event) {
+            event.stopPropagation();
+            bukaTantanganDiambil(kode);
+          });
+          kartu.appendChild(tombol);
+          kartu.addEventListener("click", function () {
+            bukaTantanganDiambil(kode);
+          });
+          wadah.appendChild(kartu);
+        });
+      }
+
+      // Buka satu tantangan di panel Grid 1 (konteks tantangan).
+      // Tiket tidak ada/kedaluwarsa -> terbitkan ulang gratis
+      // lewat ambilTantangan (server tidak memotong energi lagi
+      // karena tantangan sudah tercatat diambil).
+      async function bukaTantanganDiambil(kode) {
+        const t = KATALOG_TANTANGAN[kode];
+        if (!t) return;
+        if (!tiketTantanganKatalogUntuk(kode)) {
+          const hasil = await ambilTantangan(kode);
+          if (!hasil.ok) {
+            if (hasil.alasan === "harus_masuk") {
+              tampilkanToast("Masuk dulu untuk mengambil tantangan.");
+              tampilkanLayar("masuk");
+            } else if (hasil.alasan === "sudah_selesai") {
+              tampilkanToast("Tantangan ini sudah selesai.");
+              await muatTantanganDiambil();
+              renderSlotTantanganDiambil();
+            } else if (hasil.alasan === "energi_kurang") {
+              tampilkanToast("Energi kurang — butuh ⚡ " + hasil.biaya + " (sekarang " + hasil.energi + ").");
+            } else {
+              tampilkanToast("Tidak bisa terhubung ke server. Coba lagi sebentar lagi.");
+            }
+            return;
+          }
+          renderBarAtas();
+        }
+        tantanganTerpilihKode = kode;
+        renderTugasAktif();
+        aturModeGrid3("penilaian");
+        const panel = document.getElementById("tugas-aktif");
+        if (panel) {
+          const gerakDikurangi = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          panel.scrollIntoView({ behavior: gerakDikurangi ? "auto" : "smooth", block: "start" });
+        }
+      }
+
+      // Render panel Grid 1 untuk satu tantangan katalog: judul,
+      // brief, meta (pemberi, tingkat, hadiah koin tanpa XP, skor
+      // minimum, catatan grafik bila ada), nama template + tombol
+      // unduh/unggah. Panel syarat tambahan tugas harian
+      // disembunyikan lewat renderTantanganTugas.
+      function renderKartuTantangan(kode) {
+        const judulEl = document.getElementById("tugas-aktif-judul");
+        const briefEl = document.getElementById("tugas-aktif-brief");
+        const metaEl = document.getElementById("tugas-aktif-meta");
+        const unggahEl = document.getElementById("tugas-unggah");
+        const btnUnduhEl = document.getElementById("btn-unduh-template-tugas");
+        const templateEl = document.getElementById("tugas-template");
+        const namaTemplateEl = document.getElementById("tugas-template-nama");
+        if (!judulEl || !briefEl || !metaEl) return;
+        const t = kode && KATALOG_TANTANGAN[kode];
+        if (!t) {
+          renderKartuTugas(tugasAktifId(), false);
+          return;
+        }
+        if (unggahEl) unggahEl.hidden = false;
+        if (btnUnduhEl) btnUnduhEl.hidden = false;
+        if (templateEl) templateEl.hidden = false;
+        if (namaTemplateEl) namaTemplateEl.textContent = t.xlsx || "";
+        judulEl.textContent = t.judul || "";
+        briefEl.textContent = t.brief || "";
+        const bagian = [];
+        if (t.pemberi) bagian.push("Dari " + t.pemberi);
+        if (t.tingkat) bagian.push(t.tingkat);
+        bagian.push("+" + t.hadiah_koin + " koin (tanpa XP)");
+        bagian.push("Lulus: skor ≥ " + t.skor_minimum);
+        if (t.memerlukan_grafik) {
+          bagian.push("Buat grafiknya — yang dinilai angka di balik grafik.");
+        }
+        metaEl.textContent = bagian.join(" · ");
+      }
+
+      // Panel Penilaian (Grid 3) untuk tantangan: nama tantangan,
+      // ambang lulus, dan hadiah koin saja (tanpa XP, tanpa bonus).
+      function renderPenilaianTantangan(kode) {
+        const panel = document.getElementById("tugas-nilai-panel");
+        const judulEl = document.getElementById("tugas-nilai-judul");
+        const rincianEl = document.getElementById("tugas-nilai-rincian");
+        const totalEl = document.getElementById("tugas-nilai-total");
+        if (!panel || !judulEl || !rincianEl) return;
+        const t = kode && KATALOG_TANTANGAN[kode];
+        if (!t) {
+          panel.hidden = true;
+          return;
+        }
+        panel.hidden = false;
+        judulEl.textContent = t.judul || "";
+        rincianEl.innerHTML = "";
+        if (totalEl) {
+          totalEl.textContent = "Lulus bila skor " + t.skor_minimum + " ke atas.";
+        }
+        const lulusEl = document.getElementById("tugas-nilai-hadiah-lulus");
+        if (lulusEl) lulusEl.textContent = "Lulus: +" + t.hadiah_koin + " koin";
+        const bonusEl = document.getElementById("tugas-nilai-hadiah-bonus");
+        if (bonusEl) bonusEl.textContent = "Hadiah tantangan hanya koin, tanpa XP.";
+      }
+
+      // Unduh template .xlsx satu tantangan katalog
+      // (GET /tantangan/template?tiket=...). Tiket tidak ada/
+      // kedaluwarsa -> terbitkan ulang gratis dulu.
+      async function unduhTemplateTantangan(kode) {
+        const t = KATALOG_TANTANGAN[kode];
+        if (!t) return;
+        let entri = tiketTantanganKatalogUntuk(kode);
+        if (!entri) {
+          const hasil = await ambilTantangan(kode);
+          if (!hasil.ok) {
+            tampilkanToast("Tidak bisa terhubung ke server. Coba lagi sebentar lagi.");
+            return;
+          }
+          entri = { tiket: hasil.tiket, kedaluwarsa: hasil.kedaluwarsa };
+          renderBarAtas();
+        }
+        try {
+          mulaiPesanLambat();
+          const respons = await fetch(
+            ALAMAT_SERVER + "/tantangan/template?tiket=" + encodeURIComponent(entri.tiket),
+          );
+          if (!respons.ok) {
+            if (respons.status === 429) {
+              tampilkanToast("Terlalu sering mencoba. Tunggu sebentar, lalu coba lagi.");
+              return;
+            }
+            if (respons.status === 410) {
+              tampilkanToast("Tiket tantangan sudah kedaluwarsa. Ketuk Kerjakan lagi untuk tiket baru.");
+              return;
+            }
+            throw new Error("unduh template tantangan gagal");
+          }
+          const blob = await respons.blob();
+          const url = URL.createObjectURL(blob);
+          const tautan = document.createElement("a");
+          tautan.href = url;
+          tautan.download = t.xlsx || "Template.xlsx";
+          document.body.appendChild(tautan);
+          tautan.click();
+          tautan.remove();
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 1000);
+        } catch (e) {
+          if (e && e.message === "unduh template tantangan gagal") {
+            tampilkanPesanUnduhGagal();
+          } else {
+            tampilkanToast("Tidak bisa terhubung ke server. Periksa internet, lalu coba lagi.");
+          }
+        } finally {
+          hentikanPesanLambat();
+        }
+      }
+
+      // Kirim file jawaban + tiket katalog ke POST
+      // /tantangan/periksa; hasilnya diteruskan ke
+      // prosesHasilTantangan. Bila tiket tidak bisa diminta,
+      // server tidak terjangkau, atau file ditolak -> pesan
+      // ramah, tanpa hasil.
+      async function periksaTantanganKeServer(kode, file) {
+        const t = KATALOG_TANTANGAN[kode];
+        if (!t) return;
+        let entri = tiketTantanganKatalogUntuk(kode);
+        if (!entri) {
+          const hasil = await ambilTantangan(kode);
+          if (!hasil.ok) {
+            tampilkanToast("Tiket tantangan sudah kedaluwarsa. Ketuk Kerjakan lagi untuk tiket baru.");
+            return;
+          }
+          entri = { tiket: hasil.tiket, kedaluwarsa: hasil.kedaluwarsa };
+        }
+        const data = new FormData();
+        data.append("tiket", entri.tiket);
+        data.append("file", file, file.name);
+        mulaiPesanLambat();
+        try {
+          const respons = await fetch(ALAMAT_SERVER + "/tantangan/periksa", {
+            method: "POST",
+            body: data,
+          });
+          if (!respons.ok) {
+            let kodeGalat = null;
+            try {
+              const galat = await respons.json();
+              kodeGalat = galat && galat.detail && galat.detail.kode;
+            } catch (e) {}
+            if (respons.status === 410 || kodeGalat === "tiket_kedaluwarsa") {
+              tampilkanToast("Tiket tantangan sudah kedaluwarsa. Ketuk Kerjakan lagi untuk tiket baru.");
+            } else if (respons.status === 409 || kodeGalat === "tantangan_sudah_selesai") {
+              tampilkanToast("Tantangan ini sudah selesai.");
+              await muatTantanganDiambil();
+              renderSlotTantanganDiambil();
+            } else if (respons.status === 429) {
+              tampilkanToast("Terlalu sering mencoba. Tunggu sebentar, lalu coba lagi.");
+            } else if (respons.status === 413 || respons.status === 415 || respons.status === 422) {
+              tampilkanToast("File ditolak server. Periksa format dan ukuran file, lalu coba lagi.");
+            } else {
+              tampilkanToast("Pemeriksaan belum bisa dilakukan. Coba lagi sebentar lagi.");
+            }
+            return;
+          }
+          const hasil = await respons.json();
+          if (
+            !hasil ||
+            typeof hasil.skor !== "number" ||
+            typeof hasil.lulus !== "boolean" ||
+            !Array.isArray(hasil.centang) ||
+            !Array.isArray(hasil.kode)
+          ) {
+            tampilkanToast("Pemeriksaan belum bisa dilakukan. Coba lagi sebentar lagi.");
+            return;
+          }
+          await prosesHasilTantangan(hasil, kode);
+        } catch (e) {
+          tampilkanToast("Tidak bisa terhubung ke server. Periksa internet, lalu coba lagi.");
+        } finally {
+          hentikanPesanLambat();
+        }
+      }
+
+      // Hasil pemeriksaan tantangan katalog. Hadiah sudah
+      // diberikan server — segarkan progres dari server (koin,
+      // inventori, pesan pemberi, daftar diambil), lalu tampilkan
+      // kartu hasil di Grid 3. Gagal: slot tetap, boleh coba lagi
+      // dengan tiket yang sama selama berlaku.
+      async function prosesHasilTantangan(hasil, kode) {
+        if (hasil.lulus) {
+          await muatProgresDariServer(true);
+          hapusTiketTantangan(kode);
+          tantanganTerpilihKode = null;
+        }
+        renderTugasAktif();
+        renderBarAtas();
+        renderLencanaChat();
+        perbaruiPenandaKontak();
+        aturJudulHasilTantangan(kode);
+        tampilkanHasilTantangan(hasil, kode);
+      }
+
+      // Judul kartu Hasil menyebut tantangannya ("Hasil: ..."),
+      // supaya tidak tertukar dengan tugas aktif di grid 1.
+      function aturJudulHasilTantangan(kode) {
+        const judulEl = document.getElementById("tugas-hasil-judul");
+        if (!judulEl) return;
+        const t = kode && KATALOG_TANTANGAN[kode];
+        judulEl.textContent = t ? "Hasil: " + (t.judul || "") : "Hasil Pemeriksaan";
+      }
+
+      // Tampilkan hasil pemeriksaan tantangan di #tugas-hasil:
+      // skor, status lulus, baris hadiah koin saja (tanpa XP;
+      // item eksklusif bila ada), dan daftar centang. Tombol
+      // "Lanjut ke Tugas berikutnya" tidak tampil (hasil
+      // tantangan tidak punya tugas berikutnya). Tombol balasan
+      // menuju percakapan pemberi bila pemberi punya kontak
+      // Chat, disembunyikan bila tidak (Bu Olla/Jio/Tono).
+      function tampilkanHasilTantangan(hasil, kode) {
+        const t = KATALOG_TANTANGAN[kode];
+        const hadiah = hasil.lulus
+          ? {
+              xp: 0,
+              koin: hasil.hadiah_koin || 0,
+              tantanganKatalog: true,
+              itemEksklusif: hasil.item_eksklusif || null,
+            }
+          : null;
+        tampilkanHasilPemeriksaan(hasil, hadiah, false);
+        const lihatBalasanEl = document.getElementById("btn-lihat-balasan");
+        const kontak = kontakPemberiTantangan(kode);
+        if (lihatBalasanEl) {
+          if (kontak && URUTAN_KONTAK.indexOf(kontak) !== -1) {
+            kontakBalasanHasil = kontak;
+            lihatBalasanEl.hidden = false;
+            lihatBalasanEl.textContent = "Lihat balasan " + (t ? t.pemberi : "pemberi");
+          } else {
+            lihatBalasanEl.hidden = true;
+          }
+        }
       }
 
       // ============================================================
@@ -11508,7 +11988,13 @@
         if (tampilkanHasil) {
           if (panel) panel.hidden = true;
         } else {
-          renderPenilaian(tugasDipilihId());
+          // Langkah 6: panel Penilaian mengikuti konteks —
+          // tantangan menampilkan penilaiannya sendiri.
+          if (konteksPanelTugas() === "tantangan") {
+            renderPenilaianTantangan(tantanganTerpilihKode);
+          } else {
+            renderPenilaian(tugasDipilihId());
+          }
         }
       }
 
@@ -11566,11 +12052,23 @@
       // Layar Tugas selalu menampilkan tugas aktif
       // (state.tugasAktif lewat tugasAktifId()). Daftar tugas
       // dan panel Penilaian ikut dirender ulang supaya status,
-      // sorotan, dan rinciannya selalu sesuai.
+      // sorotan, dan rinciannya selalu sesuai. Langkah 6: bila
+      // konteksnya tantangan, panel Grid 1 + Penilaian
+      // menampilkan tantangan yang dipilih, dan slot tantangan
+      // yang diambil ikut dirender.
       function renderTugasAktif() {
-        renderKartuTugas(tugasAktifId(), false);
+        if (konteksPanelTugas() === "tantangan") {
+          renderKartuTantangan(tantanganTerpilihKode);
+        } else {
+          renderKartuTugas(tugasAktifId(), false);
+        }
         renderDaftarTugas();
-        renderPenilaian(tugasDipilihId());
+        renderSlotTantanganDiambil();
+        if (konteksPanelTugas() === "tantangan") {
+          renderPenilaianTantangan(tantanganTerpilihKode);
+        } else {
+          renderPenilaian(tugasDipilihId());
+        }
         // 8.8: panel Tantangan mengikuti tugas yang ditampilkan.
         renderTantanganTugas();
       }
@@ -11663,6 +12161,9 @@
         // sebelumnya. Pilihan daftar ikut kembali ke tugas aktif.
         if (namaLayar === "tugas") {
           tugasTerpilihId = null;
+          // Langkah 6: masuk layar Tugas selalu kembali ke
+          // konteks tugas harian (bukan tantangan).
+          tantanganTerpilihKode = null;
           renderTugasAktif();
           aturModeGrid3("penilaian");
           // 6.2: minta tiket tugas aktif selagi pemain membaca
@@ -12176,6 +12677,12 @@
       function renderTantanganTugas() {
         const panel = document.getElementById("tugas-tantangan");
         if (!panel) return;
+        // Langkah 6: panel syarat tambahan hanya untuk tugas
+        // harian — di konteks tantangan panel ini disembunyikan.
+        if (konteksPanelTugas() === "tantangan") {
+          panel.hidden = true;
+          return;
+        }
         const teksEl = document.getElementById("tugas-tantangan-teks");
         const btnTerima = document.getElementById("btn-terima-tantangan");
         const btnTolak = document.getElementById("btn-tolak-tantangan");
@@ -13830,6 +14337,13 @@
         const btnUnduhTugas = document.getElementById("btn-unduh-template-tugas");
         if (btnUnduhTugas) {
           btnUnduhTugas.addEventListener("click", function () {
+            // Langkah 6: konteks tantangan mengunduh template
+            // tantangan (GET /tantangan/template), bukan template
+            // tugas harian.
+            if (konteksPanelTugas() === "tantangan") {
+              unduhTemplateTantangan(tantanganTerpilihKode);
+              return;
+            }
             // Generator dan nama file dipilih dari tugas aktif;
             // tugas tanpa generator tidak mengunduh apa pun.
             const id = tugasAktifId();
@@ -13887,11 +14401,13 @@
         }
 
         // Tombol di bagian hasil pemeriksaan: buka layar Chat
-        // pada percakapan Pak Bima.
+        // pada percakapan pemberi balasan (Pak Bima untuk tugas
+        // harian; pemberi tantangan untuk hasil tantangan —
+        // langkah 6, kontakBalasanHasil).
         const btnLihatBalasan = document.getElementById("btn-lihat-balasan");
         if (btnLihatBalasan) {
           btnLihatBalasan.addEventListener("click", function () {
-            state.chatAktif = "bima";
+            state.chatAktif = kontakBalasanHasil || "bima";
             tampilkanLayar("chat");
             sinkronkanLayarChat();
           });
@@ -13929,6 +14445,8 @@
               renderBarAtas();
               renderDaftarTantangan();
               renderHadiahTantangan();
+              // Langkah 6: slot di menu Tugas ikut diperbarui.
+              renderSlotTantanganDiambil();
               tampilkanToast(
                 hasil.biaya > 0
                   ? "Tantangan diambil! Energi -" + hasil.biaya + "."
